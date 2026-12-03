@@ -1,0 +1,32 @@
+# DisQuiz – das Handelsmarken-Quiz
+
+Parkside, Milsani, BioBio: Welche Eigenmarke gehört zu welcher Kette? Ein Partyspiel für mehrere Spieler oder Teams, die reihum Fragen zu den Handelsmarken deutscher Supermärkte, Discounter und Drogerien beantworten.
+
+## Spielen
+
+`index.html` im Browser öffnen. Das Spiel braucht keinen Server und keine Installation.
+
+## Fragetypen
+
+- **Wo gibt's das?** Zu einer Marke die Kette nennen
+- **Was steckt drin?** Zu einer Marke die Produktgruppe nennen
+- **Eigenmarke gesucht:** Welche Marke aus Kategorie X gibt es bei Kette Y?
+- **Kuckucksei:** Drei Marken sind von derselben Kette, eine nicht
+- **Nenne 3:** Drei Marken einer Kategorie nennen, mit Zusatzpunkten für die richtige Kette
+
+## Datenbank
+
+`marken.json` enthält 259 Marken von 9 Ketten (Aldi, Lidl, Netto, Penny, Rewe, Edeka, Kaufland, dm, Rossmann), Stand Dezember 2026.
+
+| Feld | Bedeutung |
+|---|---|
+| `name` | Markenname |
+| `kette` | Handelskette |
+| `kat` | Oberkategorie |
+| `seg` | Segment (optional): Preiseinstieg, Premium |
+| `notiz` | Zusatzinfo oder Fun-Fact (optional) |
+| `quelle` | `o` = offizielle Seite der Kette, `p` = Fachpresse oder Preisportal, `k` = kaufDA-Liste von 2022 |
+
+Die Daten sind in `index.html` eingebettet. Nach einer Änderung an `marken.json` müssen sie dort ersetzt werden, in der Zeile `const DB=…`.
+
+Markennamen sind Eigentum der jeweiligen Handelsunternehmen.
