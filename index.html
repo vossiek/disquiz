@@ -104,7 +104,9 @@ const $=id=>document.getElementById(id);
 let S={players:[],turn:0,round:1,rounds:5,chains:[...KET],card:null,done:false};
 try{const p=JSON.parse(localStorage.getItem('rs-names')||'null');if(p)S.names=p}catch(e){}
 
-function pool(){return M.filter(m=>S.chains.includes(m.kette))}
+/* Marken, deren Name die Kette verrät (Rewe Bio, K-Classic, dmBio, Edeka Herzstücke …), kommen in keiner Frage vor */
+const tells=m=>/^K-/.test(m.name)||m.name.toLowerCase().includes(m.kette.toLowerCase());
+function pool(){return M.filter(m=>S.chains.includes(m.kette)&&!tells(m))}
 
 /* Kartentypen */
 const TYPES={
@@ -112,12 +114,12 @@ const TYPES={
   return {kind:'Wo gibt’s das?',q:`Zu welcher Kette gehört <em>${esc(m.name)}</em>?`,opts:shuf([m.kette,...others.slice(0,3)]),ans:m.kette,m}},
  kat(){const m=rnd(pool()),others=shuf(KATS.filter(k=>k!==m.kat)).slice(0,3);
   return {kind:'Was steckt drin?',q:`Wofür steht <em>${esc(m.name)}</em>?`,sub:`Marke von ${esc(m.kette)}`,opts:shuf([m.kat,...others]),ans:m.kat,m}},
- suche(){const P=pool(),m=rnd(P);let wrong=shuf(M.filter(x=>x.kat===m.kat&&x.kette!==m.kette));
-  if(wrong.length<3)wrong=wrong.concat(shuf(M.filter(x=>x.kette!==m.kette&&!wrong.includes(x))));
+ suche(){const P=pool(),m=rnd(P);const P2=M.filter(x=>!tells(x));let wrong=shuf(P2.filter(x=>x.kat===m.kat&&x.kette!==m.kette));
+  if(wrong.length<3)wrong=wrong.concat(shuf(P2.filter(x=>x.kette!==m.kette&&!wrong.includes(x))));
   wrong=wrong.slice(0,3);
   return {kind:'Eigenmarke gesucht',q:`Welche Marke aus „${esc(m.kat)}“ gibt es bei <em>${esc(m.kette)}</em>?`,opts:shuf([m.name,...wrong.map(x=>x.name)]),ans:m.name,m}},
  kuckuck(){const ks=S.chains.filter(k=>pool().filter(m=>m.kette===k).length>=3);if(!ks.length)return null;
-  const k=rnd(ks),own=shuf(M.filter(m=>m.kette===k)).slice(0,3),odd=rnd(pool().filter(m=>m.kette!==k));
+  const k=rnd(ks),own=shuf(pool().filter(m=>m.kette===k)).slice(0,3),odd=rnd(pool().filter(m=>m.kette!==k));
   return {kind:'Kuckucksei',q:`Drei sind von <em>${esc(k)}</em>. Welche Marke nicht?`,opts:shuf([...own.map(m=>m.name),odd.name]),ans:odd.name,m:odd,fact:`${odd.name} ist von ${odd.kette}.`}},
  nenne(){const ok=KATS.filter(c=>{const xs=pool().filter(m=>m.kat===c);return xs.length>=4&&new Set(xs.map(m=>m.kette)).size>=2});if(!ok.length)return null;
   const c=rnd(ok);return {kind:'Nenne 3',q:`Nenne 3 Handelsmarken aus <em>${esc(c)}</em>.`,sub:'Zusatzpunkt je richtig genannter Kette.',open:true,list:pool().filter(m=>m.kat===c)}}
