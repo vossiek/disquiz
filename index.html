@@ -218,7 +218,7 @@ function finish(){
  /* Gleiche Punktzahl = gleicher Platz (1., 1., 3.) */
  r.forEach((p,i)=>p.pl=i&&p.s===r[i-1].s?r[i-1].pl:i+1);
  const top=r.filter(p=>p.pl===1),list=a=>a.length<2?a[0]:a.slice(0,-1).join(', ')+' und '+a.at(-1);
- const head=r.length===1?`${esc(r[0].n)} schafft ${pk(r[0].s)}!`:top.length===1?`${esc(top[0].n)} gewinnt mit ${pk(top[0].s)}!`:`Gleichstand! ${list(top.map(p=>esc(p.n)))} teilen sich mit ${pk(top[0].s)} den Sieg.`;
+ const head=r.length===1?`${esc(r[0].n)} schafft ${r[0].s} ${r[0].s===1?'Punkt':'Punkte'}!`:top.length===1?`${esc(top[0].n)} gewinnt mit ${pk(top[0].s)}!`:`Gleichstand! ${list(top.map(p=>esc(p.n)))} teilen sich mit ${pk(top[0].s)} den Sieg.`;
  $('stage').innerHTML=`<div class="tag new"><span class="kind">Kassensturz</span>
  <div class="q">${head}</div>
  <div class="reveal"><ul class="rank">${r.map(p=>`<li><span>${p.pl}.</span> <b>${esc(p.n)}</b>: ${p.s} ${p.s===1?'Punkt':'Punkte'}</li>`).join('')}</ul></div>
