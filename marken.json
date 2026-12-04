@@ -1,5 +1,5 @@
 {
- "_info": "Handelsmarken-Datenbank v0.3 (Stand 03.12.2026). quelle: o = offizielle Seite oder Pressemitteilung der Kette, p = Fachpresse oder Preisportal, k = kaufDA-Liste (März 2022), w = Allgemeinwissen, noch prüfen.",
+ "_info": "Handelsmarken-Datenbank v0.4 (Stand 04.12.2026). quelle: o = offizielle Seite oder Pressemitteilung der Kette, p = Fachpresse oder Preisportal, k = kaufDA-Liste (März 2022), w = Allgemeinwissen, noch prüfen.",
  "ketten": [
   "Aldi",
   "Lidl",
@@ -345,6 +345,13 @@
    "kat": "Elektro & Küche",
    "quelle": "o",
    "notiz": "Batterien & Akkus"
+  },
+  {
+   "name": "Bestes aus der Region",
+   "kette": "Aldi",
+   "kat": "Regional",
+   "quelle": "o",
+   "notiz": "Aldi Süd, über 350 Artikel mit Regionalfenster"
   },
   {
    "name": "Milbona",
@@ -928,6 +935,20 @@
    "kat": "Elektro & Küche",
    "quelle": "p",
    "notiz": "Batterien"
+  },
+  {
+   "name": "vehappy",
+   "kette": "Netto",
+   "kat": "Vegan & Veggie",
+   "quelle": "o",
+   "notiz": "Edeka-Marke seit 2021, laut Netto dort Exklusivmarke im veganen Sortiment"
+  },
+  {
+   "name": "Vegetar!a",
+   "kette": "Netto",
+   "kat": "Vegan & Veggie",
+   "quelle": "o",
+   "notiz": "Seit 2020: veganes Hack und Burger-Patties"
   },
   {
    "name": "Naturgut",

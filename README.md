@@ -18,7 +18,7 @@ Keine Frage kommt in einem Spiel doppelt vor. Nenne 3 gibt es nur für Kategorie
 
 ## Datenbank
 
-`marken.json` enthält 259 Marken von 9 Ketten (Aldi, Lidl, Netto, Penny, Rewe, Edeka, Kaufland, dm, Rossmann), Stand Dezember 2026.
+`marken.json` enthält 262 Marken von 9 Ketten (Aldi, Lidl, Netto, Penny, Rewe, Edeka, Kaufland, dm, Rossmann), Stand Dezember 2026.
 
 | Feld | Bedeutung |
 |---|---|
