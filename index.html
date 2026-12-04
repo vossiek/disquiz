@@ -149,8 +149,7 @@ const NENNE_MIN=8;
 function nenneKats(){return KATS.filter(c=>{const xs=poolAll().filter(m=>m.kat===c);return xs.length>=NENNE_MIN&&new Set(xs.map(m=>m.kette)).size>=3})}
 /* Jede Frage nur einmal pro Spiel: Nenne 3 je Kategorie, sonst je Marke */
 const key=c=>c.master?'master:'+c.cat:c.open?'nenne:'+c.cat:c.m.name;
-/* Master-Frage nur bei 10 Runden, und nur wenn jeder Spieler eine eigene Unterkategorie bekommt */
-const MASTER_ROUNDS=10;
+/* Master-Runde ist beim Start wählbar und findet nur statt, wenn jeder Spieler eine eigene Unterkategorie bekommt */
 function masterSubs(){const by={};pool().filter(m=>m.sub).forEach(m=>(by[m.sub]??=new Set()).add(m.kette));return Object.keys(by).filter(s=>by[s].size>=4)}
 
 /* „Nenne 3“ bringt bis zu 6 Punkte. Damit es fair bleibt, bekommt in einer Nenne-3-Runde jeder Spieler seine eigene Nenne-3-Frage. */
@@ -183,8 +182,9 @@ function setup(){
  <div class="q">Wer spielt mit?</div>
  <div class="setup">
   <label>Spieler oder Teams, mit Komma getrennt<input id="names" value="${esc(names)}"></label>
-  <label>Runden pro Spieler<select id="rounds">${[3,5,8,10].map(n=>`<option value="${n}"${n===5?' selected':''}>${n}${n===MASTER_ROUNDS?' + Master-Frage':''}</option>`).join('')}</select></label>
+  <label>Runden pro Spieler<select id="rounds">${[3,5,8,10].map(n=>`<option value="${n}"${n===5?' selected':''}>${n}</option>`).join('')}</select></label>
   <div><b>Diese Ketten sind im Spiel</b><div class="chips">${KET.map(k=>`<label class="chip"><input type="checkbox" value="${esc(k)}"${OPTIONAL.includes(k)?'':' checked'}> ${esc(k)}${OPTIONAL.includes(k)?' <span class="muted">(regional)</span>':''}</label>`).join('')}</div></div>
+  <label class="chip" style="justify-self:start"><input type="checkbox" id="master" checked> Master-Runde am Ende <span class="muted">(bis 7 Spieler)</span></label>
   <div class="row"><button class="btn red" id="go">Los geht’s</button></div>
  </div></div>`;
  $('go').onclick=()=>{
@@ -192,7 +192,7 @@ function setup(){
   const ch=[...document.querySelectorAll('.chips input:checked')].map(i=>i.value);
   if(!n.length||ch.length<4){$('go').textContent='Mind. 1 Spieler und 4 Ketten';return}
   try{localStorage.setItem('rs-names',JSON.stringify(n))}catch(e){}
-  S={...S,names:n,players:n.map(x=>({n:x,s:0,j:true,t:true})),turn:0,round:1,rounds:+$('rounds').value,chains:ch,done:false};S.used=new Set();S.plan=plan(S.rounds,S.players.length);S.master=S.rounds===MASTER_ROUNDS&&masterSubs().length>=S.players.length;
+  S={...S,names:n,players:n.map(x=>({n:x,s:0,j:true,t:true})),turn:0,round:1,rounds:+$('rounds').value,chains:ch,done:false};S.used=new Set();S.plan=plan(S.rounds,S.players.length);S.master=$('master').checked&&masterSubs().length>=S.players.length;
   next(true);
  };
 }

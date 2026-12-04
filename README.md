@@ -14,7 +14,7 @@ Parkside, Milsani, BioBio: Welche Eigenmarke gehört zu welcher Kette? Ein Party
 - **Kuckucksei:** Drei Marken sind von derselben Kette, eine nicht
 - **Nenne 3:** Drei Marken einer Kategorie nennen, mit Zusatzpunkten für die richtige Kette
 
-**Master-Frage:** Bei 10 Runden folgt am Ende eine Master-Runde. Jeder Spieler bekommt eine eigene Unterkategorie (z. B. Toilettenpapier, Zahnpflege, Bier) und ordnet vier Marken vier Ketten zu. Pro richtiger Zuordnung gibt es 1 Punkt, für alle vier richtig 2 Bonuspunkte. Joker gelten hier nicht. Gibt es für die gewählten Ketten nicht genug Unterkategorien für alle Spieler, entfällt die Master-Runde.
+**Master-Frage:** Wer beim Start „Master-Runde am Ende“ angehakt lässt, bekommt nach der letzten Runde eine Master-Runde, egal wie viele Runden gespielt werden. Jeder Spieler bekommt eine eigene Unterkategorie (z. B. Toilettenpapier, Zahnpflege, Bier) und ordnet vier Marken vier Ketten zu. Pro richtiger Zuordnung gibt es 1 Punkt, für alle vier richtig 2 Bonuspunkte. Joker gelten hier nicht. Gibt es für die gewählten Ketten nicht genug Unterkategorien für alle Spieler, entfällt die Master-Runde.
 
 Jeder Spieler hat pro Spiel zwei Joker:
 
