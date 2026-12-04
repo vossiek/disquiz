@@ -144,9 +144,9 @@ function plan(rounds,players){
  const idx=shuf([...Array(rounds).keys()]).slice(0,n);
  return [...Array(rounds)].map((_,i)=>idx.includes(i));
 }
-function draw(){
+function draw(nenne=S.plan[S.round-1]){
  let c=null;
- if(S.plan[S.round-1])c=TYPES.nenne();
+ if(nenne)c=TYPES.nenne();
  for(let t=0;!c&&t<200;t++){const x=TYPES[rnd(WEIGHT)]();if(x&&!S.used.has(key(x)))c=x}
  if(c)S.used.add(key(c));
  return c
@@ -159,7 +159,7 @@ function showTag(){
 }
 
 function renderScore(){
- $('score').innerHTML=S.players.map((p,i)=>`<div class="pl${i===S.turn&&!S.done&&S.card?' on':''}">${esc(p.n)} <b>${p.s}</b>${p.j?'<i class="jk" title="50:50-Joker noch verfügbar">50:50</i>':''}</div>`).join('');
+ $('score').innerHTML=S.players.map((p,i)=>`<div class="pl${i===S.turn&&!S.done&&S.card?' on':''}">${esc(p.n)} <b>${p.s}</b>${p.j?'<i class="jk" title="50:50-Joker noch verfügbar">50:50</i>':''}${p.t?'<i class="jk" title="Tausch-Joker noch verfügbar">⇄</i>':''}</div>`).join('');
 }
 
 function setup(){
@@ -177,7 +177,7 @@ function setup(){
   const ch=[...document.querySelectorAll('.chips input:checked')].map(i=>i.value);
   if(!n.length||ch.length<4){$('go').textContent='Mind. 1 Spieler und 4 Ketten';return}
   try{localStorage.setItem('rs-names',JSON.stringify(n))}catch(e){}
-  S={...S,names:n,players:n.map(x=>({n:x,s:0,j:true})),turn:0,round:1,rounds:+$('rounds').value,chains:ch,done:false};S.used=new Set();S.plan=plan(S.rounds,S.players.length);
+  S={...S,names:n,players:n.map(x=>({n:x,s:0,j:true,t:true})),turn:0,round:1,rounds:+$('rounds').value,chains:ch,done:false};S.used=new Set();S.plan=plan(S.rounds,S.players.length);
   next(true);
  };
 }
@@ -188,21 +188,33 @@ function next(first){
  S.card=draw();renderScore();renderCard();
 }
 
+/* Joker: je Spieler einmal pro Spiel. 50:50 nur bei vier Antworten, Tauschen bei jeder Frage */
+/* Nenne 3 tauschen nur, wenn danach noch genug Kategorien für alle übrigen Nenne-3-Fragen bleiben */
+function nenneSpare(){
+ const np=S.players.length;
+ const need=S.plan.reduce((a,v,i)=>a+(v&&i>S.round-1?np:0),0)+(S.plan[S.round-1]?np-1-S.turn:0);
+ return nenneKats().filter(k=>!S.used.has('nenne:'+k)).length>need;
+}
+function jokers(c,p){
+ const b=(p.j&&!c.open?'<button class="btn joker" id="j50">50:50-Joker</button>':'')+(p.t&&(!c.open||nenneSpare())?'<button class="btn joker" id="jsw">Frage tauschen</button>':'');
+ return b?`<div class="row" id="jrow">${b}</div>`:'';
+}
 function renderCard(){
  const c=S.card,p=S.players[S.turn];
  let body='';
  if(c.open){
-  body=`<div class="row"><button class="btn" id="show">Auflösen</button></div><div id="res"></div>`;
+  body=`<div class="row"><button class="btn" id="show">Auflösen</button></div>${jokers(c,p)}<div id="res"></div>`;
  }else{
-  body=`<div class="opts">${c.opts.map((o,i)=>`<button class="opt" data-i="${i}">${esc(o)}</button>`).join('')}</div>${p.j?'<div class="row" id="jrow"><button class="btn joker" id="j50">50:50-Joker einsetzen</button></div>':''}<div id="res"></div>`;
+  body=`<div class="opts">${c.opts.map((o,i)=>`<button class="opt" data-i="${i}">${esc(o)}</button>`).join('')}</div>${jokers(c,p)}<div id="res"></div>`;
  }
  $('stage').innerHTML=`<div class="tag new"><span class="kind">${esc(c.kind)}</span><span class="who">${esc(p.n)} ist dran · Runde ${S.round}/${S.rounds}</span>
  <div class="q">${c.q}</div>${c.sub?`<p class="muted" style="margin-top:-8px">${c.sub}</p>`:''}${body}</div>`;
  showTag();
- if(c.open){$('show').onclick=revealOpen;return}
- /* 50:50-Joker: einmal pro Spieler und Spiel, nur bei Fragen mit vier Antworten */
+ /* Tausch: Nenne 3 gegen Nenne 3, damit alle gleich viele bekommen */
+ $('jsw')&&($('jsw').onclick=()=>{const n=c.open?TYPES.nenne():draw(false);if(!n)return;if(c.open)S.used.add(key(n));p.t=false;S.card=n;renderScore();renderCard()});
+ if(c.open){$('show').onclick=()=>{$('jrow')?.remove();revealOpen()};return}
  if(p.j)$('j50').onclick=()=>{
-  p.j=false;$('jrow').remove();
+  p.j=false;$('j50').remove();if(!$('jrow').querySelector('button'))$('jrow').remove();
   const out=shuf(c.opts.filter(o=>o!==c.ans)).slice(0,2);
   document.querySelectorAll('.opt').forEach(x=>{if(out.includes(c.opts[+x.dataset.i])){x.classList.add('gone');x.disabled=true}});
   renderScore();
