@@ -1,5 +1,5 @@
 {
- "_info": "Handelsmarken-Datenbank v0.4 (Stand 04.12.2026). quelle: o = offizielle Seite oder Pressemitteilung der Kette, p = Fachpresse oder Preisportal, k = kaufDA-Liste (März 2022), w = Allgemeinwissen, noch prüfen.",
+ "_info": "Handelsmarken-Datenbank v0.5 (Stand 04.12.2026). quelle: o = offizielle Seite oder Pressemitteilung der Kette, p = Fachpresse oder Preisportal, k = kaufDA-Liste (März 2022), w = Allgemeinwissen, noch prüfen.",
  "ketten": [
   "Aldi",
   "Lidl",
@@ -9,7 +9,8 @@
   "Edeka",
   "Kaufland",
   "dm",
-  "Rossmann"
+  "Rossmann",
+  "Norma"
  ],
  "marken": [
   {
@@ -1786,6 +1787,111 @@
    "kat": "Drogerie & Kosmetik",
    "quelle": "o",
    "notiz": "Zecken- & Insektenschutz"
+  },
+  {
+   "name": "Bio Sonne",
+   "kette": "Norma",
+   "kat": "Bio",
+   "quelle": "o",
+   "notiz": "Norma-Bio-Dachmarke; 2023 Gesamtsieger der DLG-Bio-Prüfung"
+  },
+  {
+   "name": "Golden Breakfast",
+   "kette": "Norma",
+   "kat": "Vorrat & Gewürze",
+   "quelle": "o",
+   "notiz": "Müsli; 2025 „sehr gut“ bei Öko-Test"
+  },
+  {
+   "name": "Elcurina",
+   "kette": "Norma",
+   "kat": "Drogerie & Kosmetik",
+   "quelle": "o",
+   "notiz": "Duschgel, Shampoo, Handcreme"
+  },
+  {
+   "name": "Landfein",
+   "kette": "Norma",
+   "kat": "Milch & Käse",
+   "quelle": "o",
+   "notiz": "Butter; 2023 „gut“ bei Stiftung Warentest"
+  },
+  {
+   "name": "Cremisée",
+   "kette": "Norma",
+   "kat": "Milch & Käse",
+   "quelle": "o",
+   "notiz": "Weichkäse"
+  },
+  {
+   "name": "Surf",
+   "kette": "Norma",
+   "kat": "Getränke",
+   "quelle": "o",
+   "notiz": "Mineralwasser; 2024 „sehr gut“ bei Stiftung Warentest"
+  },
+  {
+   "name": "Frisan",
+   "kette": "Norma",
+   "kat": "Vorrat & Gewürze",
+   "quelle": "o",
+   "notiz": "Rapsöl"
+  },
+  {
+   "name": "Rösta",
+   "kette": "Norma",
+   "kat": "Kaffee & Tee",
+   "quelle": "o",
+   "notiz": "Röstkaffee"
+  },
+  {
+   "name": "Josécafé",
+   "kette": "Norma",
+   "kat": "Kaffee & Tee",
+   "quelle": "o",
+   "notiz": "Löslicher Kaffee"
+  },
+  {
+   "name": "Caffeciao",
+   "kette": "Norma",
+   "kat": "Kaffee & Tee",
+   "quelle": "o",
+   "notiz": "Kaffeepads und Kaffeegetränke"
+  },
+  {
+   "name": "Excelsior",
+   "kette": "Norma",
+   "kat": "Kaffee & Tee",
+   "quelle": "o",
+   "notiz": "Trinkschokolade"
+  },
+  {
+   "name": "Fjordkrone",
+   "kette": "Norma",
+   "kat": "Fisch",
+   "quelle": "o",
+   "notiz": "Fischstäbchen und Fischprodukte"
+  },
+  {
+   "name": "Daunasoft",
+   "kette": "Norma",
+   "kat": "Haushalt & Putzen",
+   "quelle": "p",
+   "notiz": "Toilettenpapier, teils mit Blauem Engel"
+  },
+  {
+   "name": "Finest Gourmet",
+   "kette": "Norma",
+   "kat": "Premium & Feinkost",
+   "quelle": "p",
+   "notiz": "Premiummarke, Relaunch 2015"
+  },
+  {
+   "name": "Gut Langenhof",
+   "kette": "Norma",
+   "kat": "Fleisch, Wurst & Grill",
+   "quelle": "p",
+   "notiz": "Geflügel"
   }
  ]
 }
