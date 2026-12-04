@@ -1082,6 +1082,13 @@
    "notiz": "Fruchtgummi"
   },
   {
+   "name": "Happy End",
+   "kette": "Penny",
+   "kat": "Haushalt & Putzen",
+   "quelle": "p",
+   "notiz": "Toilettenpapier und feuchte Toilettentücher"
+  },
+  {
    "name": "ja!",
    "kette": "Rewe",
    "kat": "Preiseinstieg",
