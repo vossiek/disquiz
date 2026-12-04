@@ -19,6 +19,8 @@ Jeder Spieler hat pro Spiel zwei Joker:
 - **50:50:** streicht bei einer Frage mit vier Antworten zwei falsche. Bei Nenne 3 gibt es ihn nicht.
 - **Frage tauschen:** zieht eine neue Frage. Eine Nenne-3-Frage wird gegen eine andere Nenne-3-Frage getauscht.
 
+Jeder Joker, der bis zum Spielende nicht eingesetzt wurde, bringt einen Bonuspunkt.
+
 Keine Frage kommt in einem Spiel doppelt vor. Nenne 3 gibt es nur für Kategorien mit mindestens 8 Marken von mindestens 3 Ketten. Marken mit Kettennamen (Rewe Bio, K-Bio Organic, dmBio) sind bei den Auswahlfragen ausgeschlossen. Bei Nenne 3 zählen sie als Antwort, bringen aber nur den Markenpunkt, keinen Kettenpunkt. Ist eine Runde eine Nenne-3-Runde, bekommt jeder Spieler eine eigene Nenne-3-Frage.
 
 ## Datenbank

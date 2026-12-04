@@ -249,6 +249,8 @@ function revealOpen(){
 }
 
 function finish(){
+ /* Jeder nicht eingesetzte Joker bringt am Ende einen Bonuspunkt */
+ S.players.forEach(p=>{p.b=(p.j?1:0)+(p.t?1:0);p.s+=p.b;p.j=p.t=false});
  S.done=true;S.card=null;renderScore();
  const r=[...S.players].sort((a,b)=>b.s-a.s);
  const pk=s=>`${s} ${s===1?'Punkt':'Punkten'}`;
@@ -258,7 +260,7 @@ function finish(){
  const head=r.length===1?`${esc(r[0].n)} schafft ${r[0].s} ${r[0].s===1?'Punkt':'Punkte'}!`:top.length===1?`${esc(top[0].n)} gewinnt mit ${pk(top[0].s)}!`:`Gleichstand! ${list(top.map(p=>esc(p.n)))} teilen sich mit ${pk(top[0].s)} den Sieg.`;
  $('stage').innerHTML=`<div class="tag new"><span class="kind">Kassensturz</span>
  <div class="q">${head}</div>
- <div class="reveal"><ul class="rank">${r.map(p=>`<li><span>${p.pl}.</span> <b>${esc(p.n)}</b>: ${p.s} ${p.s===1?'Punkt':'Punkte'}</li>`).join('')}</ul></div>
+ <div class="reveal"><ul class="rank">${r.map(p=>`<li><span>${p.pl}.</span> <b>${esc(p.n)}</b>: ${p.s} ${p.s===1?'Punkt':'Punkte'}${p.b?` <span class="muted">(davon ${p.b} Joker-Bonus)</span>`:''}</li>`).join('')}</ul></div>
  <div class="row"><button class="btn red" id="again">Neues Spiel</button></div></div>`;
  $('again').onclick=setup;showTag();
 }
