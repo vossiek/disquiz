@@ -1,5 +1,5 @@
 {
- "_info": "Handelsmarken-Datenbank v0.5 (Stand 04.12.2026). quelle: o = offizielle Seite oder Pressemitteilung der Kette, p = Fachpresse oder Preisportal, k = kaufDA-Liste (März 2022), w = Allgemeinwissen, noch prüfen.",
+ "_info": "Handelsmarken-Datenbank v0.6 (Stand 04.12.2026). quelle: o = offizielle Seite oder Pressemitteilung der Kette, p = Fachpresse oder Preisportal, k = kaufDA-Liste (März 2022), w = Allgemeinwissen, noch prüfen.",
  "ketten": [
   "Aldi",
   "Lidl",
@@ -10,7 +10,8 @@
   "Kaufland",
   "dm",
   "Rossmann",
-  "Norma"
+  "Norma",
+  "Netto Scottie"
  ],
  "marken": [
   {
@@ -1892,6 +1893,97 @@
    "kat": "Fleisch, Wurst & Grill",
    "quelle": "p",
    "notiz": "Geflügel"
+  },
+  {
+   "name": "frija",
+   "kette": "Netto Scottie",
+   "kat": "Milch & Käse",
+   "quelle": "o",
+   "notiz": "Milch, Joghurt, Käse, Pudding"
+  },
+  {
+   "name": "GO Regio",
+   "kette": "Netto Scottie",
+   "kat": "Regional",
+   "quelle": "o",
+   "notiz": "Regionale Eigenmarke, z. B. Weidemilch und Eier"
+  },
+  {
+   "name": "Meal Quick",
+   "kette": "Netto Scottie",
+   "kat": "Fertiggerichte & To-go",
+   "quelle": "o",
+   "notiz": "Fertiggerichte, Wraps, Snacks"
+  },
+  {
+   "name": "Finton's",
+   "kette": "Netto Scottie",
+   "kat": "Süßwaren & Eis",
+   "quelle": "o",
+   "notiz": "Kekse und Gebäck"
+  },
+  {
+   "name": "Snaxters",
+   "kette": "Netto Scottie",
+   "kat": "Snacks & Nüsse",
+   "quelle": "o",
+   "notiz": "Chips, Brezeln, Erdnussflips"
+  },
+  {
+   "name": "Harvest Best",
+   "kette": "Netto Scottie",
+   "kat": "Obst & Gemüse",
+   "quelle": "o",
+   "notiz": "Obst und Gemüse, tiefgekühlt oder in Dosen"
+  },
+  {
+   "name": "Shine",
+   "kette": "Netto Scottie",
+   "kat": "Haushalt & Putzen",
+   "quelle": "o",
+   "notiz": "Wasch- und Putzmittel"
+  },
+  {
+   "name": "Lovena",
+   "kette": "Netto Scottie",
+   "kat": "Drogerie & Kosmetik",
+   "quelle": "o",
+   "notiz": "Pflege und Kosmetik"
+  },
+  {
+   "name": "Nord",
+   "kette": "Netto Scottie",
+   "kat": "Mode, Sport & Wohnen",
+   "quelle": "o",
+   "notiz": "Wohnaccessoires im skandinavischen Design"
+  },
+  {
+   "name": "Salling Princip",
+   "kette": "Netto Scottie",
+   "kat": "Premium & Feinkost",
+   "quelle": "o",
+   "notiz": "Ersetzt die Marke Premieur; Salling ist der dänische Mutterkonzern"
+  },
+  {
+   "name": "Choco Bella",
+   "kette": "Netto Scottie",
+   "kat": "Süßwaren & Eis",
+   "quelle": "p",
+   "notiz": "Schokolade; 2026 Figur der Netto-Freunde-Treueaktion"
+  },
+  {
+   "name": "Samelle",
+   "kette": "Netto Scottie",
+   "kat": "Haushalt & Putzen",
+   "quelle": "p",
+   "notiz": "Toilettenpapier; 2026 Figur der Netto-Freunde-Treueaktion"
+  },
+  {
+   "name": "Gelato classico",
+   "kette": "Netto Scottie",
+   "kat": "Süßwaren & Eis",
+   "quelle": "p",
+   "notiz": "Eis; 2026 Figur der Netto-Freunde-Treueaktion"
   }
  ]
 }
