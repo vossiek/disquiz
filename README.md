@@ -14,6 +14,8 @@ Parkside, Milsani, BioBio: Welche Eigenmarke gehört zu welcher Kette? Ein Party
 - **Kuckucksei:** Drei Marken sind von derselben Kette, eine nicht
 - **Nenne 3:** Drei Marken einer Kategorie nennen, mit Zusatzpunkten für die richtige Kette
 
+Keine Frage kommt in einem Spiel doppelt vor. Nenne 3 gibt es nur für Kategorien mit mindestens 8 Marken von mindestens 3 Ketten. Ist eine Runde eine Nenne-3-Runde, bekommt jeder Spieler eine eigene Nenne-3-Frage.
+
 ## Datenbank
 
 `marken.json` enthält 259 Marken von 9 Ketten (Aldi, Lidl, Netto, Penny, Rewe, Edeka, Kaufland, dm, Rossmann), Stand Dezember 2026.

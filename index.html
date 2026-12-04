@@ -122,20 +122,29 @@ const TYPES={
  kuckuck(){const ks=S.chains.filter(k=>pool().filter(m=>m.kette===k).length>=3);if(!ks.length)return null;
   const k=rnd(ks),own=shuf(pool().filter(m=>m.kette===k)).slice(0,3),odd=rnd(pool().filter(m=>m.kette!==k));
   return {kind:'Kuckucksei',q:`Drei sind von <em>${esc(k)}</em>. Welche Marke nicht?`,opts:shuf([...own.map(m=>m.name),odd.name]),ans:odd.name,m:odd,fact:`${odd.name} ist von ${odd.kette}.`}},
- nenne(){const ok=KATS.filter(c=>{const xs=pool().filter(m=>m.kat===c);return xs.length>=4&&new Set(xs.map(m=>m.kette)).size>=2});if(!ok.length)return null;
-  const c=rnd(ok);return {kind:'Nenne 3',q:`Nenne 3 Handelsmarken aus <em>${esc(c)}</em>.`,sub:'Zusatzpunkt je richtig genannter Kette.',open:true,list:pool().filter(m=>m.kat===c)}}
+ nenne(){const ok=nenneKats().filter(c=>!S.used.has('nenne:'+c));if(!ok.length)return null;
+  const c=rnd(ok);return {kind:'Nenne 3',cat:c,q:`Nenne 3 Handelsmarken aus <em>${esc(c)}</em>.`,sub:'Zusatzpunkt je richtig genannter Kette.',open:true,list:pool().filter(m=>m.kat===c)}}
 };
 const WEIGHT=['kette','kette','kat','suche','suche','kuckuck'];
 
+/* Nenne 3 nur für Kategorien mit mind. 8 Marken von mind. 3 Ketten, damit keine Frage viel schwerer ist als die anderen */
+const NENNE_MIN=8;
+function nenneKats(){return KATS.filter(c=>{const xs=pool().filter(m=>m.kat===c);return xs.length>=NENNE_MIN&&new Set(xs.map(m=>m.kette)).size>=3})}
+/* Jede Frage nur einmal pro Spiel: Nenne 3 je Kategorie, sonst je Marke */
+const key=c=>c.open?'nenne:'+c.cat:c.m.name;
+
 /* „Nenne 3“ bringt bis zu 6 Punkte. Damit es fair bleibt, bekommt in einer Nenne-3-Runde jeder Spieler seine eigene Nenne-3-Frage. */
-function plan(rounds){
- const n=TYPES.nenne()?Math.round(rounds/4):0;
+function plan(rounds,players){
+ const n=Math.min(Math.round(rounds/4),Math.floor(nenneKats().length/players));
  const idx=shuf([...Array(rounds).keys()]).slice(0,n);
  return [...Array(rounds)].map((_,i)=>idx.includes(i));
 }
 function draw(){
- if(S.plan[S.round-1]){const c=TYPES.nenne();if(c)return c}
- let c=null,t=0;while(!c&&t++<20)c=TYPES[rnd(WEIGHT)]();return c
+ let c=null;
+ if(S.plan[S.round-1])c=TYPES.nenne();
+ for(let t=0;!c&&t<200;t++){const x=TYPES[rnd(WEIGHT)]();if(x&&!S.used.has(key(x)))c=x}
+ if(c)S.used.add(key(c));
+ return c
 }
 /* Neue Karte immer ganz zeigen, auch wenn vorher nach unten gescrollt wurde */
 function showTag(){
@@ -163,7 +172,7 @@ function setup(){
   const ch=[...document.querySelectorAll('.chips input:checked')].map(i=>i.value);
   if(!n.length||ch.length<4){$('go').textContent='Mind. 1 Spieler und 4 Ketten';return}
   try{localStorage.setItem('rs-names',JSON.stringify(n))}catch(e){}
-  S={...S,names:n,players:n.map(x=>({n:x,s:0})),turn:0,round:1,rounds:+$('rounds').value,chains:ch,done:false};S.plan=plan(S.rounds);
+  S={...S,names:n,players:n.map(x=>({n:x,s:0})),turn:0,round:1,rounds:+$('rounds').value,chains:ch,done:false};S.used=new Set();S.plan=plan(S.rounds,S.players.length);
   next(true);
  };
 }
