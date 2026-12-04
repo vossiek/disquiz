@@ -34,6 +34,9 @@ h1,h2,.cond{font-family:"Barlow Condensed",Barlow,sans-serif}
 .opt:hover{background:#fff7c2}.opt:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--r);outline-offset:2px}
 .opt.right{background:var(--ok);border-color:var(--ok);color:#fff}.opt.wrong{background:var(--r);border-color:var(--r);color:#fff}
 .opt:disabled{cursor:default}
+.opt.gone{opacity:.25;text-decoration:line-through}
+.joker{background:#fff;color:#17171a;border:2px solid #17171a}
+.jk{font:700 12px/1 Barlow;border:1px solid var(--y);color:var(--y);border-radius:999px;padding:3px 7px}
 .reveal{margin-top:16px;background:#fff;color:#17171a;border-radius:4px;padding:14px 16px}
 .reveal ul{margin:6px 0 0;padding-left:20px;columns:2;column-gap:24px}
 .tag{scroll-margin-top:12px}.reveal ul.rank{columns:1;list-style:none;padding:0}.rank span{display:inline-block;min-width:2em;font-weight:600}
@@ -156,7 +159,7 @@ function showTag(){
 }
 
 function renderScore(){
- $('score').innerHTML=S.players.map((p,i)=>`<div class="pl${i===S.turn&&!S.done&&S.card?' on':''}">${esc(p.n)} <b>${p.s}</b></div>`).join('');
+ $('score').innerHTML=S.players.map((p,i)=>`<div class="pl${i===S.turn&&!S.done&&S.card?' on':''}">${esc(p.n)} <b>${p.s}</b>${p.j?'<i class="jk" title="50:50-Joker noch verfügbar">50:50</i>':''}</div>`).join('');
 }
 
 function setup(){
@@ -174,7 +177,7 @@ function setup(){
   const ch=[...document.querySelectorAll('.chips input:checked')].map(i=>i.value);
   if(!n.length||ch.length<4){$('go').textContent='Mind. 1 Spieler und 4 Ketten';return}
   try{localStorage.setItem('rs-names',JSON.stringify(n))}catch(e){}
-  S={...S,names:n,players:n.map(x=>({n:x,s:0})),turn:0,round:1,rounds:+$('rounds').value,chains:ch,done:false};S.used=new Set();S.plan=plan(S.rounds,S.players.length);
+  S={...S,names:n,players:n.map(x=>({n:x,s:0,j:true})),turn:0,round:1,rounds:+$('rounds').value,chains:ch,done:false};S.used=new Set();S.plan=plan(S.rounds,S.players.length);
   next(true);
  };
 }
@@ -191,14 +194,22 @@ function renderCard(){
  if(c.open){
   body=`<div class="row"><button class="btn" id="show">Auflösen</button></div><div id="res"></div>`;
  }else{
-  body=`<div class="opts">${c.opts.map((o,i)=>`<button class="opt" data-i="${i}">${esc(o)}</button>`).join('')}</div><div id="res"></div>`;
+  body=`<div class="opts">${c.opts.map((o,i)=>`<button class="opt" data-i="${i}">${esc(o)}</button>`).join('')}</div>${p.j?'<div class="row" id="jrow"><button class="btn joker" id="j50">50:50-Joker einsetzen</button></div>':''}<div id="res"></div>`;
  }
  $('stage').innerHTML=`<div class="tag new"><span class="kind">${esc(c.kind)}</span><span class="who">${esc(p.n)} ist dran · Runde ${S.round}/${S.rounds}</span>
  <div class="q">${c.q}</div>${c.sub?`<p class="muted" style="margin-top:-8px">${c.sub}</p>`:''}${body}</div>`;
  showTag();
  if(c.open){$('show').onclick=revealOpen;return}
+ /* 50:50-Joker: einmal pro Spieler und Spiel, nur bei Fragen mit vier Antworten */
+ if(p.j)$('j50').onclick=()=>{
+  p.j=false;$('jrow').remove();
+  const out=shuf(c.opts.filter(o=>o!==c.ans)).slice(0,2);
+  document.querySelectorAll('.opt').forEach(x=>{if(out.includes(c.opts[+x.dataset.i])){x.classList.add('gone');x.disabled=true}});
+  renderScore();
+ };
  document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
   const pick=c.opts[+b.dataset.i],right=pick===c.ans;
+  $('jrow')?.remove();
   document.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(c.opts[+x.dataset.i]===c.ans)x.classList.add('right')});
   if(!right)b.classList.add('wrong');else p.s+=1;
   const m=c.m,fact=c.fact||(m.notiz?`${m.name}: ${m.notiz}`:'');
