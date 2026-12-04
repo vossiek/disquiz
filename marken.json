@@ -1,5 +1,5 @@
 {
- "_info": "Handelsmarken-Datenbank v0.6 (Stand 04.12.2026). quelle: o = offizielle Seite oder Pressemitteilung der Kette, p = Fachpresse oder Preisportal, k = kaufDA-Liste (März 2022), w = Allgemeinwissen, noch prüfen.",
+ "_info": "Handelsmarken-Datenbank v0.7 (Stand 04.12.2026). quelle: o = offizielle Seite oder Pressemitteilung der Kette, p = Fachpresse oder Preisportal, k = kaufDA-Liste (März 2022), w = Allgemeinwissen, noch prüfen. sub = Unterkategorie für die Master-Frage (optional).",
  "ketten": [
   "Aldi",
   "Lidl",
@@ -105,21 +105,24 @@
    "kette": "Aldi",
    "kat": "Getränke",
    "quelle": "k",
-   "notiz": "Mineralwasser"
+   "notiz": "Mineralwasser",
+   "sub": "Mineralwasser"
   },
   {
    "name": "River",
    "kette": "Aldi",
    "kat": "Getränke",
    "quelle": "k",
-   "notiz": "Cola & Softdrinks"
+   "notiz": "Cola & Softdrinks",
+   "sub": "Cola & Limo"
   },
   {
    "name": "Karlskrone",
    "kette": "Aldi",
    "kat": "Getränke",
    "quelle": "o",
-   "notiz": "Bier"
+   "notiz": "Bier",
+   "sub": "Bier"
   },
   {
    "name": "Barissimo",
@@ -304,14 +307,16 @@
    "kette": "Aldi",
    "kat": "Haushalt & Putzen",
    "quelle": "o",
-   "notiz": "Toilettenpapier & Taschentücher"
+   "notiz": "Toilettenpapier & Taschentücher",
+   "sub": "Toilettenpapier"
   },
   {
    "name": "Satessa",
    "kette": "Aldi",
    "kat": "Drogerie & Kosmetik",
    "quelle": "o",
-   "notiz": "Damenhygiene, Aldi Nord"
+   "notiz": "Damenhygiene, Aldi Nord",
+   "sub": "Damenhygiene"
   },
   {
    "name": "Cachet",
@@ -400,14 +405,16 @@
    "kette": "Lidl",
    "kat": "Getränke",
    "quelle": "o",
-   "notiz": "Mineralwasser"
+   "notiz": "Mineralwasser",
+   "sub": "Mineralwasser"
   },
   {
    "name": "Freeway",
    "kette": "Lidl",
    "kat": "Getränke",
    "quelle": "o",
-   "notiz": "Softdrinks"
+   "notiz": "Softdrinks",
+   "sub": "Cola & Limo"
   },
   {
    "name": "Solevita",
@@ -428,7 +435,8 @@
    "kette": "Lidl",
    "kat": "Getränke",
    "quelle": "o",
-   "notiz": "Bier"
+   "notiz": "Bier",
+   "sub": "Bier"
   },
   {
    "name": "Bellarom",
@@ -641,7 +649,8 @@
    "kette": "Lidl",
    "kat": "Drogerie & Kosmetik",
    "quelle": "o",
-   "notiz": "Zahnpflege"
+   "notiz": "Zahnpflege",
+   "sub": "Zahnpflege"
   },
   {
    "name": "Lupilu",
@@ -758,7 +767,8 @@
    "kette": "Lidl",
    "kat": "Drogerie & Kosmetik",
    "quelle": "o",
-   "notiz": "Elektrische Zahnbürsten"
+   "notiz": "Elektrische Zahnbürsten",
+   "sub": "Zahnpflege"
   },
   {
    "name": "Maribel",
@@ -766,6 +776,14 @@
    "kat": "Vorrat & Gewürze",
    "quelle": "o",
    "notiz": "Konfitüre & Aufstriche"
+  },
+  {
+   "name": "Floralys",
+   "kette": "Lidl",
+   "kat": "Haushalt & Putzen",
+   "quelle": "p",
+   "notiz": "Toilettenpapier, teils mit Blauem Engel",
+   "sub": "Toilettenpapier"
   },
   {
    "name": "BioBio",
@@ -854,7 +872,8 @@
    "kette": "Netto",
    "kat": "Getränke",
    "quelle": "p",
-   "notiz": "Cola & Limo"
+   "notiz": "Cola & Limo",
+   "sub": "Cola & Limo"
   },
   {
    "name": "Cafet",
@@ -874,14 +893,16 @@
    "kette": "Netto",
    "kat": "Haushalt & Putzen",
    "quelle": "p",
-   "notiz": "Toilettenpapier"
+   "notiz": "Toilettenpapier",
+   "sub": "Toilettenpapier"
   },
   {
    "name": "Diadent",
    "kette": "Netto",
    "kat": "Drogerie & Kosmetik",
    "quelle": "p",
-   "notiz": "Zahnpflege"
+   "notiz": "Zahnpflege",
+   "sub": "Zahnpflege"
   },
   {
    "name": "Babysoft",
@@ -1017,21 +1038,24 @@
    "kette": "Penny",
    "kat": "Getränke",
    "quelle": "p",
-   "notiz": "Cola, ersetzt die Penny-Cola"
+   "notiz": "Cola, ersetzt die Penny-Cola",
+   "sub": "Cola & Limo"
   },
   {
    "name": "Aquiva",
    "kette": "Penny",
    "kat": "Getränke",
    "quelle": "p",
-   "notiz": "Mineralwasser"
+   "notiz": "Mineralwasser",
+   "sub": "Mineralwasser"
   },
   {
    "name": "Turmbräu",
    "kette": "Penny",
    "kat": "Getränke",
    "quelle": "p",
-   "notiz": "Bier"
+   "notiz": "Bier",
+   "sub": "Bier"
   },
   {
    "name": "Granola",
@@ -1086,7 +1110,8 @@
    "kette": "Penny",
    "kat": "Haushalt & Putzen",
    "quelle": "p",
-   "notiz": "Toilettenpapier und feuchte Toilettentücher"
+   "notiz": "Toilettenpapier und feuchte Toilettentücher",
+   "sub": "Toilettenpapier"
   },
   {
    "name": "ja!",
@@ -1181,7 +1206,8 @@
    "kette": "Rewe",
    "kat": "Drogerie & Kosmetik",
    "quelle": "o",
-   "notiz": "Naturkosmetik, stammt von der österreichischen Drogeriekette BIPA"
+   "notiz": "Naturkosmetik, stammt von der österreichischen Drogeriekette BIPA",
+   "sub": "Naturkosmetik"
   },
   {
    "name": "Vivess",
@@ -1213,7 +1239,8 @@
    "kette": "Rewe",
    "kat": "Getränke",
    "quelle": "p",
-   "notiz": "Bier, seit 2025 nur in Ostdeutschland"
+   "notiz": "Bier, seit 2025 nur in Ostdeutschland",
+   "sub": "Bier"
   },
   {
    "name": "Gut & Günstig",
@@ -1317,14 +1344,16 @@
    "kette": "Edeka",
    "kat": "Drogerie & Kosmetik",
    "quelle": "o",
-   "notiz": "Damenhygiene"
+   "notiz": "Damenhygiene",
+   "sub": "Damenhygiene"
   },
   {
    "name": "Blüte-Zeit",
    "kette": "Edeka",
    "kat": "Drogerie & Kosmetik",
    "quelle": "o",
-   "notiz": "Naturkosmetik"
+   "notiz": "Naturkosmetik",
+   "sub": "Naturkosmetik"
   },
   {
    "name": "sun D'Or",
@@ -1352,7 +1381,8 @@
    "kette": "Edeka",
    "kat": "Getränke",
    "quelle": "o",
-   "notiz": "Softdrinks"
+   "notiz": "Softdrinks",
+   "sub": "Cola & Limo"
   },
   {
    "name": "Papa Joe's",
@@ -1465,7 +1495,8 @@
    "kette": "Kaufland",
    "kat": "Getränke",
    "quelle": "o",
-   "notiz": "Bier"
+   "notiz": "Bier",
+   "sub": "Bier"
   },
   {
    "name": "K-Concept+ Vital",
@@ -1493,7 +1524,8 @@
    "kette": "Kaufland",
    "kat": "Drogerie & Kosmetik",
    "quelle": "o",
-   "notiz": "Naturkosmetik"
+   "notiz": "Naturkosmetik",
+   "sub": "Naturkosmetik"
   },
   {
    "name": "Kuniboo",
@@ -1533,7 +1565,8 @@
    "kette": "dm",
    "kat": "Drogerie & Kosmetik",
    "quelle": "o",
-   "notiz": "Naturkosmetik"
+   "notiz": "Naturkosmetik",
+   "sub": "Naturkosmetik"
   },
   {
    "name": "dmBio",
@@ -1574,7 +1607,8 @@
    "kette": "dm",
    "kat": "Drogerie & Kosmetik",
    "quelle": "p",
-   "notiz": "Zahnpflege"
+   "notiz": "Zahnpflege",
+   "sub": "Zahnpflege"
   },
   {
    "name": "ebelin",
@@ -1595,7 +1629,8 @@
    "kette": "dm",
    "kat": "Drogerie & Kosmetik",
    "quelle": "p",
-   "notiz": "Damenhygiene"
+   "notiz": "Damenhygiene",
+   "sub": "Damenhygiene"
   },
   {
    "name": "SEINZ.",
@@ -1636,7 +1671,8 @@
    "kette": "dm",
    "kat": "Getränke",
    "quelle": "p",
-   "notiz": "Erste dm-Getränkemarke, Mineralwasser"
+   "notiz": "Erste dm-Getränkemarke, Mineralwasser",
+   "sub": "Mineralwasser"
   },
   {
    "name": "Sportness",
@@ -1684,7 +1720,8 @@
    "kette": "Rossmann",
    "kat": "Drogerie & Kosmetik",
    "quelle": "o",
-   "notiz": "Naturkosmetik"
+   "notiz": "Naturkosmetik",
+   "sub": "Naturkosmetik"
   },
   {
    "name": "enerBiO",
@@ -1746,7 +1783,8 @@
    "kette": "Rossmann",
    "kat": "Drogerie & Kosmetik",
    "quelle": "o",
-   "notiz": "Damenhygiene, seit 1997"
+   "notiz": "Damenhygiene, seit 1997",
+   "sub": "Damenhygiene"
   },
   {
    "name": "altapharma",
@@ -1760,7 +1798,8 @@
    "kette": "Rossmann",
    "kat": "Haushalt & Putzen",
    "quelle": "p",
-   "notiz": "Taschentücher & Toilettenpapier"
+   "notiz": "Taschentücher & Toilettenpapier",
+   "sub": "Toilettenpapier"
   },
   {
    "name": "King's Crown",
@@ -1774,7 +1813,8 @@
    "kette": "Rossmann",
    "kat": "Drogerie & Kosmetik",
    "quelle": "o",
-   "notiz": "Zahnpflege"
+   "notiz": "Zahnpflege",
+   "sub": "Zahnpflege"
   },
   {
    "name": "flink & sauber",
@@ -1836,7 +1876,8 @@
    "kette": "Norma",
    "kat": "Getränke",
    "quelle": "o",
-   "notiz": "Mineralwasser; 2024 „sehr gut“ bei Stiftung Warentest"
+   "notiz": "Mineralwasser; 2024 „sehr gut“ bei Stiftung Warentest",
+   "sub": "Mineralwasser"
   },
   {
    "name": "Frisan",
@@ -1885,7 +1926,8 @@
    "kette": "Norma",
    "kat": "Haushalt & Putzen",
    "quelle": "p",
-   "notiz": "Toilettenpapier, teils mit Blauem Engel"
+   "notiz": "Toilettenpapier, teils mit Blauem Engel",
+   "sub": "Toilettenpapier"
   },
   {
    "name": "Finest Gourmet",
@@ -1983,7 +2025,8 @@
    "kette": "Netto Scottie",
    "kat": "Haushalt & Putzen",
    "quelle": "p",
-   "notiz": "Toilettenpapier; 2026 Figur der Netto-Freunde-Treueaktion"
+   "notiz": "Toilettenpapier; 2026 Figur der Netto-Freunde-Treueaktion",
+   "sub": "Toilettenpapier"
   },
   {
    "name": "Gelato classico",

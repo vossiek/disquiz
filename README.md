@@ -14,6 +14,8 @@ Parkside, Milsani, BioBio: Welche Eigenmarke gehört zu welcher Kette? Ein Party
 - **Kuckucksei:** Drei Marken sind von derselben Kette, eine nicht
 - **Nenne 3:** Drei Marken einer Kategorie nennen, mit Zusatzpunkten für die richtige Kette
 
+**Master-Frage:** Bei 10 Runden folgt am Ende eine Master-Runde. Jeder Spieler bekommt eine eigene Unterkategorie (z. B. Toilettenpapier, Zahnpflege, Bier) und ordnet vier Marken vier Ketten zu. Pro richtiger Zuordnung gibt es 1 Punkt, für alle vier richtig 2 Bonuspunkte. Joker gelten hier nicht. Gibt es für die gewählten Ketten nicht genug Unterkategorien für alle Spieler, entfällt die Master-Runde.
+
 Jeder Spieler hat pro Spiel zwei Joker:
 
 - **50:50:** streicht bei einer Frage mit vier Antworten zwei falsche. Bei Nenne 3 gibt es ihn nicht.
@@ -25,7 +27,7 @@ Keine Frage kommt in einem Spiel doppelt vor. Nenne 3 gibt es nur für Kategorie
 
 ## Datenbank
 
-`marken.json` enthält 291 Marken von 11 Ketten (Aldi, Lidl, Netto, Penny, Rewe, Edeka, Kaufland, dm, Rossmann, Norma, Netto Scottie), Stand Dezember 2026. „Netto“ ist Netto Marken-Discount (Edeka), „Netto Scottie“ der Netto mit dem Hund (Salling Group). Norma und Netto Scottie sind nur in Teilen Deutschlands verbreitet und deshalb beim Spielstart nicht vorausgewählt.
+`marken.json` enthält 292 Marken von 11 Ketten (Aldi, Lidl, Netto, Penny, Rewe, Edeka, Kaufland, dm, Rossmann, Norma, Netto Scottie), Stand Dezember 2026. „Netto“ ist Netto Marken-Discount (Edeka), „Netto Scottie“ der Netto mit dem Hund (Salling Group). Norma und Netto Scottie sind nur in Teilen Deutschlands verbreitet und deshalb beim Spielstart nicht vorausgewählt.
 
 | Feld | Bedeutung |
 |---|---|
@@ -33,6 +35,7 @@ Keine Frage kommt in einem Spiel doppelt vor. Nenne 3 gibt es nur für Kategorie
 | `kette` | Handelskette |
 | `kat` | Oberkategorie |
 | `seg` | Segment (optional): Preiseinstieg, Premium |
+| `sub` | Unterkategorie für die Master-Frage (optional), z. B. Toilettenpapier |
 | `notiz` | Zusatzinfo oder Fun-Fact (optional) |
 | `quelle` | `o` = offizielle Seite der Kette, `p` = Fachpresse oder Preisportal, `k` = kaufDA-Liste von 2022 |
 
