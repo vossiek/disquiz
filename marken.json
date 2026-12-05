@@ -1,5 +1,5 @@
 {
- "_info": "Handelsmarken-Datenbank v0.7 (Stand 04.12.2026). quelle: o = offizielle Seite oder Pressemitteilung der Kette, p = Fachpresse oder Preisportal, k = kaufDA-Liste (März 2022), w = Allgemeinwissen, noch prüfen. sub = Unterkategorie für die Master-Frage (optional).",
+ "_info": "Handelsmarken-Datenbank v0.8 (Stand 04.12.2026). quelle: o = offizielle Seite oder Pressemitteilung der Kette, p = Fachpresse oder Preisportal, k = kaufDA-Liste (März 2022), w = Allgemeinwissen, noch prüfen. sub = Unterkategorie für die Master-Frage (optional).",
  "ketten": [
   "Aldi",
   "Lidl",
@@ -10,8 +10,11 @@
   "Kaufland",
   "dm",
   "Rossmann",
+  "Müller",
   "Norma",
-  "Netto Scottie"
+  "Netto Scottie",
+  "famila Nordost",
+  "Combi / famila Nordwest"
  ],
  "marken": [
   {
@@ -1837,6 +1840,135 @@
    "notiz": "Zecken- & Insektenschutz"
   },
   {
+   "name": "AVEO",
+   "kette": "Müller",
+   "kat": "Drogerie & Kosmetik",
+   "quelle": "o",
+   "notiz": "Körperpflege, Rasur, Haarstyling"
+  },
+  {
+   "name": "Beauty Baby",
+   "kette": "Müller",
+   "kat": "Baby & Kind",
+   "quelle": "o",
+   "notiz": "Babypflege, Windeln, Feucht- und Öltücher"
+  },
+  {
+   "name": "Blink",
+   "kette": "Müller",
+   "kat": "Haushalt & Putzen",
+   "quelle": "o",
+   "notiz": "Spülmaschinen-Tabs, Waschmittel, Schwämme"
+  },
+  {
+   "name": "Bio Primo",
+   "kette": "Müller",
+   "kat": "Bio",
+   "quelle": "o",
+   "notiz": "Nüsse, Trockenfrüchte, Öle, Pflanzendrinks"
+  },
+  {
+   "name": "CV",
+   "kette": "Müller",
+   "kat": "Drogerie & Kosmetik",
+   "quelle": "o",
+   "notiz": "Cadea Vera, Gesichtspflege"
+  },
+  {
+   "name": "Duchesse",
+   "kette": "Müller",
+   "kat": "Drogerie & Kosmetik",
+   "quelle": "o",
+   "notiz": "Intim- und Hygieneprodukte",
+   "sub": "Damenhygiene"
+  },
+  {
+   "name": "LAB SYSTEM",
+   "kette": "Müller",
+   "kat": "Drogerie & Kosmetik",
+   "quelle": "o",
+   "notiz": "Haarfarbe und Haarpflege"
+  },
+  {
+   "name": "Move Up",
+   "kette": "Müller",
+   "kat": "Mode, Sport & Wohnen",
+   "quelle": "o",
+   "notiz": "Strumpfhosen, Socken, Wäsche"
+  },
+  {
+   "name": "Müllers Teestube",
+   "kette": "Müller",
+   "kat": "Kaffee & Tee",
+   "quelle": "o",
+   "notiz": "Tee"
+  },
+  {
+   "name": "Pet Bistro",
+   "kette": "Müller",
+   "kat": "Tiernahrung",
+   "quelle": "o"
+  },
+  {
+   "name": "Pro Life",
+   "kette": "Müller",
+   "kat": "Tiernahrung",
+   "quelle": "o",
+   "notiz": "Hunde- und Katzenfutter"
+  },
+  {
+   "name": "SensiDent",
+   "kette": "Müller",
+   "kat": "Drogerie & Kosmetik",
+   "quelle": "o",
+   "notiz": "Zahn- und Mundpflege",
+   "sub": "Zahnpflege"
+  },
+  {
+   "name": "SilaVit",
+   "kette": "Müller",
+   "kat": "Drogerie & Kosmetik",
+   "quelle": "o",
+   "notiz": "Nahrungsergänzung und Gesundheit"
+  },
+  {
+   "name": "SoftStar",
+   "kette": "Müller",
+   "kat": "Haushalt & Putzen",
+   "quelle": "o",
+   "notiz": "Toilettenpapier und Taschentücher",
+   "sub": "Toilettenpapier"
+  },
+  {
+   "name": "Terra Naturi",
+   "kette": "Müller",
+   "kat": "Drogerie & Kosmetik",
+   "quelle": "o",
+   "notiz": "Naturkosmetik",
+   "sub": "Naturkosmetik"
+  },
+  {
+   "name": "Toy Place",
+   "kette": "Müller",
+   "kat": "Baby & Kind",
+   "quelle": "o",
+   "notiz": "Spielwaren"
+  },
+  {
+   "name": "Young Hearts",
+   "kette": "Müller",
+   "kat": "Drogerie & Kosmetik",
+   "quelle": "o",
+   "notiz": "Erotik und Verhütung"
+  },
+  {
+   "name": "Body&Soul",
+   "kette": "Müller",
+   "kat": "Drogerie & Kosmetik",
+   "quelle": "o",
+   "notiz": "Bürsten, Kämme, Massageroller"
+  },
+  {
    "name": "Bio Sonne",
    "kette": "Norma",
    "kat": "Bio",
@@ -2034,6 +2166,110 @@
    "kat": "Süßwaren & Eis",
    "quelle": "p",
    "notiz": "Eis; 2026 Figur der Netto-Freunde-Treueaktion"
+  },
+  {
+   "name": "Hofgut",
+   "kette": "famila Nordost",
+   "kat": "Milch & Käse",
+   "quelle": "o",
+   "notiz": "Hauptmarke von Bartels-Langness, rund 600 Artikel: Milch, Säfte, Eis"
+  },
+  {
+   "name": "Biogreno",
+   "kette": "famila Nordost",
+   "kat": "Bio",
+   "quelle": "o",
+   "notiz": "Über 300 Bio-Artikel"
+  },
+  {
+   "name": "vegan leben",
+   "kette": "famila Nordost",
+   "kat": "Vegan & Veggie",
+   "quelle": "o",
+   "notiz": "Seit 2016, auch bei Markant"
+  },
+  {
+   "name": "Nordliebe",
+   "kette": "famila Nordost",
+   "kat": "Milch & Käse",
+   "quelle": "o",
+   "notiz": "Demeter-Molkereiprodukte aus Norddeutschland"
+  },
+  {
+   "name": "Schneekloth",
+   "kette": "famila Nordost",
+   "kat": "Getränke",
+   "quelle": "o",
+   "notiz": "Wein; Weinhandlung in Kiel seit 1816"
+  },
+  {
+   "name": "Kyle's",
+   "kette": "famila Nordost",
+   "kat": "Getränke",
+   "quelle": "o",
+   "notiz": "Spirituosen aus Kiel (Crafted, Club, Coast)"
+  },
+  {
+   "name": "Kieler Sprotte",
+   "kette": "famila Nordost",
+   "kat": "Getränke",
+   "quelle": "o",
+   "notiz": "Aquavit"
+  },
+  {
+   "name": "Già Visto",
+   "kette": "famila Nordost",
+   "kat": "Getränke",
+   "quelle": "o",
+   "notiz": "Limoncello, Aperitivo, Amaro"
+  },
+  {
+   "name": "Küstengold",
+   "kette": "Combi / famila Nordwest",
+   "kat": "Vorrat & Gewürze",
+   "quelle": "o",
+   "notiz": "Bünting-Dachmarke für den täglichen Bedarf"
+  },
+  {
+   "name": "NaturWert Bio",
+   "kette": "Combi / famila Nordwest",
+   "kat": "Bio",
+   "quelle": "o"
+  },
+  {
+   "name": "Goldmarie",
+   "kette": "Combi / famila Nordwest",
+   "kat": "Fleisch, Wurst & Grill",
+   "quelle": "o",
+   "notiz": "Frische: Fleisch, Wurst, Käse, frische Pasta; seit 2015"
+  },
+  {
+   "name": "Tafelzeit",
+   "kette": "Combi / famila Nordwest",
+   "kat": "Premium & Feinkost",
+   "quelle": "o",
+   "notiz": "Öle, Essig, Desserts, Spezialitäten"
+  },
+  {
+   "name": "HofWerte",
+   "kette": "Combi / famila Nordwest",
+   "kat": "Regional",
+   "quelle": "o",
+   "notiz": "Regionales Fleisch, Obst und Gemüse aus Niedersachsen und NRW"
+  },
+  {
+   "name": "like",
+   "kette": "Combi / famila Nordwest",
+   "kat": "Elektro & Küche",
+   "quelle": "o",
+   "notiz": "Küchen- und Haushaltsartikel, seit 2023"
+  },
+  {
+   "name": "Bünting Tee",
+   "kette": "Combi / famila Nordwest",
+   "kat": "Kaffee & Tee",
+   "quelle": "o",
+   "notiz": "Eigenes Teehandelshaus, auch bei Rossmann und Rewe"
   }
  ]
 }
