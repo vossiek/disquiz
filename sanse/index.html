@@ -134,6 +134,14 @@ const chainsNow=()=>esP()?ESK:S.chains;
 /* Bei Nenne 3 zählen sie als Antwort mit, bringen aber keinen Kettenpunkt */
 function poolAll(){return esP()?M.filter(m=>m.es):M.filter(deOk)}
 
+/* Erfundene Marken (SHOCK): im Stil echter Handelsmarken. Teams mit Spanien-Tag bekommen zusätzlich spanisch klingende Namen */
+const SHOCK=true;
+const notReal=f=>!M.some(m=>m.name.toLowerCase()===f.toLowerCase());
+const FAKES=["Milvana", "Lattera", "Caselino", "Kornmeister", "Solavera", "Crestfield", "Brookhill", "Greyfield's", "Belmonda", "Villa Lucera", "Monte Verro", "Gustoria", "Tavolino", "Nordholm", "Gut Lindenau", "Landmeister", "Wiesentaler", "Dermavis", "Lavinea", "Elvana", "Velisa", "Dentaris", "Purisana", "Tecvaro", "Homara", "Nordwell", "Knuspino", "Dolcetta", "Candora", "Quellstein", "Rio Fresco", "Fruvita", "Solinda", "Barolino", "Felora", "Pawley's", "Babino", "Lunita", "Softelle", "Culinaro"].filter(notReal);
+const FAKE_KAT={"Milch & Käse":["Milvana","Lattera","Caselino"],"Brot & Backen":["Kornmeister"],"Getränke":["Solavera","Fruvita","Solinda","Quellstein","Rio Fresco"],"Snacks & Nüsse":["Crestfield","Brookhill","Greyfield's","Knuspino","Candora"],"Süßwaren & Eis":["Crestfield","Brookhill","Knuspino","Dolcetta","Candora"],"Kaffee & Tee":["Greyfield's","Barolino","Brookhill"],"Länderküche":["Belmonda","Villa Lucera","Monte Verro","Gustoria","Tavolino"],"Fertiggerichte & To-go":["Gustoria","Tavolino","Culinaro","Belmonda"],"Vorrat & Gewürze":["Culinaro","Monte Verro","Villa Lucera","Kornmeister"],"Premium & Feinkost":["Villa Lucera","Gustoria","Culinaro","Greyfield's"],"Tiefkühl":["Culinaro","Tavolino","Nordholm"],"Fisch":["Nordholm"],"Fleisch, Wurst & Grill":["Gut Lindenau","Landmeister","Wiesentaler"],"Regional":["Gut Lindenau","Wiesentaler","Landmeister"],"Bio":["Gut Lindenau","Wiesentaler"],"Obst & Gemüse":["Gut Lindenau","Wiesentaler"],"Drogerie & Kosmetik":["Dermavis","Lavinea","Elvana","Velisa","Dentaris","Purisana"],"Haushalt & Putzen":["Softelle","Purisana","Velisa"],"Elektro & Küche":["Tecvaro","Homara","Nordwell"],"Werkzeug & Garten":["Tecvaro","Nordwell"],"Mode, Sport & Wohnen":["Homara","Nordwell","Brookhill"],"Tiernahrung":["Felora","Pawley's"],"Baby & Kind":["Babino","Lunita"]};
+const FAKES_ES=["Aromar", "Bebesol", "Belvida", "Casa Almenar", "Delicampo", "Dulcerra", "Frutalia", "Granja Alta", "Hogarel", "Lactavia", "Limpiamax", "Marazul", "Mascotín", "Montesol", "Nutrisan", "Olivar Real", "Panadel", "Sabrosel", "Tecnova", "Verdial", "Vinalba"].filter(notReal);
+const FAKE_KAT_ES={"Milch & Käse":["Lactavia","Granja Alta"],"Getränke":["Montesol","Frutalia","Vinalba"],"Süßwaren & Eis":["Dulcerra"],"Snacks & Nüsse":["Sabrosel","Dulcerra"],"Vorrat & Gewürze":["Olivar Real","Delicampo","Casa Almenar"],"Fertiggerichte & To-go":["Delicampo","Sabrosel"],"Drogerie & Kosmetik":["Belvida","Aromar","Nutrisan"],"Haushalt & Putzen":["Limpiamax","Hogarel"],"Baby & Kind":["Bebesol"],"Tiernahrung":["Mascotín"],"Elektro & Küche":["Tecnova"],"Brot & Backen":["Panadel"],"Fisch":["Marazul"],"Obst & Gemüse":["Verdial"],"Mode, Sport & Wohnen":["Hogarel","Tecnova"],"Premium & Feinkost":["Casa Almenar","Olivar Real"],"Bio":["Verdial"],"Fleisch, Wurst & Grill":["Granja Alta"]};
+const fakeName=kat=>{const e=esP(),all=e?[...FAKES_ES,...FAKES]:FAKES,c=kat?[...(e?FAKE_KAT_ES[kat]||[]:[]),...(FAKE_KAT[kat]||[])]:all;return rnd(c.filter(f=>all.includes(f)&&!S.used.has(f)))};
 /* Kommentare mit Haltung nach jeder Antwort */
 const NIX='Gibt es gar nicht';
 const QUIPS={
@@ -176,16 +184,26 @@ const TYPES={
   /* Spanien-Pool: erst die Kette losen, sonst wäre die Antwort fast immer Lidl */
   if(esP()){const f=P.filter(m=>!S.used.has(m.name));if(f.length)P=f;const k=rnd([...new Set(P.map(m=>m.kette))]);P=P.filter(m=>m.kette===k)}
   const m=rnd(P),others=shuf(chainsNow().filter(k=>k!==m.kette));if(others.length<3)return null;
+  /* Shock: vierte Antwort ist immer „Gibt es gar nicht“, und manchmal stimmt sie */
+  if(SHOCK){const f=Math.random()<.2&&fakeName();
+   if(f)return {kind:'Wo gibt’s das?',q:`Zu welcher Kette gehört <em>${esc(f)}</em>?`,opts:[...shuf(chainsNow()).slice(0,3),NIX],ans:NIX,m:{name:f},trap:true,fact:`${f} haben wir uns ausgedacht.`};
+   return {kind:'Wo gibt’s das?',q:`Zu welcher Kette gehört <em>${esc(m.name)}</em>?`,opts:[...shuf([m.kette,...others.slice(0,2)]),NIX],ans:m.kette,m}}
   return {kind:'Wo gibt’s das?',q:`Zu welcher Kette gehört <em>${esc(m.name)}</em>?`,opts:shuf([m.kette,...others.slice(0,3)]),ans:m.kette,m}},
  kat(){const m=rnd(pool()),others=shuf(KATS.filter(k=>k!==m.kat)).slice(0,3);
   return {kind:'Was steckt drin?',q:`Wofür steht <em>${esc(m.name)}</em>?`,sub:`Marke von ${esc(m.kette)}`,opts:shuf([m.kat,...others]),ans:m.kat,m}},
  suche(){const P=pool(),m=rnd(P);const P2=esP()?pool():M.filter(x=>KET.includes(x.kette)&&!x.nurEs&&!tells(x));let wrong=shuf(P2.filter(x=>x.kat===m.kat&&x.kette!==m.kette));
   if(wrong.length<3)wrong=wrong.concat(shuf(P2.filter(x=>x.kette!==m.kette&&!wrong.includes(x))));
   wrong=wrong.slice(0,3);
-  return {kind:'Eigenmarke gesucht',q:`Welche Marke aus „${esc(m.kat)}“ gibt es bei <em>${esc(m.kette)}</em>?`,opts:shuf([m.name,...wrong.map(x=>x.name)]),ans:m.name,m}},
+  const decoy=SHOCK&&Math.random()<.4&&fakeName(m.kat);if(decoy)wrong[2]={name:decoy};
+  return {kind:'Eigenmarke gesucht',q:`Welche Marke aus „${esc(m.kat)}“ gibt es bei <em>${esc(m.kette)}</em>?`,opts:shuf([m.name,...wrong.map(x=>x.name)]),ans:m.name,m,decoy:decoy||undefined,fact:decoy?`${m.notiz?m.name+': '+m.notiz+'. ':''}${decoy} war erfunden.`:undefined}},
  kuckuck(){const P=pool(),ks=[...new Set(P.map(m=>m.kette))].filter(k=>P.filter(m=>m.kette===k).length>=3);if(!ks.length)return null;
   const k=rnd(ks),own=shuf(P.filter(m=>m.kette===k)).slice(0,3),odd=rnd(wide().filter(m=>m.kette!==k));
+  const f=SHOCK&&Math.random()<.25&&fakeName();
+  if(f)return {kind:'Kuckucksei',q:`Drei sind von <em>${esc(k)}</em>. Welche Marke nicht?`,opts:shuf([...own.map(m=>m.name),f]),ans:f,m:{name:f},oddFake:true,fact:`${f} ist von niemandem. Die Marke haben wir uns ausgedacht.`};
   return {kind:'Kuckucksei',q:`Drei sind von <em>${esc(k)}</em>. Welche Marke nicht?`,opts:shuf([...own.map(m=>m.name),odd.name]),ans:odd.name,m:odd,fact:`${odd.name} ist von ${odd.kette}.`}},
+ /* Echt oder erfunden: drei echte Marken, eine ausgedachte */
+ fake(){const f=fakeName(),real=shuf(pool().filter(m=>!S.used.has(m.name))).slice(0,3);if(!f||real.length<3)return null;
+  return {kind:'Echt oder erfunden?',fake:true,q:'Drei dieser Eigenmarken gibt es wirklich. Welche haben wir uns <em>ausgedacht</em>?',opts:shuf([f,...real.map(m=>m.name)]),ans:f,m:{name:f},fact:'Echt sind: '+real.map(m=>`${m.name} (${m.kette}, ${m.notiz||m.kat})`).join('; ')+'.'}},
  /* Master-Frage: vier Marken einer Unterkategorie von vier Ketten zuordnen */
  master(){const e=esP(),pre=e?'es:':'',ok=masterSubs().filter(s=>!S.used.has('master:'+pre+s));
   if(!ok.length){if(!e)return null;
@@ -199,7 +217,7 @@ const TYPES={
  nenne(){const ok=nenneKats().filter(c=>!S.used.has('nenne:'+c));if(!ok.length)return null;
   const c=rnd(ok);return {kind:'Nenne 3',cat:c,q:`Nenne 3 Handelsmarken aus <em>${esc(c)}</em>${esP()?', die es auch in Spanien gibt':''}.`,sub:'Zusatzpunkt je richtig genannter Kette. Steckt die Kette schon im Namen (z. B. Rewe Bio), gibt es nur den Markenpunkt.',open:true,list:nenneList(c).sort((x,y)=>tells(x)-tells(y))}}
 };
-const WEIGHT=['kette','kette','kat','suche','suche','kuckuck'],WEIGHT_ES=['kette','kat','kat','suche','suche','kuckuck'];
+const WEIGHT=['kette','kette','kat','suche','suche','kuckuck',...(SHOCK?['fake','fake']:[])],WEIGHT_ES=['kette','kat','kat','suche','suche','kuckuck',...(SHOCK?['fake','fake']:[])];
 
 /* Nenne 3 nur für Kategorien mit mind. 8 Marken (inkl. Marken mit Kettennamen) von mind. 3 Ketten, damit keine Frage viel schwerer ist als die anderen */
 const NENNE_MIN=8;
