@@ -273,6 +273,7 @@ function setup(){
   <div class="setup">
    <div><b>Bei diesen Ketten kaufst du ein</b>${chips}</div>
    <div class="row"><button class="btn red" id="go">Los geht’s</button></div>
+   <p class="muted">Mit mehreren am Tisch? <a href="${PARTY_URL}" style="color:inherit">Zur Party-Version</a></p>
   </div></div>`;
   $('go').onclick=()=>{
    const ch=[...document.querySelectorAll('.chips input:checked')].map(i=>i.value);
@@ -286,11 +287,11 @@ function setup(){
  <div class="q">Wer spielt mit?</div>
  <div class="setup">
   <label>Spieler oder Teams, mit Komma getrennt<input id="names" value="${esc(names)}"></label>
+  <p class="muted" style="margin-top:-6px">Allein unterwegs? <a href="${SOLO_PATH}" style="color:inherit">Zur Solo-Version</a></p>
   <label>Runden pro Spieler<select id="rounds">${[3,5,8,10].map(n=>`<option value="${n}"${n===5?' selected':''}>${n}</option>`).join('')}</select></label>
   <div><b>Diese Ketten sind im Spiel</b>${chips}</div>
   <label class="chip" style="justify-self:start"><input type="checkbox" id="master" checked> Master-Runde am Ende <span class="muted">(bis 7 Spieler)</span></label>
   <div class="row"><button class="btn red" id="go">Los geht’s</button></div>
-  <p class="muted">Allein unterwegs? <a href="${SOLO_PATH}" style="color:inherit">Zur Solo-Version</a></p>
  </div></div>`;
  $('go').onclick=()=>{
   const n=$('names').value.split(',').map(s=>s.trim()).filter(Boolean).slice(0,8);
