@@ -14,7 +14,7 @@ Parkside, Milsani, BioBio: Welche Eigenmarke gehört zu welcher Kette? Ein Party
 - **Kuckucksei:** Drei Marken sind von derselben Kette, eine nicht
 - **Nenne 3:** Drei Marken einer Kategorie nennen, mit Zusatzpunkten für die richtige Kette
 
-**Master-Frage:** Wer beim Start „Master-Runde am Ende“ angehakt lässt, bekommt nach der letzten Runde eine Master-Runde, egal wie viele Runden gespielt werden. Jeder Spieler bekommt eine eigene Unterkategorie (z. B. Toilettenpapier, Zahnpflege, Bier) und ordnet vier Marken vier Ketten zu. Pro richtiger Zuordnung gibt es 1 Punkt, für alle vier richtig 2 Bonuspunkte. Joker gelten hier nicht. Bleiben mit den gewählten Ketten weniger als vier Unterkategorien (oder weniger als Spieler), wird die Master-Frage für alle auf drei Marken und drei Ketten verkürzt, wenn das mehr Auswahl bringt. Reicht es auch dann nicht für alle Spieler, entfällt die Master-Runde. Die Seite merkt sich die zuletzt gespielten Unterkategorien und nimmt beim nächsten Spiel zuerst andere.
+**Master-Frage:** Wer beim Start „Master-Runde am Ende“ angehakt lässt, bekommt nach der letzten Runde eine Master-Runde, egal wie viele Runden gespielt werden. Jeder Spieler bekommt eine eigene Unterkategorie (21 Stück, z. B. Toilettenpapier, Zahnpflege, Bier, Windeln, Sonnenschutz, Tierfutter) und ordnet vier Marken vier Ketten zu. Pro richtiger Zuordnung gibt es 1 Punkt, für alle vier richtig 2 Bonuspunkte. Joker gelten hier nicht. Bleiben mit den gewählten Ketten weniger als vier Unterkategorien (oder weniger als Spieler), wird die Master-Frage für alle auf drei Marken und drei Ketten verkürzt, wenn das mehr Auswahl bringt. Reicht es auch dann nicht für alle Spieler, entfällt die Master-Runde. Die Seite merkt sich die zuletzt gespielten Unterkategorien und nimmt beim nächsten Spiel zuerst andere.
 
 Jeder Spieler hat pro Spiel zwei Joker:
 
@@ -27,7 +27,7 @@ Keine Frage kommt in einem Spiel doppelt vor. Nenne 3 gibt es nur für Kategorie
 
 ## Datenbank
 
-`marken.json` enthält 325 Marken von 14 Ketten (Aldi, Lidl, Netto, Penny, Rewe, Edeka, Kaufland, dm, Rossmann, Müller, Norma, Netto Scottie, famila Nordost, Combi / famila Nordwest), Stand Dezember 2026. „Netto“ ist Netto Marken-Discount (Edeka), „Netto Scottie“ der Netto mit dem Hund (Salling Group). famila Nordost gehört zu Bartels-Langness, famila Nordwest und Combi zu Bünting und teilen sich deren Marken. Norma, Netto Scottie, famila Nordost und Combi / famila Nordwest sind nur regional verbreitet und deshalb beim Spielstart nicht vorausgewählt.
+`marken.json` enthält 339 Marken von 14 Ketten (Aldi, Lidl, Netto, Penny, Rewe, Edeka, Kaufland, dm, Rossmann, Müller, Norma, Netto Scottie, famila Nordost, Combi / famila Nordwest), Stand Dezember 2026. „Netto“ ist Netto Marken-Discount (Edeka), „Netto Scottie“ der Netto mit dem Hund (Salling Group). famila Nordost gehört zu Bartels-Langness, famila Nordwest und Combi zu Bünting und teilen sich deren Marken. Norma, Netto Scottie, famila Nordost und Combi / famila Nordwest sind nur regional verbreitet und deshalb beim Spielstart nicht vorausgewählt.
 
 | Feld | Bedeutung |
 |---|---|

@@ -1,5 +1,5 @@
 {
- "_info": "Handelsmarken-Datenbank v0.8 (Stand 04.12.2026). quelle: o = offizielle Seite oder Pressemitteilung der Kette, p = Fachpresse oder Preisportal, k = kaufDA-Liste (März 2022), w = Allgemeinwissen, noch prüfen. sub = Unterkategorie für die Master-Frage (optional).",
+ "_info": "Handelsmarken-Datenbank v0.9 (Stand 06.12.2026). quelle: o = offizielle Seite oder Pressemitteilung der Kette, p = Fachpresse oder Preisportal, k = kaufDA-Liste (März 2022), w = Allgemeinwissen, noch prüfen. sub = Unterkategorie für die Master-Frage (optional).",
  "ketten": [
   "Aldi",
   "Lidl",
@@ -21,7 +21,8 @@
    "name": "Milsani",
    "kette": "Aldi",
    "kat": "Milch & Käse",
-   "quelle": "o"
+   "quelle": "o",
+   "sub": "Milch & Molkerei"
   },
   {
    "name": "Meine Käsetheke",
@@ -40,7 +41,8 @@
    "name": "GutBio",
    "kette": "Aldi",
    "kat": "Bio",
-   "quelle": "o"
+   "quelle": "o",
+   "sub": "Bio-Lebensmittel"
   },
   {
    "name": "Nur Nur Natur",
@@ -48,7 +50,8 @@
    "kat": "Bio",
    "seg": "Premium",
    "quelle": "o",
-   "notiz": "Bio in Bioladen-Qualität"
+   "notiz": "Bio in Bioladen-Qualität",
+   "sub": "Bio-Lebensmittel"
   },
   {
    "name": "My Vay",
@@ -67,13 +70,15 @@
    "kette": "Aldi",
    "kat": "Süßwaren & Eis",
    "seg": "Premium",
-   "quelle": "o"
+   "quelle": "o",
+   "sub": "Schokolade"
   },
   {
    "name": "Choceur",
    "kette": "Aldi",
    "kat": "Süßwaren & Eis",
-   "quelle": "k"
+   "quelle": "k",
+   "sub": "Schokolade"
   },
   {
    "name": "Biscotto",
@@ -94,7 +99,8 @@
    "kette": "Aldi",
    "kat": "Süßwaren & Eis",
    "quelle": "k",
-   "notiz": "Speiseeis"
+   "notiz": "Speiseeis",
+   "sub": "Eis"
   },
   {
    "name": "Rio d'Oro",
@@ -131,13 +137,15 @@
    "name": "Barissimo",
    "kette": "Aldi",
    "kat": "Kaffee & Tee",
-   "quelle": "o"
+   "quelle": "o",
+   "sub": "Kaffee"
   },
   {
    "name": "Markus Kaffee",
    "kette": "Aldi",
    "kat": "Kaffee & Tee",
-   "quelle": "k"
+   "quelle": "k",
+   "sub": "Kaffee"
   },
   {
    "name": "Expressi",
@@ -244,25 +252,29 @@
    "name": "Sun Snacks",
    "kette": "Aldi",
    "kat": "Snacks & Nüsse",
-   "quelle": "k"
+   "quelle": "k",
+   "sub": "Chips & Knabbereien"
   },
   {
    "name": "Lacura",
    "kette": "Aldi",
    "kat": "Drogerie & Kosmetik",
-   "quelle": "o"
+   "quelle": "o",
+   "sub": "Körperpflege"
   },
   {
    "name": "Mamia",
    "kette": "Aldi",
    "kat": "Baby & Kind",
-   "quelle": "o"
+   "quelle": "o",
+   "sub": "Windeln & Babypflege"
   },
   {
    "name": "Tandil",
    "kette": "Aldi",
    "kat": "Haushalt & Putzen",
-   "quelle": "o"
+   "quelle": "o",
+   "sub": "Wasch- & Putzmittel"
   },
   {
    "name": "Workzone",
@@ -326,14 +338,16 @@
    "kette": "Aldi",
    "kat": "Tiernahrung",
    "quelle": "o",
-   "notiz": "Katzenfutter, Aldi Nord"
+   "notiz": "Katzenfutter, Aldi Nord",
+   "sub": "Hunde- & Katzenfutter"
   },
   {
    "name": "Romeo",
    "kette": "Aldi",
    "kat": "Tiernahrung",
    "quelle": "o",
-   "notiz": "Hundefutter, Aldi Nord"
+   "notiz": "Hundefutter, Aldi Nord",
+   "sub": "Hunde- & Katzenfutter"
   },
   {
    "name": "Easy Home",
@@ -354,7 +368,8 @@
    "kette": "Aldi",
    "kat": "Elektro & Küche",
    "quelle": "o",
-   "notiz": "Batterien & Akkus"
+   "notiz": "Batterien & Akkus",
+   "sub": "Batterien"
   },
   {
    "name": "Bestes aus der Region",
@@ -364,18 +379,44 @@
    "notiz": "Aldi Süd, über 350 Artikel mit Regionalfenster"
   },
   {
+   "name": "Eurodont",
+   "kette": "Aldi",
+   "kat": "Drogerie & Kosmetik",
+   "quelle": "p",
+   "notiz": "Zahncreme",
+   "sub": "Zahnpflege"
+  },
+  {
+   "name": "Lacura Sun",
+   "kette": "Aldi",
+   "kat": "Drogerie & Kosmetik",
+   "quelle": "o",
+   "notiz": "Sonnenschutz",
+   "sub": "Sonnenschutz"
+  },
+  {
+   "name": "Multinorm",
+   "kette": "Aldi",
+   "kat": "Drogerie & Kosmetik",
+   "quelle": "o",
+   "notiz": "Vitamine, Aldi Süd",
+   "sub": "Nahrungsergänzung"
+  },
+  {
    "name": "Milbona",
    "kette": "Lidl",
    "kat": "Milch & Käse",
    "quelle": "o",
-   "notiz": "2026: Kaffee im Parkside-Look"
+   "notiz": "2026: Kaffee im Parkside-Look",
+   "sub": "Milch & Molkerei"
   },
   {
    "name": "Bioorganic",
    "kette": "Lidl",
    "kat": "Bio",
    "quelle": "o",
-   "notiz": "Teils mit Bioland-Siegel; der Name wird seltener"
+   "notiz": "Teils mit Bioland-Siegel; der Name wird seltener",
+   "sub": "Bio-Lebensmittel"
   },
   {
    "name": "Vemondo",
@@ -401,7 +442,8 @@
    "kette": "Lidl",
    "kat": "Snacks & Nüsse",
    "quelle": "o",
-   "notiz": "Chips"
+   "notiz": "Chips",
+   "sub": "Chips & Knabbereien"
   },
   {
    "name": "Saskia",
@@ -445,14 +487,16 @@
    "name": "Bellarom",
    "kette": "Lidl",
    "kat": "Kaffee & Tee",
-   "quelle": "k"
+   "quelle": "k",
+   "sub": "Kaffee"
   },
   {
    "name": "Lord Nelson",
    "kette": "Lidl",
    "kat": "Kaffee & Tee",
    "quelle": "k",
-   "notiz": "Tee"
+   "notiz": "Tee",
+   "sub": "Tee"
   },
   {
    "name": "Dulano",
@@ -531,20 +575,23 @@
    "name": "Bon Gelati",
    "kette": "Lidl",
    "kat": "Süßwaren & Eis",
-   "quelle": "o"
+   "quelle": "o",
+   "sub": "Eis"
   },
   {
    "name": "Fin Carré",
    "kette": "Lidl",
    "kat": "Süßwaren & Eis",
-   "quelle": "k"
+   "quelle": "k",
+   "sub": "Schokolade"
   },
   {
    "name": "J. D. Gross",
    "kette": "Lidl",
    "kat": "Süßwaren & Eis",
    "seg": "Premium",
-   "quelle": "k"
+   "quelle": "k",
+   "sub": "Schokolade"
   },
   {
    "name": "Mister Choc",
@@ -619,33 +666,38 @@
    "kette": "Lidl",
    "kat": "Tiernahrung",
    "quelle": "k",
-   "notiz": "Katzenfutter"
+   "notiz": "Katzenfutter",
+   "sub": "Hunde- & Katzenfutter"
   },
   {
    "name": "Orlando",
    "kette": "Lidl",
    "kat": "Tiernahrung",
    "quelle": "k",
-   "notiz": "Hundefutter"
+   "notiz": "Hundefutter",
+   "sub": "Hunde- & Katzenfutter"
   },
   {
    "name": "W5",
    "kette": "Lidl",
    "kat": "Haushalt & Putzen",
-   "quelle": "k"
+   "quelle": "k",
+   "sub": "Wasch- & Putzmittel"
   },
   {
    "name": "Formil",
    "kette": "Lidl",
    "kat": "Haushalt & Putzen",
    "quelle": "k",
-   "notiz": "Waschmittel"
+   "notiz": "Waschmittel",
+   "sub": "Wasch- & Putzmittel"
   },
   {
    "name": "Cien",
    "kette": "Lidl",
    "kat": "Drogerie & Kosmetik",
-   "quelle": "o"
+   "quelle": "o",
+   "sub": "Körperpflege"
   },
   {
    "name": "Dentalux",
@@ -659,7 +711,8 @@
    "name": "Lupilu",
    "kette": "Lidl",
    "kat": "Baby & Kind",
-   "quelle": "o"
+   "quelle": "o",
+   "sub": "Windeln & Babypflege"
   },
   {
    "name": "Playtive",
@@ -789,11 +842,44 @@
    "sub": "Toilettenpapier"
   },
   {
+   "name": "Siempre",
+   "kette": "Lidl",
+   "kat": "Drogerie & Kosmetik",
+   "quelle": "o",
+   "notiz": "Tampons, Binden, Slipeinlagen",
+   "sub": "Damenhygiene"
+  },
+  {
+   "name": "Cien Sun",
+   "kette": "Lidl",
+   "kat": "Drogerie & Kosmetik",
+   "quelle": "o",
+   "notiz": "Sonnenschutz",
+   "sub": "Sonnenschutz"
+  },
+  {
+   "name": "Optisana",
+   "kette": "Lidl",
+   "kat": "Drogerie & Kosmetik",
+   "quelle": "p",
+   "notiz": "Vitamine und Mineralstoffe",
+   "sub": "Nahrungsergänzung"
+  },
+  {
+   "name": "Tronic",
+   "kette": "Lidl",
+   "kat": "Elektro & Küche",
+   "quelle": "p",
+   "notiz": "Batterien und Ladegeräte",
+   "sub": "Batterien"
+  },
+  {
    "name": "BioBio",
    "kette": "Netto",
    "kat": "Bio",
    "quelle": "o",
-   "notiz": "Seit 2002, über 500 Dauerartikel"
+   "notiz": "Seit 2002, über 500 Dauerartikel",
+   "sub": "Bio-Lebensmittel"
   },
   {
    "name": "Naturkind",
@@ -808,7 +894,8 @@
    "kette": "Netto",
    "kat": "Milch & Käse",
    "quelle": "p",
-   "notiz": "Seit rund 30 Jahren, über 200 Artikel"
+   "notiz": "Seit rund 30 Jahren, über 200 Artikel",
+   "sub": "Milch & Molkerei"
   },
   {
    "name": "Gut Ponholz",
@@ -862,13 +949,15 @@
    "name": "Schokoliebe",
    "kette": "Netto",
    "kat": "Süßwaren & Eis",
-   "quelle": "p"
+   "quelle": "p",
+   "sub": "Schokolade"
   },
   {
    "name": "Clarky's",
    "kette": "Netto",
    "kat": "Snacks & Nüsse",
-   "quelle": "p"
+   "quelle": "p",
+   "sub": "Chips & Knabbereien"
   },
   {
    "name": "Stardrink",
@@ -882,14 +971,16 @@
    "name": "Cafet",
    "kette": "Netto",
    "kat": "Kaffee & Tee",
-   "quelle": "o"
+   "quelle": "o",
+   "sub": "Kaffee"
   },
   {
    "name": "Priva",
    "kette": "Netto",
    "kat": "Haushalt & Putzen",
    "quelle": "p",
-   "notiz": "Auch bei Budni"
+   "notiz": "Auch bei Budni",
+   "sub": "Wasch- & Putzmittel"
   },
   {
    "name": "Favora",
@@ -904,8 +995,7 @@
    "kette": "Netto",
    "kat": "Drogerie & Kosmetik",
    "quelle": "p",
-   "notiz": "Zahnpflege",
-   "sub": "Zahnpflege"
+   "notiz": "Zahnpflege"
   },
   {
    "name": "Babysoft",
@@ -918,28 +1008,32 @@
    "kette": "Netto",
    "kat": "Tiernahrung",
    "quelle": "p",
-   "notiz": "Hundefutter"
+   "notiz": "Hundefutter",
+   "sub": "Hunde- & Katzenfutter"
   },
   {
    "name": "Sancho",
    "kette": "Netto",
    "kat": "Tiernahrung",
    "quelle": "p",
-   "notiz": "Hundefutter"
+   "notiz": "Hundefutter",
+   "sub": "Hunde- & Katzenfutter"
   },
   {
    "name": "Attica",
    "kette": "Netto",
    "kat": "Tiernahrung",
    "quelle": "p",
-   "notiz": "Katzenfutter"
+   "notiz": "Katzenfutter",
+   "sub": "Hunde- & Katzenfutter"
   },
   {
    "name": "Finé",
    "kette": "Netto",
    "kat": "Tiernahrung",
    "quelle": "p",
-   "notiz": "Katzenfutter"
+   "notiz": "Katzenfutter",
+   "sub": "Hunde- & Katzenfutter"
   },
   {
    "name": "Dekor",
@@ -960,7 +1054,8 @@
    "kette": "Netto",
    "kat": "Elektro & Küche",
    "quelle": "p",
-   "notiz": "Batterien"
+   "notiz": "Batterien",
+   "sub": "Batterien"
   },
   {
    "name": "vehappy",
@@ -977,11 +1072,28 @@
    "notiz": "Seit 2020: veganes Hack und Burger-Patties"
   },
   {
+   "name": "Naturalis",
+   "kette": "Netto",
+   "kat": "Getränke",
+   "quelle": "p",
+   "notiz": "Mineralwasser",
+   "sub": "Mineralwasser"
+  },
+  {
+   "name": "Grafensteiner",
+   "kette": "Netto",
+   "kat": "Getränke",
+   "quelle": "p",
+   "notiz": "Pils",
+   "sub": "Bier"
+  },
+  {
    "name": "Naturgut",
    "kette": "Penny",
    "kat": "Bio",
    "quelle": "o",
-   "notiz": "Wird ab 2027 zu „BIO by Penny“"
+   "notiz": "Wird ab 2027 zu „BIO by Penny“",
+   "sub": "Bio-Lebensmittel"
   },
   {
    "name": "Food for Future",
@@ -1014,7 +1126,8 @@
    "kette": "Penny",
    "kat": "Milch & Käse",
    "quelle": "p",
-   "notiz": "2025 eingeführt, der Name erinnert an Milsani und Milbona"
+   "notiz": "2025 eingeführt, der Name erinnert an Milsani und Milbona",
+   "sub": "Milch & Molkerei"
   },
   {
    "name": "Lindenhof",
@@ -1071,7 +1184,8 @@
    "name": "Blik",
    "kette": "Penny",
    "kat": "Haushalt & Putzen",
-   "quelle": "p"
+   "quelle": "p",
+   "sub": "Wasch- & Putzmittel"
   },
   {
    "name": "Grill Party",
@@ -1085,21 +1199,24 @@
    "kette": "Penny",
    "kat": "Kaffee & Tee",
    "quelle": "p",
-   "notiz": "Tee"
+   "notiz": "Tee",
+   "sub": "Tee"
   },
   {
    "name": "Chocóla",
    "kette": "Penny",
    "kat": "Süßwaren & Eis",
    "quelle": "p",
-   "notiz": "Schokolade"
+   "notiz": "Schokolade",
+   "sub": "Schokolade"
   },
   {
    "name": "Mike Mitchell's",
    "kette": "Penny",
    "kat": "Snacks & Nüsse",
    "quelle": "p",
-   "notiz": "US-Snacks & Popcorn"
+   "notiz": "US-Snacks & Popcorn",
+   "sub": "Chips & Knabbereien"
   },
   {
    "name": "Olivers",
@@ -1181,14 +1298,16 @@
    "kette": "Rewe",
    "kat": "Snacks & Nüsse",
    "quelle": "o",
-   "notiz": "Proteinmarke seit September 2026"
+   "notiz": "Proteinmarke seit September 2026",
+   "sub": "Sportnahrung & Protein"
   },
   {
    "name": "Eiszeit",
    "kette": "Rewe",
    "kat": "Süßwaren & Eis",
    "quelle": "o",
-   "notiz": "Eislinie von Rewe Beste Wahl"
+   "notiz": "Eislinie von Rewe Beste Wahl",
+   "sub": "Eis"
   },
   {
    "name": "Wilhelm Brandenburg",
@@ -1229,13 +1348,15 @@
    "name": "ZooRoyal",
    "kette": "Rewe",
    "kat": "Tiernahrung",
-   "quelle": "o"
+   "quelle": "o",
+   "sub": "Hunde- & Katzenfutter"
   },
   {
    "name": "Moon Ranger",
    "kette": "Rewe",
    "kat": "Tiernahrung",
-   "quelle": "o"
+   "quelle": "o",
+   "sub": "Hunde- & Katzenfutter"
   },
   {
    "name": "Kosmonaut",
@@ -1326,7 +1447,8 @@
    "kette": "Edeka",
    "kat": "Tiernahrung",
    "quelle": "o",
-   "notiz": "Getreidefrei"
+   "notiz": "Getreidefrei",
+   "sub": "Hunde- & Katzenfutter"
   },
   {
    "name": "jolea",
@@ -1347,8 +1469,7 @@
    "kette": "Edeka",
    "kat": "Drogerie & Kosmetik",
    "quelle": "o",
-   "notiz": "Damenhygiene",
-   "sub": "Damenhygiene"
+   "notiz": "Damenhygiene"
   },
   {
    "name": "Blüte-Zeit",
@@ -1363,7 +1484,8 @@
    "kette": "Edeka",
    "kat": "Drogerie & Kosmetik",
    "quelle": "o",
-   "notiz": "Sonnenschutz"
+   "notiz": "Sonnenschutz",
+   "sub": "Sonnenschutz"
   },
   {
    "name": "Respekt",
@@ -1377,7 +1499,8 @@
    "kette": "Edeka",
    "kat": "Snacks & Nüsse",
    "quelle": "o",
-   "notiz": "Protein"
+   "notiz": "Protein",
+   "sub": "Sportnahrung & Protein"
   },
   {
    "name": "The Real Taste",
@@ -1520,7 +1643,8 @@
    "kette": "Kaufland",
    "kat": "Drogerie & Kosmetik",
    "quelle": "o",
-   "notiz": "Über 400 Pflegeprodukte"
+   "notiz": "Über 400 Pflegeprodukte",
+   "sub": "Körperpflege"
   },
   {
    "name": "Bevola Naturals",
@@ -1535,7 +1659,8 @@
    "kette": "Kaufland",
    "kat": "Baby & Kind",
    "quelle": "o",
-   "notiz": "Nur noch Windeln"
+   "notiz": "Nur noch Windeln",
+   "sub": "Windeln & Babypflege"
   },
   {
    "name": "K-Carinura",
@@ -1555,7 +1680,8 @@
    "kette": "dm",
    "kat": "Drogerie & Kosmetik",
    "quelle": "p",
-   "notiz": "Seit 1995"
+   "notiz": "Seit 1995",
+   "sub": "Körperpflege"
   },
   {
    "name": "Balea Men",
@@ -1582,28 +1708,32 @@
    "name": "babylove",
    "kette": "dm",
    "kat": "Baby & Kind",
-   "quelle": "p"
+   "quelle": "p",
+   "sub": "Windeln & Babypflege"
   },
   {
    "name": "Denk mit",
    "kette": "dm",
    "kat": "Haushalt & Putzen",
    "quelle": "p",
-   "notiz": "Seit 1990"
+   "notiz": "Seit 1990",
+   "sub": "Wasch- & Putzmittel"
   },
   {
    "name": "Sun Dance",
    "kette": "dm",
    "kat": "Drogerie & Kosmetik",
    "quelle": "p",
-   "notiz": "Sonnenschutz"
+   "notiz": "Sonnenschutz",
+   "sub": "Sonnenschutz"
   },
   {
    "name": "Mivolis",
    "kette": "dm",
    "kat": "Drogerie & Kosmetik",
    "quelle": "o",
-   "notiz": "Hieß bis 2019 „Das gesunde Plus“"
+   "notiz": "Hieß bis 2019 „Das gesunde Plus“",
+   "sub": "Nahrungsergänzung"
   },
   {
    "name": "Dontodent",
@@ -1667,7 +1797,8 @@
    "name": "Dein Bestes",
    "kette": "dm",
    "kat": "Tiernahrung",
-   "quelle": "p"
+   "quelle": "p",
+   "sub": "Hunde- & Katzenfutter"
   },
   {
    "name": "Ivorell",
@@ -1682,7 +1813,8 @@
    "kette": "dm",
    "kat": "Snacks & Nüsse",
    "quelle": "p",
-   "notiz": "Sportnahrung"
+   "notiz": "Sportnahrung",
+   "sub": "Sportnahrung & Protein"
   },
   {
    "name": "Alana",
@@ -1709,14 +1841,24 @@
    "kette": "dm",
    "kat": "Mode, Sport & Wohnen",
    "quelle": "o",
-   "notiz": "Fotogeschenke, Kleber, Batterien"
+   "notiz": "Fotogeschenke, Kleber, Batterien",
+   "sub": "Batterien"
+  },
+  {
+   "name": "Sanft&Sicher",
+   "kette": "dm",
+   "kat": "Haushalt & Putzen",
+   "quelle": "o",
+   "notiz": "Toilettenpapier, auch feucht",
+   "sub": "Toilettenpapier"
   },
   {
    "name": "Isana",
    "kette": "Rossmann",
    "kat": "Drogerie & Kosmetik",
    "quelle": "o",
-   "notiz": "Größte Rossmann-Marke"
+   "notiz": "Größte Rossmann-Marke",
+   "sub": "Körperpflege"
   },
   {
    "name": "Alterra",
@@ -1731,20 +1873,23 @@
    "kette": "Rossmann",
    "kat": "Bio",
    "quelle": "o",
-   "notiz": "Rund 450 Artikel"
+   "notiz": "Rund 450 Artikel",
+   "sub": "Bio-Lebensmittel"
   },
   {
    "name": "babydream",
    "kette": "Rossmann",
    "kat": "Baby & Kind",
    "quelle": "o",
-   "notiz": "Seit 1997"
+   "notiz": "Seit 1997",
+   "sub": "Windeln & Babypflege"
   },
   {
    "name": "domol",
    "kette": "Rossmann",
    "kat": "Haushalt & Putzen",
-   "quelle": "o"
+   "quelle": "o",
+   "sub": "Wasch- & Putzmittel"
   },
   {
    "name": "Rival de Loop",
@@ -1765,14 +1910,16 @@
    "kette": "Rossmann",
    "kat": "Drogerie & Kosmetik",
    "quelle": "o",
-   "notiz": "Sonnenschutz, seit 1997"
+   "notiz": "Sonnenschutz, seit 1997",
+   "sub": "Sonnenschutz"
   },
   {
    "name": "Winston",
    "kette": "Rossmann",
    "kat": "Tiernahrung",
    "quelle": "o",
-   "notiz": "Seit 1997"
+   "notiz": "Seit 1997",
+   "sub": "Hunde- & Katzenfutter"
   },
   {
    "name": "Ideenwelt",
@@ -1794,7 +1941,8 @@
    "kette": "Rossmann",
    "kat": "Drogerie & Kosmetik",
    "quelle": "o",
-   "notiz": "Gesundheit"
+   "notiz": "Gesundheit",
+   "sub": "Nahrungsergänzung"
   },
   {
    "name": "alouette",
@@ -1809,7 +1957,8 @@
    "kette": "Rossmann",
    "kat": "Kaffee & Tee",
    "quelle": "p",
-   "notiz": "Tee"
+   "notiz": "Tee",
+   "sub": "Tee"
   },
   {
    "name": "Prokudent",
@@ -1840,32 +1989,52 @@
    "notiz": "Zecken- & Insektenschutz"
   },
   {
+   "name": "WellMix",
+   "kette": "Rossmann",
+   "kat": "Snacks & Nüsse",
+   "quelle": "o",
+   "notiz": "Proteinpulver und Riegel",
+   "sub": "Sportnahrung & Protein"
+  },
+  {
+   "name": "Rubin",
+   "kette": "Rossmann",
+   "kat": "Elektro & Küche",
+   "quelle": "p",
+   "notiz": "Batterien und Leuchtmittel",
+   "sub": "Batterien"
+  },
+  {
    "name": "AVEO",
    "kette": "Müller",
    "kat": "Drogerie & Kosmetik",
    "quelle": "o",
-   "notiz": "Körperpflege, Rasur, Haarstyling"
+   "notiz": "Körperpflege, Rasur, Haarstyling",
+   "sub": "Körperpflege"
   },
   {
    "name": "Beauty Baby",
    "kette": "Müller",
    "kat": "Baby & Kind",
    "quelle": "o",
-   "notiz": "Babypflege, Windeln, Feucht- und Öltücher"
+   "notiz": "Babypflege, Windeln, Feucht- und Öltücher",
+   "sub": "Windeln & Babypflege"
   },
   {
    "name": "Blink",
    "kette": "Müller",
    "kat": "Haushalt & Putzen",
    "quelle": "o",
-   "notiz": "Spülmaschinen-Tabs, Waschmittel, Schwämme"
+   "notiz": "Spülmaschinen-Tabs, Waschmittel, Schwämme",
+   "sub": "Wasch- & Putzmittel"
   },
   {
    "name": "Bio Primo",
    "kette": "Müller",
    "kat": "Bio",
    "quelle": "o",
-   "notiz": "Nüsse, Trockenfrüchte, Öle, Pflanzendrinks"
+   "notiz": "Nüsse, Trockenfrüchte, Öle, Pflanzendrinks",
+   "sub": "Bio-Lebensmittel"
   },
   {
    "name": "CV",
@@ -1907,14 +2076,16 @@
    "name": "Pet Bistro",
    "kette": "Müller",
    "kat": "Tiernahrung",
-   "quelle": "o"
+   "quelle": "o",
+   "sub": "Hunde- & Katzenfutter"
   },
   {
    "name": "Pro Life",
    "kette": "Müller",
    "kat": "Tiernahrung",
    "quelle": "o",
-   "notiz": "Hunde- und Katzenfutter"
+   "notiz": "Hunde- und Katzenfutter",
+   "sub": "Hunde- & Katzenfutter"
   },
   {
    "name": "SensiDent",
@@ -1929,7 +2100,8 @@
    "kette": "Müller",
    "kat": "Drogerie & Kosmetik",
    "quelle": "o",
-   "notiz": "Nahrungsergänzung und Gesundheit"
+   "notiz": "Nahrungsergänzung und Gesundheit",
+   "sub": "Nahrungsergänzung"
   },
   {
    "name": "SoftStar",
@@ -1969,11 +2141,20 @@
    "notiz": "Bürsten, Kämme, Massageroller"
   },
   {
+   "name": "Lavozon",
+   "kette": "Müller",
+   "kat": "Drogerie & Kosmetik",
+   "quelle": "o",
+   "notiz": "Sonnenschutz",
+   "sub": "Sonnenschutz"
+  },
+  {
    "name": "Bio Sonne",
    "kette": "Norma",
    "kat": "Bio",
    "quelle": "o",
-   "notiz": "Norma-Bio-Dachmarke; 2023 Gesamtsieger der DLG-Bio-Prüfung"
+   "notiz": "Norma-Bio-Dachmarke; 2023 Gesamtsieger der DLG-Bio-Prüfung",
+   "sub": "Bio-Lebensmittel"
   },
   {
    "name": "Golden Breakfast",
@@ -1987,14 +2168,16 @@
    "kette": "Norma",
    "kat": "Drogerie & Kosmetik",
    "quelle": "o",
-   "notiz": "Duschgel, Shampoo, Handcreme"
+   "notiz": "Duschgel, Shampoo, Handcreme",
+   "sub": "Körperpflege"
   },
   {
    "name": "Landfein",
    "kette": "Norma",
    "kat": "Milch & Käse",
    "quelle": "o",
-   "notiz": "Butter; 2023 „gut“ bei Stiftung Warentest"
+   "notiz": "Butter; 2023 „gut“ bei Stiftung Warentest",
+   "sub": "Milch & Molkerei"
   },
   {
    "name": "Cremisée",
@@ -2023,7 +2206,8 @@
    "kette": "Norma",
    "kat": "Kaffee & Tee",
    "quelle": "o",
-   "notiz": "Röstkaffee"
+   "notiz": "Röstkaffee",
+   "sub": "Kaffee"
   },
   {
    "name": "Josécafé",
@@ -2076,11 +2260,20 @@
    "notiz": "Geflügel"
   },
   {
+   "name": "Dentabella",
+   "kette": "Norma",
+   "kat": "Drogerie & Kosmetik",
+   "quelle": "p",
+   "notiz": "Zahncreme und Mundspülung",
+   "sub": "Zahnpflege"
+  },
+  {
    "name": "frija",
    "kette": "Netto Scottie",
    "kat": "Milch & Käse",
    "quelle": "o",
-   "notiz": "Milch, Joghurt, Käse, Pudding"
+   "notiz": "Milch, Joghurt, Käse, Pudding",
+   "sub": "Milch & Molkerei"
   },
   {
    "name": "GO Regio",
@@ -2108,7 +2301,8 @@
    "kette": "Netto Scottie",
    "kat": "Snacks & Nüsse",
    "quelle": "o",
-   "notiz": "Chips, Brezeln, Erdnussflips"
+   "notiz": "Chips, Brezeln, Erdnussflips",
+   "sub": "Chips & Knabbereien"
   },
   {
    "name": "Harvest Best",
@@ -2122,14 +2316,16 @@
    "kette": "Netto Scottie",
    "kat": "Haushalt & Putzen",
    "quelle": "o",
-   "notiz": "Wasch- und Putzmittel"
+   "notiz": "Wasch- und Putzmittel",
+   "sub": "Wasch- & Putzmittel"
   },
   {
    "name": "Lovena",
    "kette": "Netto Scottie",
    "kat": "Drogerie & Kosmetik",
    "quelle": "o",
-   "notiz": "Pflege und Kosmetik"
+   "notiz": "Pflege und Kosmetik",
+   "sub": "Körperpflege"
   },
   {
    "name": "Nord",
@@ -2150,7 +2346,8 @@
    "kette": "Netto Scottie",
    "kat": "Süßwaren & Eis",
    "quelle": "p",
-   "notiz": "Schokolade; 2026 Figur der Netto-Freunde-Treueaktion"
+   "notiz": "Schokolade; 2026 Figur der Netto-Freunde-Treueaktion",
+   "sub": "Schokolade"
   },
   {
    "name": "Samelle",
@@ -2165,21 +2362,24 @@
    "kette": "Netto Scottie",
    "kat": "Süßwaren & Eis",
    "quelle": "p",
-   "notiz": "Eis; 2026 Figur der Netto-Freunde-Treueaktion"
+   "notiz": "Eis; 2026 Figur der Netto-Freunde-Treueaktion",
+   "sub": "Eis"
   },
   {
    "name": "Hofgut",
    "kette": "famila Nordost",
    "kat": "Milch & Käse",
    "quelle": "o",
-   "notiz": "Hauptmarke von Bartels-Langness, rund 600 Artikel: Milch, Säfte, Eis"
+   "notiz": "Hauptmarke von Bartels-Langness, rund 600 Artikel: Milch, Säfte, Eis",
+   "sub": "Milch & Molkerei"
   },
   {
    "name": "Biogreno",
    "kette": "famila Nordost",
    "kat": "Bio",
    "quelle": "o",
-   "notiz": "Über 300 Bio-Artikel"
+   "notiz": "Über 300 Bio-Artikel",
+   "sub": "Bio-Lebensmittel"
   },
   {
    "name": "vegan leben",
@@ -2234,7 +2434,8 @@
    "name": "NaturWert Bio",
    "kette": "Combi / famila Nordwest",
    "kat": "Bio",
-   "quelle": "o"
+   "quelle": "o",
+   "sub": "Bio-Lebensmittel"
   },
   {
    "name": "Goldmarie",
