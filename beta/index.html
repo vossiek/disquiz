@@ -348,14 +348,14 @@ function setup(){
  <div class="q">Wer spielt mit?</div>
  <div class="setup">
   <label>Spieler oder Teams, mit Komma getrennt<input id="names" value="${esc(names)}"></label>
-  <label class="chip" style="justify-self:start;align-items:flex-start;white-space:normal;border-radius:8px"><input type="checkbox" id="ko" style="flex:none;margin:3px 8px 0 0"> <span><b>K.-o.-Modus</b> (ab 5 Teams): Nach jeder Etappe fliegt das letzte Team raus, bei Gleichstand hinten niemand. Die letzten zwei spielen ein Finale mit drei Master-Fragen.</span></label>
+  <label class="chip" style="justify-self:start;align-items:flex-start;white-space:normal;border-radius:8px"><input type="checkbox" id="ko" style="flex:none;margin:3px 8px 0 0"> <span><b>K.-o.-Modus</b> (ab 5 Teams): Nach jeder Etappe fliegt das letzte Team raus, bei Gleichstand hinten entscheidet ein Stechen. Vor jeder Etappe legt ihr die Rundenzahl neu fest. Die letzten zwei spielen das Finale, am Ende mit je einer Master-Frage.</span></label>
   <p class="solohint"><span>Allein unterwegs?</span><a class="btn" href="${SOLO_PATH}">Zur Solo-Version</a></p>
   <label><span id="rlab">Runden pro Spieler</span><select id="rounds">${[3,5,8,10].map(n=>`<option value="${n}"${n===5?' selected':''}>${n}</option>`).join('')}</select></label>
   <div><b>Diese Ketten sind im Spiel</b>${chips}</div>
   <label class="chip" style="justify-self:start"><input type="checkbox" id="master" checked> Master-Runde am Ende <span class="muted">(bis 7 Spieler)</span></label>
   <div class="row"><button class="btn red" id="go">Los geht’s</button></div>
  </div></div>`;
- $('ko').onchange=()=>{const k=$('ko').checked;$('rlab').textContent=k?'Runden pro Spieler und Etappe':'Runden pro Spieler';$('master').disabled=k;if(k&&$('rounds').value>5)$('rounds').value=3};
+ $('ko').onchange=()=>{const k=$('ko').checked;$('rlab').textContent=k?'Runden pro Spieler in Etappe 1':'Runden pro Spieler';$('master').disabled=k;if(k&&$('rounds').value>5)$('rounds').value=3};
  $('go').onclick=()=>{
   const n=$('names').value.split(',').map(s=>s.trim()).filter(Boolean).slice(0,8);
   const ch=[...document.querySelectorAll('.chips input:checked')].map(i=>i.value);
@@ -379,50 +379,41 @@ function next(first){
 }
 
 /* K.-o.-Modus: Jede Etappe ist ein kleines Spiel mit frischen Punkten und Jokern. Danach fliegt das letzte Team raus
-   (bei Gleichstand hinten bleibt es bei allen). Die letzten zwei spielen ein Finale aus drei Master-Fragen. */
+   (bei Gleichstand hinten: Stechen). Vor jeder Etappe legen die Teams die Rundenzahl neu fest.
+   Die letzten zwei spielen das Finale: eine Etappe und am Ende je eine Master-Frage. */
 const KO_STECH_MAX=5;
-function koLabel(){const K=S.ko;return K.phase==='final'?`Finale · Master-Frage ${S.round}/${K.fin}`:K.phase==='stech'?'Stechen':`Etappe ${K.stage} · Runde ${S.round}/${S.rounds}`}
+function koLabel(){const K=S.ko;return K.phase==='final'?'Finale · Master-Frage':K.phase==='stech'?'Stechen':`${K.last?'Finale':'Etappe '+K.stage} · Runde ${S.round}/${S.rounds}`}
 const koRest=()=>S.ko.all.filter(p=>!p.out);
 const koMasterLeft=()=>masterSubs().filter(s=>!S.used.has('master:'+s)).length;
 function koShow(c){S.card=c;if(c&&c.master)S.used.add(key(c));renderScore();renderCard()}
 function koStart(){
- const K=S.ko,rest=koRest();K.stage++;S.players=rest;S.turn=0;S.round=1;rest.forEach(p=>{p.s=0;p.b=0});
- if(rest.length===2){S.mn=masterSize(2);K.fin=Math.min(3,Math.floor(koMasterLeft()/2));
-  if(K.fin){K.phase='final';rest.forEach(p=>p.j=p.t=false);return koShow(TYPES.master())}}
- K.phase='stage';rest.forEach(p=>p.j=p.t=true);S.plan=plan(S.rounds,rest.length);koShow(draw());
+ const K=S.ko,rest=koRest();K.stage++;S.players=rest;S.turn=0;S.round=1;
+ K.last=rest.length===2;K.phase='stage';
+ rest.forEach(p=>{p.s=0;p.b=0;p.j=p.t=true});S.plan=plan(S.rounds,rest.length);koShow(draw());
 }
 function koNext(){
  const K=S.ko;
- if(K.phase==='final')return S.round>K.fin?koFinalEnd():koShow(TYPES.master());
+ if(K.phase==='final')return S.round>1?koFinalEnd():koShow(TYPES.master());
  if(K.phase==='stech'){if(S.turn===0&&S.round>1&&koStechCheck())return;return koShow(draw(false))}
  if(S.round>S.rounds)return koStageEnd();
  koShow(draw());
 }
 function koLows(){const mn=Math.min(...S.players.map(p=>p.s));return S.players.filter(p=>p.s===mn)}
 function koStageEnd(){
+ const K=S.ko;
  S.players.forEach(p=>{p.b=(p.j?1:0)+(p.t?1:0);p.s+=p.b;p.j=p.t=false});
+ /* Finale: nach den Runden bekommt jedes der zwei Teams noch eine Master-Frage, wenn genug Unterkategorien frei sind */
+ if(K.last){S.mn=masterSize(2);if(koMasterLeft()>=2){K.phase='final';S.turn=0;S.round=1;return koShow(TYPES.master())}return koFinalEnd()}
  const lows=koLows();
- lows.length===1?koOut(lows[0]):koKeep(lows);
+ lows.length===1?koOut(lows[0]):koStech(lows);
 }
-/* Gleichstand am Ende einer Etappe: niemand fliegt raus, die nächste Etappe läuft mit denselben Teams */
-function koKeep(lows){
- const K=S.ko,r=[...S.players].sort((a,b)=>b.s-a.s);S.card=null;renderScore();
- const list=a=>a.length<2?a[0]:a.slice(0,-1).join(', ')+' und '+a.at(-1);
- $('stage').innerHTML=`<div class="tag new"><span class="kind">Etappe ${K.stage} beendet</span>
- <div class="q">Gleichstand hinten: Niemand fliegt raus.</div>
- <p class="muted" style="margin-top:-8px">${list(lows.map(p=>esc(p.n)))} haben je ${lows[0].s} ${lows[0].s===1?'Punkt':'Punkte'}.</p>
- <div class="reveal"><ul class="rank">${r.map(x=>`<li><b>${esc(x.n)}</b>: ${x.s} ${x.s===1?'Punkt':'Punkte'}</li>`).join('')}</ul>
- <div class="fact">In der nächsten Etappe fangen alle wieder bei null an, mit frischen Jokern.</div></div>
- <div class="row"><button class="btn red" id="nx">Etappe ${K.stage+1} starten</button></div></div>`;
- $('nx').onclick=koStart;showTag();
-}
-/* Stechen gibt es nur im Finale, wenn nach allen Master-Fragen Gleichstand herrscht und keine Unterkategorie mehr übrig ist */
+/* Stechen: Die punktgleichen Letzten bekommen reihum je eine Frage, bis einer allein hinten liegt */
 function koStech(lows){
- const K=S.ko;K.phase='stech';S.players=lows;S.turn=0;S.round=1;S.card=null;renderScore();
+ const K=S.ko,fin=koRest().length===2;K.phase='stech';S.players=lows;S.turn=0;S.round=1;S.card=null;renderScore();
  const list=a=>a.length<2?a[0]:a.slice(0,-1).join(', ')+' und '+a.at(-1);
  $('stage').innerHTML=`<div class="tag new"><span class="kind">Stechen</span>
- <div class="q">${list(lows.map(p=>esc(p.n)))} liegen mit ${lows[0].s} ${lows[0].s===1?'Punkt':'Punkten'} gleichauf${koRest().length>2?' hinten':''}.</div>
- <p class="muted" style="margin-top:-8px">Jeder bekommt reihum eine Frage. Wer danach allein hinten liegt, ${koRest().length>2?'fliegt raus':'verliert das Finale'}. Joker gibt es keine.</p>
+ <div class="q">${list(lows.map(p=>esc(p.n)))} liegen mit ${lows[0].s} ${lows[0].s===1?'Punkt':'Punkten'} gleichauf${fin?'':' hinten'}.</div>
+ <p class="muted" style="margin-top:-8px">Jeder bekommt reihum eine Frage. Wer danach allein hinten liegt, ${fin?'verliert das Finale':'fliegt raus'}. Joker gibt es keine.</p>
  <div class="row"><button class="btn red" id="nx">Stechen starten</button></div></div>`;
  $('nx').onclick=()=>koShow(draw(false));showTag();
 }
@@ -434,23 +425,22 @@ function koStechCheck(){
  return false;
 }
 function koFinalEnd(){
- const K=S.ko,[a,b]=S.players;
- if(a.s!==b.s)return koOut(a.s<b.s?a:b);
- if(koMasterLeft()>=2){K.fin++;return koShow(TYPES.master())}
- koStech([a,b]);
+ const [a,b]=S.players;
+ a.s!==b.s?koOut(a.s<b.s?a:b):koStech([a,b]);
 }
 function koOut(p,los){
  const K=S.ko;p.out=K.stage;p.j=p.t=false;
  const rest=koRest();S.players=rest;S.card=null;S.turn=0;renderScore();
  if(rest.length===1)return koFinish();
- const r=[...rest].sort((a,b)=>b.s-a.s);
+ const r=[...rest].sort((a,b)=>b.s-a.s),fin=rest.length===2;
  $('stage').innerHTML=`<div class="tag new"><span class="kind">Etappe ${K.stage} beendet</span>
  <div class="q">${esc(p.n)} ist raus${los?' (per Los nach fünf Stechrunden)':''}.</div>
  ${SHOCK?`<p class="quip" style="margin-top:-8px">${esc(quip('out',{n:p.n}))}</p>`:''}
  <div class="reveal"><b>Weiter dabei</b><ul class="rank">${r.map(x=>`<li><b>${esc(x.n)}</b>: ${x.s} ${x.s===1?'Punkt':'Punkte'}</li>`).join('')}</ul>
- <div class="fact">${rest.length===2?'Im Finale zählen nur die Master-Fragen, alle Punkte fangen bei null an.':'In der nächsten Etappe fangen alle wieder bei null an, mit frischen Jokern.'}</div></div>
- <div class="row"><button class="btn red" id="nx">${rest.length===2?'Zum Finale':`Etappe ${K.stage+1} starten`}</button></div></div>`;
- $('nx').onclick=koStart;showTag();
+ <div class="fact">${fin?'Im Finale fangen beide bei null an, mit frischen Jokern. Nach den Runden bekommt jedes Team noch eine Master-Frage.':'In der nächsten Etappe fangen alle wieder bei null an, mit frischen Jokern.'}</div></div>
+ <div class="setup"><label>Wie viele Runden pro Team ${fin?'im Finale':'in Etappe '+(K.stage+1)}?<select id="krounds">${[1,2,3,5,8,10].map(n=>`<option value="${n}"${n===S.rounds?' selected':''}>${n}</option>`).join('')}</select></label>
+ <div class="row"><button class="btn red" id="nx">${fin?'Finale starten':`Etappe ${K.stage+1} starten`}</button></div></div></div>`;
+ $('nx').onclick=()=>{S.rounds=+$('krounds').value;koStart()};showTag();
 }
 function koFinish(){
  const K=S.ko,w=koRest()[0],r=[w,...K.all.filter(p=>p.out).sort((a,b)=>b.out-a.out)];

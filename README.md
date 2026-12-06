@@ -23,7 +23,7 @@ Jeder Spieler hat pro Spiel zwei Joker:
 
 Jeder Joker, der bis zum Spielende nicht eingesetzt wurde, bringt einen Bonuspunkt.
 
-**K.-o.-Modus:** Ab 5 Teams lässt sich beim Start der K.-o.-Modus anhaken. Jede Etappe ist ein kleines Spiel mit der gewählten Rundenzahl, frischen Punkten und frischen Jokern. Danach fliegt das letzte Team raus; liegen hinten mehrere gleichauf, fliegt niemand raus und es folgt eine weitere Etappe. Die letzten zwei spielen ein Finale aus drei Master-Fragen pro Team (bei Gleichstand eine weitere, zur Not ein Stechen mit normalen Fragen).
+**K.-o.-Modus:** Ab 5 Teams lässt sich beim Start der K.-o.-Modus anhaken. Jede Etappe ist ein kleines Spiel mit frischen Punkten und frischen Jokern; vor jeder Etappe legen die Teams die Rundenzahl neu fest. Danach fliegt das letzte Team raus. Liegen hinten mehrere gleichauf, gibt es ein Stechen: Die Punktgleichen bekommen reihum je eine Frage, bis einer allein hinten liegt (nach fünf Durchgängen entscheidet das Los). Die letzten zwei spielen das Finale: eine Etappe und am Ende je eine Master-Frage; bei Gleichstand wieder ein Stechen.
 
 Keine Frage kommt in einem Spiel doppelt vor. Nenne 3 gibt es nur für Kategorien mit mindestens 8 Marken von mindestens 3 Ketten. Marken mit Kettennamen (Rewe Bio, K-Bio Organic, dmBio) sind bei den Auswahlfragen ausgeschlossen. Bei Nenne 3 zählen sie als Antwort, bringen aber nur den Markenpunkt, keinen Kettenpunkt. Ist eine Runde eine Nenne-3-Runde, bekommt jeder Spieler eine eigene Nenne-3-Frage.
 
