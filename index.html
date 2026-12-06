@@ -18,6 +18,8 @@ h1,h2,.cond{font-family:"Barlow Condensed",Barlow,sans-serif}
 .top h1{font-size:clamp(32px,6vw,52px);line-height:1.05;margin:0;font-weight:800;text-wrap:balance}
 .top p{margin:4px 0 0;max-width:62ch}
 .wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+.acct{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:2px 14px;font-size:14px;margin-bottom:8px}
+.acct:empty{display:none}
 .score{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .pl{background:#17171a;color:#fff;border-radius:999px;padding:6px 14px;font-weight:600;display:flex;gap:10px;align-items:baseline}
 .pl b{font-family:"Barlow Condensed";font-size:22px;color:var(--y)}
@@ -81,6 +83,7 @@ footer a{color:inherit}
 @media(prefers-reduced-motion:no-preference){.tag.new{animation:drop .35s ease-out}@keyframes drop{from{transform:translateY(-14px) rotate(-1.5deg);opacity:0}}}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
 <header class="top"><div class="wrap">
+<div class="acct" id="acct"></div>
 <h1>DisQuiz – das Handelsmarken-Quiz</h1>
 <p>Parkside, Milsani, BioBio: Welche Eigenmarke gehört zu welcher Kette? Reihum ziehen, raten, punkten.</p>
 <div class="score" id="score"></div>
@@ -178,15 +181,13 @@ function loginCard(){
   catch(err){$('go').disabled=false;$('go').textContent='Link schicken';A.err=err.status===429?'Zu viele Versuche. Warte bitte eine Minute.':err.status?'Das hat nicht geklappt. Prüfe die Adresse und versuch es noch einmal.':'Keine Verbindung. Versuch es gleich noch einmal.';loginCard()}
  };
 }
-/* Zeile unter dem Spielstart: wer angemeldet ist, Newsletter an/aus, Abmelden */
+/* Zeile oben rechts im Kopf: wer angemeldet ist, Newsletter an/aus, Abmelden */
 function account(){
- if(!AUTH_ON||!A.s)return;
- const p=document.createElement('p');p.className='muted';p.id='acct';
- p.innerHTML=`Angemeldet als ${esc(A.s.email)} · <button class="link" id="nl">Newsletter: ${A.s.marketing?'an':'aus'}</button> · <button class="link" id="out">Abmelden</button>`;
- $('stage').firstElementChild.append(p);
+ if(!AUTH_ON||!A.s){$('acct').innerHTML='';return}
+ $('acct').innerHTML=`<span>Angemeldet als <b>${esc(A.s.email)}</b></span><button class="link" id="nl">Newsletter: ${A.s.marketing?'an':'aus'}</button><button class="link" id="out">Abmelden</button>`;
  $('nl').onclick=async()=>{const on=!A.s.marketing;if(on&&!confirm(CONSENT_TXT))return;
   try{await A.setMarketing(on);$('nl').textContent='Newsletter: '+(A.s.marketing?'an':'aus')}catch(e){$('nl').textContent='Hat nicht geklappt, noch einmal?'}};
- $('out').onclick=async()=>{await A.out();setup()};
+ $('out').onclick=async()=>{await A.out();S.card=null;S.players=[];renderScore();setup()};
 }
 const OPTIONAL=['Norma','Netto Scottie','famila Nordost','Combi / famila Nordwest'];
 let S={players:[],turn:0,round:1,rounds:5,chains:KET.filter(k=>!OPTIONAL.includes(k)),card:null,done:false};
@@ -254,6 +255,7 @@ function renderScore(){
 }
 
 function setup(){
+ account();
  if(AUTH_ON&&!A.s)return loginCard();
  const names=(S.names||['Team Bio','Team Discount']).join(', ');
  const chips=`<div class="chips">${KET.map(k=>`<label class="chip"><input type="checkbox" value="${esc(k)}"${OPTIONAL.includes(k)?'':' checked'}> ${esc(k)}${OPTIONAL.includes(k)?' <span class="muted">(regional)</span>':''}</label>`).join('')}</div>`;
@@ -282,7 +284,6 @@ function setup(){
   <label class="chip" style="justify-self:start"><input type="checkbox" id="master" checked> Master-Runde am Ende <span class="muted">(bis 7 Spieler)</span></label>
   <div class="row"><button class="btn red" id="go">Los geht’s</button></div>
  </div></div>`;
- account();
  $('go').onclick=()=>{
   const n=$('names').value.split(',').map(s=>s.trim()).filter(Boolean).slice(0,8);
   const ch=[...document.querySelectorAll('.chips input:checked')].map(i=>i.value);

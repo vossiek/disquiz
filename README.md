@@ -63,7 +63,7 @@ Einrichten:
 4. Die Vorlage „Magic Link“ auf Deutsch anpassen.
 5. Project URL und den öffentlichen Schlüssel (anon bzw. publishable, **nie** `service_role`) sowie die Adresse der Datenschutzerklärung in `AUTH` eintragen, danach `python3 build.py`.
 
-Die Einwilligung für Werbung ist ein freiwilliges, nicht vorausgewähltes Häkchen. Sie wird mit Zeitpunkt und Textversion (`CONSENT_V`) am Konto gespeichert und lässt sich unter dem Spielstart ein- und ausschalten. Wer eingewilligt und seine Adresse bestätigt hat, zeigt diese Abfrage im SQL-Editor von Supabase:
+Die Einwilligung für Werbung ist ein freiwilliges, nicht vorausgewähltes Häkchen. Sie wird mit Zeitpunkt und Textversion (`CONSENT_V`) am Konto gespeichert und lässt sich oben rechts im Kopf der Seite ein- und ausschalten. Wer eingewilligt und seine Adresse bestätigt hat, zeigt diese Abfrage im SQL-Editor von Supabase:
 
 ```sql
 select email, raw_user_meta_data->>'marketing_at' as eingewilligt_am, raw_user_meta_data->>'marketing_text' as textversion
