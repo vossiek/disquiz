@@ -205,6 +205,9 @@ const SHOCK=false;
 /* Ausgedachte Markennamen, bewusst im Stil echter Handelsmarken (Kunstwörter, Pseudo-Italienisch, englische Ortsnamen). Wer hier eine echte Marke entdeckt: bitte streichen */
 const FAKES=["Milvana", "Lattera", "Caselino", "Kornmeister", "Solavera", "Crestfield", "Brookhill", "Greyfield's", "Belmonda", "Villa Lucera", "Monte Verro", "Gustoria", "Tavolino", "Nordholm", "Gut Lindenau", "Landmeister", "Wiesentaler", "Dermavis", "Lavinea", "Elvana", "Velisa", "Dentaris", "Purisana", "Tecvaro", "Homara", "Nordwell", "Knuspino", "Dolcetta", "Candora", "Quellstein", "Rio Fresco", "Fruvita", "Solinda", "Barolino", "Felora", "Pawley's", "Babino", "Lunita", "Softelle", "Culinaro"]
  .filter(f=>!M.some(m=>m.name.toLowerCase()===f.toLowerCase()));
+/* In der Shock-Ausgabe tauchen erfundene Namen auch in den anderen Fragetypen auf */
+const NIX='Gibt es gar nicht';
+const fakeName=()=>rnd(FAKES.filter(f=>!S.used.has(f)));
 const QUIPS={
  ok:['Richtig. Du verbringst eindeutig zu viel Zeit im Supermarkt.','Stimmt. Irgendwer liest also doch die Etiketten.','Korrekt. Deine Einkaufsliste hat offenbar Abitur.','Richtig. Der Prospektstapel im Flur zahlt sich endlich aus.','Jawoll. Kassenband-Diplom mit Auszeichnung.','Stimmt. Andere haben Hobbys, du hast das.','Richtig. Bitte nicht übermütig werden, der Pfandautomat gewinnt am Ende immer.','Treffer. Die Treuepunkte hast du dir verdient.'],
  no:['Das war nichts. Der Kassenbon lügt nicht.','Falsch. Aber mit Überzeugung, und das zählt … leider nicht.','Autsch. Bitte einmal zurück ins Regal.','Leider nein. Nicht mal der Pfandautomat hätte das angenommen.','Daneben. Du gehst wohl nur wegen der Brötchen hin.','Nein. Wer hat dir eigentlich den Einkaufswagen-Chip anvertraut?','Falsch. Zweite Kasse bitte, hier geht gerade jemand unter.','Nö. Das war geraten, und zwar schlecht.'],
@@ -212,6 +215,10 @@ const QUIPS={
  half:['50:50 genommen und trotzdem daneben. Das muss man erst mal schaffen.','Zwei Antworten zur Auswahl und du nimmst die falsche. Chapeau.'],
  fakeOk:['Richtig, {a} gibt es nicht. Noch nicht. Wir melden die Marke gleich an.','Stimmt, {a} ist frei erfunden. Der Rest klingt nur so.'],
  fakeNo:['{p} gibt es wirklich. Ja, im Ernst. Erfunden war {a}.','Tja. {p} steht tatsächlich im Regal, {a} nur in unserer Fantasie.'],
+ trapOk:['Richtig, {m} ist erfunden. Uns legst du nicht rein.','Stimmt, {m} gibt es nicht. Gut aufgepasst.'],
+ trapHit:['{m} bei {p}? Die Marke haben wir uns vor fünf Minuten ausgedacht.','Bei {p} kannst du lange nach {m} suchen. Gibt es nämlich nicht.'],
+ trapNo:['Doch, {m} gibt es wirklich. Bei {k}, falls du mal vorbeischauen willst.','{m} klingt erfunden, steht aber bei {k} im Regal.'],
+ decoy:['{p} gibt es nirgends. Die haben wir uns ausgedacht, und du bist drauf reingefallen.','{p}? Frei erfunden. Aber danke für das Vertrauen.'],
  m0:['Null Treffer. Statistisch ist das schwerer als man denkt.','Gar nichts richtig. Du kaufst vermutlich online.'],
  mAll:['Alles richtig. Du darfst ab morgen Regale einräumen.','Volltreffer. Irgendwo nickt gerade ein Bezirksleiter anerkennend.'],
  mMid:['Solide. Für die Kasse reicht es, für die Filialleitung noch nicht.','Geht so. Der Einkaufszettel hätte geholfen.'],
@@ -221,6 +228,10 @@ const quipBag={};
 function quip(kind,v={}){const b=quipBag[kind]&&quipBag[kind].length?quipBag[kind]:(quipBag[kind]=shuf(QUIPS[kind]));return b.pop().replace(/\{(\w)\}/g,(_,x)=>v[x]??'')}
 function quipFor(c,right,pick){
  if(c.fake)return quip(right?'fakeOk':'fakeNo',{a:c.ans,p:pick});
+ if(c.trap)return quip(right?'trapOk':'trapHit',{m:c.m.name,p:pick});
+ if(c.oddFake&&right)return quip('fakeOk',{a:c.ans});
+ if(!right&&pick===NIX)return quip('trapNo',{m:c.m.name,k:c.ans});
+ if(!right&&pick===c.decoy)return quip('decoy',{p:pick});
  if(right)return quip('ok');
  if(c.half)return quip('half');
  if(c.type==='kette'&&Math.random()<.7)return quip('kette',{m:c.m.name,p:pick,k:c.ans});
@@ -229,15 +240,22 @@ function quipFor(c,right,pick){
 /* Kartentypen */
 const TYPES={
  kette(){const P=pool(),m=rnd(P),others=shuf(S.chains.filter(k=>k!==m.kette));if(others.length<3)return null;
+  /* Shock: vierte Antwort ist immer „Gibt es gar nicht“, und manchmal stimmt sie */
+  if(SHOCK){const f=Math.random()<.2&&fakeName();
+   if(f)return {kind:'Wo gibt’s das?',q:`Zu welcher Kette gehört <em>${esc(f)}</em>?`,opts:[...shuf(S.chains).slice(0,3),NIX],ans:NIX,m:{name:f},type:'kette',trap:true,fact:`${f} haben wir uns ausgedacht.`};
+   return {kind:'Wo gibt’s das?',q:`Zu welcher Kette gehört <em>${esc(m.name)}</em>?`,opts:[...shuf([m.kette,...others.slice(0,2)]),NIX],ans:m.kette,m,type:'kette'}}
   return {kind:'Wo gibt’s das?',q:`Zu welcher Kette gehört <em>${esc(m.name)}</em>?`,opts:shuf([m.kette,...others.slice(0,3)]),ans:m.kette,m,type:'kette'}},
  kat(){const m=rnd(pool()),others=shuf(KATS.filter(k=>k!==m.kat)).slice(0,3);
   return {kind:'Was steckt drin?',q:`Wofür steht <em>${esc(m.name)}</em>?`,sub:`Marke von ${esc(m.kette)}`,opts:shuf([m.kat,...others]),ans:m.kat,m}},
  suche(){const P=pool(),m=rnd(P);const P2=M.filter(x=>!tells(x));let wrong=shuf(P2.filter(x=>x.kat===m.kat&&x.kette!==m.kette));
   if(wrong.length<3)wrong=wrong.concat(shuf(P2.filter(x=>x.kette!==m.kette&&!wrong.includes(x))));
   wrong=wrong.slice(0,3);
-  return {kind:'Eigenmarke gesucht',q:`Welche Marke aus „${esc(m.kat)}“ gibt es bei <em>${esc(m.kette)}</em>?`,opts:shuf([m.name,...wrong.map(x=>x.name)]),ans:m.name,m}},
+  const decoy=SHOCK&&Math.random()<.4&&fakeName();if(decoy)wrong[2]={name:decoy};
+  return {kind:'Eigenmarke gesucht',q:`Welche Marke aus „${esc(m.kat)}“ gibt es bei <em>${esc(m.kette)}</em>?`,opts:shuf([m.name,...wrong.map(x=>x.name)]),ans:m.name,m,decoy:decoy||undefined,fact:decoy?`${m.notiz?m.name+': '+m.notiz+'. ':''}${decoy} war erfunden.`:undefined}},
  kuckuck(){const ks=S.chains.filter(k=>pool().filter(m=>m.kette===k).length>=3);if(!ks.length)return null;
   const k=rnd(ks),own=shuf(pool().filter(m=>m.kette===k)).slice(0,3),odd=rnd(pool().filter(m=>m.kette!==k));
+  const f=SHOCK&&Math.random()<.25&&fakeName();
+  if(f)return {kind:'Kuckucksei',q:`Drei sind von <em>${esc(k)}</em>. Welche Marke nicht?`,opts:shuf([...own.map(m=>m.name),f]),ans:f,m:{name:f},oddFake:true,fact:`${f} ist von niemandem. Die Marke haben wir uns ausgedacht.`};
   return {kind:'Kuckucksei',q:`Drei sind von <em>${esc(k)}</em>. Welche Marke nicht?`,opts:shuf([...own.map(m=>m.name),odd.name]),ans:odd.name,m:odd,fact:`${odd.name} ist von ${odd.kette}.`}},
  /* Echt oder erfunden: drei echte Marken, eine ausgedachte */
  fake(){const f=rnd(FAKES),real=shuf(pool().filter(m=>!S.used.has(m.name))).slice(0,3);if(!f||real.length<3)return null;
