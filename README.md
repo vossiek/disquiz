@@ -42,3 +42,7 @@ Keine Frage kommt in einem Spiel doppelt vor. Nenne 3 gibt es nur für Kategorie
 Die Daten sind in `index.html` eingebettet. Nach einer Änderung an `marken.json` müssen sie dort ersetzt werden, in der Zeile `const DB=…`.
 
 Markennamen sind Eigentum der jeweiligen Handelsunternehmen.
+
+## Spanien-Ausgabe
+
+Unter `/sanse` (Ordner `sanse/`) liegt die Ausgabe für gemischte Runden mit Mitspielern aus Spanien. Sie ist eine Kopie von `index.html` aus dem Branch `spanien` und wird dort gepflegt; nach Änderungen im Branch muss die Kopie hier erneuert werden.
