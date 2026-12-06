@@ -1,5 +1,5 @@
 {
- "_info": "Handelsmarken-Datenbank v0.8 (Stand 04.12.2026). quelle: o = offizielle Seite oder Pressemitteilung der Kette, p = Fachpresse oder Preisportal, k = kaufDA-Liste (März 2022), w = Allgemeinwissen, noch prüfen. sub = Unterkategorie für die Master-Frage (optional). es = auch in Spanien erhältlich (o = laut lidl.es/aldi.es, p = laut Portal).",
+ "_info": "Handelsmarken-Datenbank v0.9-es (Stand 04.12.2026). quelle: o = offizielle Seite oder Pressemitteilung der Kette, p = Fachpresse oder Preisportal, k = kaufDA-Liste (März 2022), w = Allgemeinwissen, noch prüfen. sub = Unterkategorie für die Master-Frage (optional). es = auch in Spanien erhältlich (o = laut lidl.es/aldi.es, p = laut Portal). ketten_es = Ketten, die es nur in Spanien gibt. nurEs = Lidl/Aldi-Marke, die es nur in Spanien gibt.",
  "ketten": [
   "Aldi",
   "Lidl",
@@ -254,7 +254,8 @@
    "kette": "Aldi",
    "kat": "Drogerie & Kosmetik",
    "quelle": "o",
-   "es": "o"
+   "es": "o",
+   "sub": "Kosmetik"
   },
   {
    "name": "Mamia",
@@ -669,7 +670,8 @@
    "kette": "Lidl",
    "kat": "Drogerie & Kosmetik",
    "quelle": "o",
-   "es": "p"
+   "es": "p",
+   "sub": "Kosmetik"
   },
   {
    "name": "Dentalux",
@@ -2312,6 +2314,482 @@
    "kat": "Kaffee & Tee",
    "quelle": "o",
    "notiz": "Eigenes Teehandelshaus, auch bei Rossmann und Rewe"
+  },
+  {
+   "name": "Eroski",
+   "kette": "Eroski",
+   "kat": "Vorrat & Gewürze",
+   "quelle": "p",
+   "es": "p",
+   "notiz": "Hauptmarke, Lebensmittel allgemein"
+  },
+  {
+   "name": "Eroski Basic",
+   "kette": "Eroski",
+   "kat": "Preiseinstieg",
+   "quelle": "p",
+   "es": "p",
+   "seg": "Preiseinstieg"
+  },
+  {
+   "name": "Eroski Natur",
+   "kette": "Eroski",
+   "kat": "Obst & Gemüse",
+   "quelle": "o",
+   "es": "o",
+   "notiz": "Frischeprodukte, über 1.700 Artikel"
+  },
+  {
+   "name": "SeleQtia",
+   "kette": "Eroski",
+   "kat": "Premium & Feinkost",
+   "quelle": "o",
+   "es": "o",
+   "seg": "Premium",
+   "notiz": "Premiummarke"
+  },
+  {
+   "name": "Eroski Bio",
+   "kette": "Eroski",
+   "kat": "Bio",
+   "quelle": "p",
+   "es": "p"
+  },
+  {
+   "name": "Eroski Sin Gluten",
+   "kette": "Eroski",
+   "kat": "Frei von",
+   "quelle": "o",
+   "es": "o",
+   "notiz": "Glutenfrei"
+  },
+  {
+   "name": "belle",
+   "kette": "Eroski",
+   "kat": "Drogerie & Kosmetik",
+   "quelle": "p",
+   "es": "p",
+   "notiz": "Kosmetik und Körperpflege",
+   "sub": "Kosmetik"
+  },
+  {
+   "name": "Ecron",
+   "kette": "Eroski",
+   "kat": "Elektro & Küche",
+   "quelle": "p",
+   "es": "p",
+   "notiz": "Elektrogeräte"
+  },
+  {
+   "name": "Aurum",
+   "kette": "Eroski",
+   "kat": "Getränke",
+   "quelle": "p",
+   "es": "p",
+   "notiz": "Bier",
+   "sub": "Bier"
+  },
+  {
+   "name": "Visto Bueno",
+   "kette": "Eroski",
+   "kat": "Mode, Sport & Wohnen",
+   "quelle": "o",
+   "es": "o",
+   "notiz": "Mode; zuletzt im Eroski-Bericht 2019 belegt"
+  },
+  {
+   "name": "Romester",
+   "kette": "Eroski",
+   "kat": "Mode, Sport & Wohnen",
+   "quelle": "o",
+   "es": "o",
+   "notiz": "Sportbekleidung; zuletzt im Eroski-Bericht 2018 belegt"
+  },
+  {
+   "name": "Hacendado",
+   "kette": "Mercadona",
+   "kat": "Vorrat & Gewürze",
+   "quelle": "o",
+   "es": "o",
+   "notiz": "Lebensmittel allgemein"
+  },
+  {
+   "name": "Deliplus",
+   "kette": "Mercadona",
+   "kat": "Drogerie & Kosmetik",
+   "quelle": "o",
+   "es": "o",
+   "notiz": "Kosmetik und Körperpflege",
+   "sub": "Kosmetik"
+  },
+  {
+   "name": "Bosque Verde",
+   "kette": "Mercadona",
+   "kat": "Haushalt & Putzen",
+   "quelle": "o",
+   "es": "o",
+   "notiz": "Putzmittel und Toilettenpapier"
+  },
+  {
+   "name": "Compy",
+   "kette": "Mercadona",
+   "kat": "Tiernahrung",
+   "quelle": "o",
+   "es": "o"
+  },
+  {
+   "name": "Steinburg",
+   "kette": "Mercadona",
+   "kat": "Getränke",
+   "quelle": "p",
+   "es": "p",
+   "notiz": "Bier",
+   "sub": "Bier"
+  },
+  {
+   "name": "1897",
+   "kette": "Mercadona",
+   "kat": "Getränke",
+   "quelle": "p",
+   "es": "p",
+   "notiz": "Zweite Biermarke",
+   "sub": "Bier"
+  },
+  {
+   "name": "BM",
+   "kette": "BM",
+   "kat": "Vorrat & Gewürze",
+   "quelle": "p",
+   "es": "p",
+   "notiz": "Seit 2023 Einheitsmarke von Uvesco, rund 1.200 Artikel"
+  },
+  {
+   "name": "BM Selecta",
+   "kette": "BM",
+   "kat": "Premium & Feinkost",
+   "quelle": "p",
+   "es": "p",
+   "seg": "Premium",
+   "notiz": "Premium und Frische"
+  },
+  {
+   "name": "Carrefour Classic",
+   "kette": "Carrefour",
+   "kat": "Vorrat & Gewürze",
+   "quelle": "o",
+   "es": "o",
+   "notiz": "Lebensmittel allgemein"
+  },
+  {
+   "name": "Carrefour Bio",
+   "kette": "Carrefour",
+   "kat": "Bio",
+   "quelle": "o",
+   "es": "o"
+  },
+  {
+   "name": "Carrefour Sensation",
+   "kette": "Carrefour",
+   "kat": "Vegan & Veggie",
+   "quelle": "o",
+   "es": "o"
+  },
+  {
+   "name": "Carrefour Soft",
+   "kette": "Carrefour",
+   "kat": "Drogerie & Kosmetik",
+   "quelle": "o",
+   "es": "o"
+  },
+  {
+   "name": "Carrefour Essential",
+   "kette": "Carrefour",
+   "kat": "Haushalt & Putzen",
+   "quelle": "o",
+   "es": "o"
+  },
+  {
+   "name": "Carrefour Baby",
+   "kette": "Carrefour",
+   "kat": "Baby & Kind",
+   "quelle": "o",
+   "es": "o"
+  },
+  {
+   "name": "Simpl",
+   "kette": "Carrefour",
+   "kat": "Preiseinstieg",
+   "quelle": "o",
+   "es": "o",
+   "seg": "Preiseinstieg",
+   "notiz": "Lebensmittel und Basics"
+  },
+  {
+   "name": "De Nuestra Tierra",
+   "kette": "Carrefour",
+   "kat": "Regional",
+   "quelle": "o",
+   "es": "o",
+   "notiz": "Regionale Spezialitäten"
+  },
+  {
+   "name": "Companino",
+   "kette": "Carrefour",
+   "kat": "Tiernahrung",
+   "quelle": "p",
+   "es": "p"
+  },
+  {
+   "name": "Miguau",
+   "kette": "Carrefour",
+   "kat": "Tiernahrung",
+   "quelle": "p",
+   "es": "p",
+   "notiz": "Hundefutter"
+  },
+  {
+   "name": "Mimiau",
+   "kette": "Carrefour",
+   "kat": "Tiernahrung",
+   "quelle": "p",
+   "es": "p",
+   "notiz": "Katzenfutter"
+  },
+  {
+   "name": "Tex Home",
+   "kette": "Carrefour",
+   "kat": "Mode, Sport & Wohnen",
+   "quelle": "o",
+   "es": "o",
+   "notiz": "Heimtextilien"
+  },
+  {
+   "name": "Dia",
+   "kette": "Dia",
+   "kat": "Vorrat & Gewürze",
+   "quelle": "p",
+   "es": "p",
+   "notiz": "Hauptmarke; „Nueva Calidad Dia“ ist nur ein Qualitätssiegel"
+  },
+  {
+   "name": "Ramblers",
+   "kette": "Dia",
+   "kat": "Getränke",
+   "quelle": "p",
+   "es": "p",
+   "notiz": "Bier",
+   "sub": "Bier"
+  },
+  {
+   "name": "Hola Cola",
+   "kette": "Dia",
+   "kat": "Getränke",
+   "quelle": "p",
+   "es": "p",
+   "notiz": "Cola"
+  },
+  {
+   "name": "Arom'Arte",
+   "kette": "Dia",
+   "kat": "Kaffee & Tee",
+   "quelle": "p",
+   "es": "p",
+   "notiz": "Kaffeekapseln"
+  },
+  {
+   "name": "Dia Láctea",
+   "kette": "Dia",
+   "kat": "Milch & Käse",
+   "quelle": "p",
+   "es": "p",
+   "notiz": "Milch und Joghurt"
+  },
+  {
+   "name": "Imaqe",
+   "kette": "Dia",
+   "kat": "Drogerie & Kosmetik",
+   "quelle": "p",
+   "es": "p",
+   "notiz": "Kosmetik und Sonnenschutz",
+   "sub": "Kosmetik"
+  },
+  {
+   "name": "Planeta Bebé",
+   "kette": "Dia",
+   "kat": "Baby & Kind",
+   "quelle": "p",
+   "es": "p",
+   "notiz": "Babynahrung, Windeln, Pflege"
+  },
+  {
+   "name": "Deligato",
+   "kette": "Dia",
+   "kat": "Tiernahrung",
+   "quelle": "p",
+   "es": "p",
+   "notiz": "Katzenfutter, seit 2025"
+  },
+  {
+   "name": "Deliperro",
+   "kette": "Dia",
+   "kat": "Tiernahrung",
+   "quelle": "p",
+   "es": "p",
+   "notiz": "Hundefutter, seit 2025"
+  },
+  {
+   "name": "Auchan",
+   "kette": "Alcampo",
+   "kat": "Vorrat & Gewürze",
+   "quelle": "p",
+   "es": "p",
+   "notiz": "Lebensmittel und Getränke; Alcampo gehört zum französischen Auchan-Konzern"
+  },
+  {
+   "name": "Auchan Collection",
+   "kette": "Alcampo",
+   "kat": "Premium & Feinkost",
+   "quelle": "p",
+   "es": "p",
+   "seg": "Premium"
+  },
+  {
+   "name": "Auchan Bio",
+   "kette": "Alcampo",
+   "kat": "Bio",
+   "quelle": "p",
+   "es": "p"
+  },
+  {
+   "name": "Cultivamos lo Bueno",
+   "kette": "Alcampo",
+   "kat": "Obst & Gemüse",
+   "quelle": "p",
+   "es": "p",
+   "notiz": "Siegel für Frischeprodukte aus kontrollierter Erzeugung"
+  },
+  {
+   "name": "Pulgar Amarillo",
+   "kette": "Alcampo",
+   "kat": "Preiseinstieg",
+   "quelle": "p",
+   "es": "p",
+   "seg": "Preiseinstieg"
+  },
+  {
+   "name": "Cosmia",
+   "kette": "Alcampo",
+   "kat": "Drogerie & Kosmetik",
+   "quelle": "p",
+   "es": "p",
+   "notiz": "Kosmetik, 385 Artikel",
+   "sub": "Kosmetik"
+  },
+  {
+   "name": "Actuel",
+   "kette": "Alcampo",
+   "kat": "Mode, Sport & Wohnen",
+   "quelle": "p",
+   "es": "p",
+   "notiz": "Haushaltswaren"
+  },
+  {
+   "name": "OneTwoFun",
+   "kette": "Alcampo",
+   "kat": "Baby & Kind",
+   "quelle": "p",
+   "es": "p",
+   "notiz": "Spielwaren"
+  },
+  {
+   "name": "Qilive",
+   "kette": "Alcampo",
+   "kat": "Elektro & Küche",
+   "quelle": "p",
+   "es": "p",
+   "notiz": "Elektronik"
+  },
+  {
+   "name": "Inextenso",
+   "kette": "Alcampo",
+   "kat": "Mode, Sport & Wohnen",
+   "quelle": "p",
+   "es": "p",
+   "notiz": "Mode"
+  },
+  {
+   "name": "Holbrand",
+   "kette": "Alcampo",
+   "kat": "Getränke",
+   "quelle": "p",
+   "es": "p",
+   "notiz": "Bier",
+   "sub": "Bier"
+  },
+  {
+   "name": "Argus",
+   "kette": "Lidl",
+   "kat": "Getränke",
+   "quelle": "p",
+   "es": "p",
+   "notiz": "Bier, nur in Spanien",
+   "sub": "Bier",
+   "nurEs": true
+  },
+  {
+   "name": "Karlsquell",
+   "kette": "Aldi",
+   "kat": "Getränke",
+   "quelle": "p",
+   "es": "p",
+   "notiz": "Bier, nur in Spanien",
+   "sub": "Bier",
+   "nurEs": true
+  },
+  {
+   "name": "Special",
+   "kette": "Aldi",
+   "kat": "Premium & Feinkost",
+   "quelle": "o",
+   "es": "o",
+   "seg": "Premium",
+   "notiz": "Gourmet-Linie von Aldi Spanien",
+   "nurEs": true
+  },
+  {
+   "name": "El Horno",
+   "kette": "Aldi",
+   "kat": "Brot & Backen",
+   "quelle": "o",
+   "es": "o",
+   "notiz": "Brot und Gebäck bei Aldi Spanien",
+   "nurEs": true
+  },
+  {
+   "name": "La Tabla",
+   "kette": "Aldi",
+   "kat": "Fleisch, Wurst & Grill",
+   "quelle": "o",
+   "es": "o",
+   "notiz": "Wurst und Käse bei Aldi Spanien",
+   "nurEs": true
+  },
+  {
+   "name": "Esselt",
+   "kette": "Aldi",
+   "kat": "Haushalt & Putzen",
+   "quelle": "o",
+   "es": "o",
+   "notiz": "Putzmittel bei Aldi Spanien",
+   "nurEs": true
   }
+ ],
+ "ketten_es": [
+  "Eroski",
+  "Mercadona",
+  "BM",
+  "Carrefour",
+  "Dia",
+  "Alcampo"
  ]
 }

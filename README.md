@@ -2,7 +2,7 @@
 
 Parkside, Milsani, BioBio: Welche Eigenmarke gehört zu welcher Kette? Ein Partyspiel für mehrere Spieler oder Teams, die reihum Fragen zu den Handelsmarken deutscher Supermärkte, Discounter und Drogerien beantworten.
 
-> **Branch `spanien`:** Ausgabe für gemischte Runden mit Mitspielern aus Deutschland und Spanien. Wer in Spanien lebt, hängt beim Spielstart `#sanse` an seinen Namen (z. B. „Enrico #sanse“; auch `#es` oder `#spanien`). Dieses Team bekommt nur Fragen zu Marken, die es auch in Spanien gibt (Feld `es` in `marken.json`, derzeit 42 Marken von Lidl und Aldi). Bei Nenne 3 bekommt es drei große Gruppen statt Kategorien, in der Master-Runde ein „Spanien-Spezial“. Alle anderen Teams spielen wie auf `main`.
+> **Branch `spanien`:** Ausgabe für gemischte Runden mit Mitspielern aus Deutschland und Spanien. Wer in Spanien lebt, hängt beim Spielstart `#sanse` an seinen Namen (z. B. „Enrico #sanse“; auch `#es` oder `#spanien`). Dieses Team bekommt nur Fragen zu Marken, die es in Spanien gibt (Feld `es` in `marken.json`, derzeit 99 Marken): die 42 Lidl- und Aldi-Marken, die es in beiden Ländern gibt, 6 Lidl- und Aldi-Marken nur aus Spanien (Feld `nurEs`) und 51 Marken der spanischen Ketten Eroski, Mercadona, BM, Carrefour, Dia und Alcampo (Liste `ketten_es`). Bei Nenne 3 bekommt es drei große Gruppen statt Kategorien, in der Master-Runde Bier, Kosmetik oder ein „Spanien-Spezial“. Alle anderen Teams spielen wie auf `main` und bekommen keine spanischen Marken oder Ketten zu sehen.
 
 ## Spielen
 
@@ -37,7 +37,8 @@ Keine Frage kommt in einem Spiel doppelt vor. Nenne 3 gibt es nur für Kategorie
 | `kette` | Handelskette |
 | `kat` | Oberkategorie |
 | `seg` | Segment (optional): Preiseinstieg, Premium |
-| `es` | Auch in Spanien erhältlich: `o` = laut lidl.es oder aldi.es, `p` = laut Portal |
+| `es` | In Spanien erhältlich: `o` = laut Seite der Kette, `p` = laut Portal |
+| `nurEs` | Marke einer deutschen Kette, die es nur in Spanien gibt |
 | `sub` | Unterkategorie für die Master-Frage (optional), z. B. Toilettenpapier |
 | `notiz` | Zusatzinfo oder Fun-Fact (optional) |
 | `quelle` | `o` = offizielle Seite der Kette, `p` = Fachpresse oder Preisportal, `k` = kaufDA-Liste von 2022 |
