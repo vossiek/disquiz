@@ -46,3 +46,7 @@ Markennamen sind Eigentum der jeweiligen Handelsunternehmen.
 ## Spanien-Ausgabe
 
 Unter `/sanse` (Ordner `sanse/`) liegt die Ausgabe für gemischte Runden mit Mitspielern aus Spanien. Sie ist eine Kopie von `index.html` aus dem Branch `spanien` und wird dort gepflegt; nach Änderungen im Branch muss die Kopie hier erneuert werden.
+
+## Solo-Ausgabe
+
+Unter `/solo` (Ordner `solo/`) liegt die Ausgabe für eine Person: 8 Fragen und zum Schluss eine Master-Frage, ohne Nenne 3 und ohne Datenbank zum Nachschlagen. Am Ende gibt es einen Rang, einen Knopf zum Teilen und den Verweis auf die Party-Version. Die Datei wird aus `index.html` erzeugt (Schalter `SOLO`): nach jeder Änderung `python3 build.py` aufrufen.

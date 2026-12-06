@@ -47,6 +47,7 @@ h1,h2,.cond{font-family:"Barlow Condensed",Barlow,sans-serif}
 .tag{scroll-margin-top:12px}.reveal ul.rank{columns:1;list-style:none;padding:0}.rank span{display:inline-block;min-width:2em;font-weight:600}
 .fact{margin-top:12px;font-weight:600}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+a.btn{display:inline-flex;align-items:center;text-decoration:none}
 .btn{min-height:44px;border:0;border-radius:4px;background:#17171a;color:#fff;font:800 19px/1 "Barlow Condensed";padding:10px 18px;cursor:pointer}
 .btn.alt{background:transparent;color:inherit;border:2px solid currentColor}
 .btn.red{background:var(--r)}
@@ -111,6 +112,9 @@ const rnd=a=>a[Math.floor(Math.random()*a.length)];
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const $=id=>document.getElementById(id);
 /* Regional verbreitete Ketten sind beim Spielstart nicht vorausgewählt */
+/* Solo-Ausgabe (Ordner solo/, erzeugt von build.py): ein Spieler, feste Länge, kein Nenne 3, keine Datenbank zum Nachschlagen */
+const SOLO=false;
+const SOLO_ROUNDS=8, PARTY_URL='../', SOLO_URL='https://disquiz.vossiek.io/solo/';
 const OPTIONAL=['Norma','Netto Scottie','famila Nordost','Combi / famila Nordwest'];
 let S={players:[],turn:0,round:1,rounds:5,chains:KET.filter(k=>!OPTIONAL.includes(k)),card:null,done:false};
 try{const p=JSON.parse(localStorage.getItem('rs-names')||'null');if(p)S.names=p}catch(e){}
@@ -178,12 +182,29 @@ function renderScore(){
 
 function setup(){
  const names=(S.names||['Team Bio','Team Discount']).join(', ');
+ const chips=`<div class="chips">${KET.map(k=>`<label class="chip"><input type="checkbox" value="${esc(k)}"${OPTIONAL.includes(k)?'':' checked'}> ${esc(k)}${OPTIONAL.includes(k)?' <span class="muted">(regional)</span>':''}</label>`).join('')}</div>`;
+ if(SOLO){
+  $('stage').innerHTML=`<div class="tag new"><span class="kind">Solo-Runde</span>
+  <div class="q">Wie gut kennst du die Eigenmarken?</div>
+  <p class="muted" style="margin-top:-8px">${SOLO_ROUNDS} Fragen, zum Schluss die Master-Frage. Zwei Joker hast du dabei; jeder, den du nicht brauchst, bringt einen Punkt.</p>
+  <div class="setup">
+   <div><b>Bei diesen Ketten kaufst du ein</b>${chips}</div>
+   <div class="row"><button class="btn red" id="go">Los geht’s</button></div>
+  </div></div>`;
+  $('go').onclick=()=>{
+   const ch=[...document.querySelectorAll('.chips input:checked')].map(i=>i.value);
+   if(ch.length<4){$('go').textContent='Mindestens 4 Ketten';return}
+   S={...S,players:[{n:'Punkte',s:0,j:true,t:true}],turn:0,round:1,rounds:SOLO_ROUNDS,chains:ch,done:false};S.used=new Set();S.plan=Array(SOLO_ROUNDS).fill(false);S.master=masterSubs().length>=1;
+   next(true);
+  };
+  return;
+ }
  $('stage').innerHTML=`<div class="tag new"><span class="kind">Neues Spiel</span>
  <div class="q">Wer spielt mit?</div>
  <div class="setup">
   <label>Spieler oder Teams, mit Komma getrennt<input id="names" value="${esc(names)}"></label>
   <label>Runden pro Spieler<select id="rounds">${[3,5,8,10].map(n=>`<option value="${n}"${n===5?' selected':''}>${n}</option>`).join('')}</select></label>
-  <div><b>Diese Ketten sind im Spiel</b><div class="chips">${KET.map(k=>`<label class="chip"><input type="checkbox" value="${esc(k)}"${OPTIONAL.includes(k)?'':' checked'}> ${esc(k)}${OPTIONAL.includes(k)?' <span class="muted">(regional)</span>':''}</label>`).join('')}</div></div>
+  <div><b>Diese Ketten sind im Spiel</b>${chips}</div>
   <label class="chip" style="justify-self:start"><input type="checkbox" id="master" checked> Master-Runde am Ende <span class="muted">(bis 7 Spieler)</span></label>
   <div class="row"><button class="btn red" id="go">Los geht’s</button></div>
  </div></div>`;
@@ -226,7 +247,7 @@ function renderCard(){
  }else{
   body=`<div class="opts">${c.opts.map((o,i)=>`<button class="opt" data-i="${i}">${esc(o)}</button>`).join('')}</div>${jokers(c,p)}<div id="res"></div>`;
  }
- $('stage').innerHTML=`<div class="tag new"><span class="kind">${esc(c.kind)}</span><span class="who">${esc(p.n)} ist dran · ${c.master?'Master-Runde':`Runde ${S.round}/${S.rounds}`}</span>
+ $('stage').innerHTML=`<div class="tag new"><span class="kind">${esc(c.kind)}</span><span class="who">${SOLO?(c.master?'Finale':`Frage ${S.round}/${S.rounds}`):`${esc(p.n)} ist dran · ${c.master?'Master-Runde':`Runde ${S.round}/${S.rounds}`}`}</span>
  <div class="q">${c.q}</div>${c.sub?`<p class="muted" style="margin-top:-8px">${c.sub}</p>`:''}${body}</div>`;
  showTag();
  if(c.master)return masterPlay(c,p);
@@ -290,6 +311,7 @@ function finish(){
  /* Jeder nicht eingesetzte Joker bringt am Ende einen Bonuspunkt */
  S.players.forEach(p=>{p.b=(p.j?1:0)+(p.t?1:0);p.s+=p.b;p.j=p.t=false});
  S.done=true;S.card=null;renderScore();
+ if(SOLO)return finishSolo();
  const r=[...S.players].sort((a,b)=>b.s-a.s);
  const pk=s=>`${s} ${s===1?'Punkt':'Punkten'}`;
  /* Gleiche Punktzahl = gleicher Platz (1., 1., 3.) */
@@ -301,6 +323,26 @@ function finish(){
  <div class="reveal"><ul class="rank">${r.map(p=>`<li><span>${p.pl}.</span> <b>${esc(p.n)}</b>: ${p.s} ${p.s===1?'Punkt':'Punkte'}${p.b?` <span class="muted">(davon ${p.b} Joker-Bonus)</span>`:''}</li>`).join('')}</ul></div>
  <div class="row"><button class="btn red" id="again">Neues Spiel</button></div></div>`;
  $('again').onclick=setup;showTag();
+}
+
+function finishSolo(){
+ const p=S.players[0],max=S.rounds+(S.master?6:0)+2,q=p.s/max;
+ const rang=q>=.85?'Handelsmarken-Master':q>=.65?'Filialleitung':q>=.4?'Stammkundschaft':'Markenkäufer';
+ const txt=`Ich habe im DisQuiz ${p.s} von ${max} Punkten geholt (${rang}). Schaffst du mehr?`;
+ $('stage').innerHTML=`<div class="tag new"><span class="kind">Kassensturz</span>
+ <div class="q">${p.s} von ${max} Punkten: <em>${esc(rang)}</em></div>
+ ${p.b?`<p class="muted" style="margin-top:-8px">Davon ${p.b} Joker-Bonus.</p>`:''}
+ <div class="row"><button class="btn red" id="again">Nochmal</button><button class="btn" id="share">Ergebnis teilen</button></div>
+ <div class="reveal"><b>Mit mehreren wird es erst richtig gut</b>
+ <div class="fact">In der Party-Version spielen bis zu 8 Teams reihum gegeneinander. Dazu kommt „Nenne 3“: Marken aus dem Kopf aufsagen, die anderen decken auf.</div></div>
+ <div class="row"><a class="btn" href="${PARTY_URL}">Zur Party-Version</a></div></div>`;
+ $('again').onclick=setup;
+ $('share').onclick=async()=>{
+  try{if(navigator.share){await navigator.share({text:txt,url:SOLO_URL});return}
+   await navigator.clipboard.writeText(txt+' '+SOLO_URL);$('share').textContent='Kopiert'}
+  catch(e){if(e.name!=='AbortError')$('share').textContent='Teilen nicht möglich'}
+ };
+ showTag();
 }
 
 /* Datenbank */
@@ -318,6 +360,8 @@ function table(){
  $('tb').innerHTML=r.length?r.map(m=>`<tr><td><b>${esc(m.name)}</b></td><td>${esc(m.kette)}</td><td>${esc(m.kat)}</td><td>${esc([m.seg,m.notiz].filter(Boolean).join(' · '))}</td><td><span class="src ${esc(m.quelle)}">${esc(SRC[m.quelle])}</span></td></tr>`).join(''):'<tr><td colspan="5">Keine Marke gefunden.</td></tr>';
 }
 ['fq','fk','fc'].forEach(id=>$(id).addEventListener('input',table));
+if(SOLO){$('db').style.display='none';document.title='DisQuiz Solo – das Handelsmarken-Quiz';
+ document.querySelector('header p').textContent='Parkside, Milsani, BioBio: Welche Eigenmarke gehört zu welcher Kette? Teste dich in zwei Minuten.'}
 bars();table();setup();renderScore();
 }
 </script>
