@@ -203,7 +203,7 @@ function pool(){return M.filter(m=>S.chains.includes(m.kette)&&!tells(m))}
 /* Bei Nenne 3 zählen sie als Antwort mit, bringen aber keinen Kettenpunkt */
 function poolAll(){return M.filter(m=>S.chains.includes(m.kette))}
 
-/* Kommentare mit Haltung gibt es in allen Ausgaben. Shock-Ausgabe (/beta und /solo, gesetzt von build.py): zusätzlich erfundene Marken und der Fragetyp „Echt oder erfunden?“ */
+/* Kommentare mit Haltung gibt es immer. SHOCK schaltet zusätzlich erfundene Marken und den Fragetyp „Echt oder erfunden?“ ein (in allen Ausgaben an) */
 const SHOCK=true;
 /* Ausgedachte Markennamen, bewusst im Stil echter Handelsmarken (Kunstwörter, Pseudo-Italienisch, englische Ortsnamen). Wer hier eine echte Marke entdeckt: bitte streichen */
 const FAKES=["Milvana", "Lattera", "Caselino", "Kornmeister", "Solavera", "Crestfield", "Brookhill", "Greyfield's", "Belmonda", "Villa Lucera", "Monte Verro", "Gustoria", "Tavolino", "Nordholm", "Gut Lindenau", "Landmeister", "Wiesentaler", "Dermavis", "Lavinea", "Elvana", "Velisa", "Dentaris", "Purisana", "Tecvaro", "Homara", "Nordwell", "Knuspino", "Dolcetta", "Candora", "Quellstein", "Rio Fresco", "Fruvita", "Solinda", "Barolino", "Felora", "Pawley's", "Babino", "Lunita", "Softelle", "Culinaro"]

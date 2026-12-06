@@ -18,12 +18,11 @@ def write(folder, text):
     print(f"{folder}/index.html geschrieben")
 
 
-# Solo-Ausgabe: ein Spieler, ohne Login, mit Shock-Ausgabe (Kommentare, erfundene Marken)
+# Solo-Ausgabe: ein Spieler, ohne Login
 solo = swap(src, "const SOLO=false;", "const SOLO=true;")
-solo = swap(solo, "const SHOCK=false;", "const SHOCK=true;")
 write("solo", solo)
 
-# Testseite: Party-Version mit eingeschaltetem Login und Shock-Ausgabe. Der Schlüssel ist der öffentliche (publishable).
+# Testseite: Party-Version mit eingeschaltetem Login. Der Schlüssel ist der öffentliche (publishable).
 # Zum Scharfschalten dieselben Werte in AUTH in index.html eintragen.
 AUTH_OFF = "const AUTH={url:'',key:'',privacy:''};"
 AUTH_ON = ("const AUTH={url:'https://sdyojumdrtjrfljfxqpe.supabase.co',"
@@ -31,7 +30,5 @@ AUTH_ON = ("const AUTH={url:'https://sdyojumdrtjrfljfxqpe.supabase.co',"
 if AUTH_OFF in src:
     beta = swap(src, AUTH_OFF, AUTH_ON)
     beta = swap(beta, "SOLO_PATH='solo/'", "SOLO_PATH='../solo/'")
-    # Shock-Ausgabe zum Ausprobieren: Kommentare mit Haltung und „Echt oder erfunden?“
-    beta = swap(beta, "const SHOCK=false;", "const SHOCK=true;")
     beta = swap(beta, "<title>DisQuiz</title>", '<title>DisQuiz</title><meta name="robots" content="noindex">')
     write("beta", beta)

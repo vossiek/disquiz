@@ -77,4 +77,8 @@ Die Sperre läuft im Browser und hält niemanden auf, der den Quelltext liest. S
 
 ## Testseite /beta
 
-`/beta` wird von `build.py` aus `index.html` erzeugt und hat zwei Dinge eingeschaltet, die auf der Hauptseite noch aus sind: den Login (`AUTH`) und die Shock-Ausgabe (`SHOCK`). Die Shock-Ausgabe ist auch in `/solo` eingeschaltet. Die Shock-Ausgabe bringt freche Kommentare nach jeder Antwort und den Fragetyp „Echt oder erfunden?“ (drei echte Marken, eine ausgedachte aus der Liste `FAKES`). Die ausgedachten Namen tauchen dort auch in den anderen Fragen auf: als falsche Antwort bei „Eigenmarke gesucht“, als Kuckucksei und bei „Wo gibt’s das?“, wo die vierte Antwort immer „Gibt es gar nicht“ lautet.
+`/beta` wird von `build.py` aus `index.html` erzeugt und hat den Login (`AUTH`) eingeschaltet, der auf der Hauptseite noch aus ist.
+
+## Kommentare und erfundene Marken
+
+Nach jeder Antwort steht ein frecher Kommentar (`QUIPS`). Dazu streut das Spiel ausgedachte Markennamen ein (`FAKES`, Schalter `SHOCK`): im Fragetyp „Echt oder erfunden?“ (drei echte Marken, eine ausgedachte), als passende falsche Antwort bei „Eigenmarke gesucht“, als Kuckucksei und bei „Wo gibt’s das?“, wo die vierte Antwort immer „Gibt es gar nicht“ lautet. In der Spanien-Ausgabe bekommen Teams mit `#sanse` eigene, spanisch klingende Erfundene (`FAKES_ES`).
