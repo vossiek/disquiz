@@ -207,7 +207,9 @@ const FAKES=["Milvana", "Lattera", "Caselino", "Kornmeister", "Solavera", "Crest
  .filter(f=>!M.some(m=>m.name.toLowerCase()===f.toLowerCase()));
 /* In der Shock-Ausgabe tauchen erfundene Namen auch in den anderen Fragetypen auf */
 const NIX='Gibt es gar nicht';
-const fakeName=()=>rnd(FAKES.filter(f=>!S.used.has(f)));
+/* Zu welchen Kategorien ein erfundener Name passt. Als falsche Antwort bei „Eigenmarke gesucht“ erscheint er nur dort */
+const FAKE_KAT={"Milch & Käse":["Milvana","Lattera","Caselino"],"Brot & Backen":["Kornmeister"],"Getränke":["Solavera","Fruvita","Solinda","Quellstein","Rio Fresco"],"Snacks & Nüsse":["Crestfield","Brookhill","Greyfield's","Knuspino","Candora"],"Süßwaren & Eis":["Crestfield","Brookhill","Knuspino","Dolcetta","Candora"],"Kaffee & Tee":["Greyfield's","Barolino","Brookhill"],"Länderküche":["Belmonda","Villa Lucera","Monte Verro","Gustoria","Tavolino"],"Fertiggerichte & To-go":["Gustoria","Tavolino","Culinaro","Belmonda"],"Vorrat & Gewürze":["Culinaro","Monte Verro","Villa Lucera","Kornmeister"],"Premium & Feinkost":["Villa Lucera","Gustoria","Culinaro","Greyfield's"],"Tiefkühl":["Culinaro","Tavolino","Nordholm"],"Fisch":["Nordholm"],"Fleisch, Wurst & Grill":["Gut Lindenau","Landmeister","Wiesentaler"],"Regional":["Gut Lindenau","Wiesentaler","Landmeister"],"Bio":["Gut Lindenau","Wiesentaler"],"Obst & Gemüse":["Gut Lindenau","Wiesentaler"],"Drogerie & Kosmetik":["Dermavis","Lavinea","Elvana","Velisa","Dentaris","Purisana"],"Haushalt & Putzen":["Softelle","Purisana","Velisa"],"Elektro & Küche":["Tecvaro","Homara","Nordwell"],"Werkzeug & Garten":["Tecvaro","Nordwell"],"Mode, Sport & Wohnen":["Homara","Nordwell","Brookhill"],"Tiernahrung":["Felora","Pawley's"],"Baby & Kind":["Babino","Lunita"]};
+const fakeName=kat=>rnd((kat?FAKE_KAT[kat]||[]:FAKES).filter(f=>FAKES.includes(f)&&!S.used.has(f)));
 const QUIPS={
  ok:['Richtig. Du verbringst eindeutig zu viel Zeit im Supermarkt.','Stimmt. Irgendwer liest also doch die Etiketten.','Korrekt. Deine Einkaufsliste hat offenbar Abitur.','Richtig. Der Prospektstapel im Flur zahlt sich endlich aus.','Jawoll. Kassenband-Diplom mit Auszeichnung.','Stimmt. Andere haben Hobbys, du hast das.','Richtig. Bitte nicht übermütig werden, der Pfandautomat gewinnt am Ende immer.','Treffer. Die Treuepunkte hast du dir verdient.'],
  no:['Das war nichts. Der Kassenbon lügt nicht.','Falsch. Aber mit Überzeugung, und das zählt … leider nicht.','Autsch. Bitte einmal zurück ins Regal.','Leider nein. Nicht mal der Pfandautomat hätte das angenommen.','Daneben. Du gehst wohl nur wegen der Brötchen hin.','Nein. Wer hat dir eigentlich den Einkaufswagen-Chip anvertraut?','Falsch. Zweite Kasse bitte, hier geht gerade jemand unter.','Nö. Das war geraten, und zwar schlecht.'],
@@ -250,7 +252,7 @@ const TYPES={
  suche(){const P=pool(),m=rnd(P);const P2=M.filter(x=>!tells(x));let wrong=shuf(P2.filter(x=>x.kat===m.kat&&x.kette!==m.kette));
   if(wrong.length<3)wrong=wrong.concat(shuf(P2.filter(x=>x.kette!==m.kette&&!wrong.includes(x))));
   wrong=wrong.slice(0,3);
-  const decoy=SHOCK&&Math.random()<.4&&fakeName();if(decoy)wrong[2]={name:decoy};
+  const decoy=SHOCK&&Math.random()<.4&&fakeName(m.kat);if(decoy)wrong[2]={name:decoy};
   return {kind:'Eigenmarke gesucht',q:`Welche Marke aus „${esc(m.kat)}“ gibt es bei <em>${esc(m.kette)}</em>?`,opts:shuf([m.name,...wrong.map(x=>x.name)]),ans:m.name,m,decoy:decoy||undefined,fact:decoy?`${m.notiz?m.name+': '+m.notiz+'. ':''}${decoy} war erfunden.`:undefined}},
  kuckuck(){const ks=S.chains.filter(k=>pool().filter(m=>m.kette===k).length>=3);if(!ks.length)return null;
   const k=rnd(ks),own=shuf(pool().filter(m=>m.kette===k)).slice(0,3),odd=rnd(pool().filter(m=>m.kette!==k));
