@@ -18,8 +18,10 @@ def write(folder, text):
     print(f"{folder}/index.html geschrieben")
 
 
-# Solo-Ausgabe: ein Spieler, ohne Login
-write("solo", swap(src, "const SOLO=false;", "const SOLO=true;"))
+# Solo-Ausgabe: ein Spieler, ohne Login, mit Shock-Ausgabe (Kommentare, erfundene Marken)
+solo = swap(src, "const SOLO=false;", "const SOLO=true;")
+solo = swap(solo, "const SHOCK=false;", "const SHOCK=true;")
+write("solo", solo)
 
 # Testseite: Party-Version mit eingeschaltetem Login und Shock-Ausgabe. Der Schlüssel ist der öffentliche (publishable).
 # Zum Scharfschalten dieselben Werte in AUTH in index.html eintragen.

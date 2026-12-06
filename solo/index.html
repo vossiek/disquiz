@@ -201,7 +201,7 @@ function pool(){return M.filter(m=>S.chains.includes(m.kette)&&!tells(m))}
 function poolAll(){return M.filter(m=>S.chains.includes(m.kette))}
 
 /* Shock-Ausgabe (nur /beta, gesetzt von build.py): Kommentare mit Haltung und der Fragetyp „Echt oder erfunden?“ */
-const SHOCK=false;
+const SHOCK=true;
 /* Ausgedachte Markennamen, bewusst im Stil echter Handelsmarken (Kunstwörter, Pseudo-Italienisch, englische Ortsnamen). Wer hier eine echte Marke entdeckt: bitte streichen */
 const FAKES=["Milvana", "Lattera", "Caselino", "Kornmeister", "Solavera", "Crestfield", "Brookhill", "Greyfield's", "Belmonda", "Villa Lucera", "Monte Verro", "Gustoria", "Tavolino", "Nordholm", "Gut Lindenau", "Landmeister", "Wiesentaler", "Dermavis", "Lavinea", "Elvana", "Velisa", "Dentaris", "Purisana", "Tecvaro", "Homara", "Nordwell", "Knuspino", "Dolcetta", "Candora", "Quellstein", "Rio Fresco", "Fruvita", "Solinda", "Barolino", "Felora", "Pawley's", "Babino", "Lunita", "Softelle", "Culinaro"]
  .filter(f=>!M.some(m=>m.name.toLowerCase()===f.toLowerCase()));
