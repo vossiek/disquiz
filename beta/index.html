@@ -202,8 +202,8 @@ function poolAll(){return M.filter(m=>S.chains.includes(m.kette))}
 
 /* Shock-Ausgabe (nur /beta, gesetzt von build.py): Kommentare mit Haltung und der Fragetyp „Echt oder erfunden?“ */
 const SHOCK=true;
-/* Ausgedachte Markennamen. Wer hier eine echte Marke entdeckt: bitte streichen */
-const FAKES=['Feldkrone','Butterblick','Mühlenglück','Frostino','Ackerstolz','Don Paprika','Lady Lemon','Pasta Paletti','Villa Formaggio','Schlemmerfritz','Crunchelli','Kornprinz','Senfonie','Käptn Kruste','Monte Fresco','Casa Mirella','Knusperia','Dermabell','Aquadiva','Cremolin','Werkmeister Pro','Schraubwerk','Gut Hohenfelde','Wurstwerk Nord','Brutzelbert','Sir Schmand','Tiefkühl-Toni','Mr. Mopp','Wischwunder','Zahnkönig','Flauschino','Sanfter Abgang','Miau Royal','Wauwelt','Prickelperle','Hopfenhorst','Dosenglück','Käse-Kalle','Lord Linse','Bella Brause']
+/* Ausgedachte Markennamen, bewusst im Stil echter Handelsmarken (Kunstwörter, Pseudo-Italienisch, englische Ortsnamen). Wer hier eine echte Marke entdeckt: bitte streichen */
+const FAKES=["Milvana", "Lattera", "Caselino", "Kornmeister", "Solavera", "Crestfield", "Brookhill", "Greyfield's", "Belmonda", "Villa Lucera", "Monte Verro", "Gustoria", "Tavolino", "Nordholm", "Gut Lindenau", "Landmeister", "Wiesentaler", "Dermavis", "Lavinea", "Elvana", "Velisa", "Dentaris", "Purisana", "Tecvaro", "Homara", "Nordwell", "Knuspino", "Dolcetta", "Candora", "Quellstein", "Rio Fresco", "Fruvita", "Solinda", "Barolino", "Felora", "Pawley's", "Babino", "Lunita", "Softelle", "Culinaro"]
  .filter(f=>!M.some(m=>m.name.toLowerCase()===f.toLowerCase()));
 const QUIPS={
  ok:['Richtig. Du verbringst eindeutig zu viel Zeit im Supermarkt.','Stimmt. Irgendwer liest also doch die Etiketten.','Korrekt. Deine Einkaufsliste hat offenbar Abitur.','Richtig. Der Prospektstapel im Flur zahlt sich endlich aus.','Jawoll. Kassenband-Diplom mit Auszeichnung.','Stimmt. Andere haben Hobbys, du hast das.','Richtig. Bitte nicht übermütig werden, der Pfandautomat gewinnt am Ende immer.','Treffer. Die Treuepunkte hast du dir verdient.'],
