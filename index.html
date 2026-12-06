@@ -21,6 +21,7 @@ h1,h2,.cond{font-family:"Barlow Condensed",Barlow,sans-serif}
 .score{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .pl{background:#17171a;color:#fff;border-radius:999px;padding:6px 14px;font-weight:600;display:flex;gap:10px;align-items:baseline}
 .pl b{font-family:"Barlow Condensed";font-size:22px;color:var(--y)}
+.pl.out{opacity:.45;text-decoration:line-through}
 .pl.on{background:var(--r)}.pl.on b{color:#fff}
 .stage{padding:28px 0 8px;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center}
 .tag{position:relative;width:min(720px,100%);background:var(--y);color:#17171a;border-radius:6px;padding:26px clamp(18px,4vw,40px) 30px;box-shadow:0 14px 0 -6px light-dark(#e6c000,#8a7300),0 24px 40px -18px #0006}
@@ -152,7 +153,7 @@ const TYPES={
  master(){const e=esP(),pre=e?'es:':'',ok=masterSubs().filter(s=>!S.used.has('master:'+pre+s));
   if(!ok.length){if(!e)return null;
    /* Spanien-Spezial, falls die Unterkategorien aufgebraucht sind: vier Marken von vier Ketten quer durchs Sortiment */
-   const P=shuf(pool()),f=P.filter(m=>!S.used.has(m.name)),src=f.length>=4?f:P,ks=shuf([...new Set(src.map(m=>m.kette))]).slice(0,4),pick=ks.map(k=>src.find(m=>m.kette===k));
+   const P=shuf(pool()),f=P.filter(m=>!S.used.has(m.name)),src=new Set(f.map(m=>m.kette)).size>=4?f:P,ks=shuf([...new Set(src.map(m=>m.kette))]).slice(0,4),pick=ks.map(k=>src.find(m=>m.kette===k));
    pick.forEach(m=>S.used.add(m.name));
    return {kind:'Master-Frage',master:true,cat:'es:'+pick.map(m=>m.name).join('|'),q:'Spanien-Spezial: Welche Marke gehört zu welcher Kette?',sub:'Je richtige Zuordnung 1 Punkt, alle vier richtig: 2 Bonuspunkte. Joker gelten hier nicht.',list:pick,chains:shuf(ks)}}
   const s=rnd(ok),pick=[],ks=new Set();
@@ -181,8 +182,8 @@ function masterSubs(){const by={};pool().filter(m=>m.sub).forEach(m=>(by[m.sub]?
 function plan(rounds){
  const nE=S.players.filter(p=>p.es).length,nD=S.players.length-nE;
  let n=Math.round(rounds/4);
- if(nD)n=Math.min(n,Math.floor(withType(false,nenneKats).length/nD));
- if(nE)n=Math.min(n,Math.floor(withType(true,nenneKats).length/nE));
+ if(nD)n=Math.min(n,Math.floor(withType(false,nenneKats).filter(c=>!S.used.has('nenne:'+c)).length/nD));
+ if(nE)n=Math.min(n,Math.floor(withType(true,nenneKats).filter(c=>!S.used.has('nenne:'+c)).length/nE));
  const idx=shuf([...Array(rounds).keys()]).slice(0,n);
  return [...Array(rounds)].map((_,i)=>idx.includes(i));
 }
@@ -203,7 +204,7 @@ function showTag(){
 }
 
 function renderScore(){
- $('score').innerHTML=S.players.map((p,i)=>`<div class="pl${i===S.turn&&!S.done&&S.card?' on':''}">${esc(p.n)} <b>${p.s}</b>${p.es?'<i class="jk" title="Bekommt Fragen zu Marken, die es auch in Spanien gibt">ES</i>':''}${p.j?'<i class="jk" title="50:50-Joker noch verfügbar">50:50</i>':''}${p.t?'<i class="jk" title="Tausch-Joker noch verfügbar">⇄</i>':''}</div>`).join('');
+ $('score').innerHTML=(S.ko?S.ko.all:S.players).map(p=>`<div class="pl${p.out?' out':''}${p===S.players[S.turn]&&!S.done&&S.card?' on':''}">${esc(p.n)} <b>${p.s}</b>${p.es?'<i class="jk" title="Bekommt Fragen zu Marken, die es auch in Spanien gibt">ES</i>':''}${p.j?'<i class="jk" title="50:50-Joker noch verfügbar">50:50</i>':''}${p.t?'<i class="jk" title="Tausch-Joker noch verfügbar">⇄</i>':''}</div>`).join('');
 }
 
 function setup(){
@@ -212,26 +213,118 @@ function setup(){
  <div class="q">Wer spielt mit?</div>
  <div class="setup">
   <label>Spieler oder Teams, mit Komma getrennt. Wer in Spanien lebt, hängt <b>#sanse</b> an (z. B. „Enrico #sanse“) und bekommt Fragen zu Marken, die es dort gibt: Eroski, Mercadona, Carrefour, Dia, Alcampo, Lidl und Aldi.<input id="names" value="${esc(names)}"></label>
-  <label>Runden pro Spieler<select id="rounds">${[3,5,8,10].map(n=>`<option value="${n}"${n===5?' selected':''}>${n}</option>`).join('')}</select></label>
+  <label class="chip" style="justify-self:start;align-items:flex-start;white-space:normal;border-radius:8px"><input type="checkbox" id="ko" style="flex:none;margin:3px 8px 0 0"> <span><b>K.-o.-Modus</b> (ab 5 Teams): Nach jeder Etappe fliegt das letzte Team raus, bei Gleichstand hinten niemand. Die letzten zwei spielen ein Finale mit drei Master-Fragen.</span></label>
+  <label><span id="rlab">Runden pro Spieler</span><select id="rounds">${[3,5,8,10].map(n=>`<option value="${n}"${n===5?' selected':''}>${n}</option>`).join('')}</select></label>
   <div><b>Diese Ketten sind im Spiel</b><div class="chips">${KET.map(k=>`<label class="chip"><input type="checkbox" value="${esc(k)}"${OPTIONAL.includes(k)?'':' checked'}> ${esc(k)}${OPTIONAL.includes(k)?' <span class="muted">(regional)</span>':''}</label>`).join('')}</div></div>
   <label class="chip" style="justify-self:start"><input type="checkbox" id="master" checked> Master-Runde am Ende <span class="muted">(bis 7 Spieler)</span></label>
   <div class="row"><button class="btn red" id="go">Los geht’s</button></div>
  </div></div>`;
+ $('ko').onchange=()=>{const k=$('ko').checked;$('rlab').textContent=k?'Runden pro Spieler und Etappe':'Runden pro Spieler';$('master').disabled=k;if(k&&$('rounds').value>5)$('rounds').value=3};
  $('go').onclick=()=>{
   const n=$('names').value.split(',').map(s=>s.trim()).filter(Boolean).slice(0,8);
   const ch=[...document.querySelectorAll('.chips input:checked')].map(i=>i.value);
   if(!n.length||ch.length<4){$('go').textContent='Mind. 1 Spieler und 4 Ketten';return}
+  const ko=$('ko').checked;
+  if(ko&&n.length<5){$('go').textContent='K.-o.-Modus erst ab 5 Teams';return}
   try{localStorage.setItem('rs-names',JSON.stringify(n))}catch(e){}
-  S={...S,names:n,players:n.map(x=>({n:x.replace(TAGRE,'').trim()||x,es:TAGRE.test(x),s:0,j:true,t:true})),turn:0,round:1,rounds:+$('rounds').value,chains:ch,done:false};S.used=new Set();S.plan=plan(S.rounds);{const nE=S.players.filter(p=>p.es).length,nD=S.players.length-nE;S.master=$('master').checked&&withType(false,masterSubs).length>=nD;}
+  S={...S,names:n,players:n.map(x=>({n:x.replace(TAGRE,'').trim()||x,es:TAGRE.test(x),s:0,j:true,t:true})),turn:0,round:1,rounds:+$('rounds').value,chains:ch,done:false};S.used=new Set();S.plan=plan(S.rounds);{const nE=S.players.filter(p=>p.es).length,nD=S.players.length-nE;S.master=!ko&&$('master').checked&&withType(false,masterSubs).length>=nD;}
+  S.ko=ko?{stage:0,phase:'stage',all:S.players}:null;
+  if(ko)return koStart();
   next(true);
  };
 }
 
 function next(first){
  if(!first){S.turn++;if(S.turn>=S.players.length){S.turn=0;S.round++}}
+ if(S.ko)return koNext();
  if(S.round>S.rounds+(S.master?1:0))return finish();
  if(S.round>S.rounds){S.card=TYPES.master();S.used.add(key(S.card))}else S.card=draw();
  renderScore();renderCard();
+}
+
+/* K.-o.-Modus: Jede Etappe ist ein kleines Spiel mit frischen Punkten und Jokern. Danach fliegt das letzte Team raus
+   (bei Gleichstand hinten bleibt es bei allen). Die letzten zwei spielen ein Finale aus drei Master-Fragen. */
+const KO_STECH_MAX=5;
+function koLabel(){const K=S.ko;return K.phase==='final'?`Finale · Master-Frage ${S.round}/${K.fin}`:K.phase==='stech'?'Stechen':`Etappe ${K.stage} · Runde ${S.round}/${S.rounds}`}
+const koRest=()=>S.ko.all.filter(p=>!p.out);
+/* Teams mit Spanien-Tag haben immer eine Master-Frage (Spanien-Spezial), die anderen brauchen je eine freie Unterkategorie */
+const koMasterLeft=()=>withType(false,masterSubs).filter(s=>!S.used.has('master:'+s)).length;
+const koDe=()=>S.players.filter(p=>!p.es).length;
+function koShow(c){S.card=c;if(c&&c.master)S.used.add(key(c));renderScore();renderCard()}
+function koStart(){
+ const K=S.ko,rest=koRest();K.stage++;S.players=rest;S.turn=0;S.round=1;rest.forEach(p=>{p.s=0;p.b=0});
+ if(rest.length===2){const d=koDe();K.fin=d?Math.min(3,Math.floor(koMasterLeft()/d)):3;
+  if(K.fin){K.phase='final';rest.forEach(p=>p.j=p.t=false);return koShow(TYPES.master())}}
+ K.phase='stage';rest.forEach(p=>p.j=p.t=true);S.plan=plan(S.rounds);koShow(draw());
+}
+function koNext(){
+ const K=S.ko;
+ if(K.phase==='final')return S.round>K.fin?koFinalEnd():koShow(TYPES.master());
+ if(K.phase==='stech'){if(S.turn===0&&S.round>1&&koStechCheck())return;return koShow(draw(false))}
+ if(S.round>S.rounds)return koStageEnd();
+ koShow(draw());
+}
+function koLows(){const mn=Math.min(...S.players.map(p=>p.s));return S.players.filter(p=>p.s===mn)}
+function koStageEnd(){
+ S.players.forEach(p=>{p.b=(p.j?1:0)+(p.t?1:0);p.s+=p.b;p.j=p.t=false});
+ const lows=koLows();
+ lows.length===1?koOut(lows[0]):koKeep(lows);
+}
+/* Gleichstand am Ende einer Etappe: niemand fliegt raus, die nächste Etappe läuft mit denselben Teams */
+function koKeep(lows){
+ const K=S.ko,r=[...S.players].sort((a,b)=>b.s-a.s);S.card=null;renderScore();
+ const list=a=>a.length<2?a[0]:a.slice(0,-1).join(', ')+' und '+a.at(-1);
+ $('stage').innerHTML=`<div class="tag new"><span class="kind">Etappe ${K.stage} beendet</span>
+ <div class="q">Gleichstand hinten: Niemand fliegt raus.</div>
+ <p class="muted" style="margin-top:-8px">${list(lows.map(p=>esc(p.n)))} haben je ${lows[0].s} ${lows[0].s===1?'Punkt':'Punkte'}.</p>
+ <div class="reveal"><ul class="rank">${r.map(x=>`<li><b>${esc(x.n)}</b>: ${x.s} ${x.s===1?'Punkt':'Punkte'}</li>`).join('')}</ul>
+ <div class="fact">In der nächsten Etappe fangen alle wieder bei null an, mit frischen Jokern.</div></div>
+ <div class="row"><button class="btn red" id="nx">Etappe ${K.stage+1} starten</button></div></div>`;
+ $('nx').onclick=koStart;showTag();
+}
+/* Stechen gibt es nur im Finale, wenn nach allen Master-Fragen Gleichstand herrscht und keine Unterkategorie mehr übrig ist */
+function koStech(lows){
+ const K=S.ko;K.phase='stech';S.players=lows;S.turn=0;S.round=1;S.card=null;renderScore();
+ const list=a=>a.length<2?a[0]:a.slice(0,-1).join(', ')+' und '+a.at(-1);
+ $('stage').innerHTML=`<div class="tag new"><span class="kind">Stechen</span>
+ <div class="q">${list(lows.map(p=>esc(p.n)))} liegen mit ${lows[0].s} ${lows[0].s===1?'Punkt':'Punkten'} gleichauf${koRest().length>2?' hinten':''}.</div>
+ <p class="muted" style="margin-top:-8px">Jeder bekommt reihum eine Frage. Wer danach allein hinten liegt, ${koRest().length>2?'fliegt raus':'verliert das Finale'}. Joker gibt es keine.</p>
+ <div class="row"><button class="btn red" id="nx">Stechen starten</button></div></div>`;
+ $('nx').onclick=()=>koShow(draw(false));showTag();
+}
+function koStechCheck(){
+ const lows=koLows();
+ if(lows.length===1){koOut(lows[0]);return true}
+ if(S.round>KO_STECH_MAX){koOut(rnd(lows),true);return true}
+ if(lows.length<S.players.length)S.players=lows;
+ return false;
+}
+function koFinalEnd(){
+ const K=S.ko,[a,b]=S.players;
+ if(a.s!==b.s)return koOut(a.s<b.s?a:b);
+ if(koMasterLeft()>=koDe()){K.fin++;return koShow(TYPES.master())}
+ koStech([a,b]);
+}
+function koOut(p,los){
+ const K=S.ko;p.out=K.stage;p.j=p.t=false;
+ const rest=koRest();S.players=rest;S.card=null;S.turn=0;renderScore();
+ if(rest.length===1)return koFinish();
+ const r=[...rest].sort((a,b)=>b.s-a.s);
+ $('stage').innerHTML=`<div class="tag new"><span class="kind">Etappe ${K.stage} beendet</span>
+ <div class="q">${esc(p.n)} ist raus${los?' (per Los nach fünf Stechrunden)':''}.</div>
+ <div class="reveal"><b>Weiter dabei</b><ul class="rank">${r.map(x=>`<li><b>${esc(x.n)}</b>: ${x.s} ${x.s===1?'Punkt':'Punkte'}</li>`).join('')}</ul>
+ <div class="fact">${rest.length===2?'Im Finale zählen nur die Master-Fragen, alle Punkte fangen bei null an.':'In der nächsten Etappe fangen alle wieder bei null an, mit frischen Jokern.'}</div></div>
+ <div class="row"><button class="btn red" id="nx">${rest.length===2?'Zum Finale':`Etappe ${K.stage+1} starten`}</button></div></div>`;
+ $('nx').onclick=koStart;showTag();
+}
+function koFinish(){
+ const K=S.ko,w=koRest()[0],r=[w,...K.all.filter(p=>p.out).sort((a,b)=>b.out-a.out)];
+ S.done=true;S.card=null;renderScore();
+ $('stage').innerHTML=`<div class="tag new"><span class="kind">Kassensturz</span>
+ <div class="q">${esc(w.n)} gewinnt das K.-o.-Turnier!</div>
+ <div class="reveal"><ul class="rank">${r.map((p,i)=>`<li><span>${i+1}.</span> <b>${esc(p.n)}</b>${i===0?'':i===1?' <span class="muted">(im Finale unterlegen)</span>':` <span class="muted">(raus nach Etappe ${p.out})</span>`}</li>`).join('')}</ul></div>
+ <div class="row"><button class="btn red" id="again">Neues Spiel</button></div></div>`;
+ $('again').onclick=()=>{S.ko=null;S.players=[];renderScore();setup()};showTag();
 }
 
 /* Joker: je Spieler einmal pro Spiel. 50:50 nur bei vier Antworten, Tauschen bei jeder Frage */
@@ -256,7 +349,7 @@ function renderCard(){
  }else{
   body=`<div class="opts">${c.opts.map((o,i)=>`<button class="opt" data-i="${i}">${esc(o)}</button>`).join('')}</div>${jokers(c,p)}<div id="res"></div>`;
  }
- $('stage').innerHTML=`<div class="tag new"><span class="kind">${esc(c.kind)}</span><span class="who">${esc(p.n)} ist dran · ${c.master?'Master-Runde':`Runde ${S.round}/${S.rounds}`}</span>
+ $('stage').innerHTML=`<div class="tag new"><span class="kind">${esc(c.kind)}</span><span class="who">${esc(p.n)} ist dran · ${S.ko?koLabel():c.master?'Master-Runde':`Runde ${S.round}/${S.rounds}`}</span>
  <div class="q">${c.q}</div>${c.sub?`<p class="muted" style="margin-top:-8px">${c.sub}</p>`:''}${body}</div>`;
  showTag();
  if(c.master)return masterPlay(c,p);
@@ -295,7 +388,7 @@ function masterPlay(c,p){
     if(x.dataset.k===m.kette)x.classList.add('right');else if(x.dataset.k===pick[i])x.classList.add('wrong')})});
   const pts=ok+(ok===c.list.length?2:0);p.s+=pts;$('mok').remove();
   $('res').innerHTML=`<div class="reveal"><b>${ok} von ${c.list.length} richtig: +${pts} ${pts===1?'Punkt':'Punkte'}</b>${ok===c.list.length?'<div class="fact">Alles richtig, 2 Bonuspunkte!</div>':''}</div>
-  <div class="row"><button class="btn" id="nx">${S.turn===S.players.length-1?'Zum Kassensturz':'Nächste Master-Frage'}</button></div>`;
+  <div class="row"><button class="btn" id="nx">${S.ko?'Weiter':S.turn===S.players.length-1?'Zum Kassensturz':'Nächste Master-Frage'}</button></div>`;
   renderScore();$('nx').onclick=()=>next();$('nx').focus();
  };
 }
