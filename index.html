@@ -116,7 +116,8 @@ let S={force:null,players:[],turn:0,round:1,rounds:5,chains:KET.filter(k=>!OPTIO
 try{const p=JSON.parse(localStorage.getItem('rs-names')||'null');if(p)S.names=p}catch(e){}
 
 /* Marken, deren Name die Kette verrät (Rewe Bio, K-Classic, dmBio, Edeka Herzstücke …), kommen in keiner Frage vor */
-const tells=m=>/^K-/.test(m.name)||m.name.toLowerCase().includes(m.kette.toLowerCase());
+const ALIAS={Alcampo:'auchan'}; /* Alcampo gehört zu Auchan */
+const tells=m=>{const n=m.name.toLowerCase();return /^K-/.test(m.name)||n.includes(m.kette.toLowerCase())||!!(ALIAS[m.kette]&&n.includes(ALIAS[m.kette]))};
 /* Teams mit Tag (z. B. „Enrico #sanse“) bekommen nur Fragen zu Marken, die es auch in Spanien gibt (Feld es) */
 const TAGRE=/\s*#(sanse|es|spanien|espa[ñn]a)(?![\wñ])/i;
 const cur=()=>S.players[S.turn];
