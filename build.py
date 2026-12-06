@@ -28,6 +28,6 @@ AUTH_ON = ("const AUTH={url:'https://sdyojumdrtjrfljfxqpe.supabase.co',"
            "key:'sb_publishable_E0Qjvu7braUzNvZI1Sa8rg_j_Jg2XWp',privacy:''};")
 if AUTH_OFF in src:
     beta = swap(src, AUTH_OFF, AUTH_ON)
-    beta = swap(beta, 'href="solo/"', 'href="../solo/"')
+    beta = swap(beta, "SOLO_PATH='solo/'", "SOLO_PATH='../solo/'")
     beta = swap(beta, "<title>DisQuiz</title>", '<title>DisQuiz</title><meta name="robots" content="noindex">')
     write("beta", beta)

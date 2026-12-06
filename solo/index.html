@@ -118,7 +118,7 @@ const $=id=>document.getElementById(id);
 /* Regional verbreitete Ketten sind beim Spielstart nicht vorausgewählt */
 /* Solo-Ausgabe (Ordner solo/, erzeugt von build.py): ein Spieler, feste Länge, kein Nenne 3, keine Datenbank zum Nachschlagen */
 const SOLO=true;
-const SOLO_ROUNDS=8, PARTY_URL='../', SOLO_URL='https://disquiz.vossiek.io/solo/';
+const SOLO_ROUNDS=8, PARTY_URL='../', SOLO_PATH='solo/', SOLO_URL='https://disquiz.vossiek.io/solo/';
 /* Login für die Party-Version (Supabase, Anmeldung per Link in der E-Mail). Solange url und key leer sind, ist der Login aus.
    key ist der öffentliche Schlüssel (anon/publishable), niemals der service_role-Schlüssel. privacy = Adresse der Datenschutzerklärung. */
 const AUTH={url:'',key:'',privacy:''};
@@ -167,7 +167,7 @@ function loginCard(){
   <label>Deine E-Mail-Adresse<input id="mail" type="email" required autocomplete="email" placeholder="name@beispiel.de"></label>
   <label class="chip" style="justify-self:start;align-items:flex-start;white-space:normal;border-radius:8px"><input type="checkbox" id="mk" style="flex:none;width:20px;height:20px;margin:3px 8px 0 0"> <span>${esc(CONSENT_TXT)}</span></label>
   ${AUTH.privacy?`<p class="muted">Wir speichern deine E-Mail-Adresse für die Anmeldung. Mehr dazu in der <a href="${esc(AUTH.privacy)}" style="color:inherit">Datenschutzerklärung</a>.</p>`:''}
-  <div class="row"><button class="btn red" id="go">Link schicken</button><a class="btn" href="solo/">Erst allein testen</a></div>
+  <div class="row"><button class="btn red" id="go">Link schicken</button><a class="btn" href="${SOLO_PATH}">Erst allein testen</a></div>
  </form></div>`;
  A.err='';
  $('lf').onsubmit=async e=>{
@@ -290,6 +290,7 @@ function setup(){
   <div><b>Diese Ketten sind im Spiel</b>${chips}</div>
   <label class="chip" style="justify-self:start"><input type="checkbox" id="master" checked> Master-Runde am Ende <span class="muted">(bis 7 Spieler)</span></label>
   <div class="row"><button class="btn red" id="go">Los geht’s</button></div>
+  <p class="muted">Allein unterwegs? <a href="${SOLO_PATH}" style="color:inherit">Zur Solo-Version</a></p>
  </div></div>`;
  $('go').onclick=()=>{
   const n=$('names').value.split(',').map(s=>s.trim()).filter(Boolean).slice(0,8);
