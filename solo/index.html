@@ -221,6 +221,10 @@ const QUIPS={
  trapHit:['{m} bei {p}? Die Marke haben wir uns vor fünf Minuten ausgedacht.','Bei {p} kannst du lange nach {m} suchen. Gibt es nämlich nicht.'],
  trapNo:['Doch, {m} gibt es wirklich. Bei {k}, falls du mal vorbeischauen willst.','{m} klingt erfunden, steht aber bei {k} im Regal.'],
  decoy:['{p} gibt es nirgends. Die haben wir uns ausgedacht, und du bist drauf reingefallen.','{p}? Frei erfunden. Aber danke für das Vertrauen.'],
+ r0:['Du kaufst offenbar nach Farbe der Verpackung. Noch eine Runde, bevor es jemand merkt?','Das war der Wocheneinkauf eines Menschen, der sonst bestellt. Nochmal, diesmal mit offenen Augen.','Immerhin hast du den Eingang gefunden. Die nächste Runde kann nur besser werden.'],
+ r1:['Stammkundschaft. Du kennst den Weg zum Kühlregal, aber nicht, was drinsteht. Nochmal?','Solide Mitte. Die Filialleitung hat dich noch nicht bemerkt. Eine Runde noch, dann vielleicht.','Du grüßt die Kassiererin, sie kennt deinen Namen nicht. Das lässt sich ändern.'],
+ r2:['Filialleitung, aber nur in Vertretung. Für die feste Stelle fehlen ein paar Punkte.','Fast oben. Dir fehlt nur, was die Leute mit dem Prospekt-Abo wissen. Nochmal?','Stark. Aber „fast alles gewusst“ steht auf keinem Namensschild.'],
+ r3:['Handelsmarken-Master. Entweder ein Naturtalent oder ein Fall für die Angehörigen. Schaffst du es zweimal?','Mehr geht kaum. Beweise, dass das kein Glück war.','Beängstigend gut. Einmal ist Zufall, zweimal ist Kompetenz.'],
  m0:['Null Treffer. Statistisch ist das schwerer als man denkt.','Gar nichts richtig. Du kaufst vermutlich online.'],
  mAll:['Alles richtig. Du darfst ab morgen Regale einräumen.','Volltreffer. Irgendwo nickt gerade ein Bezirksleiter anerkennend.'],
  mMid:['Solide. Für die Kasse reicht es, für die Filialleitung noch nicht.','Geht so. Der Einkaufszettel hätte geholfen.'],
@@ -462,11 +466,12 @@ function finish(){
 
 function finishSolo(){
  const p=S.players[0],max=S.rounds+(S.master?S.mn+2:0)+2,q=p.s/max;
- const rang=q>=.85?'Handelsmarken-Master':q>=.65?'Filialleitung':q>=.4?'Stammkundschaft':'Markenkäufer';
+ const stufe=q>=.85?3:q>=.65?2:q>=.4?1:0,rang=['Markenkäufer','Stammkundschaft','Filialleitung','Handelsmarken-Master'][stufe];
  const txt=`Ich habe im DisQuiz ${p.s} von ${max} Punkten geholt (${rang}). Schaffst du mehr?`;
  $('stage').innerHTML=`<div class="tag new"><span class="kind">Kassensturz</span>
  <div class="q">${p.s} von ${max} Punkten: <em>${esc(rang)}</em></div>
- ${p.b?`<p class="muted" style="margin-top:-8px">Davon ${p.b} Joker-Bonus.</p>`:''}
+ <p class="quip" style="margin-top:-8px">${esc(quip('r'+stufe))}</p>
+ ${p.b?`<p class="muted">Davon ${p.b} Joker-Bonus.</p>`:''}
  <div class="row"><button class="btn red" id="again">Nochmal</button><button class="btn" id="share">Ergebnis teilen</button></div>
  <div class="reveal"><b>Mit mehreren wird es erst richtig gut</b>
  <div class="fact">In der Party-Version spielen bis zu 8 Teams reihum gegeneinander. Dazu kommt „Nenne 3“: Marken aus dem Kopf aufsagen, die anderen decken auf.</div></div>
