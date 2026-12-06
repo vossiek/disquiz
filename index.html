@@ -203,7 +203,7 @@ function pool(){return M.filter(m=>S.chains.includes(m.kette)&&!tells(m))}
 /* Bei Nenne 3 zählen sie als Antwort mit, bringen aber keinen Kettenpunkt */
 function poolAll(){return M.filter(m=>S.chains.includes(m.kette))}
 
-/* Shock-Ausgabe (nur /beta, gesetzt von build.py): Kommentare mit Haltung und der Fragetyp „Echt oder erfunden?“ */
+/* Kommentare mit Haltung gibt es in allen Ausgaben. Shock-Ausgabe (/beta und /solo, gesetzt von build.py): zusätzlich erfundene Marken und der Fragetyp „Echt oder erfunden?“ */
 const SHOCK=false;
 /* Ausgedachte Markennamen, bewusst im Stil echter Handelsmarken (Kunstwörter, Pseudo-Italienisch, englische Ortsnamen). Wer hier eine echte Marke entdeckt: bitte streichen */
 const FAKES=["Milvana", "Lattera", "Caselino", "Kornmeister", "Solavera", "Crestfield", "Brookhill", "Greyfield's", "Belmonda", "Villa Lucera", "Monte Verro", "Gustoria", "Tavolino", "Nordholm", "Gut Lindenau", "Landmeister", "Wiesentaler", "Dermavis", "Lavinea", "Elvana", "Velisa", "Dentaris", "Purisana", "Tecvaro", "Homara", "Nordwell", "Knuspino", "Dolcetta", "Candora", "Quellstein", "Rio Fresco", "Fruvita", "Solinda", "Barolino", "Felora", "Pawley's", "Babino", "Lunita", "Softelle", "Culinaro"]
@@ -244,7 +244,7 @@ function quipFor(c,right,pick){
  if(!right&&pick===c.decoy)return quip('decoy',{p:pick});
  if(right)return quip('ok');
  if(c.half)return quip('half');
- if(c.type==='kette'&&Math.random()<.7)return quip('kette',{m:c.m.name,p:pick,k:c.ans});
+ if(c.kind==='Wo gibt’s das?'&&Math.random()<.7)return quip('kette',{m:c.m.name,p:pick,k:c.ans});
  return quip('no')}
 
 /* Kartentypen */
@@ -435,7 +435,7 @@ function koOut(p,los){
  const r=[...rest].sort((a,b)=>b.s-a.s),fin=rest.length===2;
  $('stage').innerHTML=`<div class="tag new"><span class="kind">Etappe ${K.stage} beendet</span>
  <div class="q">${esc(p.n)} ist raus${los?' (per Los nach fünf Stechrunden)':''}.</div>
- ${SHOCK?`<p class="quip" style="margin-top:-8px">${esc(quip('out',{n:p.n}))}</p>`:''}
+ <p class="quip" style="margin-top:-8px">${esc(quip('out',{n:p.n}))}</p>
  <div class="reveal"><b>Weiter dabei</b><ul class="rank">${r.map(x=>`<li><b>${esc(x.n)}</b>: ${x.s} ${x.s===1?'Punkt':'Punkte'}</li>`).join('')}</ul>
  <div class="fact">${fin?'Im Finale fangen beide bei null an, mit frischen Jokern. Nach den Runden bekommt jedes Team noch eine Master-Frage.':'In der nächsten Etappe fangen alle wieder bei null an, mit frischen Jokern.'}</div></div>
  <div class="setup"><label>Wie viele Runden pro Team ${fin?'im Finale':'in Etappe '+(K.stage+1)}?<select id="krounds">${[1,2,3,5,8,10].map(n=>`<option value="${n}"${n===S.rounds?' selected':''}>${n}</option>`).join('')}</select></label>
@@ -493,7 +493,7 @@ function renderCard(){
   document.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(c.opts[+x.dataset.i]===c.ans)x.classList.add('right')});
   if(!right)b.classList.add('wrong');else p.s+=1;
   const m=c.m,fact=c.fact||(m.notiz?`${m.name}: ${m.notiz}`:'');
-  $('res').innerHTML=`<div class="reveal">${SHOCK?`<b>${esc(quipFor(c,right,pick))}</b><div class="muted">${right?'+1 Punkt':'Kein Punkt'}</div>`:`<b>${right?'Richtig, +1 Punkt':'Leider nein'}</b>`}${fact?`<div class="fact">${esc(fact)}</div>`:''}${m.quelle==='w'?'<div class="muted">Eintrag noch ungeprüft</div>':''}</div>
+  $('res').innerHTML=`<div class="reveal"><b>${esc(quipFor(c,right,pick))}</b><div class="muted">${right?'+1 Punkt':'Kein Punkt'}</div>${fact?`<div class="fact">${esc(fact)}</div>`:''}${m.quelle==='w'?'<div class="muted">Eintrag noch ungeprüft</div>':''}</div>
   <div class="row"><button class="btn" id="nx">Nächstes Schild</button></div>`;
   renderScore();$('nx').onclick=()=>next();$('nx').focus();
  });
@@ -512,7 +512,7 @@ function masterPlay(c,p){
    document.querySelectorAll(`.mo[data-i="${i}"]`).forEach(x=>{x.disabled=true;x.classList.remove('sel');
     if(x.dataset.k===m.kette)x.classList.add('right');else if(x.dataset.k===pick[i])x.classList.add('wrong')})});
   const pts=ok+(ok===c.list.length?2:0);p.s+=pts;$('mok').remove();
-  $('res').innerHTML=`<div class="reveal"><b>${ok} von ${c.list.length} richtig: +${pts} ${pts===1?'Punkt':'Punkte'}</b>${SHOCK?`<div class="quip">${esc(quip(ok===c.list.length?'mAll':ok?'mMid':'m0'))}</div>`:''}${ok===c.list.length?'<div class="fact">Alles richtig, 2 Bonuspunkte!</div>':''}</div>
+  $('res').innerHTML=`<div class="reveal"><b>${ok} von ${c.list.length} richtig: +${pts} ${pts===1?'Punkt':'Punkte'}</b><div class="quip">${esc(quip(ok===c.list.length?'mAll':ok?'mMid':'m0'))}</div>${ok===c.list.length?'<div class="fact">Alles richtig, 2 Bonuspunkte!</div>':''}</div>
   <div class="row"><button class="btn" id="nx">${S.ko?'Weiter':S.turn===S.players.length-1?'Zum Kassensturz':'Nächste Master-Frage'}</button></div>`;
   renderScore();$('nx').onclick=()=>next();$('nx').focus();
  };
@@ -546,7 +546,7 @@ function finish(){
  const top=r.filter(p=>p.pl===1),list=a=>a.length<2?a[0]:a.slice(0,-1).join(', ')+' und '+a.at(-1);
  const head=r.length===1?`${esc(r[0].n)} schafft ${r[0].s} ${r[0].s===1?'Punkt':'Punkte'}!`:top.length===1?`${esc(top[0].n)} gewinnt mit ${pk(top[0].s)}!`:`Gleichstand! ${list(top.map(p=>esc(p.n)))} teilen sich mit ${pk(top[0].s)} den Sieg.`;
  $('stage').innerHTML=`<div class="tag new"><span class="kind">Kassensturz</span>
- <div class="q">${head}</div>${SHOCK&&r.length>1&&r.at(-1).pl>1&&r.at(-1).pl!==r.at(-2).pl?`<p class="quip" style="margin-top:-8px">${esc(quip('last',{n:r.at(-1).n}))}</p>`:''}
+ <div class="q">${head}</div>${r.length>1&&r.at(-1).pl>1&&r.at(-1).pl!==r.at(-2).pl?`<p class="quip" style="margin-top:-8px">${esc(quip('last',{n:r.at(-1).n}))}</p>`:''}
  <div class="reveal"><ul class="rank">${r.map(p=>`<li><span>${p.pl}.</span> <b>${esc(p.n)}</b>: ${p.s} ${p.s===1?'Punkt':'Punkte'}${p.b?` <span class="muted">(davon ${p.b} Joker-Bonus)</span>`:''}</li>`).join('')}</ul></div>
  <div class="row"><button class="btn red" id="again">Neues Spiel</button></div></div>`;
  $('again').onclick=setup;showTag();
