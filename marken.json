@@ -1,5 +1,5 @@
 {
- "_info": "Handelsmarken-Datenbank v0.8 (Stand 04.12.2026). quelle: o = offizielle Seite oder Pressemitteilung der Kette, p = Fachpresse oder Preisportal, k = kaufDA-Liste (März 2022), w = Allgemeinwissen, noch prüfen. sub = Unterkategorie für die Master-Frage (optional).",
+ "_info": "Handelsmarken-Datenbank v0.8 (Stand 04.12.2026). quelle: o = offizielle Seite oder Pressemitteilung der Kette, p = Fachpresse oder Preisportal, k = kaufDA-Liste (März 2022), w = Allgemeinwissen, noch prüfen. sub = Unterkategorie für die Master-Frage (optional). es = auch in Spanien erhältlich (o = laut lidl.es/aldi.es, p = laut Portal).",
  "ketten": [
   "Aldi",
   "Lidl",
@@ -21,7 +21,8 @@
    "name": "Milsani",
    "kette": "Aldi",
    "kat": "Milch & Käse",
-   "quelle": "o"
+   "quelle": "o",
+   "es": "o"
   },
   {
    "name": "Meine Käsetheke",
@@ -67,7 +68,8 @@
    "kette": "Aldi",
    "kat": "Süßwaren & Eis",
    "seg": "Premium",
-   "quelle": "o"
+   "quelle": "o",
+   "es": "o"
   },
   {
    "name": "Choceur",
@@ -180,7 +182,8 @@
    "name": "Golden Seafood",
    "kette": "Aldi",
    "kat": "Fisch",
-   "quelle": "o"
+   "quelle": "o",
+   "es": "o"
   },
   {
    "name": "Goldähren",
@@ -250,19 +253,22 @@
    "name": "Lacura",
    "kette": "Aldi",
    "kat": "Drogerie & Kosmetik",
-   "quelle": "o"
+   "quelle": "o",
+   "es": "o"
   },
   {
    "name": "Mamia",
    "kette": "Aldi",
    "kat": "Baby & Kind",
-   "quelle": "o"
+   "quelle": "o",
+   "es": "o"
   },
   {
    "name": "Tandil",
    "kette": "Aldi",
    "kat": "Haushalt & Putzen",
-   "quelle": "o"
+   "quelle": "o",
+   "es": "o"
   },
   {
    "name": "Workzone",
@@ -282,7 +288,8 @@
    "name": "Gardenline",
    "kette": "Aldi",
    "kat": "Werkzeug & Garten",
-   "quelle": "o"
+   "quelle": "o",
+   "es": "o"
   },
   {
    "name": "Crane",
@@ -296,7 +303,8 @@
    "kette": "Aldi",
    "kat": "Elektro & Küche",
    "quelle": "o",
-   "notiz": "Küchengeräte, früher nur bei Aldi Süd"
+   "notiz": "Küchengeräte, früher nur bei Aldi Süd",
+   "es": "o"
   },
   {
    "name": "Quigg",
@@ -368,7 +376,8 @@
    "kette": "Lidl",
    "kat": "Milch & Käse",
    "quelle": "o",
-   "notiz": "2026: Kaffee im Parkside-Look"
+   "notiz": "2026: Kaffee im Parkside-Look",
+   "es": "p"
   },
   {
    "name": "Bioorganic",
@@ -388,7 +397,8 @@
    "kette": "Lidl",
    "kat": "Snacks & Nüsse",
    "quelle": "o",
-   "notiz": "Nüsse & Trockenfrüchte"
+   "notiz": "Nüsse & Trockenfrüchte",
+   "es": "o"
   },
   {
    "name": "Snack Day",
@@ -417,14 +427,16 @@
    "kat": "Getränke",
    "quelle": "o",
    "notiz": "Softdrinks",
-   "sub": "Cola & Limo"
+   "sub": "Cola & Limo",
+   "es": "p"
   },
   {
    "name": "Solevita",
    "kette": "Lidl",
    "kat": "Getränke",
    "quelle": "o",
-   "notiz": "Säfte"
+   "notiz": "Säfte",
+   "es": "p"
   },
   {
    "name": "Kong Strong",
@@ -445,7 +457,8 @@
    "name": "Bellarom",
    "kette": "Lidl",
    "kat": "Kaffee & Tee",
-   "quelle": "k"
+   "quelle": "k",
+   "es": "p"
   },
   {
    "name": "Lord Nelson",
@@ -471,14 +484,16 @@
    "name": "Grillmeister",
    "kette": "Lidl",
    "kat": "Fleisch, Wurst & Grill",
-   "quelle": "k"
+   "quelle": "k",
+   "es": "o"
   },
   {
    "name": "Nixe",
    "kette": "Lidl",
    "kat": "Fisch",
    "quelle": "k",
-   "notiz": "Fischkonserven"
+   "notiz": "Fischkonserven",
+   "es": "p"
   },
   {
    "name": "Unser Brot",
@@ -491,14 +506,16 @@
    "kette": "Lidl",
    "kat": "Brot & Backen",
    "quelle": "k",
-   "notiz": "Backzutaten"
+   "notiz": "Backzutaten",
+   "es": "p"
   },
   {
    "name": "Crownfield",
    "kette": "Lidl",
    "kat": "Vorrat & Gewürze",
    "quelle": "k",
-   "notiz": "Cerealien & Müsli"
+   "notiz": "Cerealien & Müsli",
+   "es": "p"
   },
   {
    "name": "Golden Sun",
@@ -512,7 +529,8 @@
    "kette": "Lidl",
    "kat": "Vorrat & Gewürze",
    "quelle": "k",
-   "notiz": "Pasta & Saucen"
+   "notiz": "Pasta & Saucen",
+   "es": "p"
   },
   {
    "name": "Freshona",
@@ -557,7 +575,8 @@
    "kette": "Lidl",
    "kat": "Süßwaren & Eis",
    "quelle": "k",
-   "notiz": "Kekse"
+   "notiz": "Kekse",
+   "es": "p"
   },
   {
    "name": "Chef Select",
@@ -591,7 +610,8 @@
    "kette": "Lidl",
    "kat": "Länderküche",
    "quelle": "o",
-   "notiz": "Asiatisch"
+   "notiz": "Asiatisch",
+   "es": "p"
   },
   {
    "name": "McEnnedy",
@@ -612,7 +632,8 @@
    "kat": "Premium & Feinkost",
    "seg": "Premium",
    "quelle": "o",
-   "notiz": "Inzwischen auch im Dauersortiment"
+   "notiz": "Inzwischen auch im Dauersortiment",
+   "es": "p"
   },
   {
    "name": "Coshida",
@@ -632,20 +653,23 @@
    "name": "W5",
    "kette": "Lidl",
    "kat": "Haushalt & Putzen",
-   "quelle": "k"
+   "quelle": "k",
+   "es": "o"
   },
   {
    "name": "Formil",
    "kette": "Lidl",
    "kat": "Haushalt & Putzen",
    "quelle": "k",
-   "notiz": "Waschmittel"
+   "notiz": "Waschmittel",
+   "es": "o"
   },
   {
    "name": "Cien",
    "kette": "Lidl",
    "kat": "Drogerie & Kosmetik",
-   "quelle": "o"
+   "quelle": "o",
+   "es": "p"
   },
   {
    "name": "Dentalux",
@@ -653,82 +677,94 @@
    "kat": "Drogerie & Kosmetik",
    "quelle": "o",
    "notiz": "Zahnpflege",
-   "sub": "Zahnpflege"
+   "sub": "Zahnpflege",
+   "es": "p"
   },
   {
    "name": "Lupilu",
    "kette": "Lidl",
    "kat": "Baby & Kind",
-   "quelle": "o"
+   "quelle": "o",
+   "es": "o"
   },
   {
    "name": "Playtive",
    "kette": "Lidl",
    "kat": "Baby & Kind",
    "quelle": "o",
-   "notiz": "Spielzeug"
+   "notiz": "Spielzeug",
+   "es": "o"
   },
   {
    "name": "Parkside",
    "kette": "Lidl",
    "kat": "Werkzeug & Garten",
    "quelle": "o",
-   "notiz": "Seit 2023 auch bei Kaufland. Zum 30. Jubiläum 2026 gab es grünen Berliner, Salami und Kaffee"
+   "notiz": "Seit 2023 auch bei Kaufland. Zum 30. Jubiläum 2026 gab es grünen Berliner, Salami und Kaffee",
+   "es": "o"
   },
   {
    "name": "Silvercrest",
    "kette": "Lidl",
    "kat": "Elektro & Küche",
-   "quelle": "o"
+   "quelle": "o",
+   "es": "o"
   },
   {
    "name": "Ernesto",
    "kette": "Lidl",
    "kat": "Elektro & Küche",
    "quelle": "o",
-   "notiz": "Kochgeschirr"
+   "notiz": "Kochgeschirr",
+   "es": "o"
   },
   {
    "name": "Crivit",
    "kette": "Lidl",
    "kat": "Mode, Sport & Wohnen",
    "quelle": "o",
-   "notiz": "Sport"
+   "notiz": "Sport",
+   "es": "o"
   },
   {
    "name": "Esmara",
    "kette": "Lidl",
    "kat": "Mode, Sport & Wohnen",
    "quelle": "o",
-   "notiz": "Damenmode"
+   "notiz": "Damenmode",
+   "es": "o"
   },
   {
    "name": "Livergy",
    "kette": "Lidl",
    "kat": "Mode, Sport & Wohnen",
    "quelle": "o",
-   "notiz": "Herrenmode"
+   "notiz": "Herrenmode",
+   "es": "o"
   },
   {
    "name": "Livarno",
    "kette": "Lidl",
    "kat": "Mode, Sport & Wohnen",
    "quelle": "o",
-   "notiz": "Wohnen"
+   "notiz": "Wohnen",
+   "es": "o"
   },
   {
    "name": "Pepperts",
    "kette": "Lidl",
    "kat": "Baby & Kind",
    "quelle": "o",
-   "notiz": "Kinderkleidung"
+   "notiz": "Kinderkleidung",
+   "es": "o"
   },
   {
    "name": "Ultimate Speed",
    "kette": "Lidl",
    "kat": "Werkzeug & Garten",
    "quelle": "o",
-   "notiz": "Autozubehör"
+   "notiz": "Autozubehör",
+   "es": "o"
   },
   {
    "name": "Rocktrail",
@@ -742,28 +778,32 @@
    "kette": "Lidl",
    "kat": "Tiernahrung",
    "quelle": "o",
-   "notiz": "Tierbedarf"
+   "notiz": "Tierbedarf",
+   "es": "o"
   },
   {
    "name": "Crelando",
    "kette": "Lidl",
    "kat": "Mode, Sport & Wohnen",
    "quelle": "o",
-   "notiz": "Basteln & Nähen"
+   "notiz": "Basteln & Nähen",
+   "es": "o"
   },
   {
    "name": "Sensiplast",
    "kette": "Lidl",
    "kat": "Drogerie & Kosmetik",
    "quelle": "o",
-   "notiz": "Pflaster & Erste Hilfe"
+   "notiz": "Pflaster & Erste Hilfe",
+   "es": "o"
   },
   {
    "name": "Auriol",
    "kette": "Lidl",
    "kat": "Elektro & Küche",
    "quelle": "o",
-   "notiz": "Uhren & Wecker"
+   "notiz": "Uhren & Wecker",
+   "es": "o"
   },
   {
    "name": "Nevadent",
@@ -778,7 +818,8 @@
    "kette": "Lidl",
    "kat": "Vorrat & Gewürze",
    "quelle": "o",
-   "notiz": "Konfitüre & Aufstriche"
+   "notiz": "Konfitüre & Aufstriche",
+   "es": "p"
   },
   {
    "name": "Floralys",
@@ -786,7 +827,8 @@
    "kat": "Haushalt & Putzen",
    "quelle": "p",
    "notiz": "Toilettenpapier, teils mit Blauem Engel",
-   "sub": "Toilettenpapier"
+   "sub": "Toilettenpapier",
+   "es": "p"
   },
   {
    "name": "BioBio",
