@@ -50,3 +50,25 @@ Unter `/sanse` (Ordner `sanse/`) liegt die Ausgabe für gemischte Runden mit Mit
 ## Solo-Ausgabe
 
 Unter `/solo` (Ordner `solo/`) liegt die Ausgabe für eine Person: 8 Fragen und zum Schluss eine Master-Frage, ohne Nenne 3 und ohne Datenbank zum Nachschlagen. Am Ende gibt es einen Rang, einen Knopf zum Teilen und den Verweis auf die Party-Version. Die Datei wird aus `index.html` erzeugt (Schalter `SOLO`): nach jeder Änderung `python3 build.py` aufrufen.
+
+## Login für die Party-Version
+
+Die Party-Version kann hinter eine Anmeldung per E-Mail-Link gelegt werden (Supabase Auth, kein Passwort). Die Solo-Ausgabe bleibt immer frei. Solange `AUTH.url` und `AUTH.key` in `index.html` leer sind, ist der Login aus.
+
+Einrichten:
+
+1. Supabase-Projekt in einer EU-Region anlegen (z. B. Frankfurt).
+2. Authentication → URL Configuration: Site URL `https://disquiz.vossiek.io`, dieselbe Adresse unter Redirect URLs eintragen.
+3. Authentication → Emails → SMTP Settings: eigenen Mailversand hinterlegen (z. B. Resend oder Brevo). Der eingebaute Versand von Supabase ist nur zum Testen gedacht und stark begrenzt.
+4. Die Vorlage „Magic Link“ auf Deutsch anpassen.
+5. Project URL und den öffentlichen Schlüssel (anon bzw. publishable, **nie** `service_role`) sowie die Adresse der Datenschutzerklärung in `AUTH` eintragen, danach `python3 build.py`.
+
+Die Einwilligung für Werbung ist ein freiwilliges, nicht vorausgewähltes Häkchen. Sie wird mit Zeitpunkt und Textversion (`CONSENT_V`) am Konto gespeichert und lässt sich unter dem Spielstart ein- und ausschalten. Wer eingewilligt und seine Adresse bestätigt hat, zeigt diese Abfrage im SQL-Editor von Supabase:
+
+```sql
+select email, raw_user_meta_data->>'marketing_at' as eingewilligt_am, raw_user_meta_data->>'marketing_text' as textversion
+from auth.users
+where email_confirmed_at is not null and (raw_user_meta_data->>'marketing')::boolean;
+```
+
+Die Sperre läuft im Browser und hält niemanden auf, der den Quelltext liest. Sie dient dem Sammeln von Anmeldungen, nicht dem Schutz von Inhalten.
