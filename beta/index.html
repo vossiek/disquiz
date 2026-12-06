@@ -49,6 +49,7 @@ h1,h2,.cond{font-family:"Barlow Condensed",Barlow,sans-serif}
 .tag{scroll-margin-top:12px}.reveal ul.rank{columns:1;list-style:none;padding:0}.rank span{display:inline-block;min-width:2em;font-weight:600}
 .fact{margin-top:12px;font-weight:600}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.quip{font-style:italic;margin-top:4px}
 .link{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer}
 a.btn{display:inline-flex;align-items:center;text-decoration:none}
 .btn{min-height:44px;border:0;border-radius:4px;background:#17171a;color:#fff;font:800 19px/1 "Barlow Condensed";padding:10px 18px;cursor:pointer}
@@ -199,10 +200,36 @@ function pool(){return M.filter(m=>S.chains.includes(m.kette)&&!tells(m))}
 /* Bei Nenne 3 zählen sie als Antwort mit, bringen aber keinen Kettenpunkt */
 function poolAll(){return M.filter(m=>S.chains.includes(m.kette))}
 
+/* Shock-Ausgabe (nur /beta, gesetzt von build.py): Kommentare mit Haltung und der Fragetyp „Echt oder erfunden?“ */
+const SHOCK=true;
+/* Ausgedachte Markennamen. Wer hier eine echte Marke entdeckt: bitte streichen */
+const FAKES=['Feldkrone','Butterblick','Mühlenglück','Frostino','Ackerstolz','Don Paprika','Lady Lemon','Pasta Paletti','Villa Formaggio','Schlemmerfritz','Crunchelli','Kornprinz','Senfonie','Käptn Kruste','Monte Fresco','Casa Mirella','Knusperia','Dermabell','Aquadiva','Cremolin','Werkmeister Pro','Schraubwerk','Gut Hohenfelde','Wurstwerk Nord','Brutzelbert','Sir Schmand','Tiefkühl-Toni','Mr. Mopp','Wischwunder','Zahnkönig','Flauschino','Sanfter Abgang','Miau Royal','Wauwelt','Prickelperle','Hopfenhorst','Dosenglück','Käse-Kalle','Lord Linse','Bella Brause']
+ .filter(f=>!M.some(m=>m.name.toLowerCase()===f.toLowerCase()));
+const QUIPS={
+ ok:['Richtig. Du verbringst eindeutig zu viel Zeit im Supermarkt.','Stimmt. Irgendwer liest also doch die Etiketten.','Korrekt. Deine Einkaufsliste hat offenbar Abitur.','Richtig. Der Prospektstapel im Flur zahlt sich endlich aus.','Jawoll. Kassenband-Diplom mit Auszeichnung.','Stimmt. Andere haben Hobbys, du hast das.','Richtig. Bitte nicht übermütig werden, der Pfandautomat gewinnt am Ende immer.','Treffer. Die Treuepunkte hast du dir verdient.'],
+ no:['Das war nichts. Der Kassenbon lügt nicht.','Falsch. Aber mit Überzeugung, und das zählt … leider nicht.','Autsch. Bitte einmal zurück ins Regal.','Leider nein. Nicht mal der Pfandautomat hätte das angenommen.','Daneben. Du gehst wohl nur wegen der Brötchen hin.','Nein. Wer hat dir eigentlich den Einkaufswagen-Chip anvertraut?','Falsch. Zweite Kasse bitte, hier geht gerade jemand unter.','Nö. Das war geraten, und zwar schlecht.'],
+ kette:['{m} bei {p}? {k} ist jetzt beleidigt.','Du hast {m} gerade zu {p} geschickt. Bei {k} sucht man es schon.','{p}? Knapp daneben ist auch im falschen Laden. Es war {k}.','Im Markt von {p} fragst du nach {m} bitte nicht. Die gucken dann komisch.'],
+ half:['50:50 genommen und trotzdem daneben. Das muss man erst mal schaffen.','Zwei Antworten zur Auswahl und du nimmst die falsche. Chapeau.'],
+ fakeOk:['Richtig, {a} gibt es nicht. Noch nicht. Wir melden die Marke gleich an.','Stimmt, {a} ist frei erfunden. Der Rest klingt nur so.'],
+ fakeNo:['{p} gibt es wirklich. Ja, im Ernst. Erfunden war {a}.','Tja. {p} steht tatsächlich im Regal, {a} nur in unserer Fantasie.'],
+ m0:['Null Treffer. Statistisch ist das schwerer als man denkt.','Gar nichts richtig. Du kaufst vermutlich online.'],
+ mAll:['Alles richtig. Du darfst ab morgen Regale einräumen.','Volltreffer. Irgendwo nickt gerade ein Bezirksleiter anerkennend.'],
+ mMid:['Solide. Für die Kasse reicht es, für die Filialleitung noch nicht.','Geht so. Der Einkaufszettel hätte geholfen.'],
+ last:['Die rote Laterne geht an {n}. Jemand muss ja die Pfandflaschen wegbringen.','{n} trägt heute die Einkaufstüten. Für alle.']
+};
+const quipBag={};
+function quip(kind,v={}){const b=quipBag[kind]&&quipBag[kind].length?quipBag[kind]:(quipBag[kind]=shuf(QUIPS[kind]));return b.pop().replace(/\{(\w)\}/g,(_,x)=>v[x]??'')}
+function quipFor(c,right,pick){
+ if(c.fake)return quip(right?'fakeOk':'fakeNo',{a:c.ans,p:pick});
+ if(right)return quip('ok');
+ if(c.half)return quip('half');
+ if(c.type==='kette'&&Math.random()<.7)return quip('kette',{m:c.m.name,p:pick,k:c.ans});
+ return quip('no')}
+
 /* Kartentypen */
 const TYPES={
  kette(){const P=pool(),m=rnd(P),others=shuf(S.chains.filter(k=>k!==m.kette));if(others.length<3)return null;
-  return {kind:'Wo gibt’s das?',q:`Zu welcher Kette gehört <em>${esc(m.name)}</em>?`,opts:shuf([m.kette,...others.slice(0,3)]),ans:m.kette,m}},
+  return {kind:'Wo gibt’s das?',q:`Zu welcher Kette gehört <em>${esc(m.name)}</em>?`,opts:shuf([m.kette,...others.slice(0,3)]),ans:m.kette,m,type:'kette'}},
  kat(){const m=rnd(pool()),others=shuf(KATS.filter(k=>k!==m.kat)).slice(0,3);
   return {kind:'Was steckt drin?',q:`Wofür steht <em>${esc(m.name)}</em>?`,sub:`Marke von ${esc(m.kette)}`,opts:shuf([m.kat,...others]),ans:m.kat,m}},
  suche(){const P=pool(),m=rnd(P);const P2=M.filter(x=>!tells(x));let wrong=shuf(P2.filter(x=>x.kat===m.kat&&x.kette!==m.kette));
@@ -212,6 +239,9 @@ const TYPES={
  kuckuck(){const ks=S.chains.filter(k=>pool().filter(m=>m.kette===k).length>=3);if(!ks.length)return null;
   const k=rnd(ks),own=shuf(pool().filter(m=>m.kette===k)).slice(0,3),odd=rnd(pool().filter(m=>m.kette!==k));
   return {kind:'Kuckucksei',q:`Drei sind von <em>${esc(k)}</em>. Welche Marke nicht?`,opts:shuf([...own.map(m=>m.name),odd.name]),ans:odd.name,m:odd,fact:`${odd.name} ist von ${odd.kette}.`}},
+ /* Echt oder erfunden: drei echte Marken, eine ausgedachte */
+ fake(){const f=rnd(FAKES),real=shuf(pool().filter(m=>!S.used.has(m.name))).slice(0,3);if(!f||real.length<3)return null;
+  return {kind:'Echt oder erfunden?',fake:true,q:'Drei dieser Eigenmarken gibt es wirklich. Welche haben wir uns <em>ausgedacht</em>?',opts:shuf([f,...real.map(m=>m.name)]),ans:f,m:{name:f},fact:'Echt sind: '+real.map(m=>`${m.name} (${m.kette}, ${m.notiz||m.kat})`).join('; ')+'.'}},
  /* Master-Frage: vier Marken einer Unterkategorie von vier Ketten zuordnen */
  master(){const ok=masterSubs().filter(s=>!S.used.has('master:'+s));if(!ok.length)return null;
   /* Zuerst Unterkategorien, die auf diesem Gerät zuletzt nicht dran waren; sonst die, die am längsten her ist */
@@ -223,7 +253,7 @@ const TYPES={
  nenne(){const ok=nenneKats().filter(c=>!S.used.has('nenne:'+c));if(!ok.length)return null;
   const c=rnd(ok);return {kind:'Nenne 3',cat:c,q:`Nenne 3 Handelsmarken aus <em>${esc(c)}</em>.`,sub:'Zusatzpunkt je richtig genannter Kette. Steckt die Kette schon im Namen (z. B. Rewe Bio), gibt es nur den Markenpunkt.',open:true,list:poolAll().filter(m=>m.kat===c).sort((x,y)=>tells(x)-tells(y))}}
 };
-const WEIGHT=['kette','kette','kat','suche','suche','kuckuck'];
+const WEIGHT=['kette','kette','kat','suche','suche','kuckuck',...(SHOCK?['fake','fake']:[])];
 
 /* Nenne 3 nur für Kategorien mit mind. 8 Marken (inkl. Marken mit Kettennamen) von mind. 3 Ketten, damit keine Frage viel schwerer ist als die anderen */
 const NENNE_MIN=8;
@@ -340,7 +370,7 @@ function renderCard(){
  $('jsw')&&($('jsw').onclick=()=>{const n=c.open?TYPES.nenne():draw(false);if(!n)return;if(c.open)S.used.add(key(n));p.t=false;S.card=n;renderScore();renderCard()});
  if(c.open){$('show').onclick=()=>{$('jrow')?.remove();revealOpen()};return}
  if(p.j)$('j50').onclick=()=>{
-  p.j=false;$('j50').remove();if(!$('jrow').querySelector('button'))$('jrow').remove();
+  p.j=false;c.half=true;$('j50').remove();if(!$('jrow').querySelector('button'))$('jrow').remove();
   const out=shuf(c.opts.filter(o=>o!==c.ans)).slice(0,2);
   document.querySelectorAll('.opt').forEach(x=>{if(out.includes(c.opts[+x.dataset.i])){x.classList.add('gone');x.disabled=true}});
   renderScore();
@@ -351,7 +381,7 @@ function renderCard(){
   document.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(c.opts[+x.dataset.i]===c.ans)x.classList.add('right')});
   if(!right)b.classList.add('wrong');else p.s+=1;
   const m=c.m,fact=c.fact||(m.notiz?`${m.name}: ${m.notiz}`:'');
-  $('res').innerHTML=`<div class="reveal"><b>${right?'Richtig, +1 Punkt':'Leider nein'}</b>${fact?`<div class="fact">${esc(fact)}</div>`:''}${m.quelle==='w'?'<div class="muted">Eintrag noch ungeprüft</div>':''}</div>
+  $('res').innerHTML=`<div class="reveal">${SHOCK?`<b>${esc(quipFor(c,right,pick))}</b><div class="muted">${right?'+1 Punkt':'Kein Punkt'}</div>`:`<b>${right?'Richtig, +1 Punkt':'Leider nein'}</b>`}${fact?`<div class="fact">${esc(fact)}</div>`:''}${m.quelle==='w'?'<div class="muted">Eintrag noch ungeprüft</div>':''}</div>
   <div class="row"><button class="btn" id="nx">Nächstes Schild</button></div>`;
   renderScore();$('nx').onclick=()=>next();$('nx').focus();
  });
@@ -370,7 +400,7 @@ function masterPlay(c,p){
    document.querySelectorAll(`.mo[data-i="${i}"]`).forEach(x=>{x.disabled=true;x.classList.remove('sel');
     if(x.dataset.k===m.kette)x.classList.add('right');else if(x.dataset.k===pick[i])x.classList.add('wrong')})});
   const pts=ok+(ok===c.list.length?2:0);p.s+=pts;$('mok').remove();
-  $('res').innerHTML=`<div class="reveal"><b>${ok} von ${c.list.length} richtig: +${pts} ${pts===1?'Punkt':'Punkte'}</b>${ok===c.list.length?'<div class="fact">Alles richtig, 2 Bonuspunkte!</div>':''}</div>
+  $('res').innerHTML=`<div class="reveal"><b>${ok} von ${c.list.length} richtig: +${pts} ${pts===1?'Punkt':'Punkte'}</b>${SHOCK?`<div class="quip">${esc(quip(ok===c.list.length?'mAll':ok?'mMid':'m0'))}</div>`:''}${ok===c.list.length?'<div class="fact">Alles richtig, 2 Bonuspunkte!</div>':''}</div>
   <div class="row"><button class="btn" id="nx">${S.turn===S.players.length-1?'Zum Kassensturz':'Nächste Master-Frage'}</button></div>`;
   renderScore();$('nx').onclick=()=>next();$('nx').focus();
  };
@@ -404,7 +434,7 @@ function finish(){
  const top=r.filter(p=>p.pl===1),list=a=>a.length<2?a[0]:a.slice(0,-1).join(', ')+' und '+a.at(-1);
  const head=r.length===1?`${esc(r[0].n)} schafft ${r[0].s} ${r[0].s===1?'Punkt':'Punkte'}!`:top.length===1?`${esc(top[0].n)} gewinnt mit ${pk(top[0].s)}!`:`Gleichstand! ${list(top.map(p=>esc(p.n)))} teilen sich mit ${pk(top[0].s)} den Sieg.`;
  $('stage').innerHTML=`<div class="tag new"><span class="kind">Kassensturz</span>
- <div class="q">${head}</div>
+ <div class="q">${head}</div>${SHOCK&&r.length>1&&r.at(-1).pl>1&&r.at(-1).pl!==r.at(-2).pl?`<p class="quip" style="margin-top:-8px">${esc(quip('last',{n:r.at(-1).n}))}</p>`:''}
  <div class="reveal"><ul class="rank">${r.map(p=>`<li><span>${p.pl}.</span> <b>${esc(p.n)}</b>: ${p.s} ${p.s===1?'Punkt':'Punkte'}${p.b?` <span class="muted">(davon ${p.b} Joker-Bonus)</span>`:''}</li>`).join('')}</ul></div>
  <div class="row"><button class="btn red" id="again">Neues Spiel</button></div></div>`;
  $('again').onclick=setup;showTag();

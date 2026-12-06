@@ -72,3 +72,7 @@ where email_confirmed_at is not null and (raw_user_meta_data->>'marketing')::boo
 ```
 
 Die Sperre läuft im Browser und hält niemanden auf, der den Quelltext liest. Sie dient dem Sammeln von Anmeldungen, nicht dem Schutz von Inhalten.
+
+## Testseite /beta
+
+`/beta` wird von `build.py` aus `index.html` erzeugt und hat zwei Dinge eingeschaltet, die auf der Hauptseite noch aus sind: den Login (`AUTH`) und die Shock-Ausgabe (`SHOCK`). Die Shock-Ausgabe bringt freche Kommentare nach jeder Antwort und den Fragetyp „Echt oder erfunden?“ (drei echte Marken, eine ausgedachte aus der Liste `FAKES`).
