@@ -214,9 +214,12 @@ const TYPES={
   return {kind:'Kuckucksei',q:`Drei sind von <em>${esc(k)}</em>. Welche Marke nicht?`,opts:shuf([...own.map(m=>m.name),odd.name]),ans:odd.name,m:odd,fact:`${odd.name} ist von ${odd.kette}.`}},
  /* Master-Frage: vier Marken einer Unterkategorie von vier Ketten zuordnen */
  master(){const ok=masterSubs().filter(s=>!S.used.has('master:'+s));if(!ok.length)return null;
-  const s=rnd(ok),pick=[],ks=new Set();
-  for(const m of shuf(pool().filter(m=>m.sub===s))){if(!ks.has(m.kette)){ks.add(m.kette);pick.push(m)}if(pick.length===4)break}
-  return {kind:'Master-Frage',master:true,cat:s,q:`${esc(s)}: Welche Marke gehört zu welcher Kette?`,sub:'Je richtige Zuordnung 1 Punkt, alle vier richtig: 2 Bonuspunkte. Joker gelten hier nicht.',list:pick,chains:shuf(pick.map(m=>m.kette))}},
+  /* Zuerst Unterkategorien, die auf diesem Gerät zuletzt nicht dran waren; sonst die, die am längsten her ist */
+  const rec=masterRecent(),neu=ok.filter(s=>!rec.includes(s));
+  const s=neu.length?rnd(neu):ok.reduce((a,b)=>rec.lastIndexOf(b)<rec.lastIndexOf(a)?b:a),pick=[],ks=new Set(),n=S.mn||4;
+  try{localStorage.setItem('dq-master',JSON.stringify([...rec.filter(x=>x!==s),s].slice(-12)))}catch(e){}
+  for(const m of shuf(pool().filter(m=>m.sub===s))){if(!ks.has(m.kette)){ks.add(m.kette);pick.push(m)}if(pick.length===n)break}
+  return {kind:'Master-Frage',master:true,cat:s,q:`${esc(s)}: Welche Marke gehört zu welcher Kette?`,sub:`Je richtige Zuordnung 1 Punkt, alle ${n===3?'drei':'vier'} richtig: 2 Bonuspunkte. Joker gelten hier nicht.`,list:pick,chains:shuf(pick.map(m=>m.kette))}},
  nenne(){const ok=nenneKats().filter(c=>!S.used.has('nenne:'+c));if(!ok.length)return null;
   const c=rnd(ok);return {kind:'Nenne 3',cat:c,q:`Nenne 3 Handelsmarken aus <em>${esc(c)}</em>.`,sub:'Zusatzpunkt je richtig genannter Kette. Steckt die Kette schon im Namen (z. B. Rewe Bio), gibt es nur den Markenpunkt.',open:true,list:poolAll().filter(m=>m.kat===c).sort((x,y)=>tells(x)-tells(y))}}
 };
@@ -228,7 +231,11 @@ function nenneKats(){return KATS.filter(c=>{const xs=poolAll().filter(m=>m.kat==
 /* Jede Frage nur einmal pro Spiel: Nenne 3 je Kategorie, sonst je Marke */
 const key=c=>c.master?'master:'+c.cat:c.open?'nenne:'+c.cat:c.m.name;
 /* Master-Runde ist beim Start wählbar und findet nur statt, wenn jeder Spieler eine eigene Unterkategorie bekommt */
-function masterSubs(){const by={};pool().filter(m=>m.sub).forEach(m=>(by[m.sub]??=new Set()).add(m.kette));return Object.keys(by).filter(s=>by[s].size>=4)}
+function masterSubs(n=S.mn||4){const by={};pool().filter(m=>m.sub).forEach(m=>(by[m.sub]??=new Set()).add(m.kette));return Object.keys(by).filter(s=>by[s].size>=n)}
+function masterRecent(){try{const r=JSON.parse(localStorage.getItem('dq-master')||'[]');return Array.isArray(r)?r:[]}catch(e){return []}}
+/* Vier Marken sind der Normalfall. Bleiben mit den gewählten Ketten weniger als MASTER_VAR Unterkategorien (oder weniger als Spieler), wird auf drei verkürzt, wenn das mehr Auswahl bringt */
+const MASTER_VAR=4;
+function masterSize(players){const a=masterSubs(4).length,b=masterSubs(3).length;return a>=Math.max(players,MASTER_VAR)||b<=a?4:3}
 
 /* „Nenne 3“ bringt bis zu 6 Punkte. Damit es fair bleibt, bekommt in einer Nenne-3-Runde jeder Spieler seine eigene Nenne-3-Frage. */
 function plan(rounds,players){
@@ -270,7 +277,7 @@ function setup(){
   $('go').onclick=()=>{
    const ch=[...document.querySelectorAll('.chips input:checked')].map(i=>i.value);
    if(ch.length<4){$('go').textContent='Mindestens 4 Ketten';return}
-   S={...S,players:[{n:'Punkte',s:0,j:true,t:true}],turn:0,round:1,rounds:SOLO_ROUNDS,chains:ch,done:false};S.used=new Set();S.plan=Array(SOLO_ROUNDS).fill(false);S.master=masterSubs().length>=1;
+   S={...S,players:[{n:'Punkte',s:0,j:true,t:true}],turn:0,round:1,rounds:SOLO_ROUNDS,chains:ch,done:false};S.used=new Set();S.plan=Array(SOLO_ROUNDS).fill(false);S.mn=masterSize(1);S.master=masterSubs().length>=1;
    next(true);
   };
   return;
@@ -289,7 +296,7 @@ function setup(){
   const ch=[...document.querySelectorAll('.chips input:checked')].map(i=>i.value);
   if(!n.length||ch.length<4){$('go').textContent='Mind. 1 Spieler und 4 Ketten';return}
   try{localStorage.setItem('rs-names',JSON.stringify(n))}catch(e){}
-  S={...S,names:n,players:n.map(x=>({n:x,s:0,j:true,t:true})),turn:0,round:1,rounds:+$('rounds').value,chains:ch,done:false};S.used=new Set();S.plan=plan(S.rounds,S.players.length);S.master=$('master').checked&&masterSubs().length>=S.players.length;
+  S={...S,names:n,players:n.map(x=>({n:x,s:0,j:true,t:true})),turn:0,round:1,rounds:+$('rounds').value,chains:ch,done:false};S.used=new Set();S.plan=plan(S.rounds,S.players.length);S.mn=masterSize(S.players.length);S.master=$('master').checked&&masterSubs().length>=S.players.length;
   next(true);
  };
 }
@@ -402,7 +409,7 @@ function finish(){
 }
 
 function finishSolo(){
- const p=S.players[0],max=S.rounds+(S.master?6:0)+2,q=p.s/max;
+ const p=S.players[0],max=S.rounds+(S.master?S.mn+2:0)+2,q=p.s/max;
  const rang=q>=.85?'Handelsmarken-Master':q>=.65?'Filialleitung':q>=.4?'Stammkundschaft':'Markenkäufer';
  const txt=`Ich habe im DisQuiz ${p.s} von ${max} Punkten geholt (${rang}). Schaffst du mehr?`;
  $('stage').innerHTML=`<div class="tag new"><span class="kind">Kassensturz</span>
