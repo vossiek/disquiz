@@ -23,7 +23,7 @@ h1,h2,.cond{font-family:"Barlow Condensed",Barlow,sans-serif}
 .score{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .pl{background:#17171a;color:#fff;border-radius:999px;padding:6px 14px;font-weight:600;display:flex;gap:10px;align-items:baseline}
 .pl b{font-family:"Barlow Condensed";font-size:22px;color:var(--y)}
-.pl.out{opacity:.45;text-decoration:line-through}
+.pl.out{background:#77756b;color:#fff}.pl.out b{color:#fff}
 .pl.on{background:var(--r)}.pl.on b{color:#fff}
 .stage{padding:28px 0 8px;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center}
 .tag{position:relative;width:min(720px,100%);background:var(--y);color:#17171a;border-radius:6px;padding:26px clamp(18px,4vw,40px) 30px;box-shadow:0 14px 0 -6px light-dark(#e6c000,#8a7300),0 24px 40px -18px #0006}
@@ -319,7 +319,7 @@ function showTag(){
 }
 
 function renderScore(){
- $('score').innerHTML=(S.ko?S.ko.all:S.players).map(p=>`<div class="pl${p.out?' out':''}${p===S.players[S.turn]&&!S.done&&S.card?' on':''}">${esc(p.n)} <b>${p.s}</b>${p.j?'<i class="jk" title="50:50-Joker noch verfügbar">50:50</i>':''}${p.t?'<i class="jk" title="Tausch-Joker noch verfügbar">⇄</i>':''}</div>`).join('');
+ $('score').innerHTML=(S.ko?S.ko.all:S.players).map(p=>`<div class="pl${p.out?' out':''}${p===S.players[S.turn]&&!S.done&&S.card?' on':''}${S.done&&S.ko&&!p.out?' on':''}">${esc(p.n)} <b>${p.s}</b>${p.j?'<i class="jk" title="50:50-Joker noch verfügbar">50:50</i>':''}${p.t?'<i class="jk" title="Tausch-Joker noch verfügbar">⇄</i>':''}</div>`).join('');
 }
 
 function setup(){
@@ -447,9 +447,12 @@ function koFinish(){
  S.done=true;S.card=null;renderScore();
  $('stage').innerHTML=`<div class="tag new"><span class="kind">Kassensturz</span>
  <div class="q">${esc(w.n)} gewinnt das K.-o.-Turnier!</div>
+ <p class="muted" style="margin-top:-8px">Finale: ${esc(w.n)} ${w.s}, ${esc(r[1].n)} ${r[1].s}. Oben stehen die Punkte aller Teams aus ihrer letzten Etappe.</p>
  <div class="reveal"><ul class="rank">${r.map((p,i)=>`<li><span>${i+1}.</span> <b>${esc(p.n)}</b>${i===0?'':i===1?' <span class="muted">(im Finale unterlegen)</span>':` <span class="muted">(raus nach Etappe ${p.out})</span>`}</li>`).join('')}</ul></div>
  <div class="row"><button class="btn red" id="again">Neues Spiel</button></div></div>`;
- $('again').onclick=()=>{S.ko=null;S.players=[];renderScore();setup()};showTag();
+ $('again').onclick=()=>{S.ko=null;S.players=[];renderScore();setup()};
+ /* Nach oben rollen, damit der Kopf mit den Punkten aller Teams zu sehen ist */
+ scrollTo({top:0});
 }
 
 /* Joker: je Spieler einmal pro Spiel. 50:50 nur bei vier Antworten, Tauschen bei jeder Frage */
