@@ -206,13 +206,19 @@ function poolAll(){return M.filter(m=>S.chains.includes(m.kette))}
 /* Kommentare mit Haltung gibt es immer. SHOCK schaltet zusätzlich erfundene Marken und den Fragetyp „Echt oder erfunden?“ ein (in allen Ausgaben an) */
 const SHOCK=true;
 /* Ausgedachte Markennamen, bewusst im Stil echter Handelsmarken (Kunstwörter, Pseudo-Italienisch, englische Ortsnamen). Wer hier eine echte Marke entdeckt: bitte streichen */
-const FAKES=["Milvana", "Lattera", "Caselino", "Kornmeister", "Solavera", "Crestfield", "Brookhill", "Greyfield's", "Belmonda", "Villa Lucera", "Monte Verro", "Gustoria", "Tavolino", "Nordholm", "Gut Lindenau", "Landmeister", "Wiesentaler", "Dermavis", "Lavinea", "Elvana", "Velisa", "Dentaris", "Purisana", "Tecvaro", "Homara", "Nordwell", "Knuspino", "Dolcetta", "Candora", "Quellstein", "Rio Fresco", "Fruvita", "Solinda", "Barolino", "Felora", "Pawley's", "Babino", "Lunita", "Softelle", "Culinaro"]
+const FAKES=["Active Line","Almiro","Babino","Backstube Lenz","Barolino","Basic Line","Bello & Mia","Belmonda","Bestes von hier","Bio Wiese","Bistro Laurent","Blitzklar","Brookhill","Caffè Tavio","Candora","Carea","Casa Fuego","Caselino","Chef's Corner","Crestfield","Culinaro","Dentaris","Dermavis","Dolcetta","Don Carlito","Elvana","Erntekorb","Feine Auslese","Felora","Frei & Gut","Frostland","Fruvita","Gartenmeister","Gelatino","Glanzwerk","Golden Hill","Goldkruste","Greyfield's","Grünes Feld","Grünes Glück","Grünwerk","Gustoria","Gut & Einfach","Gut Lindenau","Gut Rosenau","Gutes vom Feld","Heimatkorb","Hof Sonnental","Homara","Jolina","Kalinda","Kapitän Hansen","Kessia","Kitchen Line","Kitchen Pride","Kleine Helden","Knuspino","Kornmeister","Kronenquell","Küstenfang","Landmeister","Lattera","Lavinea","Leicht & Frei","Lina Moda","Lunita","Maison Laurent","Mama Rosella","Mein Hofladen","Mein Milchhof","Milvana","Mini Lou","Mirell","Monte Verro","Morgenglück","Naschgarten","Naturhof","Nordholm","Nordwell","Nussgarten","Pawley's","Perlano","Polar Küche","ProTask","Purisana","Quellstein","Rio Fresco","Royal Paw","Saftgarten","Schnell & Lecker","Selection Royale","Silverton","Skin Basics","Snack Corner","Softelle","Solavera","Solinda","Sondra","Sweet Corner","Taverna Nikos","Tavolino","Tecvaro","Tee-Kontor Nord","Tierglück","Unser Ofen","Unsere Küche","Veganello","Veggie Garden","Velisa","Vendura","Villa Lucera","Weidegold","Wiesentaler","Wohnidee"]
  .filter(f=>!M.some(m=>m.name.toLowerCase()===f.toLowerCase()));
 /* In der Shock-Ausgabe tauchen erfundene Namen auch in den anderen Fragetypen auf */
 const NIX='Gibt es gar nicht';
 /* Zu welchen Kategorien ein erfundener Name passt. Als falsche Antwort bei „Eigenmarke gesucht“ erscheint er nur dort */
-const FAKE_KAT={"Milch & Käse":["Milvana","Lattera","Caselino"],"Brot & Backen":["Kornmeister"],"Getränke":["Solavera","Fruvita","Solinda","Quellstein","Rio Fresco"],"Snacks & Nüsse":["Crestfield","Brookhill","Greyfield's","Knuspino","Candora"],"Süßwaren & Eis":["Crestfield","Brookhill","Knuspino","Dolcetta","Candora"],"Kaffee & Tee":["Greyfield's","Barolino","Brookhill"],"Länderküche":["Belmonda","Villa Lucera","Monte Verro","Gustoria","Tavolino"],"Fertiggerichte & To-go":["Gustoria","Tavolino","Culinaro","Belmonda"],"Vorrat & Gewürze":["Culinaro","Monte Verro","Villa Lucera","Kornmeister"],"Premium & Feinkost":["Villa Lucera","Gustoria","Culinaro","Greyfield's"],"Tiefkühl":["Culinaro","Tavolino","Nordholm"],"Fisch":["Nordholm"],"Fleisch, Wurst & Grill":["Gut Lindenau","Landmeister","Wiesentaler"],"Regional":["Gut Lindenau","Wiesentaler","Landmeister"],"Bio":["Gut Lindenau","Wiesentaler"],"Obst & Gemüse":["Gut Lindenau","Wiesentaler"],"Drogerie & Kosmetik":["Dermavis","Lavinea","Elvana","Velisa","Dentaris","Purisana"],"Haushalt & Putzen":["Softelle","Purisana","Velisa"],"Elektro & Küche":["Tecvaro","Homara","Nordwell"],"Werkzeug & Garten":["Tecvaro","Nordwell"],"Mode, Sport & Wohnen":["Homara","Nordwell","Brookhill"],"Tiernahrung":["Felora","Pawley's"],"Baby & Kind":["Babino","Lunita"]};
-const fakeName=kat=>rnd((kat?FAKE_KAT[kat]||[]:FAKES).filter(f=>FAKES.includes(f)&&!S.used.has(f)));
+const FAKE_KAT={"Milch & Käse":["Milvana","Lattera","Caselino","Mein Milchhof","Weidegold","Almiro"],"Brot & Backen":["Kornmeister","Backstube Lenz","Goldkruste","Unser Ofen"],"Getränke":["Solavera","Fruvita","Solinda","Quellstein","Rio Fresco","Saftgarten","Kronenquell","Jolina"],"Snacks & Nüsse":["Crestfield","Knuspino","Candora","Snack Corner","Nussgarten","Golden Hill"],"Süßwaren & Eis":["Dolcetta","Candora","Brookhill","Gelatino","Sweet Corner","Naschgarten","Perlano"],"Kaffee & Tee":["Barolino","Greyfield's","Caffè Tavio","Tee-Kontor Nord","Morgenglück"],"Länderküche":["Belmonda","Villa Lucera","Monte Verro","Casa Fuego","Don Carlito","Taverna Nikos","Bistro Laurent","Mama Rosella"],"Fertiggerichte & To-go":["Gustoria","Tavolino","Culinaro","Kitchen Pride","Schnell & Lecker","Chef's Corner"],"Vorrat & Gewürze":["Culinaro","Monte Verro","Unsere Küche","Gutes vom Feld","Kalinda","Kornmeister"],"Premium & Feinkost":["Villa Lucera","Gustoria","Greyfield's","Feine Auslese","Maison Laurent","Selection Royale"],"Tiefkühl":["Culinaro","Nordholm","Frostland","Polar Küche"],"Fisch":["Nordholm","Küstenfang","Kapitän Hansen"],"Fleisch, Wurst & Grill":["Gut Lindenau","Landmeister","Wiesentaler","Hof Sonnental","Gut Rosenau"],"Regional":["Gut Lindenau","Wiesentaler","Bestes von hier","Heimatkorb","Hof Sonnental"],"Bio":["Bio Wiese","Naturhof","Grünes Feld","Gut Rosenau"],"Obst & Gemüse":["Mein Hofladen","Grünes Feld","Erntekorb"],"Drogerie & Kosmetik":["Dermavis","Lavinea","Elvana","Velisa","Dentaris","Purisana","Mirell","Sondra","Kessia","Skin Basics","Carea"],"Haushalt & Putzen":["Softelle","Purisana","Glanzwerk","Blitzklar","Vendura"],"Elektro & Küche":["Tecvaro","Homara","Nordwell","Kitchen Line","Silverton"],"Werkzeug & Garten":["Tecvaro","Nordwell","Gartenmeister","Grünwerk","ProTask"],"Mode, Sport & Wohnen":["Homara","Brookhill","Active Line","Lina Moda","Wohnidee"],"Tiernahrung":["Felora","Pawley's","Bello & Mia","Tierglück","Royal Paw"],"Baby & Kind":["Babino","Lunita","Kleine Helden","Mini Lou"],"Frei von":["Leicht & Frei","Frei & Gut"],"Preiseinstieg":["Gut & Einfach","Basic Line"],"Vegan & Veggie":["Veggie Garden","Grünes Glück","Veganello"]};
+/* Erfundene Namen kommen in einem Spiel nur einmal vor, und das Gerät merkt sich die zuletzt gezeigten, damit sie sich über mehrere Spiele nicht wiederholen */
+function fakeRecent(){try{const r=JSON.parse(localStorage.getItem('dq-fakes')||'[]');return Array.isArray(r)?r:[]}catch(e){return []}}
+function fakePick(c){c=c.filter(f=>!S.used.has('fake:'+f));if(!c.length)return undefined;
+ const rec=fakeRecent(),neu=c.filter(f=>!rec.includes(f)),f=neu.length?rnd(neu):c.reduce((a,b)=>rec.lastIndexOf(b)<rec.lastIndexOf(a)?b:a);
+ S.used.add('fake:'+f);try{localStorage.setItem('dq-fakes',JSON.stringify([...rec.filter(x=>x!==f),f].slice(-80)))}catch(e){}
+ return f}
+const fakeName=kat=>fakePick((kat?FAKE_KAT[kat]||[]:FAKES).filter(f=>FAKES.includes(f)));
 const QUIPS={
  ok:['Richtig. Du verbringst eindeutig zu viel Zeit im Supermarkt.','Stimmt. Irgendwer liest also doch die Etiketten.','Korrekt. Deine Einkaufsliste hat offenbar Abitur.','Richtig. Der Prospektstapel im Flur zahlt sich endlich aus.','Jawoll. Kassenband-Diplom mit Auszeichnung.','Stimmt. Andere haben Hobbys, du hast das.','Richtig. Bitte nicht übermütig werden, der Pfandautomat gewinnt am Ende immer.','Treffer. Die Treuepunkte hast du dir verdient.','Richtig. Du bist der Mensch, der an der Kasse die Preise auswendig kennt.','Stimmt. Dein Kühlschrank ist vermutlich alphabetisch sortiert.','Korrekt. Das hast du nicht gewusst, das hast du gelebt.','Richtig. Irgendwo vibriert gerade eine Kundenkarte vor Stolz.','Jep. Dich nimmt man mit, wenn die Angebote wechseln.','Stimmt. Und nein, das gehört so nicht in den Lebenslauf.','Richtig. Du erkennst am Kassenbon, welcher Laden es war.','Volltreffer. Die Regalauffüller grüßen dich mit Vornamen.'],
  no:['Das war nichts. Der Kassenbon lügt nicht.','Falsch. Aber mit Überzeugung, und das zählt … leider nicht.','Autsch. Bitte einmal zurück ins Regal.','Leider nein. Nicht mal der Pfandautomat hätte das angenommen.','Daneben. Du gehst wohl nur wegen der Brötchen hin.','Nein. Wer hat dir eigentlich den Einkaufswagen-Chip anvertraut?','Falsch. Zweite Kasse bitte, hier geht gerade jemand unter.','Nö. Das war geraten, und zwar schlecht.','Falsch. Aber schön, dass du es versucht hast.','Nein. Du bist der Grund, warum es Regalschilder gibt.','Daneben. So sieht es aus, wenn man nur zum Pfandwegbringen kommt.','Leider falsch. Vielleicht den Einkaufszettel mal selbst schreiben.','Nope. Das Kassenband fährt ohne dich weiter.','Falsch. Der Einkaufswagen mit dem kaputten Rad lenkt zielsicherer.','Nein. Aber die Selbstsicherheit war beeindruckend.','Knapp. Also nicht wirklich knapp. Eher gar nicht.'],
@@ -251,7 +257,7 @@ function quipFor(c,right,pick){
 const TYPES={
  kette(){const P=pool(),m=rnd(P),others=shuf(S.chains.filter(k=>k!==m.kette));if(others.length<3)return null;
   /* Shock: vierte Antwort ist immer „Gibt es gar nicht“, und manchmal stimmt sie */
-  if(SHOCK){const f=Math.random()<.2&&fakeName();
+  if(SHOCK){const f=Math.random()<.12&&fakeName();
    if(f)return {kind:'Wo gibt’s das?',q:`Zu welcher Kette gehört <em>${esc(f)}</em>?`,opts:[...shuf(S.chains).slice(0,3),NIX],ans:NIX,m:{name:f},type:'kette',trap:true,fact:`${f} haben wir uns ausgedacht.`};
    return {kind:'Wo gibt’s das?',q:`Zu welcher Kette gehört <em>${esc(m.name)}</em>?`,opts:[...shuf([m.kette,...others.slice(0,2)]),NIX],ans:m.kette,m,type:'kette'}}
   return {kind:'Wo gibt’s das?',q:`Zu welcher Kette gehört <em>${esc(m.name)}</em>?`,opts:shuf([m.kette,...others.slice(0,3)]),ans:m.kette,m,type:'kette'}},
@@ -260,15 +266,15 @@ const TYPES={
  suche(){const P=pool(),m=rnd(P);const P2=M.filter(x=>!tells(x));let wrong=shuf(P2.filter(x=>x.kat===m.kat&&x.kette!==m.kette));
   if(wrong.length<3)wrong=wrong.concat(shuf(P2.filter(x=>x.kette!==m.kette&&!wrong.includes(x))));
   wrong=wrong.slice(0,3);
-  const decoy=SHOCK&&Math.random()<.4&&fakeName(m.kat);if(decoy)wrong[2]={name:decoy};
+  const decoy=SHOCK&&Math.random()<.3&&fakeName(m.kat);if(decoy)wrong[2]={name:decoy};
   return {kind:'Eigenmarke gesucht',q:`Welche Marke aus „${esc(m.kat)}“ gibt es bei <em>${esc(m.kette)}</em>?`,opts:shuf([m.name,...wrong.map(x=>x.name)]),ans:m.name,m,decoy:decoy||undefined,fact:decoy?`${m.notiz?m.name+': '+m.notiz+'. ':''}${decoy} war erfunden.`:undefined}},
  kuckuck(){const ks=S.chains.filter(k=>pool().filter(m=>m.kette===k).length>=3);if(!ks.length)return null;
   const k=rnd(ks),own=shuf(pool().filter(m=>m.kette===k)).slice(0,3),odd=rnd(pool().filter(m=>m.kette!==k));
-  const f=SHOCK&&Math.random()<.25&&fakeName();
+  const f=SHOCK&&Math.random()<.2&&fakeName();
   if(f)return {kind:'Kuckucksei',q:`Drei sind von <em>${esc(k)}</em>. Welche Marke nicht?`,opts:shuf([...own.map(m=>m.name),f]),ans:f,m:{name:f},oddFake:true,fact:`${f} ist von niemandem. Die Marke haben wir uns ausgedacht.`};
   return {kind:'Kuckucksei',q:`Drei sind von <em>${esc(k)}</em>. Welche Marke nicht?`,opts:shuf([...own.map(m=>m.name),odd.name]),ans:odd.name,m:odd,fact:`${odd.name} ist von ${odd.kette}.`}},
  /* Echt oder erfunden: drei echte Marken, eine ausgedachte */
- fake(){const f=rnd(FAKES),real=shuf(pool().filter(m=>!S.used.has(m.name))).slice(0,3);if(!f||real.length<3)return null;
+ fake(){const f=fakeName(),real=shuf(pool().filter(m=>!S.used.has(m.name))).slice(0,3);if(!f||real.length<3)return null;
   return {kind:'Echt oder erfunden?',fake:true,q:'Drei dieser Eigenmarken gibt es wirklich. Welche haben wir uns <em>ausgedacht</em>?',opts:shuf([f,...real.map(m=>m.name)]),ans:f,m:{name:f},fact:'Echt sind: '+real.map(m=>`${m.name} (${m.kette}, ${m.notiz||m.kat})`).join('; ')+'.'}},
  /* Master-Frage: vier Marken einer Unterkategorie von vier Ketten zuordnen */
  master(){const ok=masterSubs().filter(s=>!S.used.has('master:'+s));if(!ok.length)return null;
@@ -304,11 +310,14 @@ function plan(rounds,players){
 function draw(nenne=S.plan[S.round-1]){
  let c=null;
  if(nenne)c=TYPES.nenne();
- const pick=()=>{for(let t=0;!c&&t<200;t++){const x=TYPES[rnd(WEIGHT)]();if(x&&!S.used.has(key(x)))c=x}};
+ const P=S.players[S.turn]||{};
+ /* „Echt oder erfunden?“ höchstens einmal je sechs Fragen pro Team, und möglichst nicht zweimal derselbe Fragetyp hintereinander */
+ const typeOk=ty=>!(ty==='fake'&&(P.fq||0)>=Math.ceil(((P.q||0)+1)/6))&&!(ty===P.lt&&Math.random()<.8);
+ const pick=()=>{for(let t=0;!c&&t<200;t++){const ty=rnd(WEIGHT);if(!typeOk(ty))continue;const x=TYPES[ty]();if(x&&!S.used.has(key(x))){c=x;c.ty=ty}}};
  pick();
  /* Sind bei wenigen Ketten und langem Spiel alle Marken verbraucht, dürfen Auswahlfragen wieder von vorn kommen */
  if(!c){[...S.used].forEach(k=>{if(!/^(nenne|master):/.test(k))S.used.delete(k)});pick()}
- if(c)S.used.add(key(c));
+ if(c){S.used.add(key(c));if(c.ty){P.q=(P.q||0)+1;P.lt=c.ty;if(c.ty==='fake')P.fq=(P.fq||0)+1}}
  return c
 }
 /* Neue Karte immer ganz zeigen, auch wenn vorher nach unten gescrollt wurde */
