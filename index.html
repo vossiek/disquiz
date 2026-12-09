@@ -75,6 +75,7 @@ th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);verti
 th{font:800 17px "Barlow Condensed"}
 .src{display:inline-block;font-size:12px;font-weight:600;border-radius:3px;padding:1px 6px}
 .src.o{background:var(--ok);color:#fff}.src.k{background:#5d6b8a;color:#fff}.src.p{background:#2f6f9f;color:#fff}.src.w{background:var(--r);color:#fff}
+footer .legal{margin:14px 0 0;font-weight:600}
 footer{padding:24px 0 40px;color:var(--mut);font-size:14px}
 footer a{color:inherit}
 @media(max-width:600px){.opts{grid-template-columns:minmax(0,1fr)}.reveal ul{columns:1}.filters{grid-template-columns:minmax(0,1fr)}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mut)}.stack td:empty{display:none}}
@@ -100,7 +101,7 @@ footer a{color:inherit}
 </div>
 <table class="stack"><thead><tr><th>Marke</th><th>Kette</th><th>Kategorie</th><th>Info</th><th>Quelle</th></tr></thead><tbody id="tb"></tbody></table>
 </section>
-<footer>Quellen: <a href="https://www.aldi-sued.de/marken">aldi-sued.de/marken</a>, <a href="https://www.lidl.de/c/eigenmarken-food/s10007656">lidl.de Eigenmarken Food</a>, <a href="https://www.kaufda.de/insights/die-eigenmarken-aller-supermaerkte-discounter-in-einer-liste/">kaufDA-Liste (2022)</a>, edeka.de/unsere-marken, rewe.de/marken, penny.de/clever-kochen/eigenmarken, Netto-Pressemitteilungen (presseportal.de), filiale.kaufland.de, unternehmen.rossmann.de, newsroom.dm.de, norma-online.de und NORMA-Pressemitteilungen, lidl.es, aldi.es, ahorradoras.com, Open Food Facts, corporativo.eroski.es, info.mercadona.es, carrefour.es, Alimarket, merca2, OCU, netto.de (Netto mit dem Scottie), mueller.de, famila-nordost.de, buenting.de, lidl.de/lidl-marken, aldi-nord.de, Lebensmittel Praxis, Lebensmittel Zeitung, MarkenDetektive, mydealz, Supermarktblog und Berichte zu Parkside. Einträge mit der Quelle „kaufDA 2022“ sollten gelegentlich nachgeprüft werden. Markennamen gehören den jeweiligen Handelsunternehmen.</footer>
+<footer>Quellen: <a href="https://www.aldi-sued.de/marken">aldi-sued.de/marken</a>, <a href="https://www.lidl.de/c/eigenmarken-food/s10007656">lidl.de Eigenmarken Food</a>, <a href="https://www.kaufda.de/insights/die-eigenmarken-aller-supermaerkte-discounter-in-einer-liste/">kaufDA-Liste (2022)</a>, edeka.de/unsere-marken, rewe.de/marken, penny.de/clever-kochen/eigenmarken, Netto-Pressemitteilungen (presseportal.de), filiale.kaufland.de, unternehmen.rossmann.de, newsroom.dm.de, norma-online.de und NORMA-Pressemitteilungen, lidl.es, aldi.es, ahorradoras.com, Open Food Facts, corporativo.eroski.es, info.mercadona.es, carrefour.es, Alimarket, merca2, OCU, netto.de (Netto mit dem Scottie), mueller.de, famila-nordost.de, buenting.de, lidl.de/lidl-marken, aldi-nord.de, Lebensmittel Praxis, Lebensmittel Zeitung, MarkenDetektive, mydealz, Supermarktblog und Berichte zu Parkside. Einträge mit der Quelle „kaufDA 2022“ sollten gelegentlich nachgeprüft werden. Markennamen gehören den jeweiligen Handelsunternehmen.<p class="legal"><a href="/impressum/">Impressum</a> · <a href="/datenschutz/">Datenschutz</a></p></footer>
 </main>
 
 <script>
@@ -113,6 +114,15 @@ const rnd=a=>a[Math.floor(Math.random()*a.length)];
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const $=id=>document.getElementById(id);
 /* Regional verbreitete Ketten sind beim Spielstart nicht vorausgewählt */
+/* Anonyme Nutzungszahlen: nur Zähler (Besuch, Spielstart, Spielende) mit den gewählten Einstellungen.
+   Keine Cookies, keine Kennung, keine Namen. Wer im Browser „Do Not Track“ eingeschaltet hat, wird nicht gezählt. */
+const METRICS={url:'https://sdyojumdrtjrfljfxqpe.supabase.co',key:'sb_publishable_E0Qjvu7braUzNvZI1Sa8rg_j_Jg2XWp'};
+const PAGE='sanse';
+function track(ev,data){
+ try{if(!METRICS.url||location.hostname!=='disquiz.vossiek.io'||navigator.doNotTrack==='1')return;
+  fetch(METRICS.url+'/rest/v1/dq_events',{method:'POST',keepalive:true,headers:{apikey:METRICS.key,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({ev,page:PAGE,data:data||{}})}).catch(()=>{})}catch(e){}
+}
+const gameInfo=()=>{const all=S.ko?S.ko.all:S.players;return {mode:S.ko?'ko':'party',rounds:S.rounds,teams:all.length,es:all.filter(p=>p.es).length,chains:S.chains.length,regional:S.chains.some(k=>OPTIONAL.includes(k)),master:!!S.master}};
 const OPTIONAL=['Norma','Netto Scottie','famila Nordost','Combi / famila Nordwest'];
 let S={force:null,players:[],turn:0,round:1,rounds:5,chains:KET.filter(k=>!OPTIONAL.includes(k)),card:null,done:false};
 try{const p=JSON.parse(localStorage.getItem('rs-names')||'null');if(p)S.names=p}catch(e){}
@@ -293,6 +303,7 @@ function setup(){
   try{localStorage.setItem('rs-names',JSON.stringify(n))}catch(e){}
   S={...S,names:n,players:n.map(x=>({n:x.replace(TAGRE,'').trim()||x,es:TAGRE.test(x),s:0,j:true,t:true})),turn:0,round:1,rounds:+$('rounds').value,chains:ch,done:false};S.used=new Set();S.plan=plan(S.rounds);{const nE=S.players.filter(p=>p.es).length,nD=S.players.length-nE;S.master=!ko&&$('master').checked&&withType(false,masterSubs).length>=nD;}
   S.ko=ko?{stage:0,phase:'stage',all:S.players}:null;
+  track('start',gameInfo());
   if(ko)return koStart();
   next(true);
  };
@@ -374,7 +385,7 @@ function koOut(p,los){
 }
 function koFinish(){
  const K=S.ko,w=koRest()[0],r=[w,...K.all.filter(p=>p.out).sort((a,b)=>b.out-a.out)];
- S.done=true;S.card=null;renderScore();
+ S.done=true;S.card=null;renderScore();track('finish',{...gameInfo(),stages:K.stage});
  $('stage').innerHTML=`<div class="tag new"><span class="kind">Kassensturz</span>
  <div class="q">${esc(w.n)} gewinnt das K.-o.-Turnier!</div>
  <p class="muted" style="margin-top:-8px">Finale: ${esc(w.n)} ${w.s}, ${esc(r[1].n)} ${r[1].s}. Oben stehen die Punkte aller Teams aus ihrer letzten Etappe.</p>
@@ -470,7 +481,7 @@ function revealOpen(){
 function finish(){
  /* Jeder nicht eingesetzte Joker bringt am Ende einen Bonuspunkt */
  S.players.forEach(p=>{p.b=(p.j?1:0)+(p.t?1:0);p.s+=p.b;p.j=p.t=false});
- S.done=true;S.card=null;renderScore();
+ S.done=true;S.card=null;renderScore();track('finish',gameInfo());
  const r=[...S.players].sort((a,b)=>b.s-a.s);
  const pk=s=>`${s} ${s===1?'Punkt':'Punkten'}`;
  /* Gleiche Punktzahl = gleicher Platz (1., 1., 3.) */
@@ -500,7 +511,7 @@ function table(){
  $('tb').innerHTML=r.length?r.map(m=>`<tr><td><b>${esc(m.name)}</b></td><td>${esc(m.kette)}</td><td>${esc(m.kat)}</td><td>${esc([m.seg,m.notiz,m.es&&(m.nurEs||!KET.includes(m.kette)?'nur in Spanien':'auch in Spanien')].filter(Boolean).join(' · '))}</td><td><span class="src ${esc(m.quelle)}">${esc(SRC[m.quelle])}</span></td></tr>`).join(''):'<tr><td colspan="5">Keine Marke gefunden.</td></tr>';
 }
 ['fq','fk','fc'].forEach(id=>$(id).addEventListener('input',table));
-bars();table();setup();renderScore();
+bars();table();setup();renderScore();track('visit');
 }
 </script>
 </body></html>
