@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DisQuiz – Nutzungszahlen</title><meta name="robots" content="noindex">
+<style>
+:root{color-scheme:light dark;--page:light-dark(#f9f9f9,#0b0b0b);--surface:light-dark(#ffffff,#191919);--ink:light-dark(#191919,#efefef);--ink2:light-dark(#666666,#9c9c9c);--grid:light-dark(#e7e7e7,#303030);
+--s1:light-dark(#257de0,#338ced);--s2:light-dark(#f47230,#e76624);--s3:light-dark(#00b894,#00a888);--s4:light-dark(#f2a600,#d28e05);--accent:#ffd60a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:0 max(4vw,16px)}
+header{background:var(--accent);color:#17171a;padding:18px 0}
+header h1{margin:0;font-size:clamp(24px,4vw,34px);line-height:1.1}
+header p{margin:4px 0 0}
+header a{color:inherit}
+.bar{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;margin:20px 0 12px}
+.seg{display:inline-flex;border:1px solid var(--grid);border-radius:8px;overflow:hidden;background:var(--surface)}
+.seg button{border:0;background:none;color:var(--ink);font:inherit;padding:8px 14px;min-height:40px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--surface)}
+.muted{color:var(--ink2);font-size:14px}
+.link{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.tile,.card{background:var(--surface);border:1px solid var(--grid);border-radius:10px;padding:14px 16px}
+.tile b{display:block;font-size:34px;line-height:1.1;font-variant-numeric:tabular-nums}
+.tile span{color:var(--ink2);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;margin-top:12px}
+.card{margin-top:12px}.grid .card{margin-top:0}
+.card h2{margin:0 0 2px;font-size:18px}
+.card .muted{margin:0 0 10px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin:0 0 8px;font-size:14px;color:var(--ink2)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}
+svg{display:block;width:100%;height:auto;overflow:visible}
+svg text{fill:var(--ink2);font-size:12px}
+.chart{position:relative}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--surface);border-radius:6px;padding:6px 10px;font-size:13px;line-height:1.4;white-space:nowrap;transform:translate(-50%,-100%);display:none;z-index:2}
+.rows{display:grid;gap:6px}
+.row{display:grid;grid-template-columns:minmax(90px,46%) 1fr auto;gap:10px;align-items:center;font-size:14px}
+.row .track{height:12px}
+.row .track i{display:block;height:100%;min-width:2px;background:var(--s1);border-radius:0 4px 4px 0}
+.row b{font-variant-numeric:tabular-nums;font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:6px 8px;border-bottom:1px solid var(--grid)}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--ink2);font-weight:600}
+details summary{cursor:pointer;font-weight:600}
+form{display:grid;gap:12px;max-width:420px}
+input[type=email]{font:inherit;padding:10px 12px;border:1px solid var(--grid);border-radius:8px;background:var(--surface);color:var(--ink);width:100%}
+.btn{font:inherit;font-weight:600;border:0;border-radius:8px;background:var(--ink);color:var(--surface);padding:10px 16px;min-height:44px;cursor:pointer;justify-self:start}
+.note{background:var(--surface);border:1px solid var(--grid);border-left:4px solid var(--accent);border-radius:8px;padding:10px 14px;margin:16px 0}
+footer{padding:24px 0 40px;color:var(--ink2);font-size:14px}
+footer a{color:inherit}
+</style></head>
+<body>
+<header><div class="wrap"><h1>DisQuiz – Nutzungszahlen</h1><p>Anonyme Zähler: Besuche, Spielstarts und beendete Spiele. <a href="/">Zum Spiel</a></p></div></header>
+<main class="wrap" id="app"></main>
+<footer class="wrap"><a href="/impressum/">Impressum</a> · <a href="/datenschutz/">Datenschutz</a></footer>
+<script>
+{
+const API={url:'https://sdyojumdrtjrfljfxqpe.supabase.co',key:'sb_publishable_E0Qjvu7braUzNvZI1Sa8rg_j_Jg2XWp'};
+const DEMO=new URLSearchParams(location.search).has('demo');
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nf=new Intl.NumberFormat('de-DE');
+const PAGES=[['party','Party','--s1'],['solo','Solo','--s2'],['sanse','Spanien','--s3'],['beta','Beta','--s4']];
+const MODES={solo:'Solo',party:'Party',ko:'K.-o.-Modus'};
+const RANKS=['Markenkäufer','Stammkundschaft','Filialleitung','Handelsmarken-Master'];
+let days=30,sess=null;
+
+/* Anmeldung: dieselbe Sitzung wie auf der Spielseite (Link per E-Mail, kein Passwort) */
+function load(){try{sess=JSON.parse(localStorage.getItem('dq-auth')||'null')}catch(e){}}
+function save(s){sess=s;try{s?localStorage.setItem('dq-auth',JSON.stringify(s)):localStorage.removeItem('dq-auth')}catch(e){}}
+async function api(path,{method='GET',body,token}={}){
+ const r=await fetch(API.url+path,{method,headers:{apikey:API.key,'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},body:body?JSON.stringify(body):undefined});
+ const j=await r.json().catch(()=>({}));
+ if(!r.ok)throw Object.assign(new Error(j.message||j.msg||j.error_description||'Fehler'),{status:r.status,code:j.code});
+ return j}
+function take(t,u){save({at:t.access_token,rt:t.refresh_token,exp:Date.now()+(+t.expires_in||3600)*1000,email:u.email,marketing:!!(u.user_metadata&&u.user_metadata.marketing)})}
+async function token(){
+ if(sess.exp<Date.now()+60000){const t=await api('/auth/v1/token?grant_type=refresh_token',{method:'POST',body:{refresh_token:sess.rt}});take(t,t.user)}
+ return sess.at}
+async function init(){
+ load();
+ const h=new URLSearchParams(location.hash.slice(1));
+ if(h.get('access_token')){
+  history.replaceState(null,'',location.pathname+location.search);
+  try{const t={access_token:h.get('access_token'),refresh_token:h.get('refresh_token'),expires_in:h.get('expires_in')};take(t,await api('/auth/v1/user',{token:t.access_token}))}catch(e){}
+ }
+ DEMO?render(demo()):sess?show():login();
+}
+function login(msg){
+ $('app').innerHTML=`<div class="card" style="margin-top:20px"><h2>Anmelden</h2><p class="muted">Du bekommst einen Link per E-Mail. Zugriff hat nur, wer in Supabase als Betreiber eingetragen ist.</p>
+ ${msg?`<p><b>${esc(msg)}</b></p>`:''}
+ <form id="lf"><input id="mail" type="email" required autocomplete="email" placeholder="name@beispiel.de" aria-label="E-Mail-Adresse"><button class="btn" id="go">Link schicken</button></form>
+ <p class="muted" style="margin:14px 0 0">Nur ansehen, wie es aussieht? <a href="?demo">Dashboard mit Beispieldaten</a></p></div>`;
+ $('lf').onsubmit=async e=>{e.preventDefault();const mail=$('mail').value.trim();$('go').disabled=true;
+  try{await api('/auth/v1/otp?redirect_to='+encodeURIComponent(location.origin+location.pathname),{method:'POST',body:{email:mail,create_user:false}});
+   $('app').innerHTML=`<div class="card" style="margin-top:20px"><h2>Schau in dein Postfach</h2><p>Wir haben einen Link an <b>${esc(mail)}</b> geschickt. Öffne ihn in diesem Browser.</p></div>`}
+  catch(err){login(err.status===429?'Zu viele Versuche. Warte bitte eine Minute.':'Das hat nicht geklappt. Gibt es zu dieser Adresse schon ein DisQuiz-Konto?')}};
+}
+async function show(){
+ $('app').innerHTML='<p class="muted" style="margin-top:20px">Lade Zahlen …</p>';
+ try{render(await api('/rest/v1/rpc/dq_stats',{method:'POST',token:await token(),body:{days}}))}
+ catch(e){
+  if(e.status===401||e.status===400&&!e.code){save(null);return login('Die Anmeldung ist abgelaufen. Bitte neu anmelden.')}
+  const m=e.code==='42501'?`Die Adresse ${sess.email} ist nicht als Betreiber eingetragen (Tabelle dq_admins in Supabase).`:e.code==='PGRST202'||e.status===404?'Die Auswertung ist in Supabase noch nicht eingerichtet (supabase/metrics.sql ausführen).':'Die Zahlen konnten nicht geladen werden. Versuch es gleich noch einmal.';
+  $('app').innerHTML=`<div class="note"><b>${esc(m)}</b></div><p><button class="link" id="out">Abmelden</button></p>`;
+  $('out').onclick=()=>{save(null);login()};
+ }
+}
+
+/* Auswertung */
+function render(D){
+ const dates=[];for(let d=new Date(D.from+'T12:00:00'),e=new Date(D.to+'T12:00:00');d<=e;d.setDate(d.getDate()+1))dates.push(d.toISOString().slice(0,10));
+ const sum=(a,f)=>a.reduce((s,x)=>s+(f(x)?x.n:0),0);
+ const visits=sum(D.daily,x=>x.ev==='visit'),starts=sum(D.daily,x=>x.ev==='start'),fins=sum(D.daily,x=>x.ev==='finish');
+ const pages=PAGES.filter(p=>D.daily.some(x=>x.page===p[0]));
+ const group=(key,filter=()=>true)=>{const m=new Map();D.starts.filter(filter).forEach(x=>m.set(x[key],(m.get(x[key])||0)+x.n));return [...m]};
+ const multi=D.starts.filter(x=>x.mode!=='solo'),nMulti=sum(multi,()=>true);
+ const pct=(a,b)=>b?Math.round(a/b*100)+' %':'–';
+ const rows=(items,empty='Noch keine Daten')=>{const mx=Math.max(1,...items.map(i=>i[1]));return items.length?`<div class="rows">${items.map(([l,n])=>`<div class="row"><span>${esc(l)}</span><span class="track"><i style="width:${n/mx*100}%"></i></span><b>${nf.format(n)}</b></div>`).join('')}</div>`:`<p class="muted">${empty}</p>`};
+ const fmt=d=>d.slice(8)+'.'+d.slice(5,7)+'.';
+ $('app').innerHTML=`
+ ${DEMO?'<div class="note"><b>Beispieldaten.</b> Diese Zahlen sind ausgedacht und zeigen nur, wie das Dashboard aussieht.</div>':''}
+ <div class="bar"><div class="seg" role="group" aria-label="Zeitraum">${[7,30,90].map(n=>`<button data-d="${n}" aria-pressed="${n===days}">${n} Tage</button>`).join('')}</div>
+ <span class="muted">${fmt(D.from)} bis ${fmt(D.to)}${D.first?` · Zählung seit ${fmt(D.first)}${D.first.slice(0,4)}`:''}${sess&&!DEMO?` · ${esc(sess.email)} · <button class="link" id="out">Abmelden</button>`:''}</span></div>
+ <div class="tiles">
+  <div class="tile"><b>${nf.format(visits)}</b><span>Besuche (Seitenaufrufe)</span></div>
+  <div class="tile"><b>${nf.format(starts)}</b><span>Spielstarts</span></div>
+  <div class="tile"><b>${nf.format(fins)}</b><span>Beendete Spiele</span></div>
+  <div class="tile"><b>${pct(fins,starts)}</b><span>Spiele zu Ende gespielt</span></div>
+  <div class="tile"><b>${pct(starts,visits)}</b><span>Besuche mit Spielstart</span></div>
+ </div>
+ <div class="card"><h2>Besuche pro Tag</h2><p class="muted">Seitenaufrufe je Ausgabe. Ohne Cookies gezählt, deshalb sind es Aufrufe, keine einzelnen Personen.</p>
+  ${pages.length>1?`<div class="legend">${pages.map(p=>`<span><i style="background:var(${p[2]})"></i>${p[1]}</span>`).join('')}</div>`:''}
+  <div class="chart" id="c1"></div></div>
+ <div class="card"><h2>Spielstarts pro Tag</h2><p class="muted">Gestartete Spiele je Ausgabe.</p>${pages.length>1?`<div class="legend">${pages.map(p=>`<span><i style="background:var(${p[2]})"></i>${p[1]}</span>`).join('')}</div>`:''}<div class="chart" id="c2"></div></div>
+ <div class="grid">
+  <div class="card"><h2>Art des Spiels</h2><p class="muted">Spielstarts nach Modus</p>${rows(group('mode').sort((a,b)=>b[1]-a[1]).map(([k,n])=>[MODES[k]||k,n]))}</div>
+  <div class="card"><h2>Runden pro Spiel</h2><p class="muted">Party und K.-o.-Modus (Solo hat immer 8)</p>${rows(group('rounds',x=>x.mode!=='solo').sort((a,b)=>a[0]-b[0]).map(([k,n])=>[k+' Runden',n]))}</div>
+  <div class="card"><h2>Teams pro Spiel</h2><p class="muted">Party und K.-o.-Modus</p>${rows(group('teams',x=>x.mode!=='solo').sort((a,b)=>a[0]-b[0]).map(([k,n])=>[k+(k===1?' Team':' Teams'),n]))}</div>
+  <div class="card"><h2>Gewählte Optionen</h2><p class="muted">Anteil an den Party-Spielen</p>${nMulti?rows([['Master-Runde am Ende',sum(multi,x=>x.master)],['K.-o.-Modus',sum(multi,x=>x.mode==='ko')],['Regionale Ketten dabei',sum(multi,x=>x.regional)],['Alle Party-Spiele',nMulti]]):'<p class="muted">Noch keine Daten</p>'}</div>
+  <div class="card"><h2>Solo-Ergebnisse</h2><p class="muted">Erreichter Rang, dahinter die mittlere Punktzahl</p>${rows([...D.solo].sort((a,b)=>b.rank-a.rank).map(x=>[`${RANKS[x.rank]||x.rank} (Ø ${String(x.pts).replace('.',',')})`,x.n]))}</div>
+  <div class="card"><h2>Zu Ende gespielt</h2><p class="muted">Beendete Spiele je Modus</p>${rows(Object.entries(MODES).map(([k,l])=>[l,D.finishes.filter(x=>x.mode===k).reduce((s,x)=>s+x.n,0)]).filter(x=>x[1]))}</div>
+ </div>
+ <div class="card"><details><summary>Tabelle: Zahlen pro Tag</summary>
+  <table><thead><tr><th>Tag</th><th>Besuche</th><th>Spielstarts</th><th>Beendet</th></tr></thead><tbody>${[...dates].reverse().map(d=>{const f=ev=>sum(D.daily,x=>x.d===d&&x.ev===ev);return `<tr><td>${fmt(d)}${d.slice(0,4)}</td><td>${nf.format(f('visit'))}</td><td>${nf.format(f('start'))}</td><td>${nf.format(f('finish'))}</td></tr>`}).join('')}</tbody></table></details></div>`;
+ document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{days=+b.dataset.d;DEMO?render(demo()):show()});
+ $('out')&&($('out').onclick=()=>{save(null);login()});
+ stacked($('c1'),dates,pages,D.daily.filter(x=>x.ev==='visit'),'Besuche');
+ stacked($('c2'),dates,pages,D.daily.filter(x=>x.ev==='start'),'Spielstarts');
+}
+/* Gestapelte Säulen pro Tag: 2 px Abstand zwischen Segmenten, oben abgerundet, Tooltip je Tag */
+function stacked(el,dates,pages,data,label){
+ const W=1000,H=260,L=40,R=8,T=10,B=26,pw=W-L-R,ph=H-T-B;
+ const val=(d,p)=>data.filter(x=>x.d===d&&x.page===p).reduce((s,x)=>s+x.n,0);
+ const tot=dates.map(d=>pages.reduce((s,p)=>s+val(d,p[0]),0));
+ const raw=Math.max(1,...tot),step=[1,2,5,10,20,50,100,200,500,1000,2000,5000].find(s=>raw/s<=4)||Math.ceil(raw/4),mx=Math.ceil(raw/step)*step;
+ const bw=pw/dates.length,w=Math.max(2,Math.min(28,bw-2)),y=v=>T+ph-v/mx*ph;
+ const every=Math.ceil(dates.length/8);
+ let g='';
+ for(let v=0;v<=mx;v+=step)g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--grid)" stroke-width="1"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end">${nf.format(v)}</text>`;
+ dates.forEach((d,i)=>{
+  const x=L+i*bw+(bw-w)/2;let acc=0;const segs=pages.map(p=>[p,val(d,p[0])]).filter(s=>s[1]);
+  segs.forEach(([p,n],k)=>{const y1=y(acc+n),h=Math.max(1,y(acc)-y1-(k<segs.length-1?2:0)),top=k===segs.length-1,r=top?Math.min(4,w/2,h):0;
+   g+=top?`<path d="M${x},${y1+h}V${y1+r}Q${x},${y1} ${x+r},${y1}H${x+w-r}Q${x+w},${y1} ${x+w},${y1+r}V${y1+h}Z" fill="var(${p[2]})"/>`:`<rect x="${x}" y="${y1+2}" width="${w}" height="${Math.max(1,h-0)}" fill="var(${p[2]})"/>`;acc+=n});
+  if(i%every===0)g+=`<text x="${L+i*bw+bw/2}" y="${H-8}" text-anchor="middle">${d.slice(8)}.${d.slice(5,7)}.</text>`;
+  g+=`<rect class="hit" data-i="${i}" x="${L+i*bw}" y="${T}" width="${bw}" height="${ph}" fill="transparent"/>`;
+ });
+ el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${label} pro Tag, ${nf.format(tot.reduce((a,b)=>a+b,0))} insgesamt">${g}</svg><div class="tip"></div>`;
+ const tip=el.querySelector('.tip'),svg=el.querySelector('svg');
+ el.querySelectorAll('.hit').forEach(h=>{
+  const i=+h.dataset.i,d=dates[i];
+  h.onpointerenter=h.onpointermove=()=>{const k=svg.getBoundingClientRect().width/W;
+   tip.innerHTML=`<b>${d.slice(8)}.${d.slice(5,7)}.${d.slice(0,4)}</b><br>${pages.length>1?pages.map(p=>[p[1],val(d,p[0])]).filter(x=>x[1]).map(x=>`${x[0]}: ${nf.format(x[1])}`).join('<br>')+'<br>':''}${label}: ${nf.format(tot[i])}`;
+   tip.style.display='block';tip.style.left=Math.min(Math.max((L+i*bw+bw/2)*k,70),svg.getBoundingClientRect().width-70)+'px';tip.style.top=Math.max(y(tot[i])*k-6,44)+'px'};
+  h.onpointerleave=()=>tip.style.display='none';
+ });
+}
+/* Beispieldaten für ?demo */
+function demo(){
+ const to=new Date(),from=new Date(Date.now()-(days-1)*864e5),iso=d=>d.toISOString().slice(0,10),daily=[];let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+ for(let d=new Date(from);d<=to;d.setDate(d.getDate()+1)){const we=[0,6].includes(d.getDay())?1.8:1;
+  [['solo',22],['party',9],['sanse',2]].forEach(([p,b])=>{const v=Math.round(b*we*(.5+rnd()));if(v){daily.push({d:iso(d),page:p,ev:'visit',n:v});const s=Math.round(v*(.35+rnd()*.3));if(s){daily.push({d:iso(d),page:p,ev:'start',n:s});const f=Math.round(s*(.5+rnd()*.3));f&&daily.push({d:iso(d),page:p,ev:'finish',n:f})}}})}
+ const st=p=>daily.filter(x=>x.ev==='start'&&x.page===p).reduce((s,x)=>s+x.n,0),fi=p=>daily.filter(x=>x.ev==='finish'&&x.page===p).reduce((s,x)=>s+x.n,0),pa=st('party')+st('sanse'),sf=fi('solo');
+ const part=(n,ws)=>ws.map(w=>Math.round(n*w));
+ const [r3,r5,r8,r10]=part(pa,[.3,.45,.15,.1]);
+ return {days,from:iso(from),to:iso(to),first:iso(from),daily,
+  starts:[{page:'solo',mode:'solo',rounds:8,teams:1,master:true,regional:false,n:st('solo')},
+   {page:'party',mode:'party',rounds:3,teams:2,master:true,regional:false,n:r3},{page:'party',mode:'party',rounds:5,teams:3,master:true,regional:true,n:Math.round(r5*.6)},{page:'party',mode:'party',rounds:5,teams:4,master:false,regional:false,n:Math.round(r5*.4)},
+   {page:'party',mode:'ko',rounds:3,teams:6,master:false,regional:false,n:r8},{page:'sanse',mode:'party',rounds:10,teams:5,master:true,regional:false,n:r10}],
+  finishes:[{page:'solo',mode:'solo',n:sf},{page:'party',mode:'party',n:Math.round(fi('party')*.8)},{page:'party',mode:'ko',n:Math.round(fi('party')*.2)},{page:'sanse',mode:'party',n:fi('sanse')}],
+  solo:[{rank:0,n:Math.round(sf*.3),pts:4.6},{rank:1,n:Math.round(sf*.4),pts:8.1},{rank:2,n:Math.round(sf*.22),pts:11.9},{rank:3,n:Math.round(sf*.08),pts:14.6}]};
+}
+init();
+}
+</script>
+</body></html>

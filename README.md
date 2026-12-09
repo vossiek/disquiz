@@ -82,3 +82,12 @@ Die Sperre läuft im Browser und hält niemanden auf, der den Quelltext liest. S
 ## Kommentare und erfundene Marken
 
 Nach jeder Antwort steht ein frecher Kommentar (`QUIPS`). Dazu streut das Spiel ausgedachte Markennamen ein (`FAKES`, Schalter `SHOCK`): im Fragetyp „Echt oder erfunden?“ (drei echte Marken, eine ausgedachte), als passende falsche Antwort bei „Eigenmarke gesucht“, als Kuckucksei und bei „Wo gibt’s das?“, wo die vierte Antwort immer „Gibt es gar nicht“ lautet. In der Spanien-Ausgabe bekommen Teams mit `#sanse` eigene, spanisch klingende Erfundene (`FAKES_ES`).
+
+## Nutzungszahlen, Impressum und Datenschutz
+
+Die Spielseiten zählen anonym Besuche, Spielstarts und beendete Spiele (Funktion `track` in `index.html`). Gespeichert werden nur die Ausgabe und die gewählten Einstellungen, keine Cookies, keine Kennung, keine Namen. Mit „Do Not Track“ im Browser wird nichts gesendet, ebenso außerhalb von disquiz.vossiek.io.
+
+- Einrichtung: `supabase/metrics.sql` einmal im SQL-Editor von Supabase ausführen und die eigene Adresse in `dq_admins` eintragen.
+- Dashboard: `/stats/` (Anmeldung per E-Mail-Link, nur für Adressen aus `dq_admins`). `/stats/?demo` zeigt Beispieldaten.
+- `/impressum/` und `/datenschutz/` sind im Fuß jeder Spielseite verlinkt.
+

@@ -81,6 +81,7 @@ th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);verti
 th{font:800 17px "Barlow Condensed"}
 .src{display:inline-block;font-size:12px;font-weight:600;border-radius:3px;padding:1px 6px}
 .src.o{background:var(--ok);color:#fff}.src.k{background:#5d6b8a;color:#fff}.src.p{background:#2f6f9f;color:#fff}.src.w{background:var(--r);color:#fff}
+footer .legal{margin:14px 0 0;font-weight:600}
 footer{padding:24px 0 40px;color:var(--mut);font-size:14px}
 footer a{color:inherit}
 @media(max-width:600px){.opts{grid-template-columns:minmax(0,1fr)}.reveal ul{columns:1}.filters{grid-template-columns:minmax(0,1fr)}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mut)}.stack td:empty{display:none}}
@@ -107,7 +108,7 @@ footer a{color:inherit}
 </div>
 <table class="stack"><thead><tr><th>Marke</th><th>Kette</th><th>Kategorie</th><th>Info</th><th>Quelle</th></tr></thead><tbody id="tb"></tbody></table>
 </section>
-<footer>Quellen: <a href="https://www.aldi-sued.de/marken">aldi-sued.de/marken</a>, <a href="https://www.lidl.de/c/eigenmarken-food/s10007656">lidl.de Eigenmarken Food</a>, <a href="https://www.kaufda.de/insights/die-eigenmarken-aller-supermaerkte-discounter-in-einer-liste/">kaufDA-Liste (2022)</a>, edeka.de/unsere-marken, rewe.de/marken, penny.de/clever-kochen/eigenmarken, Netto-Pressemitteilungen (presseportal.de), filiale.kaufland.de, unternehmen.rossmann.de, newsroom.dm.de, norma-online.de und NORMA-Pressemitteilungen, netto.de (Netto mit dem Scottie), mueller.de, famila-nordost.de, buenting.de, lidl.de/lidl-marken, aldi-nord.de, Lebensmittel Praxis, Lebensmittel Zeitung, Stiftung Warentest, Öko-Test, MarkenDetektive, mydealz, Supermarktblog und Berichte zu Parkside. Einträge mit der Quelle „kaufDA 2022“ sollten gelegentlich nachgeprüft werden. Markennamen gehören den jeweiligen Handelsunternehmen.</footer>
+<footer>Quellen: <a href="https://www.aldi-sued.de/marken">aldi-sued.de/marken</a>, <a href="https://www.lidl.de/c/eigenmarken-food/s10007656">lidl.de Eigenmarken Food</a>, <a href="https://www.kaufda.de/insights/die-eigenmarken-aller-supermaerkte-discounter-in-einer-liste/">kaufDA-Liste (2022)</a>, edeka.de/unsere-marken, rewe.de/marken, penny.de/clever-kochen/eigenmarken, Netto-Pressemitteilungen (presseportal.de), filiale.kaufland.de, unternehmen.rossmann.de, newsroom.dm.de, norma-online.de und NORMA-Pressemitteilungen, netto.de (Netto mit dem Scottie), mueller.de, famila-nordost.de, buenting.de, lidl.de/lidl-marken, aldi-nord.de, Lebensmittel Praxis, Lebensmittel Zeitung, Stiftung Warentest, Öko-Test, MarkenDetektive, mydealz, Supermarktblog und Berichte zu Parkside. Einträge mit der Quelle „kaufDA 2022“ sollten gelegentlich nachgeprüft werden. Markennamen gehören den jeweiligen Handelsunternehmen.<p class="legal"><a href="/impressum/">Impressum</a> · <a href="/datenschutz/">Datenschutz</a></p></footer>
 </main>
 
 <script>
@@ -125,7 +126,7 @@ const SOLO=true;
 const SOLO_ROUNDS=8, PARTY_URL='../', SOLO_PATH='solo/', SOLO_URL='https://disquiz.vossiek.io/solo/';
 /* Login für die Party-Version (Supabase, Anmeldung per Link in der E-Mail). Solange url und key leer sind, ist der Login aus.
    key ist der öffentliche Schlüssel (anon/publishable), niemals der service_role-Schlüssel. privacy = Adresse der Datenschutzerklärung. */
-const AUTH={url:'',key:'',privacy:''};
+const AUTH={url:'',key:'',privacy:'/datenschutz/'};
 const AUTH_ON=!SOLO&&!!(AUTH.url&&AUTH.key);
 const CONSENT_V='2026-12-v1';
 const CONSENT_TXT='Ich möchte Neuigkeiten und Angebote von DisQuiz per E-Mail bekommen. Das ist freiwillig und lässt sich jederzeit abbestellen.';
@@ -193,6 +194,15 @@ function account(){
   try{await A.setMarketing(on);$('nl').textContent='Newsletter: '+(A.s.marketing?'an':'aus')}catch(e){$('nl').textContent='Hat nicht geklappt, noch einmal?'}};
  $('out').onclick=async()=>{await A.out();S.card=null;S.players=[];renderScore();setup()};
 }
+/* Anonyme Nutzungszahlen: nur Zähler (Besuch, Spielstart, Spielende) mit den gewählten Einstellungen.
+   Keine Cookies, keine Kennung, keine Namen. Wer im Browser „Do Not Track“ eingeschaltet hat, wird nicht gezählt. */
+const METRICS={url:'https://sdyojumdrtjrfljfxqpe.supabase.co',key:'sb_publishable_E0Qjvu7braUzNvZI1Sa8rg_j_Jg2XWp'};
+const PAGE=SOLO?'solo':AUTH_ON?'beta':'party';
+function track(ev,data){
+ try{if(!METRICS.url||location.hostname!=='disquiz.vossiek.io'||navigator.doNotTrack==='1')return;
+  fetch(METRICS.url+'/rest/v1/dq_events',{method:'POST',keepalive:true,headers:{apikey:METRICS.key,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({ev,page:PAGE,data:data||{}})}).catch(()=>{})}catch(e){}
+}
+const gameInfo=()=>({mode:SOLO?'solo':S.ko?'ko':'party',rounds:S.rounds,teams:S.ko?S.ko.all.length:S.players.length,chains:S.chains.length,regional:S.chains.some(k=>OPTIONAL.includes(k)),master:!!S.master});
 const OPTIONAL=['Norma','Netto Scottie','famila Nordost','Combi / famila Nordwest'];
 let S={players:[],turn:0,round:1,rounds:5,chains:KET.filter(k=>!OPTIONAL.includes(k)),card:null,done:false};
 try{const p=JSON.parse(localStorage.getItem('rs-names')||'null');if(p)S.names=p}catch(e){}
@@ -348,7 +358,7 @@ function setup(){
   $('go').onclick=()=>{
    const ch=[...document.querySelectorAll('.chips input:checked')].map(i=>i.value);
    if(ch.length<4){$('go').textContent='Mindestens 4 Ketten';return}
-   S={...S,players:[{n:'Punkte',s:0,j:true,t:true}],turn:0,round:1,rounds:SOLO_ROUNDS,chains:ch,done:false};S.used=new Set();S.plan=Array(SOLO_ROUNDS).fill(false);S.mn=masterSize(1);S.master=masterSubs().length>=1;
+   S={...S,players:[{n:'Punkte',s:0,j:true,t:true}],turn:0,round:1,rounds:SOLO_ROUNDS,chains:ch,done:false};S.used=new Set();S.plan=Array(SOLO_ROUNDS).fill(false);S.mn=masterSize(1);S.master=masterSubs().length>=1;track('start',gameInfo());
    next(true);
   };
   return;
@@ -374,6 +384,7 @@ function setup(){
   try{localStorage.setItem('rs-names',JSON.stringify(n))}catch(e){}
   S={...S,names:n,players:n.map(x=>({n:x,s:0,j:true,t:true})),turn:0,round:1,rounds:+$('rounds').value,chains:ch,done:false};S.used=new Set();S.plan=plan(S.rounds,S.players.length);S.mn=masterSize(S.players.length);S.master=!ko&&$('master').checked&&masterSubs().length>=S.players.length;
   S.ko=ko?{stage:0,phase:'stage',all:S.players}:null;
+  track('start',gameInfo());
   if(ko)return koStart();
   next(true);
  };
@@ -453,7 +464,7 @@ function koOut(p,los){
 }
 function koFinish(){
  const K=S.ko,w=koRest()[0],r=[w,...K.all.filter(p=>p.out).sort((a,b)=>b.out-a.out)];
- S.done=true;S.card=null;renderScore();
+ S.done=true;S.card=null;renderScore();track('finish',{...gameInfo(),stages:K.stage});
  $('stage').innerHTML=`<div class="tag new"><span class="kind">Kassensturz</span>
  <div class="q">${esc(w.n)} gewinnt das K.-o.-Turnier!</div>
  <p class="muted" style="margin-top:-8px">Finale: ${esc(w.n)} ${w.s}, ${esc(r[1].n)} ${r[1].s}. Oben stehen die Punkte aller Teams aus ihrer letzten Etappe.</p>
@@ -551,6 +562,7 @@ function finish(){
  S.players.forEach(p=>{p.b=(p.j?1:0)+(p.t?1:0);p.s+=p.b;p.j=p.t=false});
  S.done=true;S.card=null;renderScore();
  if(SOLO)return finishSolo();
+ track('finish',gameInfo());
  const r=[...S.players].sort((a,b)=>b.s-a.s);
  const pk=s=>`${s} ${s===1?'Punkt':'Punkten'}`;
  /* Gleiche Punktzahl = gleicher Platz (1., 1., 3.) */
@@ -566,7 +578,8 @@ function finish(){
 
 function finishSolo(){
  const p=S.players[0],max=S.rounds+(S.master?S.mn+2:0)+2,q=p.s/max;
- const stufe=q>=.85?3:q>=.65?2:q>=.4?1:0,rang=['Markenkäufer','Stammkundschaft','Filialleitung','Handelsmarken-Master'][stufe];
+ const stufe=q>=.85?3:q>=.65?2:q>=.4?1:0;track('finish',{...gameInfo(),pts:p.s,max,rank:stufe});
+ const rang=['Markenkäufer','Stammkundschaft','Filialleitung','Handelsmarken-Master'][stufe];
  const txt=`Ich habe im DisQuiz ${p.s} von ${max} Punkten geholt (${rang}). Schaffst du mehr?`;
  $('stage').innerHTML=`<div class="tag new"><span class="kind">Kassensturz</span>
  <div class="q">${p.s} von ${max} Punkten: <em>${esc(rang)}</em></div>
@@ -602,7 +615,7 @@ function table(){
 ['fq','fk','fc'].forEach(id=>$(id).addEventListener('input',table));
 if(SOLO){$('db').style.display='none';document.title='DisQuiz Solo – das Handelsmarken-Quiz';
  document.querySelector('header p').textContent='Parkside, Milsani, BioBio: Welche Eigenmarke gehört zu welcher Kette? Teste dich in zwei Minuten.'}
-bars();table();renderScore();A.init().finally(setup);
+bars();table();renderScore();A.init().finally(setup);track('visit');
 }
 </script>
 </body></html>
