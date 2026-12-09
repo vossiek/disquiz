@@ -172,6 +172,8 @@ const QUIPS={
  no:['Das war nichts. Der Kassenbon lügt nicht.','Falsch. Aber mit Überzeugung, und das zählt … leider nicht.','Autsch. Bitte einmal zurück ins Regal.','Leider nein. Nicht mal der Pfandautomat hätte das angenommen.','Daneben. Du gehst wohl nur wegen der Brötchen hin.','Nein. Wer hat dir eigentlich den Einkaufswagen-Chip anvertraut?','Falsch. Zweite Kasse bitte, hier geht gerade jemand unter.','Nö. Das war geraten, und zwar schlecht.','Falsch. Aber schön, dass du es versucht hast.','Nein. Du bist der Grund, warum es Regalschilder gibt.','Daneben. So sieht es aus, wenn man nur zum Pfandwegbringen kommt.','Leider falsch. Vielleicht den Einkaufszettel mal selbst schreiben.','Nope. Das Kassenband fährt ohne dich weiter.','Falsch. Der Einkaufswagen mit dem kaputten Rad lenkt zielsicherer.','Nein. Aber die Selbstsicherheit war beeindruckend.','Knapp. Also nicht wirklich knapp. Eher gar nicht.'],
  kette:['{m} bei {p}? {k} ist jetzt beleidigt.','Du hast {m} gerade zu {p} geschickt. Bei {k} sucht man es schon.','{p}? Knapp daneben ist auch im falschen Laden. Es war {k}.','Im Markt von {p} fragst du nach {m} bitte nicht. Die gucken dann komisch.','{m} und {p}? Die beiden kennen sich nicht mal. Es war {k}.','Bei {p} zuckt man bei {m} nur mit den Schultern. Richtig wäre {k}.','{k} hat {m} großgezogen, und du gibst es einfach zu {p}.','Wenn du bei {p} nach {m} fragst, schicken sie dich zu {k}. Zu Recht.'],
  half:['50:50 genommen und trotzdem daneben. Das muss man erst mal schaffen.','Zwei Antworten zur Auswahl und du nimmst die falsche. Chapeau.','Der Joker hat dir die Hälfte abgenommen. Den Rest hast du selbst vergeigt.','Fifty-fifty, und du erwischst die falschen fifty.'],
+ herstOk:['Richtig, {a} gehört keiner Kette. Steht nur überall im Regal herum.','Stimmt, {a} ist eine Herstellermarke. Die anderen drei hat sich ein Händler ausgedacht.','Richtig. {a} hat eine eigene Firma, die anderen nur eine Einkaufsabteilung.','Stimmt, {a} ist eigenständig. Du liest offenbar das Kleingedruckte.'],
+ herstNo:['{p} ist eine Eigenmarke. Die Herstellermarke war {a}.','Nein, {p} gehört einer Kette. {a} dagegen gehört sich selbst.','Tja. {p} gibt es nur bei einem Händler, {a} steht bei vielen.','{p} ist hausgemacht. Gesucht war {a}, eine echte Herstellermarke.'],
  fakeOk:['Richtig, {a} gibt es nicht. Noch nicht. Wir melden die Marke gleich an.','Stimmt, {a} ist frei erfunden. Der Rest klingt nur so.','Richtig. {a} existiert nur in unserem Notizbuch.','Stimmt, {a} war unser Werk. Du hast ein Auge für Fälschungen.'],
  fakeNo:['{p} gibt es wirklich. Ja, im Ernst. Erfunden war {a}.','Tja. {p} steht tatsächlich im Regal, {a} nur in unserer Fantasie.','Nein, {p} ist echt. {a} dagegen haben wir beim Mittagessen erfunden.','{p} kann man kaufen. {a} nicht, egal wie lange du suchst.'],
  trapOk:['Richtig, {m} ist erfunden. Uns legst du nicht rein.','Stimmt, {m} gibt es nicht. Gut aufgepasst.','Korrekt. {m} gibt es nicht, und du bist nicht drauf reingefallen.','Richtig. {m} war eine Falle, und du bist drum herumgelaufen.'],
@@ -191,6 +193,7 @@ const QUIPS={
 const quipBag={};
 function quip(kind,v={}){const b=quipBag[kind]&&quipBag[kind].length?quipBag[kind]:(quipBag[kind]=shuf(QUIPS[kind]));return b.pop().replace(/\{(\w)\}/g,(_,x)=>v[x]??'')}
 function quipFor(c,right,pick){
+ if(c.herst)return quip(right?'herstOk':'herstNo',{a:c.ans,p:pick});
  if(c.fake)return quip(right?'fakeOk':'fakeNo',{a:c.ans,p:pick});
  if(c.trap)return quip(right?'trapOk':'trapHit',{m:c.m.name,p:pick});
  if(c.oddFake&&right)return quip('fakeOk',{a:c.ans});
@@ -201,6 +204,9 @@ function quipFor(c,right,pick){
  if(c.kind==='Wo gibt’s das?'&&Math.random()<.7)return quip('kette',{m:c.m.name,p:pick,k:c.ans});
  return quip('no')}
 
+/* Herstellermarken, die man im Regal leicht für Eigenmarken hält. Sie gehören keiner Kette. Wer hier eine Eigenmarke entdeckt: bitte streichen */
+const HERST=[{"name":"JUMA","kat":"Getränke","von":"Vivaris, Berentzen-Gruppe"},{"name":"acao","kat":"Getränke","von":"acao GmbH, Wiesbaden"},{"name":"FOQUS","kat":"Getränke","von":"Naturwirkt GmbH"},{"name":"28 Black","kat":"Getränke","von":"Splendid Drinks"},{"name":"Effect","kat":"Getränke","von":"MBG, Paderborn"},{"name":"Mio Mio","kat":"Getränke","von":"Berliner-Kindl-Schultheiss-Brauerei"},{"name":"Voelkel","kat":"Getränke","von":"Naturkostsafterei Voelkel"},{"name":"Proviant","kat":"Getränke","von":"Proviant, Berlin"},{"name":"Lemonaid","kat":"Getränke","von":"Lemonaid Beverages, Hamburg"},{"name":"share","kat":"Drogerie & Kosmetik","von":"share GmbH, Berlin"},{"name":"Hej Organic","kat":"Drogerie & Kosmetik","von":"HEJ Organic GmbH"},{"name":"Sante","kat":"Drogerie & Kosmetik","von":"Logocos Naturkosmetik"},{"name":"lavera","kat":"Drogerie & Kosmetik","von":"Laverana"},{"name":"benecos","kat":"Drogerie & Kosmetik","von":"Cosmondial"},{"name":"Foamie","kat":"Drogerie & Kosmetik","von":"New Flag"},{"name":"Jean&Len","kat":"Drogerie & Kosmetik","von":"Jean&Len GmbH"},{"name":"Bilou","kat":"Drogerie & Kosmetik","von":"Bilou GmbH"},{"name":"happybrush","kat":"Drogerie & Kosmetik","von":"Happybrush GmbH, München"},{"name":"Hydrophil","kat":"Drogerie & Kosmetik","von":"Hydrophil, Hamburg"},{"name":"Junglück","kat":"Drogerie & Kosmetik","von":"Junglück, München"},{"name":"Nø Cosmetics","kat":"Drogerie & Kosmetik"},{"name":"i+m Naturkosmetik","kat":"Drogerie & Kosmetik","von":"i+m, Berlin"},{"name":"Duschbrocken","kat":"Drogerie & Kosmetik","von":"Duschbrocken, Stuttgart"},{"name":"everdrop","kat":"Haushalt & Putzen","von":"everdrop, München"},{"name":"Sodasan","kat":"Haushalt & Putzen","von":"Sodasan, Uplengen"},{"name":"Sonett","kat":"Haushalt & Putzen","von":"Sonett, Deggenhausen"},{"name":"Ecover","kat":"Haushalt & Putzen"},{"name":"Frosch","kat":"Haushalt & Putzen","von":"Werner & Mertz, Mainz"},{"name":"AlmaWin","kat":"Haushalt & Putzen"},{"name":"Veganz","kat":"Vegan & Veggie","von":"Veganz Group, Berlin"},{"name":"Wilmersburger","kat":"Vegan & Veggie"},{"name":"Taifun","kat":"Vegan & Veggie","von":"Taifun-Tofu, Freiburg"},{"name":"Like Meat","kat":"Vegan & Veggie"},{"name":"Greenforce","kat":"Vegan & Veggie","von":"Greenforce, München"},{"name":"Wholey","kat":"Vegan & Veggie","von":"Wholey, Berlin"},{"name":"Davert","kat":"Bio","von":"Davert, Ascheberg"},{"name":"Rapunzel","kat":"Bio","von":"Rapunzel Naturkost, Legau"},{"name":"Zwergenwiese","kat":"Bio","von":"Zwergenwiese, Silberstedt"},{"name":"Allos","kat":"Bio","von":"Allos Hof-Manufaktur"},{"name":"Bauckhof","kat":"Bio","von":"Bauck, Rosche"},{"name":"Just Spices","kat":"Vorrat & Gewürze","von":"Just Spices, Düsseldorf"},{"name":"Ankerkraut","kat":"Vorrat & Gewürze","von":"Ankerkraut, Hamburg"},{"name":"3Bears","kat":"Vorrat & Gewürze","von":"3Bears, München"},{"name":"KoRo","kat":"Snacks & Nüsse","von":"KoRo, Berlin"},{"name":"Seeberger","kat":"Snacks & Nüsse","von":"Seeberger, Ulm"},{"name":"nucao","kat":"Süßwaren & Eis","von":"the nu company, Leipzig"},{"name":"Lycka","kat":"Süßwaren & Eis","von":"Lycka, Hamburg"},{"name":"followfood","kat":"Fisch","von":"followfood, Friedrichshafen"},{"name":"Holle","kat":"Baby & Kind","von":"Holle baby food, Schweiz"},{"name":"Lillydoo","kat":"Baby & Kind","von":"Lillydoo, Frankfurt"},{"name":"Rinti","kat":"Tiernahrung","von":"Finnern, Verden"},{"name":"animonda","kat":"Tiernahrung","von":"animonda, Bad Rothenfelde"},{"name":"Edgard & Cooper","kat":"Tiernahrung"}]
+ .filter(h=>!M.some(m=>m.name.toLowerCase()===h.name.toLowerCase()));
 /* Kartentypen */
 const TYPES={
  kette(){let P=pool();
@@ -228,6 +234,10 @@ const TYPES={
   if(f)return {kind:'Kuckucksei',q:`Drei sind von <em>${esc(k)}</em>. Welche Marke nicht?`,opts:shuf([...own.map(m=>m.name),f]),ans:f,m:{name:f},oddFake:true,fact:`${f} ist von niemandem. Die Marke haben wir uns ausgedacht.`};
   return {kind:'Kuckucksei',q:`Drei sind von <em>${esc(k)}</em>. Welche Marke nicht?`,opts:shuf([...own.map(m=>m.name),odd.name]),ans:odd.name,m:odd,fact:`${odd.name} ist von ${wo(odd)}.`}},
  /* Echt oder erfunden: drei echte Marken, eine ausgedachte */
+ /* Eigenmarke oder Herstellermarke: drei Eigenmarken, eine Marke eines Herstellers, die nur im Regal steht */
+ herst(){if(esP())return null;const hs=HERST.filter(h=>!S.used.has(h.name));if(!hs.length)return null;
+  const h=rnd(hs),P=pool().filter(m=>!S.used.has(m.name)),same=shuf(P.filter(m=>m.kat===h.kat)),real=[...same,...shuf(P.filter(m=>m.kat!==h.kat))].slice(0,3);if(real.length<3)return null;
+  return {kind:'Eigenmarke oder Herstellermarke?',herst:true,q:'Drei davon sind Eigenmarken einer Kette. Welche ist eine <em>Herstellermarke</em>?',opts:shuf([h.name,...real.map(m=>m.name)]),ans:h.name,m:{name:h.name},fact:`${h.name} gehört keiner Kette${h.von?' ('+h.von+')':''}. Eigenmarken sind: ${real.map(m=>`${m.name} (${wo(m)})`).join(', ')}.`}},
  fake(){const f=fakeName(),real=shuf(pool().filter(m=>!S.used.has(m.name))).slice(0,3);if(!f||real.length<3)return null;
   return {kind:'Echt oder erfunden?',fake:true,q:'Drei dieser Eigenmarken gibt es wirklich. Welche haben wir uns <em>ausgedacht</em>?',opts:shuf([f,...real.map(m=>m.name)]),ans:f,m:{name:f},fact:'Echt sind: '+real.map(m=>`${m.name} (${m.kette}, ${m.notiz||m.kat})`).join('; ')+'.'}},
  /* Master-Frage: vier Marken einer Unterkategorie von vier Ketten zuordnen */
@@ -243,7 +253,7 @@ const TYPES={
  nenne(){const ok=nenneKats().filter(c=>!S.used.has('nenne:'+c));if(!ok.length)return null;
   const c=rnd(ok);return {kind:'Nenne 3',cat:c,q:`Nenne 3 Handelsmarken aus <em>${esc(c)}</em>${esP()?', die es auch in Spanien gibt':''}.`,sub:'Zusatzpunkt je richtig genannter Kette. Steckt die Kette schon im Namen (z. B. Rewe Bio), gibt es nur den Markenpunkt.',open:true,list:nenneList(c).sort((x,y)=>tells(x)-tells(y))}}
 };
-const WEIGHT=['kette','kette','kat','suche','suche','kuckuck',...(SHOCK?['fake','fake']:[])],WEIGHT_ES=['kette','kat','kat','suche','suche','kuckuck',...(SHOCK?['fake','fake']:[])];
+const WEIGHT=['kette','kette','kat','suche','suche','kuckuck','herst',...(SHOCK?['fake','fake']:[])],WEIGHT_ES=['kette','kat','kat','suche','suche','kuckuck',...(SHOCK?['fake','fake']:[])];
 
 /* Nenne 3 nur für Kategorien mit mind. 8 Marken (inkl. Marken mit Kettennamen) von mind. 3 Ketten, damit keine Frage viel schwerer ist als die anderen */
 const NENNE_MIN=8;
@@ -273,11 +283,11 @@ function draw(nenne=S.plan[S.round-1]){
  if(nenne)c=TYPES.nenne();
  const P=S.players[S.turn]||{};
  /* „Echt oder erfunden?“ höchstens einmal je sechs Fragen pro Team, und möglichst nicht zweimal derselbe Fragetyp hintereinander */
- const typeOk=ty=>!(ty==='fake'&&(P.fq||0)>=Math.ceil(((P.q||0)+1)/6))&&!(ty===P.lt&&Math.random()<.8);
+ const typeOk=ty=>!(ty==='fake'&&(P.fq||0)>=Math.ceil(((P.q||0)+1)/6))&&!(ty==='herst'&&(P.hq||0)>=Math.ceil(((P.q||0)+1)/6))&&!(ty===P.lt&&Math.random()<.8);
  for(let t=0;!c&&t<200;t++){const ty=rnd(esP()?WEIGHT_ES:WEIGHT);if(!typeOk(ty))continue;const x=TYPES[ty]();if(x&&!S.used.has(key(x))){c=x;c.ty=ty}}
  /* Der Spanien-Pool ist klein: sind alle Marken durch, beginnt er von vorn */
  if(!c){[...S.used].filter(k=>!/^(nenne|master):/.test(k)).forEach(k=>S.used.delete(k));while(!c)c=TYPES[rnd((esP()?WEIGHT_ES:WEIGHT).filter(t=>t!=='fake'))]()}
- S.used.add(key(c));if(c.ty){P.q=(P.q||0)+1;P.lt=c.ty;if(c.ty==='fake')P.fq=(P.fq||0)+1}
+ S.used.add(key(c));if(c.ty){P.q=(P.q||0)+1;P.lt=c.ty;if(c.ty==='fake')P.fq=(P.fq||0)+1;if(c.ty==='herst')P.hq=(P.hq||0)+1}
  return c
 }
 /* Neue Karte immer ganz zeigen, auch wenn vorher nach unten gescrollt wurde */
