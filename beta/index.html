@@ -65,6 +65,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 .step button:disabled{opacity:.3;cursor:not-allowed}.step button.sel{background:#17171a;color:var(--y)}
 .setup{width:min(720px,100%);display:grid;gap:14px}
 label{font-weight:600;display:grid;gap:6px}
+.vhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}.vsort{font:600 14px Barlow;background:none;border:2px solid currentColor;border-radius:4px;padding:6px 10px;min-height:36px;color:inherit;cursor:pointer}.vk{margin:6px 0}
 .notes{display:grid;gap:8px;margin:14px 0 4px}.note{width:100%}.note[readonly]{background:#fff8d6}
 input,select{font:16px Barlow;min-height:44px;padding:8px 10px;border:2px solid #17171a;border-radius:4px;background:#fff;color:#17171a}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
@@ -568,9 +569,17 @@ function revealOpen(){
  const c=S.card,p=S.players[S.turn];let a=0,b=0;
  $('show').remove();
  const step=(id,lab)=>`<div class="step"><span>${lab}</span>${[0,1,2,3].map(n=>`<button data-g="${id}" data-n="${n}"${n===0?' class="sel"':''}>${n}</button>`).join('')}</div>`;
- $('res').innerHTML=`<div class="reveal"><b>Gültige Antworten (${c.list.length})</b><ul>${c.list.map(m=>`<li>${esc(m.name)} – ${esc(wo(m))}${tells(m)?' <span class="muted">(nur Markenpunkt)</span>':''}</li>`).join('')}</ul></div>
+ $('res').innerHTML=`<div class="reveal" id="valid"></div>
  <div class="row">${step('a','Richtige Marken')}${step('b','Richtige Ketten')}</div>
  <div class="row"><button class="btn" id="nx">Punkte buchen</button></div>`;
+ /* Gültige Antworten: alphabetisch, auf Wunsch nach Kette gruppiert */
+ const az=(x,y)=>x.name.localeCompare(y.name,'de',{sensitivity:'base'}),only=m=>tells(m)?' <span class="muted">(nur Markenpunkt)</span>':'';
+ const valid=()=>{const L=[...c.list].sort(az),g=S.byChain;
+  $('valid').innerHTML=`<div class="vhead"><b>Gültige Antworten (${L.length})</b><button class="vsort" id="vsort">${g?'A–Z':'Nach Kette'}</button></div>`+
+   (g?[...new Set(c.list.map(m=>m.kette))].sort((x,y)=>x.localeCompare(y,'de')).map(k=>`<p class="vk"><b>${esc(k)}</b> ${L.filter(m=>m.kette===k).map(m=>esc(m.name)+((m.auch||[]).length?' <span class="muted">(auch '+esc(m.auch.join(', '))+')</span>':'')+only(m)).join(', ')}</p>`).join('')
+    :`<ul>${L.map(m=>`<li>${esc(m.name)} – ${esc(wo(m))}${only(m)}</li>`).join('')}</ul>`);
+  $('vsort').onclick=()=>{S.byChain=!S.byChain;valid()}};
+ valid();
  /* Ketten-Punkte gibt es nur für richtig genannte Marken: höchstens so viele wie Marken-Punkte */
  const sync=()=>document.querySelectorAll('.step button').forEach(y=>{const n=+y.dataset.n;
   y.classList.toggle('sel',n===(y.dataset.g==='a'?a:b));if(y.dataset.g==='b')y.disabled=n>a});
