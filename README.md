@@ -29,7 +29,7 @@ Keine Frage kommt in einem Spiel doppelt vor. Nenne 3 gibt es nur für Kategorie
 
 ## Datenbank
 
-`marken.json` enthält 343 Marken von 14 Ketten (Aldi, Lidl, Netto, Penny, Rewe, Edeka, Kaufland, dm, Rossmann, Müller, Norma, Netto Scottie, famila Nordost, Combi / famila Nordwest), Stand Dezember 2026. „Netto“ ist Netto Marken-Discount (Edeka), „Netto Scottie“ der Netto mit dem Hund (Salling Group). famila Nordost gehört zu Bartels-Langness, famila Nordwest und Combi zu Bünting und teilen sich deren Marken. Norma, Netto Scottie, famila Nordost und Combi / famila Nordwest sind nur regional verbreitet und deshalb beim Spielstart nicht vorausgewählt.
+`marken.json` enthält 344 Marken von 14 Ketten (Aldi, Lidl, Netto, Penny, Rewe, Edeka, Kaufland, dm, Rossmann, Müller, Norma, Netto Scottie, famila Nordost, Combi / famila Nordwest), Stand Dezember 2026. „Netto“ ist Netto Marken-Discount (Edeka), „Netto Scottie“ der Netto mit dem Hund (Salling Group). famila Nordost gehört zu Bartels-Langness, famila Nordwest und Combi zu Bünting und teilen sich deren Marken. Norma, Netto Scottie, famila Nordost und Combi / famila Nordwest sind nur regional verbreitet und deshalb beim Spielstart nicht vorausgewählt.
 
 | Feld | Bedeutung |
 |---|---|
@@ -91,3 +91,7 @@ Die Spielseiten zählen anonym Besuche, Spielstarts und beendete Spiele (Funktio
 - Dashboard: `/stats/` (Anmeldung per E-Mail-Link, nur für Adressen aus `dq_admins`). `/stats/?demo` zeigt Beispieldaten.
 - `/impressum/` und `/datenschutz/` sind im Fuß jeder Spielseite verlinkt.
 
+
+## Marken in zwei Ketten
+
+Manche Marken stehen bei zwei Ketten desselben Konzerns im Regal (Lidl und Kaufland, Rewe und Penny, Edeka und Netto). Sie tragen in `marken.json` das Feld `auch`, z. B. Booster: `"kette":"Edeka","auch":["Netto"]`. Bei „Wo gibt’s das?“ ist dann das Paar die richtige Antwort („Edeka / Netto“), daneben stehen die anderen Paare. In den übrigen Fragetypen gilt eine solche Marke bei beiden Ketten als vorhanden.

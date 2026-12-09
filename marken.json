@@ -735,7 +735,10 @@
    "kette": "Lidl",
    "kat": "Werkzeug & Garten",
    "quelle": "o",
-   "notiz": "Seit 2023 auch bei Kaufland. Zum 30. Jubiläum 2026 gab es grünen Berliner, Salami und Kaffee"
+   "notiz": "Seit 2023 auch bei Kaufland. Zum 30. Jubiläum 2026 gab es grünen Berliner, Salami und Kaffee",
+   "auch": [
+    "Kaufland"
+   ]
   },
   {
    "name": "Silvercrest",
@@ -896,7 +899,10 @@
    "kat": "Bio",
    "quelle": "o",
    "seg": "Premium",
-   "notiz": "Bio-Fachmarke seit 2022, auch bei Edeka"
+   "notiz": "Bio-Fachmarke seit 2022, auch bei Edeka",
+   "auch": [
+    "Edeka"
+   ]
   },
   {
    "name": "Gutes Land",
@@ -1004,7 +1010,10 @@
    "kette": "Netto",
    "kat": "Drogerie & Kosmetik",
    "quelle": "p",
-   "notiz": "Zahnpflege"
+   "notiz": "Zahnpflege",
+   "auch": [
+    "Edeka"
+   ]
   },
   {
    "name": "Babysoft",
@@ -1102,7 +1111,10 @@
    "kat": "Getränke",
    "quelle": "p",
    "notiz": "Energydrink, vereinzelt auch bei Edeka gelistet",
-   "sub": "Energy-Drinks"
+   "sub": "Energy-Drinks",
+   "auch": [
+    "Edeka"
+   ]
   },
   {
    "name": "Naturgut",
@@ -1338,7 +1350,10 @@
    "kette": "Rewe",
    "kat": "Drogerie & Kosmetik",
    "quelle": "p",
-   "notiz": "Auch bei Penny"
+   "notiz": "Auch bei Penny",
+   "auch": [
+    "Penny"
+   ]
   },
   {
    "name": "bi good",
@@ -1389,7 +1404,10 @@
    "kat": "Getränke",
    "quelle": "p",
    "notiz": "Energydrink der Rewe Group, auch bei Penny im Regal",
-   "sub": "Energy-Drinks"
+   "sub": "Energy-Drinks",
+   "auch": [
+    "Penny"
+   ]
   },
   {
    "name": "Gut & Günstig",
@@ -1480,7 +1498,10 @@
    "kette": "Edeka",
    "kat": "Drogerie & Kosmetik",
    "quelle": "o",
-   "notiz": "Seit 2026, auch bei Netto & Budni; ersetzt elkos"
+   "notiz": "Seit 2026, auch bei Netto & Budni; ersetzt elkos",
+   "auch": [
+    "Netto"
+   ]
   },
   {
    "name": "Hello World",
@@ -1494,7 +1515,10 @@
    "kette": "Edeka",
    "kat": "Drogerie & Kosmetik",
    "quelle": "o",
-   "notiz": "Damenhygiene"
+   "notiz": "Damenhygiene",
+   "auch": [
+    "Netto"
+   ]
   },
   {
    "name": "Blüte-Zeit",
@@ -1517,7 +1541,10 @@
    "kette": "Edeka",
    "kat": "Haushalt & Putzen",
    "quelle": "o",
-   "notiz": "Öko-Waschmittel, auch bei Netto"
+   "notiz": "Öko-Waschmittel, auch bei Netto",
+   "auch": [
+    "Netto"
+   ]
   },
   {
    "name": "Max Balance",
@@ -1562,6 +1589,16 @@
    "kat": "Fleisch, Wurst & Grill",
    "quelle": "p",
    "notiz": "Edeka Südwest, mit Tierschutzlabel"
+  },
+  {
+   "name": "Booster",
+   "kette": "Edeka",
+   "kat": "Getränke",
+   "quelle": "w",
+   "notiz": "Energydrink, auch bei Netto",
+   "auch": [
+    "Netto"
+   ]
   },
   {
    "name": "K-Classic",
