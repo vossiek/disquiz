@@ -98,4 +98,4 @@ Manche Marken stehen bei zwei Ketten desselben Konzerns im Regal (Lidl und Kaufl
 
 ## Eigenmarke oder Herstellermarke?
 
-Ein eigener Fragetyp zeigt drei Eigenmarken und eine Herstellermarke, die man im Regal leicht für eine Eigenmarke hält (JUMA, acao, FOQUS, share, Veganz …). Die Liste `HERST` steht in `index.html`, mit Kategorie und, wo bekannt, dem Hersteller. Je Team kommt der Typ höchstens einmal je sechs Fragen. Für `#sanse`-Teams ist er abgeschaltet, weil die Liste deutsche Marken enthält.
+Ein eigener Fragetyp zeigt drei Eigenmarken und eine Herstellermarke, die man im Regal leicht für eine Eigenmarke hält (JUMA, acao, FOQUS, Wostok, Hülsenreich …). Bewusst nur wenig bekannte Marken. Die Liste `HERST` steht in `index.html`, mit Kategorie und, wo bekannt, dem Hersteller. Je Team kommt der Typ höchstens einmal je sechs Fragen. Für `#sanse`-Teams ist er abgeschaltet, weil die Liste deutsche Marken enthält.
