@@ -111,7 +111,7 @@ footer a{color:inherit}
 </div>
 <table class="stack"><thead><tr><th>Marke</th><th>Kette</th><th>Kategorie</th><th>Info</th><th>Quelle</th></tr></thead><tbody id="tb"></tbody></table>
 </section>
-<footer>Markennamen gehören den jeweiligen Handelsunternehmen.<p class="legal"><a href="/quellen/">Quellen</a> · <a href="/impressum/">Impressum</a> · <a href="/datenschutz/">Datenschutz</a></p></footer>
+<footer>Markennamen gehören den jeweiligen Handelsunternehmen.<p class="legal"><a href="?marken">Markendatenbank</a> · <a href="/quellen/">Quellen</a> · <a href="/impressum/">Impressum</a> · <a href="/datenschutz/">Datenschutz</a></p></footer>
 </main>
 
 <script>
@@ -637,9 +637,12 @@ function table(){
  $('tb').innerHTML=r.length?r.map(m=>`<tr><td><b>${esc(m.name)}</b></td><td>${esc(m.kette)}</td><td>${esc(m.kat)}</td><td>${esc([m.seg,m.notiz].filter(Boolean).join(' · '))}</td><td><span class="src ${esc(m.quelle)}">${esc(SRC[m.quelle])}</span></td></tr>`).join(''):'<tr><td colspan="5">Keine Marke gefunden.</td></tr>';
 }
 ['fq','fk','fc'].forEach(id=>$(id).addEventListener('input',table));
-if(SOLO){$('db').style.display='none';document.title='DisQuiz Solo – das Handelsmarken-Quiz';
+if(SOLO){document.title='DisQuiz Solo – das Handelsmarken-Quiz';
  document.querySelector('header p').textContent='Parkside, Milsani, BioBio: Welche Eigenmarke gehört zu welcher Kette? Teste dich in zwei Minuten.'}
-bars();table();renderScore();A.init().finally(setup);track('visit');
+/* Die Markendatenbank ist eine eigene Ansicht derselben Seite: Aufruf mit ?marken, verlinkt im Fuß */
+if(new URLSearchParams(location.search).has('marken')){$('stage').style.display='none';$('score').style.display='none';document.title='DisQuiz – Markendatenbank';
+ document.querySelector('header p').innerHTML='<a href="'+location.pathname+'" style="color:inherit;font-weight:600">Zurück zum Spiel</a>';bars();table()}
+else{$('db').style.display='none';bars();table();renderScore();A.init().finally(setup);track('visit')}
 }
 </script>
 </body></html>
