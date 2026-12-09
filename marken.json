@@ -1,5 +1,5 @@
 {
- "_info": "Handelsmarken-Datenbank v0.9 (Stand 06.12.2026). quelle: o = offizielle Seite oder Pressemitteilung der Kette, p = Fachpresse oder Preisportal, k = kaufDA-Liste (März 2022), w = Allgemeinwissen, noch prüfen. sub = Unterkategorie für die Master-Frage (optional).",
+ "_info": "Handelsmarken-Datenbank v0.9 (Stand 09.12.2026). quelle: o = offizielle Seite oder Pressemitteilung der Kette, p = Fachpresse oder Preisportal, k = kaufDA-Liste (März 2022), w = Allgemeinwissen, noch prüfen. sub = Unterkategorie für die Master-Frage (optional).",
  "ketten": [
   "Aldi",
   "Lidl",
@@ -132,6 +132,14 @@
    "quelle": "o",
    "notiz": "Bier",
    "sub": "Bier"
+  },
+  {
+   "name": "Flying Power",
+   "kette": "Aldi",
+   "kat": "Getränke",
+   "quelle": "o",
+   "notiz": "Energydrink",
+   "sub": "Energy-Drinks"
   },
   {
    "name": "Barissimo",
@@ -473,7 +481,8 @@
    "kette": "Lidl",
    "kat": "Getränke",
    "quelle": "o",
-   "notiz": "Energydrinks"
+   "notiz": "Energydrinks",
+   "sub": "Energy-Drinks"
   },
   {
    "name": "Perlenbacher",
@@ -1088,6 +1097,14 @@
    "sub": "Bier"
   },
   {
+   "name": "Black Cat",
+   "kette": "Netto",
+   "kat": "Getränke",
+   "quelle": "p",
+   "notiz": "Energydrink, vereinzelt auch bei Edeka gelistet",
+   "sub": "Energy-Drinks"
+  },
+  {
    "name": "Naturgut",
    "kette": "Penny",
    "kat": "Bio",
@@ -1367,6 +1384,14 @@
    "sub": "Bier"
   },
   {
+   "name": "Bullit",
+   "kette": "Rewe",
+   "kat": "Getränke",
+   "quelle": "p",
+   "notiz": "Energydrink der Rewe Group, auch bei Penny im Regal",
+   "sub": "Energy-Drinks"
+  },
+  {
    "name": "Gut & Günstig",
    "kette": "Edeka",
    "kat": "Preiseinstieg",
@@ -1614,7 +1639,8 @@
    "kette": "Kaufland",
    "kat": "Getränke",
    "quelle": "o",
-   "notiz": "Energydrink; 2026 als Parkside-Edition"
+   "notiz": "Energydrink; 2026 als Parkside-Edition",
+   "sub": "Energy-Drinks"
   },
   {
    "name": "Stephans Bräu",
@@ -2193,6 +2219,14 @@
    "quelle": "o",
    "notiz": "Mineralwasser; 2024 „sehr gut“ bei Stiftung Warentest",
    "sub": "Mineralwasser"
+  },
+  {
+   "name": "Speed Star",
+   "kette": "Norma",
+   "kat": "Getränke",
+   "quelle": "p",
+   "notiz": "Energydrink",
+   "sub": "Energy-Drinks"
   },
   {
    "name": "Frisan",
