@@ -59,6 +59,7 @@ h1,h2,.cond{font-family:"Barlow Condensed",Barlow,sans-serif}
 .step button:disabled{opacity:.3;cursor:not-allowed}.step button.sel{background:#17171a;color:var(--y)}
 .setup{width:min(720px,100%);display:grid;gap:14px}
 label{font-weight:600;display:grid;gap:6px}
+.notes{display:grid;gap:8px;margin:14px 0 4px}.note{width:100%}.note[readonly]{background:#fff8d6}
 input,select{font:16px Barlow;min-height:44px;padding:8px 10px;border:2px solid #17171a;border-radius:4px;background:#fff;color:#17171a}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{display:flex;gap:6px;align-items:center;border:2px solid #17171a;border-radius:999px;padding:4px 12px;background:#fff;font-weight:600;cursor:pointer;min-height:40px}
@@ -434,7 +435,8 @@ function renderCard(){
   body=`${c.list.map((m,i)=>`<div class="mrow"><b>${esc(m.name)}</b><div class="mopts">${c.chains.map(k=>`<button class="mo" data-i="${i}" data-k="${esc(k)}">${esc(k)}</button>`).join('')}</div></div>`).join('')}
   <div class="row"><button class="btn" id="mok" disabled>Auflösen</button></div><div id="res"></div>`;
  }else if(c.open){
-  body=`<div class="row"><button class="btn" id="show">Auflösen</button></div>${jokers(c,p)}<div id="res"></div>`;
+  /* Notizfelder statt Zettel: werden nicht ausgewertet, bleiben nach dem Auflösen zum Vergleichen stehen */
+  body=`<div class="notes">${[1,2,3].map(n=>`<input class="note" maxlength="60" autocomplete="off" autocapitalize="words" enterkeyhint="${n<3?'next':'done'}" aria-label="Antwort ${n}" placeholder="${n}. Marke, Kette">`).join('')}</div><div class="row"><button class="btn" id="show">Auflösen</button></div>${jokers(c,p)}<div id="res"></div>`;
  }else{
   body=`<div class="opts">${c.opts.map((o,i)=>`<button class="opt" data-i="${i}">${esc(o)}</button>`).join('')}</div>${jokers(c,p)}<div id="res"></div>`;
  }
@@ -444,7 +446,9 @@ function renderCard(){
  if(c.master)return masterPlay(c,p);
  /* Tausch: Nenne 3 gegen Nenne 3, damit alle gleich viele bekommen */
  $('jsw')&&($('jsw').onclick=()=>{const n=c.open?TYPES.nenne():draw(false);if(!n)return;if(c.open)S.used.add(key(n));p.t=false;S.card=n;renderScore();renderCard()});
- if(c.open){$('show').onclick=()=>{$('jrow')?.remove();revealOpen()};return}
+ if(c.open){const ns=[...document.querySelectorAll('.note')];
+  ns.forEach((x,i)=>x.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();ns[i+1]?ns[i+1].focus():x.blur()}});
+  $('show').onclick=()=>{$('jrow')?.remove();ns.forEach(x=>{x.readOnly=true});revealOpen()};return}
  if(p.j)$('j50').onclick=()=>{
   p.j=false;c.half=true;$('j50').remove();if(!$('jrow').querySelector('button'))$('jrow').remove();
   const out=shuf(c.opts.filter(o=>o!==c.ans)).slice(0,2);
@@ -485,7 +489,7 @@ function revealOpen(){
  const c=S.card,p=S.players[S.turn];let a=0,b=0;
  $('show').remove();
  const step=(id,lab)=>`<div class="step"><span>${lab}</span>${[0,1,2,3].map(n=>`<button data-g="${id}" data-n="${n}"${n===0?' class="sel"':''}>${n}</button>`).join('')}</div>`;
- $('res').innerHTML=`<div class="reveal"><b>Gültige Antworten (${c.list.length})</b><ul>${c.list.map(m=>`<li>${esc(m.name)} – ${esc(m.kette)}${tells(m)?' <span class="muted">(nur Markenpunkt)</span>':''}</li>`).join('')}</ul></div>
+ $('res').innerHTML=`<div class="reveal"><b>Gültige Antworten (${c.list.length})</b><ul>${c.list.map(m=>`<li>${esc(m.name)} – ${esc(wo(m))}${tells(m)?' <span class="muted">(nur Markenpunkt)</span>':''}</li>`).join('')}</ul></div>
  <div class="row">${step('a','Richtige Marken')}${step('b','Richtige Ketten')}</div>
  <div class="row"><button class="btn" id="nx">Punkte buchen</button></div>`;
  /* Ketten-Punkte gibt es nur für richtig genannte Marken: höchstens so viele wie Marken-Punkte */
