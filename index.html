@@ -231,8 +231,12 @@ const TYPES={
   const decoy=SHOCK&&Math.random()<.3&&fakeName(m.kat);if(decoy)wrong[2]={name:decoy};
   return {kind:'Eigenmarke gesucht',q:`Welche Marke aus „${esc(m.kat)}“ gibt es bei <em>${esc(m.kette)}</em>?`,opts:shuf([m.name,...wrong.map(x=>x.name)]),ans:m.name,m,decoy:decoy||undefined,fact:decoy?`${m.notiz?m.name+': '+m.notiz+'. ':''}${decoy} war erfunden.`:undefined}},
  kuckuck(){const P=pool(),ks=[...new Set(P.map(m=>m.kette))].filter(k=>P.filter(m=>m.kette===k).length>=3);if(!ks.length)return null;
-  const k=rnd(ks),own=shuf(P.filter(m=>m.kette===k)).slice(0,3),odd=rnd(wide().filter(m=>!at(m,k)));
-  const f=SHOCK&&Math.random()<.2&&fakeName();
+  const k=rnd(ks),own=shuf(P.filter(m=>m.kette===k)).slice(0,3);
+  /* Spanien-Pool: Das Kuckucksei soll so klingen wie die drei anderen. Lidl- und Aldi-Marken klingen deutsch oder englisch, die der spanischen Ketten spanisch */
+  const klang=m=>m.nurEs||!KET.includes(m.kette)?'es':'int',kl=esP()&&(own.filter(m=>klang(m)==='es').length>=2?'es':'int');
+  let cand=wide().filter(m=>!at(m,k));if(kl){const c2=cand.filter(m=>klang(m)===kl);if(c2.length)cand=c2}
+  const odd=rnd(cand);
+  const f=SHOCK&&Math.random()<.2&&(kl?fakePick(kl==='es'?FAKES_ES:FAKES):fakeName());
   if(f)return {kind:'Kuckucksei',q:`Drei sind von <em>${esc(k)}</em>. Welche Marke nicht?`,opts:shuf([...own.map(m=>m.name),f]),ans:f,m:{name:f},oddFake:true,fact:`${f} ist von niemandem. Die Marke haben wir uns ausgedacht.`};
   return {kind:'Kuckucksei',q:`Drei sind von <em>${esc(k)}</em>. Welche Marke nicht?`,opts:shuf([...own.map(m=>m.name),odd.name]),ans:odd.name,m:odd,fact:`${odd.name} ist von ${wo(odd)}.`}},
  /* Echt oder erfunden: drei echte Marken, eine ausgedachte */
