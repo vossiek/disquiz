@@ -288,25 +288,31 @@ function quipFor(c,right,pick){
 /* Herstellermarken, die man im Regal leicht für Eigenmarken hält. Sie gehören keiner Kette. Wer hier eine Eigenmarke entdeckt: bitte streichen */
 const HERST=[{"name":"JUMA","kat":"Getränke","von":"Vivaris, Berentzen-Gruppe"},{"name":"acao","kat":"Getränke","von":"acao GmbH, Wiesbaden"},{"name":"FOQUS","kat":"Getränke","von":"Naturwirkt GmbH"},{"name":"Wostok","kat":"Getränke","von":"Baikal Getränke, Berlin"},{"name":"Elephant Bay","kat":"Getränke","von":"Elephant Bay GmbH, Stuttgart"},{"name":"Kloster Kitchen","kat":"Getränke","von":"Ingwer-Shots, curameo AG"},{"name":"Mio Mio","kat":"Getränke","von":"Mate-Limonade aus Berlin"},{"name":"Gönrgy","kat":"Getränke","von":"Energydrink eines Streamers"},{"name":"Dirtea","kat":"Getränke","von":"Eistee einer Rapperin"},{"name":"Bratee","kat":"Getränke","von":"Eistee eines Rappers"},{"name":"ChariTea","kat":"Getränke","von":"Lemonaid Beverages, Hamburg"},{"name":"Carpe Diem","kat":"Getränke","von":"Kombucha aus Österreich"},{"name":"Koawach","kat":"Getränke","von":"Kakao mit Guarana, Berlin"},{"name":"Hülsenreich","kat":"Snacks & Nüsse","von":"Kichererbsen-Snacks, Leipzig"},{"name":"Naughty Nuts","kat":"Snacks & Nüsse","von":"Nussmus, Köln"},{"name":"Heimatgut","kat":"Snacks & Nüsse","von":"Gemüsechips, Hamburg"},{"name":"KoRo","kat":"Snacks & Nüsse","von":"KoRo, Berlin"},{"name":"Dr. Karg's","kat":"Snacks & Nüsse","von":"Knäckebrot, Schwabach"},{"name":"MOGLi","kat":"Baby & Kind","von":"Kindersnacks"},{"name":"Freche Freunde","kat":"Baby & Kind","von":"erdbär GmbH, Berlin"},{"name":"FruchtBar","kat":"Baby & Kind","von":"Kindersnacks"},{"name":"Lillydoo","kat":"Baby & Kind","von":"Windeln, Frankfurt"},{"name":"nucao","kat":"Süßwaren & Eis","von":"the nu company, Leipzig"},{"name":"Lycka","kat":"Süßwaren & Eis","von":"Eis, Hamburg"},{"name":"Lord of Tofu","kat":"Vegan & Veggie","von":"Tofu, Lörrach"},{"name":"Wheaty","kat":"Vegan & Veggie","von":"Seitan, Topas GmbH"},{"name":"bedda","kat":"Vegan & Veggie","von":"vegane Käsealternativen"},{"name":"Wholey","kat":"Vegan & Veggie","von":"Tiefkühl-Bowls, Berlin"},{"name":"SimplyV","kat":"Vegan & Veggie","von":"vegane Käsealternativen"},{"name":"3Bears","kat":"Vorrat & Gewürze","von":"Porridge, München"},{"name":"Tante Fanny","kat":"Brot & Backen","von":"Frischteig aus Österreich"},{"name":"followfood","kat":"Fisch","von":"followfood, Friedrichshafen"},{"name":"Duschbrocken","kat":"Drogerie & Kosmetik","von":"feste Dusche, Stuttgart"},{"name":"Nø Cosmetics","kat":"Drogerie & Kosmetik","von":"Hautpflege"},{"name":"Hydrophil","kat":"Drogerie & Kosmetik","von":"Zahnpflege, Hamburg"},{"name":"Foamie","kat":"Drogerie & Kosmetik","von":"feste Shampoos"},{"name":"Jean&Len","kat":"Drogerie & Kosmetik","von":"Jean&Len GmbH"},{"name":"Hej Organic","kat":"Drogerie & Kosmetik","von":"HEJ Organic GmbH"},{"name":"happybrush","kat":"Drogerie & Kosmetik","von":"Zahnbürsten, München"},{"name":"Junglück","kat":"Drogerie & Kosmetik","von":"Hautpflege, München"},{"name":"everdrop","kat":"Haushalt & Putzen","von":"Putzmittel-Tabs, München"},{"name":"Edgard & Cooper","kat":"Tiernahrung","von":"Tierfutter aus Belgien"}]
  .filter(h=>!M.some(m=>m.name.toLowerCase()===h.name.toLowerCase()));
-/* Lückensilbe (nur /beta, statt Nenne 3 bei 1–2 Spielern): Ein Stück vom Markennamen fehlt. Die falschen Stücke ergeben absichtlich Quatschnamen.
-   Schreibweise: vorne|fehlt|hinten. Ergibt eine falsche Silbe zufällig eine echte Marke, fliegt sie raus */
-const LUECKE=[['Mil|bo|na',['ka','fu','schmo','zwo']],['Mil|sa|ni',['ka','tro','bu']],['|Play|tive',['Spor','Heul','Max','Kreisch']],['|Park|side',['Schrott','Hack','Gart']],
- ['Silver|crest|',['klotz','bums','flop']],['Lu|pi|lu',['ka','mo','schnu']],['Cri|vit|',['schwitz','keuch','japs']],['Al|ver|de',['mer','schwer','gur']],['Mi|vo|lis',['gra','ze','schnup']],
- ['Gut & |Günstig|',['Gierig','Gruselig','Ganz okay']],['Gold|ähren|',['zähne','möhren','fähren']],['Bella|rom|',['mampf','schlonz','dong']],['Bio|Bio|',['Bums','Tonne','Logisch']],
- ['Garden|line|',['zwerg','schlauch','gnom']],['Bel|bake|',['fake','shake','krake']],['Denta|lux|',['flix','matsch','quatsch']],['Kong |Strong|',['Schlapp','Müde','Pudding']],
- ['Grill|meister|',['chaos','praktikant','opa']],['Lord |Nel|son',['Kel','Bel','Schnel']],['Mc|En|nedy',['Ken','Wen','Pen']],['San |Fabio|',['Fritz','Hasso','Kevin']],
- ['Mil|pri|ma',['kli','dra','so']],['May|fair|',['day','bach','unfair']],['Bäcker|krönung|',['krümel','krise','krampf']],['Kosmo|naut|',['kraut','laut','haut']],
- ['Moon |Ranger|',['Hamster','Burger','Wanderer']],["|Papa| Joe's",['Opa','Onkel','Tante']],['Hof|glück|',['pech','krach','mist']],['Max |Balance|',['Chaos','Wackel','Bauch']],
- ['Crazy |Wolf|',['Dackel','Schaf','Oma']],['Zeck|ito|',['erich','ilein','issimo']],['Fuss|wohl|',['weh','pilz','duft']],['flink & |sauber|',['schmutzig','müde','schlampig']],
- ['Soft|Star|',['Eis','Wurst','Drink']],['Dauna|soft|',['hart','krümel','kratz']],['Fjord|krone|',['kröte','klops','kralle']],['Schoko|liebe|',['kummer','sucht','frust']],
- ['Markt|tag|',['schrei','kater','lücke']],['Wonne|meyer|',['proppen','müller','schulze']],['Quell|brunn|',['pfütze','tümpel','plätscher']],['Karls|krone|',['kater','kanne','klumpen']],
- ['Perlen|bacher|',['lacher','kracher','schnarcher']],['Winter|traum|',['trauma','schlaf','reifen']],['Metzger|frisch|',['müde','launisch','pfiffig']],['Mister |Choc|',['Schock','Klecks','Kakao']],
- ['Snack |Day|',['Attack','Pause','Night']],['Ultimate |Speed|',['Stau','Schneck','Pause']],['Gut Drei |Eichen|',['Eimer','Eier','Eicheln']],['Nur Nur |Natur|',['Nudeln','Nörgeln','Nonsens']],
- ['Gut |Pon|holz',['Knall','Klapp','Plumps']],['ve|happy|',['sappy','grumpy','sleepy']],['Denk |mit|',['nach','quer','nie']],['Langhaar|mädchen|',['dackel','wiesel','rocker']],
- ['baby|dream|',['scream','cream','team']],['Ideen|welt|',['los','klau','schrott']],['Pet |Bistro|',['Imbiss','Kantine','Buffet']],['Land|fein|',['grob','plage','frust']],
- ['Sau|Bär|',['Laus','Igel','Wal']],['Don|to|dent',['ner','ki','pi']]]
- .map(([w,alt])=>{const [pre,ans,post]=w.split('|'),m=M.find(x=>x.name===pre+ans+post),real=new Set(M.map(x=>x.name.toLowerCase()));
-  return m&&{pre,ans,post,m,alt:alt.filter(a=>!real.has((pre+a+post).toLowerCase()))}}).filter(x=>x&&x.alt.length>=3);
+/* Lückensilbe (nur /beta, statt Nenne 3 bei 1–2 Spielern): Ein Stück vom Markennamen fehlt.
+   Schreibweise: vorne|fehlt|hinten, dann glaubwürdige falsche Stücke, dann Quatsch-Stücke. Angeboten werden zwei glaubwürdige und ein Quatsch.
+   Ergibt ein falsches Stück zufällig eine echte Marke, fliegt es raus */
+const LUECKE=[['Mil|bo|na',['sa','va','do'],['schmo','fu']], ['Mil|sa|ni',['va','ba','te'],['schlabber']], ['|Play|tive',['Fun','Joy','Kid'],['Heul','Kreisch']],
+ ['|Park|side',['Work','Garden','Tool'],['Schrott','Hack']], ['Silver|crest|',['line','star','tec'],['klotz','flop']], ['Lu|pi|lu',['li','ba','mi'],['schnu']],
+ ['Cri|vit|',['tex','vo','fit'],['schwitz','keuch']], ['Al|ver|de',['bel','ma','vi'],['mer','schwer']], ['Mi|vo|lis',['ra','ta','no'],['gra','schnup']],
+ ['Gut & |Günstig|',['Gerne','Gesund','Gemütlich'],['Gierig','Gruselig']], ['Gold|ähren|',['korn','feld','halm'],['zähne','möhren']], ['Bella|rom|',['crema','dor','gusto'],['mampf','schlonz']],
+ ['Bio|Bio|',['Pur','Gut','Natur'],['Bums','Tonne']], ['Garden|line|',['star','pro','tec'],['zwerg','gnom']], ['Bel|bake|',['pan','forno','cuisine'],['krake','fake']],
+ ['Denta|lux|',['vit','med','fresh'],['flix','matsch']], ['Kong |Strong|',['Power','Energy','Boost'],['Schlapp','Pudding']], ['Grill|meister|',['könig','profi','zeit'],['chaos','opa']],
+ ['Lord |Nel|son',['Wil','Har','Dan'],['Schnel']], ['Mc|En|nedy',['Ca','Ra','Mo'],['Ken']], ['San |Fabio|',['Marco','Lucio','Paolo'],['Kevin','Hasso']],
+ ['Mil|pri|ma',['vi','fre','do'],['dra']], ['May|fair|',['field','wood','ford'],['day']], ['Bäcker|krönung|',['stolz','meister','gold'],['krampf','krise']],
+ ['Kosmo|naut|',['star','lino','tal'],['kraut']], ['Moon |Ranger|',['Rider','Hunter','Walker'],['Hamster','Burger']], ["|Papa| Joe's",['Big','Uncle','Old'],['Opa','Tante']],
+ ['Hof|glück|',['freude','zeit','liebe'],['mist','krach']], ['Max |Balance|',['Vital','Fit','Energy'],['Chaos','Bauch']], ['Crazy |Wolf|',['Bull','Tiger','Horse'],['Dackel','Oma']],
+ ['Zeck|ito|',['ex','stop','fix'],['erich','ilein']], ['Fuss|wohl|',['frisch','vital','pflege'],['pilz','duft']], ['flink & |sauber|',['frisch','fix','blank'],['schlampig','müde']],
+ ['Soft|Star|',['Line','Care','Plus'],['Wurst']], ['Dauna|soft|',['flor','comfort','light'],['kratz','krümel']], ['Fjord|krone|',['gold','perle','fang'],['kröte','klops']],
+ ['Schoko|liebe|',['traum','genuss','glück'],['kummer','frust']], ['Markt|tag|',['frisch','zeit','korb'],['schrei','kater']], ['Wonne|meyer|',['berg','hof','mann'],['proppen']],
+ ['Quell|brunn|',['born','tal','frisch'],['pfütze','tümpel']], ['Karls|krone|',['bräu','quell','berg'],['kater','klumpen']], ['Perlen|bacher|',['berger','thaler','hofer'],['schnarcher','kracher']],
+ ['Winter|traum|',['zauber','glanz','glück'],['trauma','reifen']], ['Metzger|frisch|',['stolz','meister','gut'],['launisch','müde']], ['Mister |Choc|',['Crunch','Sweet','Snack'],['Schock','Klecks']],
+ ['Snack |Day|',['Time','Fun','Club'],['Attack']], ['Ultimate |Speed|',['Power','Drive','Motion'],['Stau','Schneck']], ['Gut Drei |Eichen|',['Linden','Buchen','Tannen'],['Eimer','Eier']],
+ ['Nur Nur |Natur|',['Bio','Pur','Gut'],['Nudeln','Nörgeln']], ['Gut |Pon|holz',['Lind','Eichen','Birk'],['Plumps','Knall']], ['ve|happy|',['good','fresh','green'],['grumpy','sleepy']],
+ ['Denk |mit|',['grün','klar','neu'],['nie','quer']], ['Langhaar|mädchen|',['liebe','zauber','glanz'],['dackel','rocker']], ['baby|dream|',['care','star','sun','joy'],['scream']],
+ ['Ideen|welt|',['reich','haus','markt'],['los','klau']], ['Pet |Bistro|',['Menu','Gourmet','Deli'],['Kantine','Imbiss']], ['Land|fein|',['gut','frisch','zart'],['plage','grob']],
+ ['Sau|Bär|',['Glanz','Rein','Fix'],['Laus','Igel']], ['Don|to|dent',['ta','na','vi'],['ner']]]
+ .map(([w,alt,fun])=>{const [pre,ans,post]=w.split('|'),m=M.find(x=>x.name===pre+ans+post),real=new Set([...M,...HERST].map(x=>x.name.toLowerCase())),ok=a=>!real.has((pre+a+post).toLowerCase());
+  return m&&{pre,ans,post,m,alt:alt.filter(ok),fun:fun.filter(ok)}}).filter(x=>x&&x.alt.length>=2&&x.fun.length>=1);
 const lueckeMode=()=>UNI&&!S.ko&&S.players.length<3;
 /* Kartentypen */
 const TYPES={
@@ -348,7 +354,7 @@ const TYPES={
   return {kind:'Master-Frage',master:true,cat:s,q:`${esc(s)}: Welche Marke gehört zu welcher Kette?`,sub:`Je richtige Zuordnung 1 Punkt, alle ${n===3?'drei':'vier'} richtig: 2 Bonuspunkte. Joker gelten hier nicht.`,list:pick,chains:shuf(pick.map(m=>m.kette))}},
  luecke(){const L=LUECKE.filter(x=>S.chains.includes(x.m.kette)&&!S.used.has(x.m.name));if(!L.length)return null;
   const x=rnd(L);
-  return {kind:'Lückensilbe',luecke:x,q:`Was fehlt? <em>${esc(x.pre)}<span class="gap">?</span>${esc(x.post)}</em>`,sub:`Eigenmarke von ${esc(wo(x.m))}, ${esc(x.m.kat)}`,opts:shuf([x.ans,...shuf(x.alt).slice(0,3)]),ans:x.ans,m:x.m}},
+  return {kind:'Lückensilbe',luecke:x,q:`Was fehlt? <em>${esc(x.pre)}<span class="gap">?</span>${esc(x.post)}</em>`,sub:`Eigenmarke von ${esc(wo(x.m))}, ${esc(x.m.kat)}`,opts:shuf([x.ans,...shuf(x.alt).slice(0,2),rnd(x.fun)]),ans:x.ans,m:x.m}},
  nenne(){const ok=nenneKats().filter(c=>!S.used.has('nenne:'+c));if(!ok.length)return null;
   const c=rnd(ok);return {kind:'Nenne 3',cat:c,q:`Nenne 3 Handelsmarken aus <em>${esc(c)}</em>.`,sub:'Zusatzpunkt je richtig genannter Kette. Steckt die Kette schon im Namen (z. B. Rewe Bio), gibt es nur den Markenpunkt.',open:true,list:poolAll().filter(m=>m.kat===c).sort((x,y)=>tells(x)-tells(y))}}
 };
