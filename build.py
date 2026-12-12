@@ -30,5 +30,7 @@ AUTH_ON = ("const AUTH={url:'https://sdyojumdrtjrfljfxqpe.supabase.co',"
 if AUTH_OFF in src:
     beta = swap(src, AUTH_OFF, AUTH_ON)
     beta = swap(beta, "SOLO_PATH='solo/'", "SOLO_PATH='../solo/'")
+    # Gemeinsame Ausgabe: Solo und Party auf einer Seite, Spieler im Kopf, ab 3 Spielern Anmeldung
+    beta = swap(beta, "const UNI=false;", "const UNI=true;")
     beta = swap(beta, "<title>DisQuiz</title>", '<title>DisQuiz</title><meta name="robots" content="noindex">')
     write("beta", beta)

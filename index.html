@@ -27,6 +27,8 @@ h1,h2,.cond{font-family:"Barlow Condensed",Barlow,sans-serif}
 .pl b{font-family:"Barlow Condensed";font-size:22px;color:var(--y)}
 .pl.out{background:#77756b;color:#fff}.pl.out b{color:#fff}
 .pl.on{background:var(--r)}.pl.on b{color:#fff}
+.pl.ed{padding:2px 2px 2px 14px;align-items:center;gap:2px}.pl.ed input{min-height:34px;width:auto;max-width:12em;border:0;background:transparent;color:#fff;font:600 16px Barlow;padding:2px 0}.pl .x{width:34px;height:34px;border:0;border-radius:50%;background:none;color:#fff;font:600 20px/1 Barlow;cursor:pointer}.pl .x:hover{background:#ffffff26}.pl.add{background:transparent;color:#17171a;border:2px dashed #17171a;font:600 16px Barlow;cursor:pointer;min-height:40px;align-items:center}.pl.add .jk{color:#17171a;border-color:#17171a}
+.syl{display:block;font:800 24px/1.1 "Barlow Condensed"}.opt .muted{display:block;font-size:14px}.opt.right .muted,.opt.wrong .muted{color:#fff}.gap{display:inline-block;min-width:1.6em;border-bottom:4px solid var(--y);margin:0 .1em;text-align:center}
 .stage{padding:28px 0 8px;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center}
 .tag{position:relative;width:min(720px,100%);background:var(--y);color:#17171a;border-radius:6px;padding:26px clamp(18px,4vw,40px) 30px;box-shadow:0 14px 0 -6px light-dark(#e6c000,#8a7300),0 24px 40px -18px #0006}
 .tag::before{content:"";position:absolute;top:14px;right:18px;width:14px;height:14px;border-radius:50%;background:var(--bg);box-shadow:inset 0 2px 3px #0004}
@@ -127,6 +129,9 @@ const $=id=>document.getElementById(id);
 /* Regional verbreitete Ketten sind beim Spielstart nicht vorausgewählt */
 /* Solo-Ausgabe (Ordner solo/, erzeugt von build.py): ein Spieler, feste Länge, kein Nenne 3, keine Datenbank zum Nachschlagen */
 const SOLO=false;
+/* Gemeinsame Ausgabe (nur /beta, gesetzt von build.py): Spieler im Kopf, allein und zu zweit ohne Konto, ab 3 Spielern mit Anmeldung */
+const UNI=false;
+const alone=()=>SOLO||UNI&&!S.ko&&S.players.length===1;
 const SOLO_ROUNDS=8, PARTY_URL='../', SOLO_PATH='solo/', SOLO_URL='https://disquiz.vossiek.io/solo/';
 /* Login für die Party-Version (Supabase, Anmeldung per Link in der E-Mail). Solange url und key leer sind, ist der Login aus.
    key ist der öffentliche Schlüssel (anon/publishable), niemals der service_role-Schlüssel. privacy = Adresse der Datenschutzerklärung. */
@@ -168,25 +173,26 @@ const A={
  async out(){const t=this.s&&this.s.at;this.save(null);if(t)await this.api('/auth/v1/logout',{method:'POST',token:t}).catch(()=>{})}
 };
 function loginCard(){
- $('stage').innerHTML=`<div class="tag new"><span class="kind">Party-Version</span>
- <div class="q">Melde dich an und spiel mit Freunden</div>
- <p class="muted" style="margin-top:-8px">Bis zu 8 Teams, Nenne 3 und Master-Runde. Du bekommst einen Link per E-Mail, ein Passwort brauchst du nicht.</p>
+ $('stage').innerHTML=`<div class="tag new"><span class="kind">${UNI?'Ab 3 Spielern':'Party-Version'}</span>
+ <div class="q">${UNI?'Melde dich an, dann spielen bis zu 8 mit':'Melde dich an und spiel mit Freunden'}</div>
+ <p class="muted" style="margin-top:-8px">${UNI?'Allein und zu zweit geht es ohne Konto. Ab drei Spielern brauchst du ein kostenloses Konto, dafür gibt es Nenne 3 und den K.-o.-Modus. Du bekommst einen Link per E-Mail, ein Passwort brauchst du nicht.':'Bis zu 8 Teams, Nenne 3 und Master-Runde. Du bekommst einen Link per E-Mail, ein Passwort brauchst du nicht.'}</p>
  ${A.err?`<div class="reveal"><b>${esc(A.err)}</b></div>`:''}
  <form class="setup" id="lf">
   <label>Deine E-Mail-Adresse<input id="mail" type="email" required autocomplete="email" placeholder="name@beispiel.de"></label>
   <label class="chip" style="justify-self:start;align-items:flex-start;white-space:normal;border-radius:8px"><input type="checkbox" id="mk" style="flex:none;width:20px;height:20px;margin:3px 8px 0 0"> <span>${esc(CONSENT_TXT)}</span></label>
   ${AUTH.privacy?`<p class="muted">Wir speichern deine E-Mail-Adresse für die Anmeldung. Mehr dazu in der <a href="${esc(AUTH.privacy)}" style="color:inherit">Datenschutzerklärung</a>.</p>`:''}
-  <div class="row"><button class="btn red" id="go">Link schicken</button><a class="btn" href="${SOLO_PATH}">Erst allein testen</a></div>
+  <div class="row"><button class="btn red" id="go">Link schicken</button>${UNI?'<button class="btn" type="button" id="lback">Zurück zum Spiel</button>':`<a class="btn" href="${SOLO_PATH}">Erst allein testen</a>`}</div>
  </form></div>`;
  A.err='';
+ if(UNI){$('lback').onclick=()=>{try{localStorage.removeItem('dq-want')}catch(e){}setup()};editChips()}
  $('lf').onsubmit=async e=>{
   e.preventDefault();const mail=$('mail').value.trim();if(!mail)return;
   $('go').disabled=true;$('go').textContent='Wird gesendet …';
   try{await A.send(mail,$('mk').checked);
    $('stage').innerHTML=`<div class="tag new"><span class="kind">Fast geschafft</span><div class="q">Schau in dein Postfach</div>
    <p class="muted" style="margin-top:-8px">Wir haben einen Link an <b>${esc(mail)}</b> geschickt. Öffne ihn auf diesem Gerät, dann geht es direkt los. Nichts angekommen? Schau im Spam-Ordner nach.</p>
-   <div class="row"><button class="btn" id="back">Andere Adresse</button></div></div>`;
-   $('back').onclick=loginCard}
+   <div class="row"><button class="btn" id="back">Andere Adresse</button>${UNI?'<button class="btn" id="lback">Zurück zum Spiel</button>':''}</div></div>`;
+   $('back').onclick=loginCard;if(UNI)$('lback').onclick=setup}
   catch(err){$('go').disabled=false;$('go').textContent='Link schicken';A.err=err.status===429?'Zu viele Versuche. Warte bitte eine Minute.':err.status?'Das hat nicht geklappt. Prüfe die Adresse und versuch es noch einmal.':'Keine Verbindung. Versuch es gleich noch einmal.';loginCard()}
  };
 }
@@ -202,11 +208,12 @@ function account(){
    Keine Cookies, keine Kennung, keine Namen. Wer im Browser „Do Not Track“ eingeschaltet hat, wird nicht gezählt. */
 const METRICS={url:'https://sdyojumdrtjrfljfxqpe.supabase.co',key:'sb_publishable_E0Qjvu7braUzNvZI1Sa8rg_j_Jg2XWp'};
 const PAGE=SOLO?'solo':AUTH_ON?'beta':'party';
+const FREE=2; /* so viele Spieler gehen in /beta ohne Konto */
 function track(ev,data){
  try{if(!METRICS.url||location.hostname!=='disquiz.vossiek.io'||navigator.doNotTrack==='1')return;
   fetch(METRICS.url+'/rest/v1/dq_events',{method:'POST',keepalive:true,headers:{apikey:METRICS.key,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({ev,page:PAGE,data:data||{}})}).catch(()=>{})}catch(e){}
 }
-const gameInfo=()=>({mode:SOLO?'solo':S.ko?'ko':'party',rounds:S.rounds,teams:S.ko?S.ko.all.length:S.players.length,chains:S.chains.length,regional:S.chains.some(k=>OPTIONAL.includes(k)),master:!!S.master});
+const gameInfo=()=>({mode:alone()?'solo':S.ko?'ko':'party',rounds:S.rounds,teams:S.ko?S.ko.all.length:S.players.length,chains:S.chains.length,regional:S.chains.some(k=>OPTIONAL.includes(k)),master:!!S.master});
 const OPTIONAL=['Norma','Netto Scottie','famila Nordost','Combi / famila Nordwest'];
 let S={players:[],turn:0,round:1,rounds:5,chains:KET.filter(k=>!OPTIONAL.includes(k)),card:null,done:false};
 try{const p=JSON.parse(localStorage.getItem('rs-names')||'null');if(p)S.names=p}catch(e){}
@@ -245,6 +252,8 @@ const QUIPS={
  half:['50:50 genommen und trotzdem daneben. Das muss man erst mal schaffen.','Zwei Antworten zur Auswahl und du nimmst die falsche. Chapeau.','Der Joker hat dir die Hälfte abgenommen. Den Rest hast du selbst vergeigt.','Fifty-fifty, und du erwischst die falschen fifty.'],
  herstOk:['Richtig, {a} gehört keiner Kette. Steht nur überall im Regal herum.','Stimmt, {a} ist eine Herstellermarke. Die anderen drei hat sich ein Händler ausgedacht.','Richtig. {a} hat eine eigene Firma, die anderen nur eine Einkaufsabteilung.','Stimmt, {a} ist eigenständig. Du liest offenbar das Kleingedruckte.'],
  herstNo:['{p} ist eine Eigenmarke. Die Herstellermarke war {a}.','Nein, {p} gehört einer Kette. {a} dagegen gehört sich selbst.','Tja. {p} gibt es nur bei einem Händler, {a} steht bei vielen.','{p} ist hausgemacht. Gesucht war {a}, eine echte Herstellermarke.'],
+ lueckeOk:['Richtig, {a}. Klingt wie ein Tippfehler, steht aber so im Regal.','Stimmt, {a}. Irgendwer im Marketing hat dafür Geld bekommen.','Richtig. {a}, genau so heißt das Ding.','Korrekt. {a} lag offenbar öfter in deinem Wagen, als du zugeben willst.'],
+ lueckeNo:['{p}? Klingt großartig, gibt es aber nicht. Im Regal steht {a}.','{p} lassen wir uns gleich als Marke schützen. Richtig war {a}.','{p}? Das erzählen wir der Marketingabteilung. Es heißt {a}.','Bei {p} denkt man an vieles, nur nicht an Einkaufen. Gesucht war {a}.','{p}. Schöner Name für ein Haustier. Die Marke heißt {a}.'],
  fakeOk:['Richtig, {a} gibt es nicht. Noch nicht. Wir melden die Marke gleich an.','Stimmt, {a} ist frei erfunden. Der Rest klingt nur so.','Richtig. {a} existiert nur in unserem Notizbuch.','Stimmt, {a} war unser Werk. Du hast ein Auge für Fälschungen.'],
  fakeNo:['{p} gibt es wirklich. Ja, im Ernst. Erfunden war {a}.','Tja. {p} steht tatsächlich im Regal, {a} nur in unserer Fantasie.','Nein, {p} ist echt. {a} dagegen haben wir beim Mittagessen erfunden.','{p} kann man kaufen. {a} nicht, egal wie lange du suchst.'],
  trapOk:['Richtig, {m} ist erfunden. Uns legst du nicht rein.','Stimmt, {m} gibt es nicht. Gut aufgepasst.','Korrekt. {m} gibt es nicht, und du bist nicht drauf reingefallen.','Richtig. {m} war eine Falle, und du bist drum herumgelaufen.'],
@@ -264,6 +273,7 @@ const QUIPS={
 const quipBag={};
 function quip(kind,v={}){const b=quipBag[kind]&&quipBag[kind].length?quipBag[kind]:(quipBag[kind]=shuf(QUIPS[kind]));return b.pop().replace(/\{(\w)\}/g,(_,x)=>v[x]??'')}
 function quipFor(c,right,pick){
+ if(c.luecke)return quip(right?'lueckeOk':'lueckeNo',{a:c.m.name,p:c.luecke.pre+pick+c.luecke.post});
  if(c.herst)return quip(right?'herstOk':'herstNo',{a:c.ans,p:pick});
  if(c.fake)return quip(right?'fakeOk':'fakeNo',{a:c.ans,p:pick});
  if(c.trap)return quip(right?'trapOk':'trapHit',{m:c.m.name,p:pick});
@@ -278,6 +288,26 @@ function quipFor(c,right,pick){
 /* Herstellermarken, die man im Regal leicht für Eigenmarken hält. Sie gehören keiner Kette. Wer hier eine Eigenmarke entdeckt: bitte streichen */
 const HERST=[{"name":"JUMA","kat":"Getränke","von":"Vivaris, Berentzen-Gruppe"},{"name":"acao","kat":"Getränke","von":"acao GmbH, Wiesbaden"},{"name":"FOQUS","kat":"Getränke","von":"Naturwirkt GmbH"},{"name":"Wostok","kat":"Getränke","von":"Baikal Getränke, Berlin"},{"name":"Elephant Bay","kat":"Getränke","von":"Elephant Bay GmbH, Stuttgart"},{"name":"Kloster Kitchen","kat":"Getränke","von":"Ingwer-Shots, curameo AG"},{"name":"Mio Mio","kat":"Getränke","von":"Mate-Limonade aus Berlin"},{"name":"Gönrgy","kat":"Getränke","von":"Energydrink eines Streamers"},{"name":"Dirtea","kat":"Getränke","von":"Eistee einer Rapperin"},{"name":"Bratee","kat":"Getränke","von":"Eistee eines Rappers"},{"name":"ChariTea","kat":"Getränke","von":"Lemonaid Beverages, Hamburg"},{"name":"Carpe Diem","kat":"Getränke","von":"Kombucha aus Österreich"},{"name":"Koawach","kat":"Getränke","von":"Kakao mit Guarana, Berlin"},{"name":"Hülsenreich","kat":"Snacks & Nüsse","von":"Kichererbsen-Snacks, Leipzig"},{"name":"Naughty Nuts","kat":"Snacks & Nüsse","von":"Nussmus, Köln"},{"name":"Heimatgut","kat":"Snacks & Nüsse","von":"Gemüsechips, Hamburg"},{"name":"KoRo","kat":"Snacks & Nüsse","von":"KoRo, Berlin"},{"name":"Dr. Karg's","kat":"Snacks & Nüsse","von":"Knäckebrot, Schwabach"},{"name":"MOGLi","kat":"Baby & Kind","von":"Kindersnacks"},{"name":"Freche Freunde","kat":"Baby & Kind","von":"erdbär GmbH, Berlin"},{"name":"FruchtBar","kat":"Baby & Kind","von":"Kindersnacks"},{"name":"Lillydoo","kat":"Baby & Kind","von":"Windeln, Frankfurt"},{"name":"nucao","kat":"Süßwaren & Eis","von":"the nu company, Leipzig"},{"name":"Lycka","kat":"Süßwaren & Eis","von":"Eis, Hamburg"},{"name":"Lord of Tofu","kat":"Vegan & Veggie","von":"Tofu, Lörrach"},{"name":"Wheaty","kat":"Vegan & Veggie","von":"Seitan, Topas GmbH"},{"name":"bedda","kat":"Vegan & Veggie","von":"vegane Käsealternativen"},{"name":"Wholey","kat":"Vegan & Veggie","von":"Tiefkühl-Bowls, Berlin"},{"name":"SimplyV","kat":"Vegan & Veggie","von":"vegane Käsealternativen"},{"name":"3Bears","kat":"Vorrat & Gewürze","von":"Porridge, München"},{"name":"Tante Fanny","kat":"Brot & Backen","von":"Frischteig aus Österreich"},{"name":"followfood","kat":"Fisch","von":"followfood, Friedrichshafen"},{"name":"Duschbrocken","kat":"Drogerie & Kosmetik","von":"feste Dusche, Stuttgart"},{"name":"Nø Cosmetics","kat":"Drogerie & Kosmetik","von":"Hautpflege"},{"name":"Hydrophil","kat":"Drogerie & Kosmetik","von":"Zahnpflege, Hamburg"},{"name":"Foamie","kat":"Drogerie & Kosmetik","von":"feste Shampoos"},{"name":"Jean&Len","kat":"Drogerie & Kosmetik","von":"Jean&Len GmbH"},{"name":"Hej Organic","kat":"Drogerie & Kosmetik","von":"HEJ Organic GmbH"},{"name":"happybrush","kat":"Drogerie & Kosmetik","von":"Zahnbürsten, München"},{"name":"Junglück","kat":"Drogerie & Kosmetik","von":"Hautpflege, München"},{"name":"everdrop","kat":"Haushalt & Putzen","von":"Putzmittel-Tabs, München"},{"name":"Edgard & Cooper","kat":"Tiernahrung","von":"Tierfutter aus Belgien"}]
  .filter(h=>!M.some(m=>m.name.toLowerCase()===h.name.toLowerCase()));
+/* Lückensilbe (nur /beta, statt Nenne 3 bei 1–2 Spielern): Ein Stück vom Markennamen fehlt. Die falschen Stücke ergeben absichtlich Quatschnamen.
+   Schreibweise: vorne|fehlt|hinten. Ergibt eine falsche Silbe zufällig eine echte Marke, fliegt sie raus */
+const LUECKE=[['Mil|bo|na',['ka','fu','schmo','zwo']],['Mil|sa|ni',['ka','tro','bu']],['|Play|tive',['Spor','Heul','Max','Kreisch']],['|Park|side',['Schrott','Hack','Gart']],
+ ['Silver|crest|',['klotz','bums','flop']],['Lu|pi|lu',['ka','mo','schnu']],['Cri|vit|',['schwitz','keuch','japs']],['Al|ver|de',['mer','schwer','gur']],['Mi|vo|lis',['gra','ze','schnup']],
+ ['Gut & |Günstig|',['Gierig','Gruselig','Ganz okay']],['Gold|ähren|',['zähne','möhren','fähren']],['Bella|rom|',['mampf','schlonz','dong']],['Bio|Bio|',['Bums','Tonne','Logisch']],
+ ['Garden|line|',['zwerg','schlauch','gnom']],['Bel|bake|',['fake','shake','krake']],['Denta|lux|',['flix','matsch','quatsch']],['Kong |Strong|',['Schlapp','Müde','Pudding']],
+ ['Grill|meister|',['chaos','praktikant','opa']],['Lord |Nel|son',['Kel','Bel','Schnel']],['Mc|En|nedy',['Ken','Wen','Pen']],['San |Fabio|',['Fritz','Hasso','Kevin']],
+ ['Mil|pri|ma',['kli','dra','so']],['May|fair|',['day','bach','unfair']],['Bäcker|krönung|',['krümel','krise','krampf']],['Kosmo|naut|',['kraut','laut','haut']],
+ ['Moon |Ranger|',['Hamster','Burger','Wanderer']],["|Papa| Joe's",['Opa','Onkel','Tante']],['Hof|glück|',['pech','krach','mist']],['Max |Balance|',['Chaos','Wackel','Bauch']],
+ ['Crazy |Wolf|',['Dackel','Schaf','Oma']],['Zeck|ito|',['erich','ilein','issimo']],['Fuss|wohl|',['weh','pilz','duft']],['flink & |sauber|',['schmutzig','müde','schlampig']],
+ ['Soft|Star|',['Eis','Wurst','Drink']],['Dauna|soft|',['hart','krümel','kratz']],['Fjord|krone|',['kröte','klops','kralle']],['Schoko|liebe|',['kummer','sucht','frust']],
+ ['Markt|tag|',['schrei','kater','lücke']],['Wonne|meyer|',['proppen','müller','schulze']],['Quell|brunn|',['pfütze','tümpel','plätscher']],['Karls|krone|',['kater','kanne','klumpen']],
+ ['Perlen|bacher|',['lacher','kracher','schnarcher']],['Winter|traum|',['trauma','schlaf','reifen']],['Metzger|frisch|',['müde','launisch','pfiffig']],['Mister |Choc|',['Schock','Klecks','Kakao']],
+ ['Snack |Day|',['Attack','Pause','Night']],['Ultimate |Speed|',['Stau','Schneck','Pause']],['Gut Drei |Eichen|',['Eimer','Eier','Eicheln']],['Nur Nur |Natur|',['Nudeln','Nörgeln','Nonsens']],
+ ['Gut |Pon|holz',['Knall','Klapp','Plumps']],['ve|happy|',['sappy','grumpy','sleepy']],['Denk |mit|',['nach','quer','nie']],['Langhaar|mädchen|',['dackel','wiesel','rocker']],
+ ['baby|dream|',['scream','cream','team']],['Ideen|welt|',['los','klau','schrott']],['Pet |Bistro|',['Imbiss','Kantine','Buffet']],['Land|fein|',['grob','plage','frust']],
+ ['Sau|Bär|',['Laus','Igel','Wal']],['Don|to|dent',['ner','ki','pi']]]
+ .map(([w,alt])=>{const [pre,ans,post]=w.split('|'),m=M.find(x=>x.name===pre+ans+post),real=new Set(M.map(x=>x.name.toLowerCase()));
+  return m&&{pre,ans,post,m,alt:alt.filter(a=>!real.has((pre+a+post).toLowerCase()))}}).filter(x=>x&&x.alt.length>=3);
+const lueckeMode=()=>UNI&&!S.ko&&S.players.length<3;
 /* Kartentypen */
 const TYPES={
  kette(){const P=pool(),m=rnd(P);let others=shuf(S.chains.filter(k=>k!==m.kette)),lab=m.kette;if(others.length<3)return null;
@@ -316,6 +346,9 @@ const TYPES={
   try{localStorage.setItem('dq-master',JSON.stringify([...rec.filter(x=>x!==s),s].slice(-12)))}catch(e){}
   for(const m of shuf(pool().filter(m=>m.sub===s))){if(!ks.has(m.kette)&&!(m.auch||[]).some(k=>ks.has(k))&&!pick.some(x=>at(x,m.kette))){ks.add(m.kette);pick.push(m)}if(pick.length===n)break}
   return {kind:'Master-Frage',master:true,cat:s,q:`${esc(s)}: Welche Marke gehört zu welcher Kette?`,sub:`Je richtige Zuordnung 1 Punkt, alle ${n===3?'drei':'vier'} richtig: 2 Bonuspunkte. Joker gelten hier nicht.`,list:pick,chains:shuf(pick.map(m=>m.kette))}},
+ luecke(){const L=LUECKE.filter(x=>S.chains.includes(x.m.kette)&&!S.used.has(x.m.name));if(!L.length)return null;
+  const x=rnd(L);
+  return {kind:'Lückensilbe',luecke:x,q:`Was fehlt? <em>${esc(x.pre)}<span class="gap">?</span>${esc(x.post)}</em>`,sub:`Eigenmarke von ${esc(wo(x.m))}, ${esc(x.m.kat)}`,opts:shuf([x.ans,...shuf(x.alt).slice(0,3)]),ans:x.ans,m:x.m}},
  nenne(){const ok=nenneKats().filter(c=>!S.used.has('nenne:'+c));if(!ok.length)return null;
   const c=rnd(ok);return {kind:'Nenne 3',cat:c,q:`Nenne 3 Handelsmarken aus <em>${esc(c)}</em>.`,sub:'Zusatzpunkt je richtig genannter Kette. Steckt die Kette schon im Namen (z. B. Rewe Bio), gibt es nur den Markenpunkt.',open:true,list:poolAll().filter(m=>m.kat===c).sort((x,y)=>tells(x)-tells(y))}}
 };
@@ -335,13 +368,15 @@ function masterSize(players){const a=masterSubs(4).length,b=masterSubs(3).length
 
 /* „Nenne 3“ bringt bis zu 6 Punkte. Damit es fair bleibt, bekommt in einer Nenne-3-Runde jeder Spieler seine eigene Nenne-3-Frage. */
 function plan(rounds,players){
- const n=Math.min(Math.round(rounds/4),Math.floor(nenneKats().filter(c=>!S.used.has('nenne:'+c)).length/players));
+ const free=lueckeMode()?LUECKE.filter(x=>S.chains.includes(x.m.kette)).length:nenneKats().filter(c=>!S.used.has('nenne:'+c)).length;
+ const n=Math.min(Math.round(rounds/4),Math.floor(free/players));
  const idx=shuf([...Array(rounds).keys()]).slice(0,n);
  return [...Array(rounds)].map((_,i)=>idx.includes(i));
 }
 function draw(nenne=S.plan[S.round-1]){
  let c=null;
- if(nenne)c=TYPES.nenne();
+ if(nenne)c=lueckeMode()?TYPES.luecke():TYPES.nenne();
+ if(c&&c.luecke)c.ty='luecke';
  const P=S.players[S.turn]||{};
  /* „Echt oder erfunden?“ höchstens einmal je sechs Fragen pro Team, und möglichst nicht zweimal derselbe Fragetyp hintereinander */
  const typeOk=ty=>!(ty==='fake'&&(P.fq||0)>=Math.ceil(((P.q||0)+1)/6))&&!(ty==='herst'&&(P.hq||0)>=Math.ceil(((P.q||0)+1)/6))&&!(ty===P.lt&&Math.random()<.8);
@@ -363,8 +398,60 @@ function renderScore(){
  $('score').innerHTML=(S.ko?S.ko.all:S.players).map(p=>`<div class="pl${p.out?' out':''}${p===S.players[S.turn]&&!S.done&&S.card?' on':''}${S.done&&S.ko&&!p.out?' on':''}">${esc(p.n)} <b>${p.s}</b>${p.j?'<i class="jk" title="50:50-Joker noch verfügbar">50:50</i>':''}${p.t?'<i class="jk" title="Tausch-Joker noch verfügbar">⇄</i>':''}</div>`).join('');
 }
 
+/* /beta: Spieler werden im Kopf als Chips angelegt, umbenannt und entfernt */
+function saveNames(){try{localStorage.setItem('rs-names',JSON.stringify(S.names))}catch(e){}}
+const needLogin=n=>AUTH_ON&&!A.s&&n>FREE;
+function editChips(){
+ const N=S.names;
+ $('score').innerHTML=N.map((n,i)=>`<span class="pl ed"><input value="${esc(n)}" data-i="${i}" maxlength="20" size="${Math.max(3,n.length)}" autocomplete="off" aria-label="Name von Spieler ${i+1}">${N.length>1?`<button class="x" data-i="${i}" aria-label="${esc(n)} entfernen">×</button>`:''}</span>`).join('')+
+  (N.length<8?`<button class="pl add" id="padd">+ Spieler${needLogin(N.length+1)?' <i class="jk">mit Konto</i>':''}</button>`:'');
+ $('score').querySelectorAll('input').forEach(x=>{x.oninput=()=>{S.names[+x.dataset.i]=x.value;x.size=Math.max(3,x.value.length);saveNames()};
+  x.onblur=()=>{const i=+x.dataset.i;if(!x.value.trim()){x.value=S.names[i]=i?'Spieler '+(i+1):'Du';saveNames()}}});
+ $('score').querySelectorAll('.x').forEach(b=>b.onclick=()=>{S.names.splice(+b.dataset.i,1);saveNames();setup()});
+ $('padd')&&($('padd').onclick=()=>{
+  if(needLogin(N.length+1)){try{localStorage.setItem('dq-want','1')}catch(e){}return loginCard()}
+  S.names.push('Spieler '+(N.length+1));saveNames();setup();const ins=$('score').querySelectorAll('input');ins[ins.length-1].select()});
+}
+function setupUni(){
+ let N=S.names&&S.names.length?S.names:['Du'];
+ /* Wer sich wegen des dritten Spielers angemeldet hat, bekommt ihn jetzt */
+ let want='';try{want=localStorage.getItem('dq-want');localStorage.removeItem('dq-want')}catch(e){}
+ if(want&&A.s&&N.length===FREE)N=[...N,'Spieler '+(FREE+1)];
+ if(AUTH_ON&&!A.s)N=N.slice(0,FREE);
+ S.names=N.slice(0,8);saveNames();S.card=null;S.done=false;S.ko=null;editChips();
+ const n=S.names.length,P=S.pref||(S.pref={}),solo=n===1;
+ const chips=`<div class="chips">${KET.map(k=>`<label class="chip"><input type="checkbox" value="${esc(k)}"${(P.ch?P.ch.includes(k):!OPTIONAL.includes(k))?' checked':''}> ${esc(k)}${OPTIONAL.includes(k)?' <span class="muted">(regional)</span>':''}</label>`).join('')}</div>`;
+ const rd=P.rounds||(solo?8:5);
+ $('stage').innerHTML=`<div class="tag new"><span class="kind">${solo?'Solo-Runde':'Neues Spiel'}</span>
+ <div class="q">${solo?'Wie gut kennst du die Eigenmarken?':n+' Spieler am Start'}</div>
+ <p class="muted" style="margin-top:-8px">Spieler fügst du oben im gelben Band hinzu, umbenennen geht per Klick auf den Namen.${AUTH_ON&&!A.s?` Allein und zu zweit ohne Anmeldung, ab drei Spielern mit kostenlosem Konto.`:''}${n<3?' Statt „Nenne 3“ gibt es die Lückensilbe.':''}</p>
+ <div class="setup" id="su">
+  <label><span id="rlab">${solo?'Fragen':'Runden pro Spieler'}</span><select id="rounds">${[3,5,8,10].map(x=>`<option value="${x}"${x===rd?' selected':''}>${x}</option>`).join('')}</select></label>
+  ${n>=5?`<label class="chip" style="justify-self:start;align-items:flex-start;white-space:normal;border-radius:8px"><input type="checkbox" id="ko"${P.ko?' checked':''} style="flex:none;margin:3px 8px 0 0"> <span><b>K.-o.-Modus</b>: Nach jeder Etappe fliegt das letzte Team raus, bei Gleichstand hinten entscheidet ein Stechen. Die letzten zwei spielen das Finale, am Ende mit je einer Master-Frage.</span></label>`:''}
+  <div><b>${solo?'Bei diesen Ketten kaufst du ein':'Diese Ketten sind im Spiel'}</b>${chips}</div>
+  <label class="chip" style="justify-self:start"><input type="checkbox" id="master"${P.master===false?'':' checked'}> ${solo?'Zum Schluss die Master-Frage':'Master-Runde am Ende'}</label>
+  <div class="row"><button class="btn red" id="go">Los geht’s</button></div>
+ </div></div>`;
+ const ko=()=>!!($('ko')&&$('ko').checked);
+ const sync=()=>{$('master').disabled=ko();$('rlab').textContent=ko()?'Runden pro Spieler in Etappe 1':solo?'Fragen':'Runden pro Spieler'};sync();
+ $('su').onchange=e=>{if(e.target.id==='rounds')P.rounds=+e.target.value;else if(e.target.id==='ko'){P.ko=ko();if(P.ko&&+$('rounds').value>5){$('rounds').value=3;P.rounds=3}}else if(e.target.id==='master')P.master=e.target.checked;
+  else P.ch=[...document.querySelectorAll('.chips input:checked')].map(i=>i.value);sync()};
+ $('go').onclick=()=>{
+  const ch=[...document.querySelectorAll('.chips input:checked')].map(i=>i.value);
+  if(ch.length<4){$('go').textContent='Mindestens 4 Ketten';return}
+  const names=S.names.map((x,i)=>x.trim()||(i?'Spieler '+(i+1):'Du')),k=ko();
+  S={...S,players:names.map(x=>({n:x,s:0,j:true,t:true})),turn:0,round:1,rounds:+$('rounds').value,chains:ch,done:false,ko:k?{stage:0,phase:'stage',all:null}:null};
+  if(k)S.ko.all=S.players;
+  S.used=new Set();S.plan=plan(S.rounds,S.players.length);S.mn=masterSize(S.players.length);S.master=!k&&$('master').checked&&masterSubs().length>=S.players.length;
+  track('start',gameInfo());
+  if(k)return koStart();
+  next(true);
+ };
+}
+
 function setup(){
  account();
+ if(UNI)return setupUni();
  if(AUTH_ON&&!A.s)return loginCard();
  const names=(S.names||['Team Bio','Team Discount']).join(', ');
  const chips=`<div class="chips">${KET.map(k=>`<label class="chip"><input type="checkbox" value="${esc(k)}"${OPTIONAL.includes(k)?'':' checked'}> ${esc(k)}${OPTIONAL.includes(k)?' <span class="muted">(regional)</span>':''}</label>`).join('')}</div>`;
@@ -518,9 +605,9 @@ function renderCard(){
   /* Notizfelder statt Zettel: werden nicht ausgewertet, bleiben nach dem Auflösen zum Vergleichen stehen */
   body=`<div class="notes">${[1,2,3].map(n=>`<input class="note" maxlength="60" autocomplete="off" autocapitalize="words" enterkeyhint="${n<3?'next':'done'}" aria-label="Antwort ${n}" placeholder="${n}. Marke, Kette">`).join('')}</div><div class="row"><button class="btn" id="show">Auflösen</button></div>${jokers(c,p)}<div id="res"></div>`;
  }else{
-  body=`<div class="opts">${c.opts.map((o,i)=>`<button class="opt" data-i="${i}">${esc(o)}</button>`).join('')}</div>${jokers(c,p)}<div id="res"></div>`;
+  body=`<div class="opts">${c.opts.map((o,i)=>`<button class="opt" data-i="${i}">${c.luecke?`<span class="syl">${esc(o)}</span><span class="muted">${esc(c.luecke.pre+o+c.luecke.post)}</span>`:esc(o)}</button>`).join('')}</div>${jokers(c,p)}<div id="res"></div>`;
  }
- $('stage').innerHTML=`<div class="tag new"><span class="kind">${esc(c.kind)}</span><span class="who">${SOLO?(c.master?'Finale':`Frage ${S.round}/${S.rounds}`):`${esc(p.n)} ist dran · ${S.ko?koLabel():c.master?'Master-Runde':`Runde ${S.round}/${S.rounds}`}`}</span>
+ $('stage').innerHTML=`<div class="tag new"><span class="kind">${esc(c.kind)}</span><span class="who">${alone()?(c.master?'Finale':`Frage ${S.round}/${S.rounds}`):`${esc(p.n)} ist dran · ${S.ko?koLabel():c.master?'Master-Runde':`Runde ${S.round}/${S.rounds}`}`}</span>
  <div class="q">${c.q}</div>${c.sub?`<p class="muted" style="margin-top:-8px">${c.sub}</p>`:''}${body}</div>`;
  showTag();
  if(c.master)return masterPlay(c,p);
@@ -594,7 +681,7 @@ function finish(){
  /* Jeder nicht eingesetzte Joker bringt am Ende einen Bonuspunkt */
  S.players.forEach(p=>{p.b=(p.j?1:0)+(p.t?1:0);p.s+=p.b;p.j=p.t=false});
  S.done=true;S.card=null;renderScore();
- if(SOLO)return finishSolo();
+ if(alone())return finishSolo();
  track('finish',gameInfo());
  const r=[...S.players].sort((a,b)=>b.s-a.s);
  const pk=s=>`${s} ${s===1?'Punkt':'Punkten'}`;
@@ -619,10 +706,13 @@ function finishSolo(){
  <p class="quip" style="margin-top:-8px">${esc(quip('r'+stufe))}</p>
  ${p.b?`<p class="muted">Davon ${p.b} Joker-Bonus.</p>`:''}
  <div class="row"><button class="btn red" id="again">Nochmal</button><button class="btn" id="share">Ergebnis teilen</button></div>
- <div class="reveal"><b>Mit mehreren wird es erst richtig gut</b>
+ ${UNI?`<div class="reveal"><b>Zu zweit wird es erst richtig gut</b>
+ <div class="fact">Einen zweiten Spieler legst du oben im gelben Band an, ohne Anmeldung. Ab drei Spielern kommt „Nenne 3“ dazu.</div></div>
+ <div class="row"><button class="btn" id="duo">Zu zweit spielen</button></div></div>`:`<div class="reveal"><b>Mit mehreren wird es erst richtig gut</b>
  <div class="fact">In der Party-Version spielen bis zu 8 Teams reihum gegeneinander. Dazu kommt „Nenne 3“: Marken aus dem Kopf aufsagen, die anderen decken auf.</div></div>
- <div class="row"><a class="btn" href="${PARTY_URL}">Zur Party-Version</a></div></div>`;
+ <div class="row"><a class="btn" href="${PARTY_URL}">Zur Party-Version</a></div></div>`}`;
  $('again').onclick=setup;
+ if(UNI)$('duo').onclick=()=>{S.names=[S.names[0]||'Du','Spieler 2'];saveNames();setup();$('score').querySelectorAll('input')[1].select()};
  $('share').onclick=async()=>{
   try{if(navigator.share){await navigator.share({text:txt,url:SOLO_URL});return}
    await navigator.clipboard.writeText(txt+' '+SOLO_URL);$('share').textContent='Kopiert'}
