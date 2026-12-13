@@ -1,5 +1,5 @@
 {
- "_info": "Handelsmarken-Datenbank v0.9 (Stand 09.12.2026). quelle: o = offizielle Seite oder Pressemitteilung der Kette, p = Fachpresse oder Preisportal, k = kaufDA-Liste (März 2022), w = Allgemeinwissen, noch prüfen. sub = Unterkategorie für die Master-Frage (optional). Länder: es/at/ch/nl/be/lu/fr/dk/no/se/fi/pt/pl/cz/it = auch in Spanien/Österreich/der Schweiz/den Niederlanden/Belgien/Luxemburg/Frankreich/Dänemark/Norwegen/Schweden/Finnland/Portugal/Polen/Tschechien/Italien erhältlich (o = offizielle Seite, p = Presse, Portal oder Wikipedia, w = noch prüfen). nur = Marke gibt es nur in diesem Land. laender.<land>.ketten = Ketten, die es nur dort gibt.",
+ "_info": "Handelsmarken-Datenbank v0.9 (Stand 09.12.2026). quelle: o = offizielle Seite oder Pressemitteilung der Kette, p = Fachpresse oder Preisportal, k = kaufDA-Liste (März 2022), w = Allgemeinwissen, noch prüfen. sub = Unterkategorie für die Master-Frage (optional). Länder: es/at/ch/nl/be/lu/fr/dk/no/se/fi/pt/pl/cz/it/uk/ie = auch in Spanien/Österreich/der Schweiz/den Niederlanden/Belgien/Luxemburg/Frankreich/Dänemark/Norwegen/Schweden/Finnland/Portugal/Polen/Tschechien/Italien/Großbritannien (England, Schottland, Wales)/Irland erhältlich (o = offizielle Seite, p = Presse, Portal oder Wikipedia, w = noch prüfen). nur = Marke gibt es nur in diesem Land. laender.<land>.ketten = Ketten, die es nur dort gibt.",
  "ketten": [
   "Aldi",
   "Lidl",
@@ -73,7 +73,9 @@
    "seg": "Premium",
    "quelle": "o",
    "sub": "Schokolade",
-   "es": "o"
+   "es": "o",
+   "uk": "w",
+   "ie": "w"
   },
   {
    "name": "Choceur",
@@ -272,7 +274,9 @@
    "kat": "Drogerie & Kosmetik",
    "quelle": "o",
    "sub": "Körperpflege",
-   "es": "o"
+   "es": "o",
+   "uk": "w",
+   "ie": "w"
   },
   {
    "name": "Mamia",
@@ -280,7 +284,9 @@
    "kat": "Baby & Kind",
    "quelle": "o",
    "sub": "Windeln & Babypflege",
-   "es": "o"
+   "es": "o",
+   "uk": "w",
+   "ie": "w"
   },
   {
    "name": "Tandil",
@@ -295,28 +301,36 @@
    "kette": "Aldi",
    "kat": "Werkzeug & Garten",
    "quelle": "o",
-   "notiz": "Handwerkzeug, Nord & Süd"
+   "notiz": "Handwerkzeug, Nord & Süd",
+   "uk": "w",
+   "ie": "w"
   },
   {
    "name": "Ferrex",
    "kette": "Aldi",
    "kat": "Werkzeug & Garten",
    "quelle": "o",
-   "notiz": "Elektrowerkzeug, Akkusystem Activ Energy"
+   "notiz": "Elektrowerkzeug, Akkusystem Activ Energy",
+   "uk": "w",
+   "ie": "w"
   },
   {
    "name": "Gardenline",
    "kette": "Aldi",
    "kat": "Werkzeug & Garten",
    "quelle": "o",
-   "es": "o"
+   "es": "o",
+   "uk": "w",
+   "ie": "w"
   },
   {
    "name": "Crane",
    "kette": "Aldi",
    "kat": "Mode, Sport & Wohnen",
    "quelle": "o",
-   "notiz": "Sport & Outdoor"
+   "notiz": "Sport & Outdoor",
+   "uk": "w",
+   "ie": "w"
   },
   {
    "name": "Ambiano",
@@ -324,7 +338,9 @@
    "kat": "Elektro & Küche",
    "quelle": "o",
    "notiz": "Küchengeräte, früher nur bei Aldi Süd",
-   "es": "o"
+   "es": "o",
+   "uk": "w",
+   "ie": "w"
   },
   {
    "name": "Quigg",
@@ -370,7 +386,9 @@
    "kette": "Aldi",
    "kat": "Mode, Sport & Wohnen",
    "quelle": "o",
-   "notiz": "Haushalt & Wohnen, Aldi Süd"
+   "notiz": "Haushalt & Wohnen, Aldi Süd",
+   "uk": "w",
+   "ie": "w"
   },
   {
    "name": "Topcraft",
@@ -436,7 +454,9 @@
    "pt": "w",
    "pl": "w",
    "cz": "w",
-   "it": "w"
+   "it": "w",
+   "uk": "w",
+   "ie": "w"
   },
   {
    "name": "Bioorganic",
@@ -470,7 +490,9 @@
    "pt": "w",
    "pl": "w",
    "cz": "w",
-   "it": "w"
+   "it": "w",
+   "uk": "w",
+   "ie": "w"
   },
   {
    "name": "Snack Day",
@@ -512,7 +534,9 @@
    "pt": "w",
    "pl": "w",
    "cz": "w",
-   "it": "w"
+   "it": "w",
+   "uk": "w",
+   "ie": "w"
   },
   {
    "name": "Solevita",
@@ -531,7 +555,9 @@
    "pt": "w",
    "pl": "w",
    "cz": "w",
-   "it": "w"
+   "it": "w",
+   "uk": "w",
+   "ie": "w"
   },
   {
    "name": "Kong Strong",
@@ -566,7 +592,9 @@
    "pt": "w",
    "pl": "w",
    "cz": "w",
-   "it": "w"
+   "it": "w",
+   "uk": "w",
+   "ie": "w"
   },
   {
    "name": "Lord Nelson",
@@ -605,7 +633,9 @@
    "pt": "w",
    "pl": "w",
    "cz": "w",
-   "it": "w"
+   "it": "w",
+   "uk": "w",
+   "ie": "w"
   },
   {
    "name": "Nixe",
@@ -624,7 +654,9 @@
    "pt": "w",
    "pl": "w",
    "cz": "w",
-   "it": "w"
+   "it": "w",
+   "uk": "w",
+   "ie": "w"
   },
   {
    "name": "Unser Brot",
@@ -649,7 +681,9 @@
    "pt": "w",
    "pl": "w",
    "cz": "w",
-   "it": "w"
+   "it": "w",
+   "uk": "w",
+   "ie": "w"
   },
   {
    "name": "Crownfield",
@@ -668,7 +702,9 @@
    "pt": "w",
    "pl": "w",
    "cz": "w",
-   "it": "w"
+   "it": "w",
+   "uk": "w",
+   "ie": "w"
   },
   {
    "name": "Golden Sun",
@@ -694,7 +730,9 @@
    "pt": "w",
    "pl": "w",
    "cz": "w",
-   "it": "w"
+   "it": "w",
+   "uk": "w",
+   "ie": "w"
   },
   {
    "name": "Freshona",
@@ -754,13 +792,17 @@
    "pt": "w",
    "pl": "w",
    "cz": "w",
-   "it": "w"
+   "it": "w",
+   "uk": "w",
+   "ie": "w"
   },
   {
    "name": "Chef Select",
    "kette": "Lidl",
    "kat": "Fertiggerichte & To-go",
-   "quelle": "o"
+   "quelle": "o",
+   "uk": "p",
+   "ie": "w"
   },
   {
    "name": "Baresa",
@@ -801,7 +843,9 @@
    "pt": "w",
    "pl": "w",
    "cz": "w",
-   "it": "w"
+   "it": "w",
+   "uk": "w",
+   "ie": "w"
   },
   {
    "name": "McEnnedy",
@@ -837,7 +881,9 @@
    "pt": "w",
    "pl": "w",
    "cz": "w",
-   "it": "w"
+   "it": "w",
+   "uk": "p",
+   "ie": "p"
   },
   {
    "name": "Coshida",
@@ -872,7 +918,9 @@
    "pt": "w",
    "pl": "w",
    "cz": "w",
-   "it": "w"
+   "it": "w",
+   "uk": "w",
+   "ie": "w"
   },
   {
    "name": "Formil",
@@ -892,7 +940,9 @@
    "pt": "w",
    "pl": "w",
    "cz": "w",
-   "it": "w"
+   "it": "w",
+   "uk": "w",
+   "ie": "w"
   },
   {
    "name": "Cien",
@@ -912,7 +962,9 @@
    "pt": "w",
    "pl": "w",
    "cz": "w",
-   "it": "w"
+   "it": "w",
+   "uk": "w",
+   "ie": "w"
   },
   {
    "name": "Dentalux",
@@ -932,7 +984,9 @@
    "pt": "w",
    "pl": "w",
    "cz": "w",
-   "it": "w"
+   "it": "w",
+   "uk": "w",
+   "ie": "w"
   },
   {
    "name": "Lupilu",
@@ -953,7 +1007,9 @@
    "pt": "w",
    "pl": "w",
    "cz": "w",
-   "it": "w"
+   "it": "w",
+   "uk": "w",
+   "ie": "w"
   },
   {
    "name": "Playtive",
@@ -972,7 +1028,9 @@
    "pt": "w",
    "pl": "w",
    "cz": "w",
-   "it": "w"
+   "it": "w",
+   "uk": "w",
+   "ie": "w"
   },
   {
    "name": "Parkside",
@@ -996,7 +1054,9 @@
    "pt": "w",
    "pl": "w",
    "cz": "w",
-   "it": "w"
+   "it": "w",
+   "uk": "w",
+   "ie": "w"
   },
   {
    "name": "Silvercrest",
@@ -1015,7 +1075,9 @@
    "pt": "w",
    "pl": "w",
    "cz": "w",
-   "it": "w"
+   "it": "w",
+   "uk": "w",
+   "ie": "w"
   },
   {
    "name": "Ernesto",
@@ -1034,7 +1096,9 @@
    "pt": "w",
    "pl": "w",
    "cz": "w",
-   "it": "w"
+   "it": "w",
+   "uk": "w",
+   "ie": "w"
   },
   {
    "name": "Crivit",
@@ -1055,7 +1119,9 @@
    "pt": "w",
    "pl": "w",
    "cz": "w",
-   "it": "w"
+   "it": "w",
+   "uk": "w",
+   "ie": "w"
   },
   {
    "name": "Esmara",
@@ -1075,7 +1141,9 @@
    "pt": "w",
    "pl": "w",
    "cz": "w",
-   "it": "w"
+   "it": "w",
+   "uk": "w",
+   "ie": "w"
   },
   {
    "name": "Livergy",
@@ -1094,7 +1162,9 @@
    "pt": "w",
    "pl": "w",
    "cz": "w",
-   "it": "w"
+   "it": "w",
+   "uk": "w",
+   "ie": "w"
   },
   {
    "name": "Livarno",
@@ -1115,7 +1185,9 @@
    "pt": "w",
    "pl": "w",
    "cz": "w",
-   "it": "w"
+   "it": "w",
+   "uk": "w",
+   "ie": "w"
   },
   {
    "name": "Pepperts",
@@ -1134,7 +1206,9 @@
    "pt": "w",
    "pl": "w",
    "cz": "w",
-   "it": "w"
+   "it": "w",
+   "uk": "w",
+   "ie": "w"
   },
   {
    "name": "Ultimate Speed",
@@ -1153,7 +1227,9 @@
    "pt": "w",
    "pl": "w",
    "cz": "w",
-   "it": "w"
+   "it": "w",
+   "uk": "w",
+   "ie": "w"
   },
   {
    "name": "Rocktrail",
@@ -1179,7 +1255,9 @@
    "pt": "w",
    "pl": "w",
    "cz": "w",
-   "it": "w"
+   "it": "w",
+   "uk": "w",
+   "ie": "w"
   },
   {
    "name": "Crelando",
@@ -1198,7 +1276,9 @@
    "pt": "w",
    "pl": "w",
    "cz": "w",
-   "it": "w"
+   "it": "w",
+   "uk": "w",
+   "ie": "w"
   },
   {
    "name": "Sensiplast",
@@ -1217,7 +1297,9 @@
    "pt": "w",
    "pl": "w",
    "cz": "w",
-   "it": "w"
+   "it": "w",
+   "uk": "w",
+   "ie": "w"
   },
   {
    "name": "Auriol",
@@ -1236,7 +1318,9 @@
    "pt": "w",
    "pl": "w",
    "cz": "w",
-   "it": "w"
+   "it": "w",
+   "uk": "w",
+   "ie": "w"
   },
   {
    "name": "Nevadent",
@@ -1263,7 +1347,9 @@
    "pt": "w",
    "pl": "w",
    "cz": "w",
-   "it": "w"
+   "it": "w",
+   "uk": "w",
+   "ie": "w"
   },
   {
    "name": "Floralys",
@@ -1283,7 +1369,9 @@
    "pt": "w",
    "pl": "w",
    "cz": "w",
-   "it": "w"
+   "it": "w",
+   "uk": "w",
+   "ie": "w"
   },
   {
    "name": "Siempre",
@@ -5675,7 +5763,9 @@
    "quelle": "p",
    "seg": "Premium",
    "cz": "p",
-   "nur": "cz"
+   "nur": "cz",
+   "uk": "o",
+   "ie": "p"
   },
   {
    "name": "Tesco Value",
@@ -5871,6 +5961,340 @@
    "nur": "fr",
    "seg": "Preiseinstieg",
    "notiz": "Niedrigpreismarke, entspricht Pulgar Amarillo in Spanien und Polegar in Portugal"
+  },
+  {
+   "name": "Stockwell & Co.",
+   "kette": "Tesco",
+   "kat": "Preiseinstieg",
+   "quelle": "p",
+   "seg": "Preiseinstieg",
+   "notiz": "eine der Tesco-Preiseinstiegsmarken seit 2018",
+   "uk": "p",
+   "nur": "uk"
+  },
+  {
+   "name": "Hearty Food Co.",
+   "kette": "Tesco",
+   "kat": "Fertiggerichte & To-go",
+   "quelle": "p",
+   "seg": "Preiseinstieg",
+   "uk": "p",
+   "nur": "uk"
+  },
+  {
+   "name": "Ms Molly's",
+   "kette": "Tesco",
+   "kat": "Süßwaren & Eis",
+   "quelle": "p",
+   "seg": "Preiseinstieg",
+   "uk": "p",
+   "nur": "uk"
+  },
+  {
+   "name": "Grower's Harvest",
+   "kette": "Tesco",
+   "kat": "Obst & Gemüse",
+   "quelle": "p",
+   "seg": "Preiseinstieg",
+   "uk": "p",
+   "nur": "uk"
+  },
+  {
+   "name": "Woodside Farms",
+   "kette": "Tesco",
+   "kat": "Fleisch, Wurst & Grill",
+   "quelle": "p",
+   "notiz": "eine der Tesco-„Bauernhof“-Marken",
+   "uk": "p",
+   "nur": "uk"
+  },
+  {
+   "name": "Creamfields",
+   "kette": "Tesco",
+   "kat": "Milch & Käse",
+   "quelle": "p",
+   "seg": "Preiseinstieg",
+   "uk": "p",
+   "nur": "uk"
+  },
+  {
+   "name": "F&F",
+   "kette": "Tesco",
+   "kat": "Mode, Sport & Wohnen",
+   "quelle": "o",
+   "notiz": "Kleidung",
+   "ie": "p",
+   "uk": "o",
+   "nur": "uk"
+  },
+  {
+   "name": "Taste the Difference",
+   "kette": "Sainsbury's",
+   "kat": "Premium & Feinkost",
+   "quelle": "o",
+   "seg": "Premium",
+   "uk": "o",
+   "nur": "uk"
+  },
+  {
+   "name": "Stamford Street Co.",
+   "kette": "Sainsbury's",
+   "kat": "Preiseinstieg",
+   "quelle": "p",
+   "seg": "Preiseinstieg",
+   "uk": "p",
+   "nur": "uk"
+  },
+  {
+   "name": "Hubbub",
+   "kette": "Sainsbury's",
+   "kat": "Baby & Kind",
+   "quelle": "p",
+   "notiz": "Essen für Kinder",
+   "uk": "p",
+   "nur": "uk"
+  },
+  {
+   "name": "Tu",
+   "kette": "Sainsbury's",
+   "kat": "Mode, Sport & Wohnen",
+   "quelle": "o",
+   "notiz": "Kleidung",
+   "uk": "o",
+   "nur": "uk"
+  },
+  {
+   "name": "Extra Special",
+   "kette": "Asda",
+   "kat": "Premium & Feinkost",
+   "quelle": "p",
+   "seg": "Premium",
+   "notiz": "wird seit 2024 durch „Exceptional by Asda“ abgelöst",
+   "uk": "p",
+   "nur": "uk"
+  },
+  {
+   "name": "Just Essentials",
+   "kette": "Asda",
+   "kat": "Preiseinstieg",
+   "quelle": "p",
+   "seg": "Preiseinstieg",
+   "notiz": "seit 2022, Nachfolger von Smart Price",
+   "uk": "p",
+   "nur": "uk"
+  },
+  {
+   "name": "George",
+   "kette": "Asda",
+   "kat": "Mode, Sport & Wohnen",
+   "quelle": "o",
+   "notiz": "Kleidung",
+   "uk": "o",
+   "nur": "uk"
+  },
+  {
+   "name": "The Best",
+   "kette": "Morrisons",
+   "kat": "Premium & Feinkost",
+   "quelle": "p",
+   "seg": "Premium",
+   "uk": "p",
+   "nur": "uk"
+  },
+  {
+   "name": "Savers",
+   "kette": "Morrisons",
+   "kat": "Preiseinstieg",
+   "quelle": "p",
+   "seg": "Preiseinstieg",
+   "uk": "p",
+   "nur": "uk"
+  },
+  {
+   "name": "Market Street",
+   "kette": "Morrisons",
+   "kat": "Fleisch, Wurst & Grill",
+   "quelle": "p",
+   "notiz": "Frischetheken",
+   "uk": "p",
+   "nur": "uk"
+  },
+  {
+   "name": "Irresistible",
+   "kette": "Co-op",
+   "kat": "Premium & Feinkost",
+   "quelle": "p",
+   "seg": "Premium",
+   "uk": "p",
+   "nur": "uk"
+  },
+  {
+   "name": "Duchy Organic",
+   "kette": "Waitrose",
+   "kat": "Bio",
+   "quelle": "p",
+   "notiz": "mit der Duchy-Stiftung von König Charles",
+   "uk": "p",
+   "nur": "uk"
+  },
+  {
+   "name": "No.1",
+   "kette": "Waitrose",
+   "kat": "Premium & Feinkost",
+   "quelle": "p",
+   "seg": "Premium",
+   "uk": "p",
+   "nur": "uk"
+  },
+  {
+   "name": "Percy Pig",
+   "kette": "M&S",
+   "kat": "Süßwaren & Eis",
+   "quelle": "p",
+   "notiz": "Fruchtgummi-Schweinchen seit 1992",
+   "uk": "p",
+   "nur": "uk"
+  },
+  {
+   "name": "Autograph",
+   "kette": "M&S",
+   "kat": "Mode, Sport & Wohnen",
+   "quelle": "p",
+   "notiz": "Kleidung",
+   "uk": "p",
+   "nur": "uk"
+  },
+  {
+   "name": "Specially Selected",
+   "kette": "Aldi",
+   "kat": "Premium & Feinkost",
+   "quelle": "o",
+   "seg": "Premium",
+   "ie": "p",
+   "uk": "o",
+   "nur": "uk"
+  },
+  {
+   "name": "Everyday Essentials",
+   "kette": "Aldi",
+   "kat": "Preiseinstieg",
+   "quelle": "p",
+   "seg": "Preiseinstieg",
+   "ie": "w",
+   "uk": "p",
+   "nur": "uk"
+  },
+  {
+   "name": "Harvest Morn",
+   "kette": "Aldi",
+   "kat": "Vorrat & Gewürze",
+   "quelle": "p",
+   "notiz": "Frühstücksflocken",
+   "ie": "w",
+   "uk": "p",
+   "nur": "uk"
+  },
+  {
+   "name": "Brooklea",
+   "kette": "Aldi",
+   "kat": "Milch & Käse",
+   "quelle": "p",
+   "notiz": "Joghurt",
+   "ie": "w",
+   "uk": "p",
+   "nur": "uk"
+  },
+  {
+   "name": "Cowbelle",
+   "kette": "Aldi",
+   "kat": "Milch & Käse",
+   "quelle": "p",
+   "notiz": "Milch und Sahne",
+   "uk": "p",
+   "nur": "uk"
+  },
+  {
+   "name": "Ashfield Farm",
+   "kette": "Aldi",
+   "kat": "Fleisch, Wurst & Grill",
+   "quelle": "p",
+   "uk": "p",
+   "nur": "uk"
+  },
+  {
+   "name": "Snackrite",
+   "kette": "Aldi",
+   "kat": "Snacks & Nüsse",
+   "quelle": "p",
+   "notiz": "Crisps",
+   "ie": "w",
+   "uk": "p",
+   "nur": "uk"
+  },
+  {
+   "name": "Dairyfine",
+   "kette": "Aldi",
+   "kat": "Süßwaren & Eis",
+   "quelle": "p",
+   "notiz": "Schokolade",
+   "sub": "Schokolade",
+   "ie": "w",
+   "uk": "p",
+   "nur": "uk"
+  },
+  {
+   "name": "The Fishmonger",
+   "kette": "Aldi",
+   "kat": "Fisch",
+   "quelle": "p",
+   "ie": "w",
+   "uk": "p",
+   "nur": "uk"
+  },
+  {
+   "name": "Rowan Hill Bakery",
+   "kette": "Lidl",
+   "kat": "Brot & Backen",
+   "quelle": "w",
+   "ie": "w",
+   "uk": "w",
+   "nur": "uk"
+  },
+  {
+   "name": "Birchwood",
+   "kette": "Lidl",
+   "kat": "Fleisch, Wurst & Grill",
+   "quelle": "w",
+   "uk": "w",
+   "nur": "uk"
+  },
+  {
+   "name": "Simply Better",
+   "kette": "Dunnes Stores",
+   "kat": "Premium & Feinkost",
+   "quelle": "o",
+   "seg": "Premium",
+   "notiz": "irische Premiummarke seit 2015",
+   "ie": "o",
+   "nur": "ie"
+  },
+  {
+   "name": "St Bernard",
+   "kette": "Dunnes Stores",
+   "kat": "Mode, Sport & Wohnen",
+   "quelle": "p",
+   "notiz": "traditionelle Hausmarke",
+   "ie": "p",
+   "nur": "ie"
+  },
+  {
+   "name": "Signature Tastes",
+   "kette": "SuperValu",
+   "kat": "Premium & Feinkost",
+   "quelle": "p",
+   "seg": "Premium",
+   "ie": "p",
+   "nur": "ie"
   }
  ],
  "laender": {
@@ -5994,6 +6418,24 @@
    "ketten": [
     "Conad",
     "Esselunga"
+   ]
+  },
+  "uk": {
+   "ketten": [
+    "Tesco",
+    "Sainsbury's",
+    "Asda",
+    "Morrisons",
+    "Co-op",
+    "Waitrose",
+    "M&S"
+   ]
+  },
+  "ie": {
+   "ketten": [
+    "Dunnes Stores",
+    "SuperValu",
+    "Tesco"
    ]
   }
  }

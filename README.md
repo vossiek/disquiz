@@ -29,7 +29,7 @@ Keine Frage kommt in einem Spiel doppelt vor. Nenne 3 gibt es nur für Kategorie
 
 ## Datenbank
 
-`marken.json` enthält 656 Marken: 344 von 14 deutschen Ketten, dazu Länderdaten für Österreich, die Schweiz, Spanien, Benelux, Frankreich, Dänemark, Norwegen, Schweden, Finnland, Portugal, Polen, Tschechien und Italien (Felder `at`, `ch`, `es`, `nl`, `be`, `lu`, `fr`, `dk`, `no`, `se`, `fi`, `pt`, `pl`, `cz`, `it` = dort erhältlich, `w` = noch prüfen; `nur` = gibt es nur in diesem Land; Ketten, die es nur dort gibt, in `laender.<land>.ketten`). Die deutschen Marken stammen von 14 Ketten (Aldi, Lidl, Netto, Penny, Rewe, Edeka, Kaufland, dm, Rossmann, Müller, Norma, Netto Scottie, famila Nordost, Combi / famila Nordwest), Stand Dezember 2026. „Netto“ ist Netto Marken-Discount (Edeka), „Netto Scottie“ der Netto mit dem Hund (Salling Group). famila Nordost gehört zu Bartels-Langness, famila Nordwest und Combi zu Bünting und teilen sich deren Marken. Norma, Netto Scottie, famila Nordost und Combi / famila Nordwest sind nur regional verbreitet und deshalb beim Spielstart nicht vorausgewählt.
+`marken.json` enthält 692 Marken: 344 von 14 deutschen Ketten, dazu Länderdaten für Österreich, die Schweiz, Spanien, Benelux, Frankreich, Dänemark, Norwegen, Schweden, Finnland, Portugal, Polen, Tschechien, Italien, Großbritannien und Irland (Felder `at`, `ch`, `es`, `nl`, `be`, `lu`, `fr`, `dk`, `no`, `se`, `fi`, `pt`, `pl`, `cz`, `it`, `uk`, `ie` = dort erhältlich, `w` = noch prüfen; `nur` = gibt es nur in diesem Land; Ketten, die es nur dort gibt, in `laender.<land>.ketten`). Die deutschen Marken stammen von 14 Ketten (Aldi, Lidl, Netto, Penny, Rewe, Edeka, Kaufland, dm, Rossmann, Müller, Norma, Netto Scottie, famila Nordost, Combi / famila Nordwest), Stand Dezember 2026. „Netto“ ist Netto Marken-Discount (Edeka), „Netto Scottie“ der Netto mit dem Hund (Salling Group). famila Nordost gehört zu Bartels-Langness, famila Nordwest und Combi zu Bünting und teilen sich deren Marken. Norma, Netto Scottie, famila Nordost und Combi / famila Nordwest sind nur regional verbreitet und deshalb beim Spielstart nicht vorausgewählt.
 
 | Feld | Bedeutung |
 |---|---|
@@ -102,7 +102,7 @@ Ein eigener Fragetyp zeigt drei Eigenmarken und eine Herstellermarke, die man im
 
 ## Länder (Test auf /beta)
 
-Mit `const LAENDER=true;` (setzt `build.py` nur für /beta) trägt jeder Spieler und jedes Team im Kopf eine Flagge: 🇩🇪, 🇦🇹, 🇨🇭, 🇪🇸, 🇳🇱, 🇧🇪, 🇱🇺, 🇫🇷, 🇩🇰, 🇳🇴, 🇸🇪, 🇫🇮, 🇵🇹, 🇵🇱, 🇨🇿 oder 🇮🇹; Antippen wechselt der Reihe nach. Wer eine ausländische Flagge trägt, bekommt Fragen zu Marken, die es dort gibt:
+Mit `const LAENDER=true;` (setzt `build.py` nur für /beta) trägt jeder Spieler und jedes Team im Kopf eine Flagge: 🇩🇪, 🇦🇹, 🇨🇭, 🇪🇸, 🇳🇱, 🇧🇪, 🇱🇺, 🇫🇷, 🇩🇰, 🇳🇴, 🇸🇪, 🇫🇮, 🇵🇹, 🇵🇱, 🇨🇿, 🇮🇹, 🏴󠁧󠁢󠁥󠁮󠁧󠁿, 🏴󠁧󠁢󠁳󠁣󠁴󠁿, 🏴󠁧󠁢󠁷󠁬󠁳󠁿 oder 🇮🇪; Antippen wechselt der Reihe nach. Wer eine ausländische Flagge trägt, bekommt Fragen zu Marken, die es dort gibt:
 
 - 🇦🇹 Hofer, Billa, Spar, Penny, BIPA, MPreis sowie Lidl und dm Österreich
 - 🇨🇭 Migros, Coop, Denner, Spar, Volg sowie Lidl und Aldi Suisse
@@ -118,11 +118,13 @@ Mit `const LAENDER=true;` (setzt `build.py` nur für /beta) trägt jeder Spieler
 - 🇵🇱 Biedronka, Żabka, Kaufland, Carrefour sowie Lidl
 - 🇨🇿 Albert, Billa, Penny, Kaufland, Tesco, Globus sowie Lidl
 - 🇮🇹 Conad, Coop, Esselunga, Carrefour sowie Lidl
+- 🏴󠁧󠁢󠁥󠁮󠁧󠁿 🏴󠁧󠁢󠁳󠁣󠁴󠁿 🏴󠁧󠁢󠁷󠁬󠁳󠁿 England, Schottland und Wales teilen sich das Feld `uk` (Zuordnung in `FELD`): Tesco, Sainsbury's, Asda, Morrisons, Co-op, Waitrose, M&S, Aldi und Lidl
+- 🇮🇪 Dunnes Stores, SuperValu, Tesco, Aldi und Lidl
 - 🇱🇺 Cactus, Delhaize sowie Lidl (nur 3 Ketten, deshalb gilt dort „alle vorhandenen“ statt mindestens 4)
 
 Unter „Bei diesen Ketten kaufst du ein“ gibt es eine Auswahl je Land, das jemand am Tisch trägt, mindestens 4 Ketten pro Land. MPreis ist als regionale Kette vorab nicht angehakt. 🇩🇪 spielt wie bisher mit den gewählten deutschen Ketten. Das ersetzt mittelfristig die Spanien-Ausgabe /sanse mit dem Namens-Tag #sanse. Ohne den Schalter filtert die Seite ausländische Ketten und `nur`-Marken heraus und verhält sich wie vorher.
 
-Sprachen: Deutsch, Español, Français, Italiano, Nederlands, Dansk, Norsk, Svenska, Suomi, Português, Polski, Čeština. Oben im Kopf wählt man mit 🌐 die Sprache der Bedienung (gemerkt als dq-ui; beim ersten Besuch die erste bekannte Browsersprache, sonst Deutsch). Fragen und Antworten stehen immer auch in dieser Spielsprache auf der Karte, damit die Spielleitung bewerten kann. Am Sprachfeld jedes Team-Chips stellt man die Sprache der Fragen ein, für gemischte Teams auch eine zweite. Alle Übersetzungen stehen in `LANG` in index.html: Deutsch ist die Quelle, `t('Deutscher Text')` holt die Übersetzung, was fehlt, erscheint deutsch. Eine neue Sprache ist ein neuer Eintrag in `LANG` mit `name` (in der eigenen Sprache) und `code`, dazu nach Bedarf `ui` (Bedienung, Schlüssel = deutscher Text), `kat`, `sub`, `land`, `kind`, `card` (Fragekarten mit Platzhaltern) und `quips` (Sprüche). Markendatenbank, Quellen, Impressum, Datenschutz, Notizen zu Marken und die Anmeldemail von Supabase bleiben deutsch.
+Sprachen: Deutsch, Español, Français, Italiano, Nederlands, Dansk, Norsk, Svenska, Suomi, Português, Polski, Čeština, English. Oben im Kopf wählt man mit 🌐 die Sprache der Bedienung (gemerkt als dq-ui; beim ersten Besuch die erste bekannte Browsersprache, sonst Deutsch). Fragen und Antworten stehen immer auch in dieser Spielsprache auf der Karte, damit die Spielleitung bewerten kann. Am Sprachfeld jedes Team-Chips stellt man die Sprache der Fragen ein, für gemischte Teams auch eine zweite. Alle Übersetzungen stehen in `LANG` in index.html: Deutsch ist die Quelle, `t('Deutscher Text')` holt die Übersetzung, was fehlt, erscheint deutsch. Eine neue Sprache ist ein neuer Eintrag in `LANG` mit `name` (in der eigenen Sprache) und `code`, dazu nach Bedarf `ui` (Bedienung, Schlüssel = deutscher Text), `kat`, `sub`, `land`, `kind`, `card` (Fragekarten mit Platzhaltern) und `quips` (Sprüche). Markendatenbank, Quellen, Impressum, Datenschutz, Notizen zu Marken und die Anmeldemail von Supabase bleiben deutsch.
 
 Sprache der Fragen: Neben der Flagge trägt jeder Chip ein Sprachfeld (DE, ES, DE+ES). Die Fragekarte erscheint in der Sprache des Teams, bei DE+ES zweisprachig untereinander. Übersetzt sind Fragen, Kategorien, Sprüche, Auflösungen und Joker. Marken- und Kettennamen bleiben, Notizen zu Marken gibt es nur auf Deutsch, Spielstart und Kassensturz bleiben deutsch. Die Lückensilbe spielt mit deutschen Wortwitzen.
 
