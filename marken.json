@@ -1,5 +1,5 @@
 {
- "_info": "Handelsmarken-Datenbank v0.9 (Stand 09.12.2026). quelle: o = offizielle Seite oder Pressemitteilung der Kette, p = Fachpresse oder Preisportal, k = kaufDA-Liste (März 2022), w = Allgemeinwissen, noch prüfen. sub = Unterkategorie für die Master-Frage (optional). Länder: es/at/ch/nl/be/lu/fr/dk/no = auch in Spanien/Österreich/der Schweiz/den Niederlanden/Belgien/Luxemburg/Frankreich/Dänemark/Norwegen erhältlich (o = offizielle Seite, p = Presse, Portal oder Wikipedia, w = noch prüfen). nur = Marke gibt es nur in diesem Land. laender.<land>.ketten = Ketten, die es nur dort gibt.",
+ "_info": "Handelsmarken-Datenbank v0.9 (Stand 09.12.2026). quelle: o = offizielle Seite oder Pressemitteilung der Kette, p = Fachpresse oder Preisportal, k = kaufDA-Liste (März 2022), w = Allgemeinwissen, noch prüfen. sub = Unterkategorie für die Master-Frage (optional). Länder: es/at/ch/nl/be/lu/fr/dk/no/se = auch in Spanien/Österreich/der Schweiz/den Niederlanden/Belgien/Luxemburg/Frankreich/Dänemark/Norwegen/Schweden erhältlich (o = offizielle Seite, p = Presse, Portal oder Wikipedia, w = noch prüfen). nur = Marke gibt es nur in diesem Land. laender.<land>.ketten = Ketten, die es nur dort gibt.",
  "ketten": [
   "Aldi",
   "Lidl",
@@ -430,7 +430,8 @@
    "be": "w",
    "lu": "w",
    "fr": "w",
-   "dk": "w"
+   "dk": "w",
+   "se": "w"
   },
   {
    "name": "Bioorganic",
@@ -458,7 +459,8 @@
    "be": "w",
    "lu": "w",
    "fr": "w",
-   "dk": "w"
+   "dk": "w",
+   "se": "w"
   },
   {
    "name": "Snack Day",
@@ -494,7 +496,8 @@
    "be": "w",
    "lu": "w",
    "fr": "w",
-   "dk": "w"
+   "dk": "w",
+   "se": "w"
   },
   {
    "name": "Solevita",
@@ -507,7 +510,8 @@
    "be": "w",
    "lu": "w",
    "fr": "w",
-   "dk": "w"
+   "dk": "w",
+   "se": "w"
   },
   {
    "name": "Kong Strong",
@@ -536,7 +540,8 @@
    "be": "w",
    "lu": "w",
    "fr": "w",
-   "dk": "w"
+   "dk": "w",
+   "se": "w"
   },
   {
    "name": "Lord Nelson",
@@ -569,7 +574,8 @@
    "be": "w",
    "lu": "w",
    "fr": "w",
-   "dk": "w"
+   "dk": "w",
+   "se": "w"
   },
   {
    "name": "Nixe",
@@ -582,7 +588,8 @@
    "be": "w",
    "lu": "w",
    "fr": "w",
-   "dk": "w"
+   "dk": "w",
+   "se": "w"
   },
   {
    "name": "Unser Brot",
@@ -601,7 +608,8 @@
    "be": "w",
    "lu": "w",
    "fr": "w",
-   "dk": "w"
+   "dk": "w",
+   "se": "w"
   },
   {
    "name": "Crownfield",
@@ -614,7 +622,8 @@
    "be": "w",
    "lu": "w",
    "fr": "w",
-   "dk": "w"
+   "dk": "w",
+   "se": "w"
   },
   {
    "name": "Golden Sun",
@@ -634,7 +643,8 @@
    "be": "w",
    "lu": "w",
    "fr": "w",
-   "dk": "w"
+   "dk": "w",
+   "se": "w"
   },
   {
    "name": "Freshona",
@@ -688,7 +698,8 @@
    "be": "w",
    "lu": "w",
    "fr": "w",
-   "dk": "w"
+   "dk": "w",
+   "se": "w"
   },
   {
    "name": "Chef Select",
@@ -729,7 +740,8 @@
    "be": "w",
    "lu": "w",
    "fr": "w",
-   "dk": "w"
+   "dk": "w",
+   "se": "w"
   },
   {
    "name": "McEnnedy",
@@ -759,7 +771,8 @@
    "be": "w",
    "lu": "w",
    "fr": "w",
-   "dk": "w"
+   "dk": "w",
+   "se": "w"
   },
   {
    "name": "Coshida",
@@ -788,7 +801,8 @@
    "be": "w",
    "lu": "w",
    "fr": "w",
-   "dk": "w"
+   "dk": "w",
+   "se": "w"
   },
   {
    "name": "Formil",
@@ -802,7 +816,8 @@
    "be": "w",
    "lu": "w",
    "fr": "w",
-   "dk": "w"
+   "dk": "w",
+   "se": "w"
   },
   {
    "name": "Cien",
@@ -816,7 +831,8 @@
    "be": "w",
    "lu": "w",
    "fr": "w",
-   "dk": "w"
+   "dk": "w",
+   "se": "w"
   },
   {
    "name": "Dentalux",
@@ -830,7 +846,8 @@
    "be": "w",
    "lu": "w",
    "fr": "w",
-   "dk": "w"
+   "dk": "w",
+   "se": "w"
   },
   {
    "name": "Lupilu",
@@ -845,7 +862,8 @@
    "be": "w",
    "lu": "w",
    "fr": "w",
-   "dk": "w"
+   "dk": "w",
+   "se": "w"
   },
   {
    "name": "Playtive",
@@ -858,7 +876,8 @@
    "be": "w",
    "lu": "w",
    "fr": "w",
-   "dk": "w"
+   "dk": "w",
+   "se": "w"
   },
   {
    "name": "Parkside",
@@ -876,7 +895,8 @@
    "be": "w",
    "lu": "w",
    "fr": "w",
-   "dk": "w"
+   "dk": "w",
+   "se": "w"
   },
   {
    "name": "Silvercrest",
@@ -889,7 +909,8 @@
    "be": "w",
    "lu": "w",
    "fr": "w",
-   "dk": "w"
+   "dk": "w",
+   "se": "w"
   },
   {
    "name": "Ernesto",
@@ -902,7 +923,8 @@
    "be": "w",
    "lu": "w",
    "fr": "w",
-   "dk": "w"
+   "dk": "w",
+   "se": "w"
   },
   {
    "name": "Crivit",
@@ -917,7 +939,8 @@
    "be": "w",
    "lu": "w",
    "fr": "w",
-   "dk": "w"
+   "dk": "w",
+   "se": "w"
   },
   {
    "name": "Esmara",
@@ -931,7 +954,8 @@
    "be": "w",
    "lu": "w",
    "fr": "w",
-   "dk": "w"
+   "dk": "w",
+   "se": "w"
   },
   {
    "name": "Livergy",
@@ -944,7 +968,8 @@
    "be": "w",
    "lu": "w",
    "fr": "w",
-   "dk": "w"
+   "dk": "w",
+   "se": "w"
   },
   {
    "name": "Livarno",
@@ -959,7 +984,8 @@
    "be": "w",
    "lu": "w",
    "fr": "w",
-   "dk": "w"
+   "dk": "w",
+   "se": "w"
   },
   {
    "name": "Pepperts",
@@ -972,7 +998,8 @@
    "be": "w",
    "lu": "w",
    "fr": "w",
-   "dk": "w"
+   "dk": "w",
+   "se": "w"
   },
   {
    "name": "Ultimate Speed",
@@ -985,7 +1012,8 @@
    "be": "w",
    "lu": "w",
    "fr": "w",
-   "dk": "w"
+   "dk": "w",
+   "se": "w"
   },
   {
    "name": "Rocktrail",
@@ -1005,7 +1033,8 @@
    "be": "w",
    "lu": "w",
    "fr": "w",
-   "dk": "w"
+   "dk": "w",
+   "se": "w"
   },
   {
    "name": "Crelando",
@@ -1018,7 +1047,8 @@
    "be": "w",
    "lu": "w",
    "fr": "w",
-   "dk": "w"
+   "dk": "w",
+   "se": "w"
   },
   {
    "name": "Sensiplast",
@@ -1031,7 +1061,8 @@
    "be": "w",
    "lu": "w",
    "fr": "w",
-   "dk": "w"
+   "dk": "w",
+   "se": "w"
   },
   {
    "name": "Auriol",
@@ -1044,7 +1075,8 @@
    "be": "w",
    "lu": "w",
    "fr": "w",
-   "dk": "w"
+   "dk": "w",
+   "se": "w"
   },
   {
    "name": "Nevadent",
@@ -1065,7 +1097,8 @@
    "be": "w",
    "lu": "w",
    "fr": "w",
-   "dk": "w"
+   "dk": "w",
+   "se": "w"
   },
   {
    "name": "Floralys",
@@ -1079,7 +1112,8 @@
    "be": "w",
    "lu": "w",
    "fr": "w",
-   "dk": "w"
+   "dk": "w",
+   "se": "w"
   },
   {
    "name": "Siempre",
@@ -5049,6 +5083,125 @@
    "notiz": "Niedrigpreismarke von Coop Norge",
    "no": "p",
    "nur": "no"
+  },
+  {
+   "name": "ICA Basic",
+   "kette": "ICA",
+   "kat": "Preiseinstieg",
+   "quelle": "o",
+   "seg": "Preiseinstieg",
+   "notiz": "Basissortiment, Lebensmittel und Haushalt",
+   "se": "o",
+   "nur": "se"
+  },
+  {
+   "name": "ICA Selection",
+   "kette": "ICA",
+   "kat": "Premium & Feinkost",
+   "quelle": "o",
+   "seg": "Premium",
+   "se": "o",
+   "nur": "se"
+  },
+  {
+   "name": "ICA Gott Liv",
+   "kette": "ICA",
+   "kat": "Vegan & Veggie",
+   "quelle": "o",
+   "notiz": "bewusste Ernährung, Nüsse, Trockenobst; übernimmt Teile von ICA I love eco",
+   "se": "o",
+   "nur": "se"
+  },
+  {
+   "name": "ICA I love eco",
+   "kette": "ICA",
+   "kat": "Bio",
+   "quelle": "o",
+   "notiz": "Biolinie, wird nach und nach ersetzt durch ICA Ekologiskt",
+   "se": "o",
+   "nur": "se"
+  },
+  {
+   "name": "Garant",
+   "kette": "Willys",
+   "kat": "Vorrat & Gewürze",
+   "quelle": "o",
+   "auch": [
+    "Hemköp"
+   ],
+   "notiz": "Hauptmarke von Axfood, auch Bio",
+   "se": "o",
+   "nur": "se"
+  },
+  {
+   "name": "Fixa",
+   "kette": "Willys",
+   "kat": "Haushalt & Putzen",
+   "quelle": "o",
+   "auch": [
+    "Hemköp"
+   ],
+   "notiz": "Haushaltswaren von Axfood",
+   "se": "o",
+   "nur": "se"
+  },
+  {
+   "name": "Såklart",
+   "kette": "Willys",
+   "kat": "Drogerie & Kosmetik",
+   "quelle": "o",
+   "auch": [
+    "Hemköp"
+   ],
+   "notiz": "Körperpflege, Wasch- und Putzmittel",
+   "se": "o",
+   "nur": "se"
+  },
+  {
+   "name": "Minstingen",
+   "kette": "Willys",
+   "kat": "Baby & Kind",
+   "quelle": "o",
+   "auch": [
+    "Hemköp"
+   ],
+   "notiz": "Babyprodukte von Axfood",
+   "se": "o",
+   "nur": "se"
+  },
+  {
+   "name": "Prime Patrol",
+   "kette": "Willys",
+   "kat": "Fleisch, Wurst & Grill",
+   "quelle": "o",
+   "auch": [
+    "Hemköp"
+   ],
+   "notiz": "Fleisch von Axfood",
+   "se": "o",
+   "nur": "se"
+  },
+  {
+   "name": "Falkenberg Seafood",
+   "kette": "Hemköp",
+   "kat": "Fisch",
+   "quelle": "o",
+   "auch": [
+    "Willys"
+   ],
+   "notiz": "Fisch und Meeresfrüchte von Axfood",
+   "se": "o",
+   "nur": "se"
+  },
+  {
+   "name": "Xtra",
+   "kette": "Coop",
+   "kat": "Preiseinstieg",
+   "quelle": "p",
+   "seg": "Preiseinstieg",
+   "notiz": "Niedrigpreismarke von Coop Sverige",
+   "se": "p",
+   "nur": "se"
   }
  ],
  "laender": {
@@ -5128,6 +5281,14 @@
     "Meny",
     "REMA 1000",
     "Coop Extra"
+   ]
+  },
+  "se": {
+   "ketten": [
+    "ICA",
+    "Willys",
+    "Hemköp",
+    "Coop"
    ]
   }
  }
