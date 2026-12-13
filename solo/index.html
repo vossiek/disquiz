@@ -570,13 +570,14 @@ function setupUni(){
   <b class="opthead">Optionen</b>
   <label><span id="rlab">${solo?'Fragen':'Runden pro Spieler'}</span><select id="rounds">${[3,5,8,10].map(x=>`<option value="${x}"${x===rd?' selected':''}>${x}</option>`).join('')}</select></label>
   ${n>=5?`<label class="chip opt-x"><input type="checkbox" id="ko"${P.ko?' checked':''}> <span><b>K.-o.-Modus</b>: Nach jeder Etappe fliegt das letzte Team raus, bei Gleichstand hinten entscheidet ein Stechen. Die letzten zwei spielen das Finale, am Ende mit je einer Master-Frage.</span></label>`:`<p class="kohint"><b>K.-o.-Turnier</b> ab 5 Spielern oder Teams${AUTH_ON&&!A.s?' mit kostenlosem Konto':''}: Nach jeder Etappe fliegt das letzte Team raus, bis zwei im Finale stehen. Noch ${5-n} oben im gelben Band hinzufügen.</p>`}
-  <label class="chip opt-x"><input type="checkbox" id="master"${P.master===false?'':' checked'}> <span><b>${solo?'Master-Frage':'Master-Runde'}</b>: ${solo?'Zum Schluss ordnest du mehrere Marken ihren Ketten zu.':'Zum Schluss ordnet jeder Spieler oder jedes Team mehrere Marken ihren Ketten zu.'} Alles richtig bringt 2 Bonuspunkte.</span></label>
+  <label class="chip opt-x"><input type="checkbox" id="master"${P.master===false?'':' checked'}> <span><b>${solo?'Master-Frage':'Master-Runde'}</b>: ${solo?'Zum Schluss ordnest du mehrere Marken ihren Ketten zu.':'Zum Schluss ordnet jeder Spieler oder jedes Team mehrere Marken ihren Ketten zu.'} Alles richtig bringt 2 Bonuspunkte.<span id="mko" class="muted" hidden> Im K.-o.-Modus immer dabei: Das Finale endet mit Master-Fragen.</span></span></label>
   <div class="chainbox"><b>${solo?'Bei diesen Ketten kaufst du ein':'Diese Ketten sind im Spiel'}</b>${chips}</div>
   <div class="row"><button class="btn red" id="go">Los geht’s</button></div>
  </div></div>`;
  const ko=()=>!!($('ko')&&$('ko').checked);
- const sync=()=>{$('master').disabled=ko();$('rlab').textContent=ko()?'Runden pro Spieler in Etappe 1':solo?'Fragen':'Runden pro Spieler'};sync();
- $('su').onchange=e=>{if(e.target.id==='rounds')P.rounds=+e.target.value;else if(e.target.id==='ko'){P.ko=ko();if(P.ko&&+$('rounds').value>5){$('rounds').value=3;P.rounds=3}}else if(e.target.id==='master')P.master=e.target.checked;
+ /* Im K.-o.-Modus gehört die Master-Frage zum Finale: angehakt und nicht abwählbar, danach gilt wieder die eigene Wahl */
+ const sync=()=>{const m=$('master');m.checked=ko()||P.master!==false;$('mko').hidden=!ko();$('rlab').textContent=ko()?'Runden pro Spieler in Etappe 1':solo?'Fragen':'Runden pro Spieler'};sync();
+ $('su').onchange=e=>{if(e.target.id==='rounds')P.rounds=+e.target.value;else if(e.target.id==='ko'){P.ko=ko();if(P.ko&&+$('rounds').value>5){$('rounds').value=3;P.rounds=3}}else if(e.target.id==='master'){if(ko())e.target.checked=true;else P.master=e.target.checked}
   else{const L=e.target.closest('.chips')?.dataset.l;if(L==='DE')P.ch=pick('DE');else if(L)(P.lk||(P.lk={}))[L]=pick(L)}sync()};
  $('go').onclick=()=>{
   const ch=here.includes('DE')?pick('DE'):P.ch||KET.filter(k=>!OPTIONAL.includes(k)),lk={};
