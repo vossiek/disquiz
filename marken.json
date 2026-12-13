@@ -6123,11 +6123,11 @@
    "nur": "uk"
   },
   {
-   "name": "Duchy Organic",
+   "name": "Duchy",
    "kette": "Waitrose",
    "kat": "Bio",
    "quelle": "o",
-   "notiz": "mit der Duchy-Stiftung von König Charles",
+   "notiz": "mit der Duchy-Stiftung von König Charles; auf der Packung „Waitrose Duchy Organic“",
    "uk": "o",
    "nur": "uk"
   },
@@ -6238,13 +6238,14 @@
    "nur": "uk"
   },
   {
-   "name": "Rowan Hill Bakery",
+   "name": "Rowan Hill",
    "kette": "Lidl",
    "kat": "Brot & Backen",
    "quelle": "p",
    "ie": "w",
    "uk": "p",
-   "nur": "uk"
+   "nur": "uk",
+   "notiz": "auf der Packung „Rowan Hill Bakery“"
   },
   {
    "name": "Birchwood",
