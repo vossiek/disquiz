@@ -79,6 +79,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 .lhead{margin:10px 0 4px;font-weight:700}
 .opt-x{justify-self:start;align-items:flex-start;white-space:normal;border-radius:8px}.chip.opt-x input{flex:none;margin:3px 8px 0 0;accent-color:var(--r)}
 .opthead{margin-bottom:-8px}
+.uil{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-weight:600}.uil span{margin-right:4px}.uil button{border:2px solid #17171a;background:#fff;color:#17171a;border-radius:999px;padding:5px 14px;font:600 15px Barlow;cursor:pointer}.uil button[aria-pressed=true]{background:#17171a;color:#fff}
 .chainbox{border-top:2px solid currentColor;padding-top:14px;margin-top:6px}
 .footbtn{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer}
 .step{display:flex;gap:6px;align-items:center}.step span{min-width:9.5em;font-weight:600}
@@ -114,8 +115,8 @@ footer a{color:inherit}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
 <header class="top"><div class="wrap">
 <div class="acct" id="acct"></div>
-<h1>DisQuiz – das Handelsmarken-Quiz</h1>
-<p>Parkside, Milsani, BioBio: Welche Eigenmarke gehört zu welcher Kette? Reihum ziehen, raten, punkten.</p>
+<h1 id="h1">DisQuiz – das Handelsmarken-Quiz</h1>
+<p id="lead">Parkside, Milsani, BioBio: Welche Eigenmarke gehört zu welcher Kette? Reihum ziehen, raten, punkten.</p>
 <div class="score" id="score"></div>
 </div></header>
 
@@ -134,7 +135,7 @@ footer a{color:inherit}
 </div>
 <table class="stack"><thead><tr><th>Marke</th><th>Kette</th><th>Kategorie</th><th>Info</th><th>Quelle</th></tr></thead><tbody id="tb"></tbody></table>
 </section>
-<footer>Markennamen gehören den jeweiligen Handelsunternehmen.<p class="legal"><a href="?marken">Markendatenbank</a> · <button class="footbtn" type="button" data-mk>Eigenmarke melden</button> · <a href="/quellen/">Quellen</a> · <a href="/impressum/">Impressum</a> · <a href="/datenschutz/">Datenschutz</a></p></footer>
+<footer><span id="fnote">Markennamen gehören den jeweiligen Handelsunternehmen.</span><p class="legal"><a href="?marken" id="fdb">Markendatenbank</a> · <button class="footbtn" type="button" data-mk id="fmk">Eigenmarke melden</button> · <a href="/quellen/" id="fqu">Quellen</a> · <a href="/impressum/">Impressum</a> · <a href="/datenschutz/" id="fds">Datenschutz</a></p></footer>
 </main>
 
 <script>
@@ -143,7 +144,12 @@ const DB={"_info":"Handelsmarken-Datenbank v0.9 (Stand 09.12.2026). quelle: o = 
 /* Länder (nur /beta, gesetzt von build.py): Spieler und Teams tragen eine Flagge. Wer 🇦🇹, 🇨🇭 oder 🇪🇸 trägt, bekommt Fragen zu Marken, die es dort gibt.
    Ohne den Schalter bleiben ausländische Ketten und Marken, die es nur im Ausland gibt, ganz außen vor */
 const LAENDER=false;
+/* Spielsprache der Bedienung (nur mit Länderflaggen, also /beta): Deutsch oder Spanisch. Start nach Browsersprache, Wahl wird gemerkt.
+   Die Sprache der Fragekarte stellt jedes Team selbst ein (Sprachfeld am Chip). */
+let UL='de';if(LAENDER)try{UL=localStorage.getItem('dq-ui')||((navigator.language||'').toLowerCase().startsWith('es')?'es':'de');if(!['de','es'].includes(UL))UL='de'}catch(e){}
+const t=(de,es)=>UL==='es'?es:de;
 const LANDS=['DE','AT','CH','ES'],FLAG={DE:'🇩🇪',AT:'🇦🇹',CH:'🇨🇭',ES:'🇪🇸'},LANDNAME={DE:'Deutschland',AT:'Österreich',CH:'Schweiz',ES:'Spanien'},LANDIN={DE:'in Deutschland',AT:'in Österreich',CH:'in der Schweiz',ES:'in Spanien'};
+const landName=L=>UL==='es'?{DE:'Alemania',AT:'Austria',CH:'Suiza',ES:'España'}[L]:LANDNAME[L];
 const M=DB.marken.filter(m=>LAENDER||DB.ketten.includes(m.kette)&&!m.nur), KET=DB.ketten, KATS=[...new Set(M.map(m=>m.kat))].sort((a,b)=>a.localeCompare(b,'de'));
 const SRC={o:'offiziell',p:'Presse/Portal',k:'kaufDA 2022',w:'ungeprüft'};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -164,7 +170,7 @@ const SOLO_ROUNDS=8, PARTY_URL='../', SOLO_PATH='solo/', SOLO_URL='https://disqu
 const AUTH={url:'https://sdyojumdrtjrfljfxqpe.supabase.co',key:'sb_publishable_E0Qjvu7braUzNvZI1Sa8rg_j_Jg2XWp',privacy:'/datenschutz/'};
 const AUTH_ON=!SOLO&&!!(AUTH.url&&AUTH.key);
 const CONSENT_V='2026-12-v1';
-const CONSENT_TXT='Ich möchte Neuigkeiten und Angebote von DisQuiz per E-Mail bekommen. Das ist freiwillig und lässt sich jederzeit abbestellen.';
+const consentTxt=()=>t('Ich möchte Neuigkeiten und Angebote von DisQuiz per E-Mail bekommen. Das ist freiwillig und lässt sich jederzeit abbestellen.','Quiero recibir novedades y ofertas de DisQuiz por correo electrónico. Es voluntario y puedo darme de baja en cualquier momento.');
 const A={
  s:null,err:'',note:'',
  was(){try{return !!localStorage.getItem('dq-was')}catch(e){return false}},
@@ -174,7 +180,7 @@ const A={
   const j=await r.json().catch(()=>({}));
   if(!r.ok)throw Object.assign(new Error(j.msg||j.error_description||j.message||'Fehler'),{status:r.status});
   return j},
- consent(on){return {marketing:!!on,marketing_text:CONSENT_V,marketing_at:new Date().toISOString()}},
+ consent(on){return {marketing:!!on,marketing_text:CONSENT_V+(UL==='es'?'-es':''),marketing_at:new Date().toISOString()}},
  /* Die Einwilligung wird beim ersten Login mit dem Konto angelegt; der Klick auf den Link bestätigt die Adresse */
  send(email,on){try{localStorage.setItem('dq-mk',on?'1':'')}catch(e){}return this.api('/auth/v1/otp?redirect_to='+encodeURIComponent(location.origin+location.pathname),{method:'POST',body:{email,create_user:true,data:this.consent(on)}})},
  take(t,u){try{localStorage.setItem('dq-was','1')}catch(e){}this.save({at:t.access_token,rt:t.refresh_token,exp:Date.now()+(+t.expires_in||3600)*1000,email:u.email,marketing:!!(u.user_metadata&&u.user_metadata.marketing)})},
@@ -184,12 +190,12 @@ const A={
   const h=new URLSearchParams(location.hash.slice(1));
   if(h.get('access_token')||h.get('error')){
    history.replaceState(null,'',location.pathname+location.search);
-   if(h.get('error')){this.err=h.get('error_code')==='otp_expired'?'Der Link ist abgelaufen oder wurde schon benutzt. Fordere einen neuen an.':'Die Anmeldung hat nicht geklappt. Fordere einen neuen Link an.';return}
+   if(h.get('error')){this.err=h.get('error_code')==='otp_expired'?t('Der Link ist abgelaufen oder wurde schon benutzt. Fordere einen neuen an.','El enlace ha caducado o ya se ha usado. Pide uno nuevo.'):t('Die Anmeldung hat nicht geklappt. Fordere einen neuen Link an.','No se ha podido iniciar sesión. Pide un enlace nuevo.');return}
    try{const t={access_token:h.get('access_token'),refresh_token:h.get('refresh_token'),expires_in:h.get('expires_in')};this.take(t,await this.api('/auth/v1/user',{token:t.access_token}));
     /* Wer schon ein Konto hat und das Häkchen diesmal gesetzt hat: Einwilligung jetzt nachtragen */
     let mk='';try{mk=localStorage.getItem('dq-mk');localStorage.removeItem('dq-mk')}catch(e){}
     if(mk&&!this.s.marketing)await this.setMarketing(true).catch(()=>{})}
-   catch(e){this.err='Die Anmeldung hat nicht geklappt. Fordere einen neuen Link an.'}
+   catch(e){this.err=t('Die Anmeldung hat nicht geklappt. Fordere einen neuen Link an.','No se ha podido iniciar sesión. Pide un enlace nuevo.')}
    return}
   /* Abgelaufene Sitzung erneuern. Ohne Netz bleibt man angemeldet, damit das Spiel auch im Funkloch läuft */
   if(this.s&&this.s.exp<Date.now()+60000)await this.fresh().catch(()=>{});
@@ -209,35 +215,35 @@ const A={
 };
 function loginCard(){
  const back=UNI&&A.was();
- $('stage').innerHTML=`<div class="tag new"><span class="kind">${UNI?'Ab 3 Spielern oder Teams':'Party-Version'}</span>
- <div class="q">${back?'Melde dich wieder an':UNI?'Melde dich an, dann spielen bis zu 8 Spieler oder Teams':'Melde dich an und spiel mit Freunden'}</div>
- <p class="muted" style="margin-top:-8px">${back?'Auf diesem Gerät warst du schon angemeldet, hast dich aber abgemeldet oder die Anmeldung ist abgelaufen. Dein Konto gibt es noch. DisQuiz hat kein Passwort, deshalb meldest du dich immer mit einem Link per E-Mail an: Adresse eingeben, Link öffnen, weiterspielen. Solange du dich nicht abmeldest, bleibst du in diesem Browser angemeldet.':UNI?'Allein und zu zweit geht es ohne Konto. Ab drei Spielern oder Teams brauchst du ein kostenloses Konto, dafür gibt es Nenne 3 und ab fünf den K.-o.-Modus. Du bekommst einen Link per E-Mail, ein Passwort brauchst du nicht.':'Bis zu 8 Teams, Nenne 3 und Master-Runde. Du bekommst einen Link per E-Mail, ein Passwort brauchst du nicht.'}</p>
+ $('stage').innerHTML=`<div class="tag new"><span class="kind">${UNI?t('Ab 3 Spielern oder Teams','A partir de 3 jugadores o equipos'):'Party-Version'}</span>
+ <div class="q">${back?t('Melde dich wieder an','Vuelve a iniciar sesión'):UNI?t('Melde dich an, dann spielen bis zu 8 Spieler oder Teams','Inicia sesión y jugad hasta 8 jugadores o equipos'):'Melde dich an und spiel mit Freunden'}</div>
+ <p class="muted" style="margin-top:-8px">${UL==='es'?(back?'En este dispositivo ya habías iniciado sesión, pero la cerraste o caducó. Tu cuenta sigue existiendo. DisQuiz no usa contraseña: siempre entras con un enlace por correo. Escribe tu dirección, abre el enlace y sigue jugando. Mientras no cierres sesión, seguirás conectado en este navegador.':'Solo o en pareja se juega sin cuenta. A partir de tres jugadores o equipos necesitas una cuenta gratuita; a cambio tienes «Di 3» y, a partir de cinco, el modo eliminatoria. Recibes un enlace por correo, no hace falta contraseña.'):back?'Auf diesem Gerät warst du schon angemeldet, hast dich aber abgemeldet oder die Anmeldung ist abgelaufen. Dein Konto gibt es noch. DisQuiz hat kein Passwort, deshalb meldest du dich immer mit einem Link per E-Mail an: Adresse eingeben, Link öffnen, weiterspielen. Solange du dich nicht abmeldest, bleibst du in diesem Browser angemeldet.':UNI?'Allein und zu zweit geht es ohne Konto. Ab drei Spielern oder Teams brauchst du ein kostenloses Konto, dafür gibt es Nenne 3 und ab fünf den K.-o.-Modus. Du bekommst einen Link per E-Mail, ein Passwort brauchst du nicht.':'Bis zu 8 Teams, Nenne 3 und Master-Runde. Du bekommst einen Link per E-Mail, ein Passwort brauchst du nicht.'}</p>
  ${A.err?`<div class="reveal"><b>${esc(A.err)}</b></div>`:''}
  <form class="setup" id="lf">
-  <label>Deine E-Mail-Adresse<input id="mail" type="email" required autocomplete="email" placeholder="name@beispiel.de"></label>
-  <label class="chip" style="justify-self:start;align-items:flex-start;white-space:normal;border-radius:8px"><input type="checkbox" id="mk" style="flex:none;width:20px;height:20px;margin:3px 8px 0 0"> <span>${esc(CONSENT_TXT)}</span></label>
-  ${AUTH.privacy?`<p class="muted">Wir speichern deine E-Mail-Adresse für die Anmeldung. Mehr dazu in der <a href="${esc(AUTH.privacy)}" style="color:inherit">Datenschutzerklärung</a>.</p>`:''}
-  <div class="row"><button class="btn red" id="go">Link schicken</button>${UNI?'<button class="btn" type="button" id="lback">Zurück zum Spiel</button>':`<a class="btn" href="${SOLO_PATH}">Erst allein testen</a>`}</div>
+  <label>${t('Deine E-Mail-Adresse','Tu correo electrónico')}<input id="mail" type="email" required autocomplete="email" placeholder="${t('name@beispiel.de','nombre@ejemplo.es')}"></label>
+  <label class="chip" style="justify-self:start;align-items:flex-start;white-space:normal;border-radius:8px"><input type="checkbox" id="mk" style="flex:none;width:20px;height:20px;margin:3px 8px 0 0"> <span>${esc(consentTxt())}</span></label>
+  ${AUTH.privacy?`<p class="muted">${t('Wir speichern deine E-Mail-Adresse für die Anmeldung. Mehr dazu in der','Guardamos tu correo para el inicio de sesión. Más información en la')} <a href="${esc(AUTH.privacy)}" style="color:inherit">${t('Datenschutzerklärung','política de privacidad (en alemán)')}</a>.</p>`:''}
+  <div class="row"><button class="btn red" id="go">${t('Link schicken','Enviar enlace')}</button>${UNI?`<button class="btn" type="button" id="lback">${t('Zurück zum Spiel','Volver al juego')}</button>`:`<a class="btn" href="${SOLO_PATH}">Erst allein testen</a>`}</div>
  </form></div>`;
  A.err='';
  if(UNI){$('lback').onclick=()=>{try{localStorage.removeItem('dq-want')}catch(e){}setup()};editChips()}
  $('lf').onsubmit=async e=>{
   e.preventDefault();const mail=$('mail').value.trim();if(!mail)return;
-  $('go').disabled=true;$('go').textContent='Wird gesendet …';
+  $('go').disabled=true;$('go').textContent=t('Wird gesendet …','Enviando…');
   try{await A.send(mail,$('mk').checked);
-   $('stage').innerHTML=`<div class="tag new"><span class="kind">Fast geschafft</span><div class="q">Schau in dein Postfach</div>
-   <p class="muted" style="margin-top:-8px">Wir haben einen Link an <b>${esc(mail)}</b> geschickt. Öffne ihn auf diesem Gerät, dann geht es direkt los. Nichts angekommen? Schau im Spam-Ordner nach.</p>
-   <div class="row"><button class="btn" id="back">Andere Adresse</button>${UNI?'<button class="btn" id="lback">Zurück zum Spiel</button>':''}</div></div>`;
+   $('stage').innerHTML=`<div class="tag new"><span class="kind">${t('Fast geschafft','Casi listo')}</span><div class="q">${t('Schau in dein Postfach','Mira tu correo')}</div>
+   <p class="muted" style="margin-top:-8px">${t(`Wir haben einen Link an <b>${esc(mail)}</b> geschickt. Öffne ihn auf diesem Gerät, dann geht es direkt los. Nichts angekommen? Schau im Spam-Ordner nach.`,`Hemos enviado un enlace a <b>${esc(mail)}</b>. Ábrelo en este dispositivo y empezáis enseguida. El correo llega en alemán. ¿No ha llegado nada? Mira en la carpeta de spam.`)}</p>
+   <div class="row"><button class="btn" id="back">${t('Andere Adresse','Otra dirección')}</button>${UNI?`<button class="btn" id="lback">${t('Zurück zum Spiel','Volver al juego')}</button>`:''}</div></div>`;
    $('back').onclick=loginCard;if(UNI)$('lback').onclick=setup}
-  catch(err){$('go').disabled=false;$('go').textContent='Link schicken';A.err=err.status===429?'Zu viele Versuche. Warte bitte eine Minute.':err.status?'Das hat nicht geklappt. Prüfe die Adresse und versuch es noch einmal.':'Keine Verbindung. Versuch es gleich noch einmal.';loginCard()}
+  catch(err){$('go').disabled=false;$('go').textContent=t('Link schicken','Enviar enlace');A.err=err.status===429?t('Zu viele Versuche. Warte bitte eine Minute.','Demasiados intentos. Espera un minuto.'):err.status?t('Das hat nicht geklappt. Prüfe die Adresse und versuch es noch einmal.','No ha funcionado. Revisa la dirección y vuelve a intentarlo.'):t('Keine Verbindung. Versuch es gleich noch einmal.','Sin conexión. Inténtalo de nuevo en un momento.');loginCard()}
  };
 }
 /* Zeile oben rechts im Kopf: wer angemeldet ist, Newsletter an/aus, Abmelden */
 function account(){
  if(!AUTH_ON||!A.s){$('acct').innerHTML='';return}
- $('acct').innerHTML=`<span>Angemeldet als <b>${esc(A.s.email)}</b></span><button class="link" id="nl">Newsletter: ${A.s.marketing?'an':'aus'}</button><button class="link" id="out" title="Löscht die Anmeldung in diesem Browser. Dein Konto bleibt bestehen.">Abmelden</button>`;
- $('nl').onclick=async()=>{const on=!A.s.marketing;if(on&&!confirm(CONSENT_TXT))return;
-  try{await A.setMarketing(on);$('nl').textContent='Newsletter: '+(A.s.marketing?'an':'aus')}catch(e){$('nl').textContent='Hat nicht geklappt, noch einmal?'}};
+ $('acct').innerHTML=`<span>${t('Angemeldet als','Sesión de')} <b>${esc(A.s.email)}</b></span><button class="link" id="nl">Newsletter: ${A.s.marketing?t('an','sí'):t('aus','no')}</button><button class="link" id="out" title="${t('Löscht die Anmeldung in diesem Browser. Dein Konto bleibt bestehen.','Cierra la sesión en este navegador. Tu cuenta se mantiene.')}">${t('Abmelden','Cerrar sesión')}</button>`;
+ $('nl').onclick=async()=>{const on=!A.s.marketing;if(on&&!confirm(consentTxt()))return;
+  try{await A.setMarketing(on);$('nl').textContent='Newsletter: '+(A.s.marketing?t('an','sí'):t('aus','no'))}catch(e){$('nl').textContent=t('Hat nicht geklappt, noch einmal?','No ha funcionado, ¿otra vez?')}};
  $('out').onclick=async()=>{await A.out();A.note='out';S.card=null;S.players=[];renderScore();setup()};
 }
 /* Anonyme Nutzungszahlen: nur Zähler (Besuch, Spielstart, Spielende) mit den gewählten Einstellungen.
@@ -251,13 +257,13 @@ function track(ev,data){
 }
 /* Hinweise: Fehler in einer Frage oder eine fehlende Eigenmarke. Gehen anonym an Supabase (Tabelle dq_feedback),
    mit der Frage und den Antworten, aber ohne Namen der Spieler. Auswertung unter /stats/. */
-const fbBtn=()=>`<button class="fbq" type="button">Stimmt hier was nicht?</button>`;
-const FBK=[['antwort','Die Antwort stimmt nicht'],['frage','Die Frage ist irreführend'],['keine','Ist keine Eigenmarke'],['alt','Gibt es dort nicht (mehr)'],['sonst','Etwas anderes']];
+const fbBtn=()=>`<button class="fbq" type="button">${t('Stimmt hier was nicht?','¿Algo no cuadra?')}</button>`;
+const FBK=()=>[['antwort',t('Die Antwort stimmt nicht','La respuesta no es correcta')],['frage',t('Die Frage ist irreführend','La pregunta confunde')],['keine',t('Ist keine Eigenmarke','No es marca blanca')],['alt',t('Gibt es dort nicht (mehr)','Ya no existe allí')],['sonst',t('Etwas anderes','Otra cosa')]];
 function fbSend(kind,data){
  if(!METRICS.url)return Promise.reject(new Error('aus'));
  return fetch(METRICS.url+'/rest/v1/dq_feedback',{method:'POST',headers:{apikey:METRICS.key,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({kind,page:PAGE,data})}).then(r=>{if(!r.ok)throw new Error(r.status)})}
 const plain=h=>{const d=document.createElement('div');d.innerHTML=h||'';return d.textContent.replace(/\s+/g,' ').trim()};
-const fbFail='Das hat nicht geklappt. Schreib uns gern an <a href="mailto:disquiz@vossiek.io">disquiz@vossiek.io</a>.';
+const fbFail=()=>t('Das hat nicht geklappt. Schreib uns gern an','No ha funcionado. Escríbenos a')+' <a href="mailto:disquiz@vossiek.io">disquiz@vossiek.io</a>.';
 function fbCtx(){const c=S.card;if(!c)return {};const o={typ:plain(c.kind),frage:plain(c.q).slice(0,240),land:landP()};
  if(c.sub)o.zusatz=plain(c.sub).slice(0,200);
  if(c.ans!=null)o.antwort=String(c.ans).slice(0,80);
@@ -269,35 +275,35 @@ function fbCtx(){const c=S.card;if(!c)return {};const o={typ:plain(c.kind),frage
 document.addEventListener('click',e=>{
  const b=e.target.closest('.fbq');
  if(b){const ctx=fbCtx();let k='';const box=document.createElement('div');box.className='fbbox';
-  box.innerHTML=`<b>Was stimmt nicht?</b><div class="fbks">${FBK.map(([v,l])=>`<button type="button" data-v="${v}">${l}</button>`).join('')}</div>
-  <textarea maxlength="300" rows="2" aria-label="Was wäre richtig?" placeholder="Was wäre richtig? Optional, bitte keine Namen oder Adressen"></textarea>
-  <div class="row"><button class="btn" type="button" disabled>Hinweis senden</button></div><p class="muted fbmsg" style="margin:6px 0 0"></p>`;
+  box.innerHTML=`<b>${t('Was stimmt nicht?','¿Qué falla?')}</b><div class="fbks">${FBK().map(([v,l])=>`<button type="button" data-v="${v}">${l}</button>`).join('')}</div>
+  <textarea maxlength="300" rows="2" aria-label="${t('Was wäre richtig?','¿Qué sería lo correcto?')}" placeholder="${t('Was wäre richtig? Optional, bitte keine Namen oder Adressen','¿Qué sería lo correcto? Opcional, sin nombres ni direcciones')}"></textarea>
+  <div class="row"><button class="btn" type="button" disabled>${t('Hinweis senden','Enviar aviso')}</button></div><p class="muted fbmsg" style="margin:6px 0 0"></p>`;
   b.replaceWith(box);
   const send=box.querySelector('.btn'),ta=box.querySelector('textarea');
   box.querySelectorAll('.fbks button').forEach(x=>x.onclick=()=>{k=x.dataset.v;box.querySelectorAll('.fbks button').forEach(y=>y.classList.toggle('sel',y===x));send.disabled=false});
   send.onclick=()=>{send.disabled=true;fbSend('frage',{...ctx,grund:k,text:ta.value.trim().slice(0,300)})
-   .then(()=>{box.innerHTML='<b>Danke!</b> <span class="muted">Dein Hinweis ist angekommen. Wir prüfen ihn und korrigieren die Frage, wenn nötig.</span>'})
-   .catch(()=>{send.disabled=false;box.querySelector('.fbmsg').innerHTML=fbFail})};
+   .then(()=>{box.innerHTML=t('<b>Danke!</b> <span class="muted">Dein Hinweis ist angekommen. Wir prüfen ihn und korrigieren die Frage, wenn nötig.</span>','<b>¡Gracias!</b> <span class="muted">Hemos recibido tu aviso. Lo revisaremos y corregiremos la pregunta si hace falta.</span>')})
+   .catch(()=>{send.disabled=false;box.querySelector('.fbmsg').innerHTML=fbFail()})};
   return}
  if(e.target.closest('[data-mk]'))markeForm();
 });
 function markeForm(){
  let d=$('mkdlg');if(!d){d=document.createElement('dialog');d.id='mkdlg';document.body.appendChild(d)}
  const ks=[...new Set([...KET,...LANDS.slice(1).flatMap(L=>(DB.laender[L.toLowerCase()]||{}).ketten||[])])].sort((a,b)=>a.localeCompare(b,'de'));
- d.innerHTML=`<form id="mkf"><h2>Eigenmarke melden</h2><p class="muted" style="margin:0">Fehlt eine Marke, hat eine Kette eine neue oder ist eine verschwunden? Wir prüfen jeden Hinweis, bevor er ins Spiel kommt.</p>
- <label>Marke<input name="marke" required maxlength="60" autocomplete="off"></label>
- <label>Kette<input name="kette" required maxlength="40" list="mkk" autocomplete="off"></label><datalist id="mkk">${ks.map(k=>`<option value="${esc(k)}">`).join('')}</datalist>
- <label>Land<select name="land">${LANDS.map(L=>`<option value="${L}">${FLAG[L]} ${LANDNAME[L]}</option>`).join('')}</select></label>
- <label>Was gibt es unter der Marke? <span class="muted" style="font-weight:400">optional</span><input name="notiz" maxlength="200" placeholder="z. B. Kaffee, neu seit 2026, oder: gibt es nicht mehr" autocomplete="off"></label>
+ d.innerHTML=`<form id="mkf"><h2>${t('Eigenmarke melden','Avisar de una marca blanca')}</h2><p class="muted" style="margin:0">${t('Fehlt eine Marke, hat eine Kette eine neue oder ist eine verschwunden? Wir prüfen jeden Hinweis, bevor er ins Spiel kommt.','¿Falta una marca, una cadena tiene una nueva o alguna ha desaparecido? Revisamos cada aviso antes de que entre en el juego.')}</p>
+ <label>${t('Marke','Marca')}<input name="marke" required maxlength="60" autocomplete="off"></label>
+ <label>${t('Kette','Cadena')}<input name="kette" required maxlength="40" list="mkk" autocomplete="off"></label><datalist id="mkk">${ks.map(k=>`<option value="${esc(k)}">`).join('')}</datalist>
+ <label>${t('Land','País')}<select name="land">${LANDS.map(L=>`<option value="${L}">${FLAG[L]} ${landName(L)}</option>`).join('')}</select></label>
+ <label>${t('Was gibt es unter der Marke?','¿Qué se vende con esa marca?')} <span class="muted" style="font-weight:400">${t('optional','opcional')}</span><input name="notiz" maxlength="200" placeholder="${t('z. B. Kaffee, neu seit 2026, oder: gibt es nicht mehr','p. ej. café, nueva desde 2026, o: ya no existe')}" autocomplete="off"></label>
  <p class="muted fbmsg" style="margin:8px 0 0"></p>
- <div class="row" style="margin-top:12px"><button class="btn">Melden</button><button class="btn alt" type="button" id="mkx">Abbrechen</button></div></form>`;
+ <div class="row" style="margin-top:12px"><button class="btn">${t('Melden','Enviar')}</button><button class="btn alt" type="button" id="mkx">${t('Abbrechen','Cancelar')}</button></div></form>`;
  try{d.querySelector('select').value=(S.players&&cur()&&cur().land)||'DE'}catch(e){}
  d.showModal();
  $('mkx').onclick=()=>d.close();
  $('mkf').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target),v=n=>String(f.get(n)||'').trim(),btn=e.target.querySelector('.btn');btn.disabled=true;
   fbSend('marke',{marke:v('marke').slice(0,60),kette:v('kette').slice(0,40),land:v('land'),notiz:v('notiz').slice(0,200)})
-   .then(()=>{d.innerHTML='<h2>Danke!</h2><p>Dein Hinweis ist angekommen. Wenn sich die Marke bestätigt, kommt sie in die Datenbank.</p><div class="row"><button class="btn" type="button" id="mkx">Schließen</button></div>';$('mkx').onclick=()=>d.close()})
-   .catch(()=>{btn.disabled=false;d.querySelector('.fbmsg').innerHTML=fbFail})};
+   .then(()=>{d.innerHTML=t('<h2>Danke!</h2><p>Dein Hinweis ist angekommen. Wenn sich die Marke bestätigt, kommt sie in die Datenbank.</p>','<h2>¡Gracias!</h2><p>Hemos recibido tu aviso. Si se confirma la marca, la añadiremos a la base de datos.</p>')+`<div class="row"><button class="btn" type="button" id="mkx">${t('Schließen','Cerrar')}</button></div>`;$('mkx').onclick=()=>d.close()})
+   .catch(()=>{btn.disabled=false;d.querySelector('.fbmsg').innerHTML=fbFail()})};
 }
 const gameInfo=()=>({...(LAENDER?Object.fromEntries(LANDS.slice(1).map(L=>[L.toLowerCase(),(S.ko?S.ko.all:S.players).filter(p=>p.land===L).length])):{}),mode:alone()?'solo':S.ko?'ko':'party',rounds:S.rounds,teams:S.ko?S.ko.all.length:S.players.length,chains:S.chains.length,regional:S.chains.some(k=>OPTIONAL.includes(k)),master:!!S.master});
 const OPTIONAL=['Norma','Netto Scottie','famila Nordost','Combi / famila Nordwest'];
@@ -394,8 +400,8 @@ function quipFor(c,right,pick,l='de'){const quip=(k,v)=>quipL(k,v,l);
 /* Anzeigesprache pro Spieler oder Team (nur mit Länderflaggen, also /beta). Die Fragekarte erscheint in der Sprache des Teams,
    bei gemischten Teams in zwei Sprachen untereinander. Die Bedienung (Spielstart, Kassensturz) bleibt deutsch.
    Marken- und Kettennamen werden nicht übersetzt, Notizen zu Marken gibt es nur auf Deutsch. */
-const LGS=['de','es','de+es'],LGLAB={de:'DE','es':'ES','de+es':'DE+ES'},LGNAME={de:'Deutsch',es:'Spanisch','de+es':'Deutsch und Spanisch'};
-const lgAt=i=>LAENDER&&S.lgs&&LGS.includes(S.lgs[i])?S.lgs[i]:'de';
+const LGS=['de','es','de+es'],LGLAB={de:'DE','es':'ES','de+es':'DE+ES'},LGNAME0={de:['Deutsch','alemán'],es:['Spanisch','español'],'de+es':['Deutsch und Spanisch','alemán y español']},LGNAME=new Proxy({},{get:(_,k)=>(LGNAME0[k]||[])[UL==='es'?1:0]});
+const lgAt=i=>LAENDER&&S.lgs&&LGS.includes(S.lgs[i])?S.lgs[i]:UL;
 const lgOf=p=>(p&&p.lg)||['de'];
 const KAT_ES={'Baby & Kind':'Bebé y niños','Bio':'Ecológico','Brot & Backen':'Pan y bollería','Drogerie & Kosmetik':'Droguería y cosmética','Elektro & Küche':'Electro y cocina','Fertiggerichte & To-go':'Platos preparados','Fisch':'Pescado','Fleisch, Wurst & Grill':'Carne, embutido y barbacoa','Frei von':'Sin gluten ni lactosa','Getränke':'Bebidas','Haushalt & Putzen':'Hogar y limpieza','Kaffee & Tee':'Café e infusiones','Länderküche':'Cocina del mundo','Milch & Käse':'Lácteos y quesos','Mode, Sport & Wohnen':'Moda, deporte y hogar','Obst & Gemüse':'Frutas y verduras','Preiseinstieg':'Primer precio','Premium & Feinkost':'Gourmet','Regional':'Productos locales','Snacks & Nüsse':'Snacks y frutos secos','Süßwaren & Eis':'Dulces y helados','Tiefkühl':'Congelados','Tiernahrung':'Mascotas','Vegan & Veggie':'Vegano y vegetariano','Vorrat & Gewürze':'Despensa y especias','Werkzeug & Garten':'Bricolaje y jardín',
  'Drogerie, Baby und Haushalt':'Droguería, bebé y hogar','Mode, Technik und Werkzeug':'Moda, tecnología y bricolaje','Lebensmittel und Getränke':'Alimentación y bebidas'};
@@ -441,7 +447,13 @@ const QUIPS_ES={
  decoy:['{p} no existe en ningún sitio. Nos la inventamos y has picado.','¿{p}? Inventada. Pero gracias por la confianza.','{p} sonaba bien, ¿eh? Por eso nos la inventamos.'],
  m0:['Ni un acierto. Estadísticamente, eso es más difícil de lo que parece.','Nada. Seguro que compras por internet.','Cero. Con un dado te habría ido mejor.'],
  mAll:['Todo correcto. Mañana empiezas a reponer.','Pleno. En algún sitio un jefe de zona asiente con orgullo.','Perfecto. No te vayas a la competencia.'],
- mMid:['Aceptable. Para caja vale; para encargado, todavía no.','Regular. La lista de la compra habría ayudado.','Mitad sabido, mitad adivinado. No diremos qué mitad.']
+ mMid:['Aceptable. Para caja vale; para encargado, todavía no.','Regular. La lista de la compra habría ayudado.','Mitad sabido, mitad adivinado. No diremos qué mitad.'],
+ r0:['Por lo visto compras por el color del envase. ¿Otra ronda antes de que alguien se dé cuenta?','Esta ha sido la compra de alguien que siempre pide a domicilio. Otra vez, con los ojos abiertos.','Al menos has encontrado la entrada. La próxima solo puede ir mejor.'],
+ r1:['Cliente habitual. Sabes dónde está la nevera, pero no lo que hay dentro. ¿Otra?','En la media. El encargado aún no se ha fijado en ti. Una ronda más y quizá sí.','Saludas a la cajera, pero ella no sabe tu nombre. Eso tiene arreglo.'],
+ r2:['Encargado de tienda, pero solo en funciones. Para el puesto fijo faltan unos puntos.','Casi arriba. Solo te falta lo que saben los suscriptores del folleto. ¿Otra?','Muy bien. Pero «casi lo sabía todo» no cabe en ninguna placa.'],
+ r3:['Máster de marcas blancas. O es talento natural o es para preocuparse. ¿Lo repites?','Más no se puede. Demuestra que no ha sido suerte.','Da miedo lo bien que lo haces. Una vez es casualidad; dos, competencia.'],
+ out:['{n} queda fuera y desde ahora trae las bebidas.','{n} verá el resto desde la caja.','Para {n}, la tienda ha cerrado.','{n} sale del súper. Por favor, devuelve el carro.','{n} queda fuera. Al menos ya no hace cola.'],
+ last:['El farolillo rojo es para {n}. Alguien tiene que bajar el vidrio al contenedor.','Hoy {n} carga con las bolsas. Las de todos.','{n} queda último y, a cambio, devuelve el carro.','Último puesto para {n}. La moneda del carro, eso sí, se la queda.']
 };
 
 /* Herstellermarken, die man im Regal leicht für Eigenmarken hält. Sie gehören keiner Kette. Wer hier eine Eigenmarke entdeckt: bitte streichen */
@@ -585,7 +597,7 @@ function showTag(){
 }
 
 function renderScore(){
- $('score').innerHTML=(S.ko?S.ko.all:S.players).map(p=>`<div class="pl${p.out?' out':''}${p===S.players[S.turn]&&!S.done&&S.card?' on':''}${S.done&&S.ko&&!p.out?' on':''}">${LAENDER?`<span class="fl" title="${LANDNAME[p.land||'DE']}">${FLAG[p.land||'DE']}</span>${lgOf(p).join('+')!=='de'?`<i class="jk" title="Sprache der Fragen">${lgOf(p).join('+').toUpperCase()}</i>`:''}`:''}${esc(p.n)} <b>${p.s}</b>${p.j?'<i class="jk" title="50:50-Joker noch verfügbar">50:50</i>':''}${p.t?'<i class="jk" title="Tausch-Joker noch verfügbar">⇄</i>':''}</div>`).join('');
+ $('score').innerHTML=(S.ko?S.ko.all:S.players).map(p=>`<div class="pl${p.out?' out':''}${p===S.players[S.turn]&&!S.done&&S.card?' on':''}${S.done&&S.ko&&!p.out?' on':''}">${LAENDER?`<span class="fl" title="${landName(p.land||'DE')}">${FLAG[p.land||'DE']}</span>${lgOf(p).join('+')!=='de'?`<i class="jk" title="${t('Sprache der Fragen','Idioma de las preguntas')}">${lgOf(p).join('+').toUpperCase()}</i>`:''}`:''}${esc(p.n)} <b>${p.s}</b>${p.j?`<i class="jk" title="${t('50:50-Joker noch verfügbar','Comodín 50:50 disponible')}">50:50</i>`:''}${p.t?`<i class="jk" title="${t('Tausch-Joker noch verfügbar','Comodín de cambio disponible')}">⇄</i>`:''}</div>`).join('');
 }
 
 /* /beta: Spieler werden im Kopf als Chips angelegt, umbenannt und entfernt */
@@ -594,55 +606,58 @@ const landOf=i=>LAENDER&&S.lands&&LANDS.includes(S.lands[i])?S.lands[i]:'DE';
 const needLogin=n=>AUTH_ON&&!A.s&&n>FREE;
 function editChips(){
  const N=S.names;
- $('score').innerHTML=N.map((n,i)=>`<span class="pl ed">${LAENDER?`<button class="fl" data-i="${i}" title="${LANDNAME[landOf(i)]}: antippen zum Wechseln" aria-label="Land von ${esc(n)}: ${LANDNAME[landOf(i)]}, antippen zum Wechseln">${FLAG[landOf(i)]}</button><button class="lgb" data-i="${i}" title="Sprache der Fragen: ${LGNAME[lgAt(i)]}, antippen zum Wechseln" aria-label="Sprache von ${esc(n)}: ${LGNAME[lgAt(i)]}, antippen zum Wechseln">${LGLAB[lgAt(i)]}</button>`:''}<input value="${esc(n)}" data-i="${i}" maxlength="20" size="${Math.max(3,n.length)}" autocomplete="off" aria-label="Name von Spieler oder Team ${i+1}">${N.length>1?`<button class="x" data-i="${i}" aria-label="${esc(n)} entfernen">×</button>`:''}</span>`).join('')+
-  (N.length<8?`<button class="pl add" id="padd">+ Spieler/Team${needLogin(N.length+1)?' <i class="jk">mit Konto</i>':''}</button>`:'');
+ $('score').innerHTML=N.map((n,i)=>`<span class="pl ed">${LAENDER?`<button class="fl" data-i="${i}" title="${landName(landOf(i))}: ${t('antippen zum Wechseln','toca para cambiar')}" aria-label="${t('Land von','País de')} ${esc(n)}: ${landName(landOf(i))}">${FLAG[landOf(i)]}</button><button class="lgb" data-i="${i}" title="${t('Sprache der Fragen','Idioma de las preguntas')}: ${LGNAME[lgAt(i)]}, ${t('antippen zum Wechseln','toca para cambiar')}" aria-label="${t('Sprache von','Idioma de')} ${esc(n)}: ${LGNAME[lgAt(i)]}">${LGLAB[lgAt(i)]}</button>`:''}<input value="${esc(n)}" data-i="${i}" maxlength="20" size="${Math.max(3,n.length)}" autocomplete="off" aria-label="${t('Name von Spieler oder Team','Nombre del jugador o equipo')} ${i+1}">${N.length>1?`<button class="x" data-i="${i}" aria-label="${esc(n)} ${t('entfernen','quitar')}">×</button>`:''}</span>`).join('')+
+  (N.length<8?`<button class="pl add" id="padd">${t('+ Spieler/Team','+ Jugador/equipo')}${needLogin(N.length+1)?` <i class="jk">${t('mit Konto','con cuenta')}</i>`:''}</button>`:'');
  $('score').querySelectorAll('input').forEach(x=>{x.oninput=()=>{S.names[+x.dataset.i]=x.value;x.size=Math.max(3,x.value.length);saveNames()};
-  x.onblur=()=>{const i=+x.dataset.i;if(!x.value.trim()){x.value=S.names[i]=i?'Spieler '+(i+1):'Du';saveNames()}}});
+  x.onblur=()=>{const i=+x.dataset.i;if(!x.value.trim()){x.value=S.names[i]=i?t('Spieler ','Jugador ')+(i+1):t('Du','Tú');saveNames()}}});
  $('score').querySelectorAll('.x').forEach(b=>b.onclick=()=>{S.names.splice(+b.dataset.i,1);if(S.lands)S.lands.splice(+b.dataset.i,1);if(S.lgs)S.lgs.splice(+b.dataset.i,1);saveNames();setup()});
  $('score').querySelectorAll('.lgb').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;S.lgs=S.names.map((_,j)=>lgAt(j));S.lgs[i]=LGS[(LGS.indexOf(S.lgs[i])+1)%LGS.length];saveNames();editChips()});
  $('score').querySelectorAll('.fl').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;S.lands=S.names.map((_,j)=>landOf(j));S.lands[i]=LANDS[(LANDS.indexOf(S.lands[i])+1)%LANDS.length];saveNames();setup()});
  $('padd')&&($('padd').onclick=()=>{
   if(needLogin(N.length+1)){try{localStorage.setItem('dq-want','1')}catch(e){}return loginCard()}
-  S.names.push('Spieler '+(N.length+1));saveNames();setup();const ins=$('score').querySelectorAll('input');ins[ins.length-1].select()});
+  S.names.push(t('Spieler ','Jugador ')+(N.length+1));saveNames();setup();const ins=$('score').querySelectorAll('input');ins[ins.length-1].select()});
 }
 function setupUni(){
- let N=S.names&&S.names.length?S.names:['Du'];
+ let N=S.names&&S.names.length?S.names:[t('Du','Tú')];
  /* Wer sich wegen des dritten Spielers angemeldet hat, bekommt ihn jetzt */
  let want='';try{want=localStorage.getItem('dq-want');localStorage.removeItem('dq-want')}catch(e){}
- if(want&&A.s&&N.length===FREE)N=[...N,'Spieler '+(FREE+1)];
+ if(want&&A.s&&N.length===FREE)N=[...N,t('Spieler ','Jugador ')+(FREE+1)];
  if(AUTH_ON&&!A.s)N=N.slice(0,FREE);
  S.names=N.slice(0,8);saveNames();S.card=null;S.done=false;S.ko=null;editChips();
  const n=S.names.length,P=S.pref||(S.pref={}),solo=n===1;
- const deChips=`<div class="chips" data-l="DE">${KET.map(k=>`<label class="chip"><input type="checkbox" value="${esc(k)}"${(P.ch?P.ch.includes(k):!OPTIONAL.includes(k))?' checked':''}> ${esc(k)}${OPTIONAL.includes(k)?' <span class="muted">(regional)</span>':''}</label>`).join('')}</div>`;
+ const deChips=`<div class="chips" data-l="DE">${KET.map(k=>`<label class="chip"><input type="checkbox" value="${esc(k)}"${(P.ch?P.ch.includes(k):!OPTIONAL.includes(k))?' checked':''}> ${esc(k)}${OPTIONAL.includes(k)?` <span class="muted">${t('(regional)','(regional)')}</span>`:''}</label>`).join('')}</div>`;
  /* Mit Länderflaggen: eine Kettenauswahl je Land, das jemand am Tisch trägt */
  const here=LAENDER?LANDS.filter(L=>S.names.some((_,i)=>landOf(i)===L)):['DE'];
  const lChips=L=>`<div class="chips" data-l="${L}">${LK[L].map(k=>`<label class="chip"><input type="checkbox" value="${esc(k)}"${((P.lk||{})[L]||lkDef(L)).includes(k)?' checked':''}> ${esc(k)}${(OPT_L[L]||[]).includes(k)?' <span class="muted">(regional)</span>':''}</label>`).join('')}</div>`;
- const chips=LAENDER?here.map(L=>`<p class="lhead">${FLAG[L]} ${LANDNAME[L]}</p>${L==='DE'?deChips:lChips(L)}`).join(''):deChips;
+ const chips=LAENDER?here.map(L=>`<p class="lhead">${FLAG[L]} ${landName(L)}</p>${L==='DE'?deChips:lChips(L)}`).join(''):deChips;
  const pick=L=>[...document.querySelectorAll(`.chips[data-l="${L}"] input:checked`)].map(i=>i.value);
  const rd=P.rounds||(solo?8:5),note=A.note;A.note='';
- $('stage').innerHTML=`<div class="tag new"><span class="kind">${solo?'Solo-Runde':'Neues Spiel'}</span>
- <div class="q">${solo?'Wie gut kennst du die Eigenmarken?':n+' Spieler oder Teams am Start'}</div>
- ${note==='out'?`<div class="reveal"><b>Du bist abgemeldet.</b> Dein Konto bleibt bestehen. Allein und zu zweit spielst du ohne Anmeldung weiter. Für drei oder mehr Spieler oder Teams schickst du dir einfach wieder einen Link, ein Passwort brauchst du nicht.</div>`:''}
- <p class="muted" style="margin-top:-8px">Spieler oder Teams fügst du oben im gelben Band hinzu, umbenennen geht per Klick auf den Namen.${AUTH_ON&&!A.s?` Allein und zu zweit ohne Anmeldung, ab drei mit kostenlosem Konto.`:''}${n<3?' Statt „Nenne 3“ gibt es die Lückensilbe.':''}${LAENDER?` Die Flagge zeigt, wo jemand einkauft, antippen wechselt (${LANDS.map(L=>FLAG[L]).join(' ')}). Die Ketten wählst du unten je Land. Daneben stellst du die Sprache der Fragen ein: DE, ES oder beides für gemischte Teams.`:''}</p>
+ const es=UL==='es';
+ $('stage').innerHTML=`<div class="tag new"><span class="kind">${solo?t('Solo-Runde','Partida en solitario'):t('Neues Spiel','Nueva partida')}</span>
+ <div class="q">${solo?t('Wie gut kennst du die Eigenmarken?','¿Cuánto sabes de marcas blancas?'):n+t(' Spieler oder Teams am Start',' jugadores o equipos en juego')}</div>
+ ${note==='out'?t(`<div class="reveal"><b>Du bist abgemeldet.</b> Dein Konto bleibt bestehen. Allein und zu zweit spielst du ohne Anmeldung weiter. Für drei oder mehr Spieler oder Teams schickst du dir einfach wieder einen Link, ein Passwort brauchst du nicht.</div>`,`<div class="reveal"><b>Has cerrado sesión.</b> Tu cuenta se mantiene. Solo o en pareja sigues jugando sin cuenta. Para tres o más jugadores o equipos, pide otro enlace; no hace falta contraseña.</div>`):''}
+ <p class="muted" style="margin-top:-8px">${es?`Los jugadores o equipos se añaden arriba, en la franja amarilla; para cambiar el nombre, toca sobre él.${AUTH_ON&&!A.s?' Solo o en pareja sin cuenta; a partir de tres, con cuenta gratuita.':''}${n<3?' En lugar de «Di 3» se juega a la sílaba perdida.':''}${LAENDER?` La bandera indica dónde compra cada uno; tócala para cambiarla (${LANDS.map(L=>FLAG[L]).join(' ')}). Las cadenas se eligen abajo, por país. Al lado se elige el idioma de las preguntas: DE, ES o ambos para equipos mixtos.`:''}`:`Spieler oder Teams fügst du oben im gelben Band hinzu, umbenennen geht per Klick auf den Namen.${AUTH_ON&&!A.s?` Allein und zu zweit ohne Anmeldung, ab drei mit kostenlosem Konto.`:''}${n<3?' Statt „Nenne 3“ gibt es die Lückensilbe.':''}${LAENDER?` Die Flagge zeigt, wo jemand einkauft, antippen wechselt (${LANDS.map(L=>FLAG[L]).join(' ')}). Die Ketten wählst du unten je Land. Daneben stellst du die Sprache der Fragen ein: DE, ES oder beides für gemischte Teams.`:''}`}</p>
  <div class="setup" id="su">
-  <b class="opthead">Optionen</b>
-  <label><span id="rlab">${solo?'Fragen':'Runden pro Spieler'}</span><select id="rounds">${[3,5,8,10].map(x=>`<option value="${x}"${x===rd?' selected':''}>${x}</option>`).join('')}</select></label>
-  ${n>=5?`<label class="chip opt-x"><input type="checkbox" id="ko"${P.ko?' checked':''}> <span><b>K.-o.-Modus</b>: Nach jeder Etappe fliegt das letzte Team raus, bei Gleichstand hinten entscheidet ein Stechen. Die letzten zwei spielen das Finale, am Ende mit je einer Master-Frage.</span></label>`:`<p class="kohint"><b>K.-o.-Turnier</b> ab 5 Spielern oder Teams${AUTH_ON&&!A.s?' mit kostenlosem Konto':''}: Nach jeder Etappe fliegt das letzte Team raus, bis zwei im Finale stehen. Noch ${5-n} oben im gelben Band hinzufügen.</p>`}
-  <label class="chip opt-x"><input type="checkbox" id="master"${P.master===false?'':' checked'}> <span><b>${solo?'Master-Frage':'Master-Runde'}</b>: ${solo?'Zum Schluss ordnest du mehrere Marken ihren Ketten zu.':'Zum Schluss ordnet jeder Spieler oder jedes Team mehrere Marken ihren Ketten zu.'} Alles richtig bringt 2 Bonuspunkte.<span id="mko" class="muted" hidden> Im K.-o.-Modus immer dabei: Das Finale endet mit Master-Fragen.</span></span></label>
-  <div class="chainbox"><b>${solo?'Bei diesen Ketten kaufst du ein':'Diese Ketten sind im Spiel'}</b>${chips}</div>
-  <div class="row"><button class="btn red" id="go">Los geht’s</button></div>
+  <b class="opthead">${t('Optionen','Opciones')}</b>
+  ${LAENDER?`<div class="uil" role="group" aria-label="${t('Spielsprache','Idioma del juego')}"><span>${t('Spielsprache','Idioma del juego')}</span>${[['de','Deutsch'],['es','Español']].map(([k,l])=>`<button type="button" data-ul="${k}" aria-pressed="${UL===k}">${l}</button>`).join('')}</div>`:''}
+  <label><span id="rlab"></span><select id="rounds">${[3,5,8,10].map(x=>`<option value="${x}"${x===rd?' selected':''}>${x}</option>`).join('')}</select></label>
+  ${n>=5?`<label class="chip opt-x"><input type="checkbox" id="ko"${P.ko?' checked':''}> <span>${t('<b>K.-o.-Modus</b>: Nach jeder Etappe fliegt das letzte Team raus, bei Gleichstand hinten entscheidet ein Stechen. Die letzten zwei spielen das Finale, am Ende mit je einer Master-Frage.','<b>Modo eliminatoria</b>: tras cada etapa queda fuera el último equipo; si hay empate abajo, se desempata. Los dos últimos juegan la final, que termina con una pregunta máster para cada uno.')}</span></label>`:`<p class="kohint">${es?`<b>Torneo eliminatorio</b> a partir de 5 jugadores o equipos${AUTH_ON&&!A.s?' con cuenta gratuita':''}: tras cada etapa queda fuera el último equipo, hasta que dos llegan a la final. Añade ${5-n} más arriba, en la franja amarilla.`:`<b>K.-o.-Turnier</b> ab 5 Spielern oder Teams${AUTH_ON&&!A.s?' mit kostenlosem Konto':''}: Nach jeder Etappe fliegt das letzte Team raus, bis zwei im Finale stehen. Noch ${5-n} oben im gelben Band hinzufügen.`}</p>`}
+  <label class="chip opt-x"><input type="checkbox" id="master"${P.master===false?'':' checked'}> <span>${es?`<b>${solo?'Pregunta máster':'Ronda máster'}</b>: ${solo?'Al final asignas varias marcas a su cadena.':'Al final cada jugador o equipo asigna varias marcas a su cadena.'} Todo correcto da 2 puntos extra.<span id="mko" class="muted" hidden> En el modo eliminatoria siempre se incluye: la final termina con preguntas máster.</span>`:`<b>${solo?'Master-Frage':'Master-Runde'}</b>: ${solo?'Zum Schluss ordnest du mehrere Marken ihren Ketten zu.':'Zum Schluss ordnet jeder Spieler oder jedes Team mehrere Marken ihren Ketten zu.'} Alles richtig bringt 2 Bonuspunkte.<span id="mko" class="muted" hidden> Im K.-o.-Modus immer dabei: Das Finale endet mit Master-Fragen.</span>`}</span></label>
+  <div class="chainbox"><b>${solo?t('Bei diesen Ketten kaufst du ein','Compras en estas cadenas'):t('Diese Ketten sind im Spiel','Cadenas en juego')}</b>${chips}</div>
+  <div class="row"><button class="btn red" id="go">${t('Los geht’s','¡Empezamos!')}</button></div>
  </div></div>`;
+ document.querySelectorAll('[data-ul]').forEach(b=>b.onclick=()=>{UL=b.dataset.ul;try{localStorage.setItem('dq-ui',UL)}catch(e){}applyUL();setup()});
  const ko=()=>!!($('ko')&&$('ko').checked);
  /* Im K.-o.-Modus gehört die Master-Frage zum Finale: angehakt und nicht abwählbar, danach gilt wieder die eigene Wahl */
- const sync=()=>{const m=$('master');m.checked=ko()||P.master!==false;$('mko').hidden=!ko();$('rlab').textContent=ko()?'Runden pro Spieler in Etappe 1':solo?'Fragen':'Runden pro Spieler'};sync();
+ const sync=()=>{const m=$('master');m.checked=ko()||P.master!==false;$('mko').hidden=!ko();$('rlab').textContent=ko()?t('Runden pro Spieler in Etappe 1','Rondas por jugador en la etapa 1'):solo?t('Fragen','Preguntas'):t('Runden pro Spieler','Rondas por jugador')};sync();
  $('su').onchange=e=>{if(e.target.id==='rounds')P.rounds=+e.target.value;else if(e.target.id==='ko'){P.ko=ko();if(P.ko&&+$('rounds').value>5){$('rounds').value=3;P.rounds=3}}else if(e.target.id==='master'){if(ko())e.target.checked=true;else P.master=e.target.checked}
   else{const L=e.target.closest('.chips')?.dataset.l;if(L==='DE')P.ch=pick('DE');else if(L)(P.lk||(P.lk={}))[L]=pick(L)}sync()};
  $('go').onclick=()=>{
   const ch=here.includes('DE')?pick('DE'):P.ch||KET.filter(k=>!OPTIONAL.includes(k)),lk={};
   here.filter(L=>L!=='DE').forEach(L=>lk[L]=pick(L));
   const few=here.find(L=>(L==='DE'?ch:lk[L]).length<4);
-  if(few){$('go').textContent=`Mindestens 4 Ketten${LAENDER?' für '+FLAG[few]+' '+LANDNAME[few]:''}`;return}
-  const names=S.names.map((x,i)=>x.trim()||(i?'Spieler '+(i+1):'Du')),k=ko();
+  if(few){$('go').textContent=t('Mindestens 4 Ketten','Mínimo 4 cadenas')+(LAENDER?t(' für ',' para ')+FLAG[few]+' '+landName(few):'');return}
+  const names=S.names.map((x,i)=>x.trim()||(i?t('Spieler ','Jugador ')+(i+1):t('Du','Tú'))),k=ko();
   S={...S,players:names.map((x,i)=>({n:x,land:landOf(i),lg:lgAt(i).split('+'),s:0,j:true,t:true})),turn:0,round:1,rounds:+$('rounds').value,chains:ch,lk,done:false,ko:k?{stage:0,phase:'stage',all:null}:null};
   if(k)S.ko.all=S.players;
   const nD=S.players.filter(p=>p.land==='DE').length;
@@ -715,7 +730,7 @@ function next(first){
    (bei Gleichstand hinten: Stechen). Vor jeder Etappe legen die Teams die Rundenzahl neu fest.
    Die letzten zwei spielen das Finale: eine Etappe und am Ende je eine Master-Frage. */
 const KO_STECH_MAX=5;
-function koLabel(){const K=S.ko;return K.phase==='final'?'Finale · Master-Frage':K.phase==='stech'?'Stechen':`${K.last?'Finale':'Etappe '+K.stage} · Runde ${S.round}/${S.rounds}`}
+function koLabel(){const K=S.ko;return K.phase==='final'?t('Finale · Master-Frage','Final · Pregunta máster'):K.phase==='stech'?t('Stechen','Desempate'):`${K.last?t('Finale','Final'):t('Etappe ','Etapa ')+K.stage} · ${t('Runde','Ronda')} ${S.round}/${S.rounds}`}
 const koRest=()=>S.ko.all.filter(p=>!p.out);
 const koMasterLeft=()=>masterSubs().filter(s=>!S.used.has('master:'+(fremd()?lc()+':':'')+s)).length+(fremd()?1:0);
 function koShow(c){S.card=c;if(c&&c.master)S.used.add(key(c));renderScore();renderCard()}
@@ -743,11 +758,11 @@ function koStageEnd(){
 /* Stechen: Die punktgleichen Letzten bekommen reihum je eine Frage, bis einer allein hinten liegt */
 function koStech(lows){
  const K=S.ko,fin=koRest().length===2;K.phase='stech';S.players=lows;S.turn=0;S.round=1;S.card=null;renderScore();
- const list=a=>a.length<2?a[0]:a.slice(0,-1).join(', ')+' und '+a.at(-1);
- $('stage').innerHTML=`<div class="tag new"><span class="kind">Stechen</span>
- <div class="q">${list(lows.map(p=>esc(p.n)))} liegen mit ${lows[0].s} ${lows[0].s===1?'Punkt':'Punkten'} gleichauf${fin?'':' hinten'}.</div>
- <p class="muted" style="margin-top:-8px">Jeder bekommt reihum eine Frage. Wer danach allein hinten liegt, ${fin?'verliert das Finale':'fliegt raus'}. Joker gibt es keine.</p>
- <div class="row"><button class="btn red" id="nx">Stechen starten</button></div></div>`;
+ const list=a=>a.length<2?a[0]:a.slice(0,-1).join(', ')+t(' und ',' y ')+a.at(-1),pp=lows[0].s;
+ $('stage').innerHTML=`<div class="tag new"><span class="kind">${t('Stechen','Desempate')}</span>
+ <div class="q">${UL==='es'?`${list(lows.map(p=>esc(p.n)))} empatan${fin?'':' en la cola'} con ${pp} ${pp===1?'punto':'puntos'}.`:`${list(lows.map(p=>esc(p.n)))} liegen mit ${pp} ${pp===1?'Punkt':'Punkten'} gleichauf${fin?'':' hinten'}.`}</div>
+ <p class="muted" style="margin-top:-8px">${UL==='es'?`Cada uno recibe una pregunta por turnos. Quien quede solo en último lugar ${fin?'pierde la final':'queda fuera'}. No hay comodines.`:`Jeder bekommt reihum eine Frage. Wer danach allein hinten liegt, ${fin?'verliert das Finale':'fliegt raus'}. Joker gibt es keine.`}</p>
+ <div class="row"><button class="btn red" id="nx">${t('Stechen starten','Empezar el desempate')}</button></div></div>`;
  $('nx').onclick=()=>koShow(draw(false));showTag();
 }
 function koStechCheck(){
@@ -766,23 +781,24 @@ function koOut(p,los){
  const rest=koRest();S.players=rest;S.card=null;S.turn=0;renderScore();
  if(rest.length===1)return koFinish();
  const r=[...rest].sort((a,b)=>b.s-a.s),fin=rest.length===2;
- $('stage').innerHTML=`<div class="tag new"><span class="kind">Etappe ${K.stage} beendet</span>
- <div class="q">${esc(p.n)} ist raus${los?' (per Los nach fünf Stechrunden)':''}.</div>
- <p class="quip" style="margin-top:-8px">${esc(quip('out',{n:p.n}))}</p>
- <div class="reveal"><b>Weiter dabei</b><ul class="rank">${r.map(x=>`<li><b>${esc(x.n)}</b>: ${x.s} ${x.s===1?'Punkt':'Punkte'}</li>`).join('')}</ul>
- <div class="fact">${fin?'Im Finale fangen beide bei null an, mit frischen Jokern. Nach den Runden bekommt jedes Team noch eine Master-Frage.':'In der nächsten Etappe fangen alle wieder bei null an, mit frischen Jokern.'}</div></div>
- <div class="setup"><label>Wie viele Runden pro Team ${fin?'im Finale':'in Etappe '+(K.stage+1)}?<select id="krounds">${[1,2,3,5,8,10].map(n=>`<option value="${n}"${n===S.rounds?' selected':''}>${n}</option>`).join('')}</select></label>
- <div class="row"><button class="btn red" id="nx">${fin?'Finale starten':`Etappe ${K.stage+1} starten`}</button></div></div></div>`;
+ const pk=n=>n+' '+(n===1?t('Punkt','punto'):t('Punkte','puntos'));
+ $('stage').innerHTML=`<div class="tag new"><span class="kind">${t('Etappe','Etapa')} ${K.stage} ${t('beendet','terminada')}</span>
+ <div class="q">${esc(p.n)} ${t('ist raus','queda fuera')}${los?t(' (per Los nach fünf Stechrunden)',' (por sorteo tras cinco rondas de desempate)'):''}.</div>
+ <p class="quip" style="margin-top:-8px">${esc(quip('out',{n:p.n},UL))}</p>
+ <div class="reveal"><b>${t('Weiter dabei','Siguen en juego')}</b><ul class="rank">${r.map(x=>`<li><b>${esc(x.n)}</b>: ${pk(x.s)}</li>`).join('')}</ul>
+ <div class="fact">${fin?t('Im Finale fangen beide bei null an, mit frischen Jokern. Nach den Runden bekommt jedes Team noch eine Master-Frage.','En la final ambos empiezan de cero, con comodines nuevos. Tras las rondas, cada equipo recibe además una pregunta máster.'):t('In der nächsten Etappe fangen alle wieder bei null an, mit frischen Jokern.','En la siguiente etapa todos empiezan de cero, con comodines nuevos.')}</div></div>
+ <div class="setup"><label>${UL==='es'?`¿Cuántas rondas por equipo ${fin?'en la final':'en la etapa '+(K.stage+1)}?`:`Wie viele Runden pro Team ${fin?'im Finale':'in Etappe '+(K.stage+1)}?`}<select id="krounds">${[1,2,3,5,8,10].map(n=>`<option value="${n}"${n===S.rounds?' selected':''}>${n}</option>`).join('')}</select></label>
+ <div class="row"><button class="btn red" id="nx">${fin?t('Finale starten','Empezar la final'):t(`Etappe ${K.stage+1} starten`,`Empezar la etapa ${K.stage+1}`)}</button></div></div></div>`;
  $('nx').onclick=()=>{S.rounds=+$('krounds').value;koStart()};showTag();
 }
 function koFinish(){
  const K=S.ko,w=koRest()[0],r=[w,...K.all.filter(p=>p.out).sort((a,b)=>b.out-a.out)];
  S.done=true;S.card=null;renderScore();track('finish',{...gameInfo(),stages:K.stage});
- $('stage').innerHTML=`<div class="tag new"><span class="kind">Kassensturz</span>
- <div class="q">${esc(w.n)} gewinnt das K.-o.-Turnier!</div>
- <p class="muted" style="margin-top:-8px">Finale: ${esc(w.n)} ${w.s}, ${esc(r[1].n)} ${r[1].s}. Oben stehen die Punkte aller Teams aus ihrer letzten Etappe.</p>
- <div class="reveal"><ul class="rank">${r.map((p,i)=>`<li><span>${i+1}.</span> <b>${esc(p.n)}</b>${i===0?'':i===1?' <span class="muted">(im Finale unterlegen)</span>':` <span class="muted">(raus nach Etappe ${p.out})</span>`}</li>`).join('')}</ul></div>
- <div class="row"><button class="btn red" id="again">Neues Spiel</button></div></div>`;
+ $('stage').innerHTML=`<div class="tag new"><span class="kind">${t('Kassensturz','Cierre de caja')}</span>
+ <div class="q">${esc(w.n)} ${t('gewinnt das K.-o.-Turnier!','gana el torneo eliminatorio!')}</div>
+ <p class="muted" style="margin-top:-8px">${t('Finale','Final')}: ${esc(w.n)} ${w.s}, ${esc(r[1].n)} ${r[1].s}. ${t('Oben stehen die Punkte aller Teams aus ihrer letzten Etappe.','Arriba están los puntos de cada equipo en su última etapa.')}</p>
+ <div class="reveal"><ul class="rank">${r.map((p,i)=>`<li><span>${i+1}.</span> <b>${esc(p.n)}</b>${i===0?'':i===1?` <span class="muted">${t('(im Finale unterlegen)','(perdió la final)')}</span>`:` <span class="muted">${t('(raus nach Etappe ','(fuera tras la etapa ')}${p.out})</span>`}</li>`).join('')}</ul></div>
+ <div class="row"><button class="btn red" id="again">${t('Neues Spiel','Nueva partida')}</button></div></div>`;
  $('again').onclick=()=>{S.ko=null;S.players=[];renderScore();setup()};
  /* Nach oben rollen, damit der Kopf mit den Punkten aller Teams zu sehen ist */
  scrollTo({top:0});
@@ -806,14 +822,14 @@ function renderCard(){
  let body='';
  if(c.master){
   body=`${c.list.map((m,i)=>`<div class="mrow"><b>${esc(m.name)}</b><div class="mopts">${c.chains.map(k=>`<button class="mo" data-i="${i}" data-k="${esc(k)}">${esc(k)}</button>`).join('')}</div></div>`).join('')}
-  <div class="row"><button class="btn" id="mok" disabled>Auflösen</button></div><div id="res"></div>`;
+  <div class="row"><button class="btn" id="mok" disabled>${t('Auflösen','Resolver')}</button></div><div id="res"></div>`;
  }else if(c.open){
   /* Notizfelder statt Zettel: werden nicht ausgewertet, bleiben nach dem Auflösen zum Vergleichen stehen */
-  body=`<div class="notes">${[1,2,3].map(n=>`<input class="note" maxlength="60" autocomplete="off" autocapitalize="words" enterkeyhint="${n<3?'next':'done'}" aria-label="Antwort ${n}" placeholder="${n}. Marke, Kette">`).join('')}</div><div class="row"><button class="btn" id="show">Auflösen</button></div>${jokers(c,p)}<div id="res"></div>`;
+  body=`<div class="notes">${[1,2,3].map(n=>`<input class="note" maxlength="60" autocomplete="off" autocapitalize="words" enterkeyhint="${n<3?'next':'done'}" aria-label="${t('Antwort','Respuesta')} ${n}" placeholder="${n}. ${t('Marke, Kette','Marca, cadena')}">`).join('')}</div><div class="row"><button class="btn" id="show">${t('Auflösen','Resolver')}</button></div>${jokers(c,p)}<div id="res"></div>`;
  }else{
   body=`<div class="opts">${c.opts.map((o,i)=>`<button class="opt" data-i="${i}">${c.luecke?`<span class="syl">${esc(o)}</span><span class="muted">${esc(c.luecke.pre+o+c.luecke.post)}</span>`:optLab(o)}</button>`).join('')}</div>${jokers(c,p)}<div id="res"></div>`;
  }
- $('stage').innerHTML=`<div class="tag new"><span class="kind">${esc([...new Set(T.map(t=>t.kind))].join(' · '))}</span><span class="who">${alone()?(c.master?'Finale':`Frage ${S.round}/${S.rounds}`):`${esc(p.n)} ist dran · ${S.ko?koLabel():c.master?'Master-Runde':`Runde ${S.round}/${S.rounds}`}`}</span>
+ $('stage').innerHTML=`<div class="tag new"><span class="kind">${esc([...new Set(T.map(t=>t.kind))].join(' · '))}</span><span class="who">${alone()?(c.master?t('Finale','Final'):`${t('Frage','Pregunta')} ${S.round}/${S.rounds}`):`${t(esc(p.n)+' ist dran','Turno de '+esc(p.n))} · ${S.ko?koLabel():c.master?t('Master-Runde','Ronda máster'):`${t('Runde','Ronda')} ${S.round}/${S.rounds}`}`}</span>
  <div class="q">${T[0].q}${T[1]?tx2(T[0].q,T[1].q):''}</div>${T[0].sub?`<p class="muted" style="margin-top:-8px">${T[0].sub}${T[1]?tx2(T[0].sub,T[1].sub):''}</p>`:''}${body}</div>`;
  showTag();
  if(c.master)return masterPlay(c,p);
@@ -835,7 +851,7 @@ function renderCard(){
   if(!right)b.classList.add('wrong');else p.s+=1;
   const m=c.m,facts=[...new Set(T.map(t=>t.fact).filter(Boolean))];
   $('res').innerHTML=`<div class="reveal">${L.map((l,i)=>i?`<div class="tr2">${esc(quipFor(c,right,pick,l))}</div>`:`<b>${esc(quipFor(c,right,pick,l))}</b>`).join('')}<div class="muted">${right?U.pt1:U.pt0}</div>${facts.map(f=>`<div class="fact">${esc(f)}</div>`).join('')}${m.quelle==='w'?`<div class="muted">${U.unchecked}</div>`:''}${fbBtn()}</div>
-  <div class="row"><button class="btn" id="nx">Nächstes Schild</button></div>`;
+  <div class="row"><button class="btn" id="nx">${t('Nächstes Schild','Siguiente')}</button></div>`;
   renderScore();$('nx').onclick=()=>next();$('nx').focus();
  });
 }
@@ -854,7 +870,7 @@ function masterPlay(c,p){
     if(x.dataset.k===m.kette)x.classList.add('right');else if(x.dataset.k===pick[i])x.classList.add('wrong')})});
   const pts=ok+(ok===c.list.length?2:0);p.s+=pts;$('mok').remove();const L=lgOf(p),qk=ok===c.list.length?'mAll':ok?'mMid':'m0';
   $('res').innerHTML=`<div class="reveal"><b>${UI[L[0]].res(ok,c.list.length,pts)}</b>${L.map((l,i)=>`<div class="${i?'tr2':'quip'}">${esc(quip(qk,{},l))}</div>`).join('')}${ok===c.list.length?`<div class="fact">${[...new Set(L.map(l=>UI[l].allOk))].join(' ')}</div>`:''}${fbBtn()}</div>
-  <div class="row"><button class="btn" id="nx">${S.ko?'Weiter':S.turn===S.players.length-1?'Zum Kassensturz':'Nächste Master-Frage'}</button></div>`;
+  <div class="row"><button class="btn" id="nx">${S.ko?t('Weiter','Seguir'):S.turn===S.players.length-1?t('Zum Kassensturz','Al cierre de caja'):t('Nächste Master-Frage','Siguiente pregunta máster')}</button></div>`;
   renderScore();$('nx').onclick=()=>next();$('nx').focus();
  };
 }
@@ -863,13 +879,13 @@ function revealOpen(){
  $('show').remove();
  const step=(id,lab)=>`<div class="step"><span>${lab}</span>${[0,1,2,3].map(n=>`<button data-g="${id}" data-n="${n}"${n===0?' class="sel"':''}>${n}</button>`).join('')}</div>`;
  $('res').innerHTML=`<div class="reveal" id="valid"></div>
- <div class="row">${step('a','Richtige Marken')}${step('b','Richtige Ketten')}</div>
- <div class="row"><button class="btn" id="nx">Punkte buchen</button></div>`;
+ <div class="row">${step('a',t('Richtige Marken','Marcas correctas'))}${step('b',t('Richtige Ketten','Cadenas correctas'))}</div>
+ <div class="row"><button class="btn" id="nx">${t('Punkte buchen','Anotar puntos')}</button></div>`;
  /* Gültige Antworten: alphabetisch, auf Wunsch nach Kette gruppiert */
- const az=(x,y)=>x.name.localeCompare(y.name,'de',{sensitivity:'base'}),only=m=>tells(m)?' <span class="muted">(nur Markenpunkt)</span>':'';
+ const az=(x,y)=>x.name.localeCompare(y.name,'de',{sensitivity:'base'}),only=m=>tells(m)?` <span class="muted">${t('(nur Markenpunkt)','(solo punto de marca)')}</span>`:'';
  const valid=()=>{const L=[...c.list].sort(az),g=S.byChain;
-  $('valid').innerHTML=`<div class="vhead"><b>${[...new Set(lgOf(p).map(l=>UI[l].valid))].join(' / ')} (${L.length})</b><button class="vsort" id="vsort">${g?'A–Z':'Nach Kette'}</button></div>`+
-   (g?[...new Set(c.list.map(m=>m.kette))].sort((x,y)=>x.localeCompare(y,'de')).map(k=>`<p class="vk"><b>${esc(k)}</b> ${L.filter(m=>m.kette===k).map(m=>esc(m.name)+((m.auch||[]).length?' <span class="muted">(auch '+esc(m.auch.join(', '))+')</span>':'')+only(m)).join(', ')}</p>`).join('')
+  $('valid').innerHTML=`<div class="vhead"><b>${[...new Set(lgOf(p).map(l=>UI[l].valid))].join(' / ')} (${L.length})</b><button class="vsort" id="vsort">${g?'A–Z':t('Nach Kette','Por cadena')}</button></div>`+
+   (g?[...new Set(c.list.map(m=>m.kette))].sort((x,y)=>x.localeCompare(y,'de')).map(k=>`<p class="vk"><b>${esc(k)}</b> ${L.filter(m=>m.kette===k).map(m=>esc(m.name)+((m.auch||[]).length?' <span class="muted">('+t('auch ','también ')+esc(m.auch.join(', '))+')</span>':'')+only(m)).join(', ')}</p>`).join('')
     :`<ul>${L.map(m=>`<li>${esc(m.name)} – ${esc(wo(m))}${only(m)}</li>`).join('')}</ul>`)+fbBtn();
   $('vsort').onclick=()=>{S.byChain=!S.byChain;valid()}};
  valid();
@@ -890,39 +906,40 @@ function finish(){
  if(alone())return finishSolo();
  track('finish',gameInfo());
  const r=[...S.players].sort((a,b)=>b.s-a.s);
- const pk=s=>`${s} ${s===1?'Punkt':'Punkten'}`;
+ const pk=s=>`${s} ${s===1?t('Punkt','punto'):t('Punkten','puntos')}`,pp=s=>`${s} ${s===1?t('Punkt','punto'):t('Punkte','puntos')}`;
  /* Gleiche Punktzahl = gleicher Platz (1., 1., 3.) */
  r.forEach((p,i)=>p.pl=i&&p.s===r[i-1].s?r[i-1].pl:i+1);
- const top=r.filter(p=>p.pl===1),list=a=>a.length<2?a[0]:a.slice(0,-1).join(', ')+' und '+a.at(-1);
- const head=r.length===1?`${esc(r[0].n)} schafft ${r[0].s} ${r[0].s===1?'Punkt':'Punkte'}!`:top.length===1?`${esc(top[0].n)} gewinnt mit ${pk(top[0].s)}!`:`Gleichstand! ${list(top.map(p=>esc(p.n)))} teilen sich mit ${pk(top[0].s)} den Sieg.`;
- $('stage').innerHTML=`<div class="tag new"><span class="kind">Kassensturz</span>
- <div class="q">${head}</div>${r.length>1&&r.at(-1).pl>1&&r.at(-1).pl!==r.at(-2).pl?`<p class="quip" style="margin-top:-8px">${esc(quip('last',{n:r.at(-1).n}))}</p>`:''}
- <div class="reveal"><ul class="rank">${r.map(p=>`<li><span>${p.pl}.</span> <b>${esc(p.n)}</b>: ${p.s} ${p.s===1?'Punkt':'Punkte'}${p.b?` <span class="muted">(davon ${p.b} Joker-Bonus)</span>`:''}</li>`).join('')}</ul></div>
- <div class="row"><button class="btn red" id="again">Neues Spiel</button></div></div>`;
+ const top=r.filter(p=>p.pl===1),list=a=>a.length<2?a[0]:a.slice(0,-1).join(', ')+t(' und ',' y ')+a.at(-1);
+ const head=UL==='es'?(r.length===1?`¡${esc(r[0].n)} consigue ${pp(r[0].s)}!`:top.length===1?`¡${esc(top[0].n)} gana con ${pk(top[0].s)}!`:`¡Empate! ${list(top.map(p=>esc(p.n)))} comparten la victoria con ${pk(top[0].s)}.`)
+  :r.length===1?`${esc(r[0].n)} schafft ${pp(r[0].s)}!`:top.length===1?`${esc(top[0].n)} gewinnt mit ${pk(top[0].s)}!`:`Gleichstand! ${list(top.map(p=>esc(p.n)))} teilen sich mit ${pk(top[0].s)} den Sieg.`;
+ $('stage').innerHTML=`<div class="tag new"><span class="kind">${t('Kassensturz','Cierre de caja')}</span>
+ <div class="q">${head}</div>${r.length>1&&r.at(-1).pl>1&&r.at(-1).pl!==r.at(-2).pl?`<p class="quip" style="margin-top:-8px">${esc(quip('last',{n:r.at(-1).n},UL))}</p>`:''}
+ <div class="reveal"><ul class="rank">${r.map(p=>`<li><span>${p.pl}.</span> <b>${esc(p.n)}</b>: ${pp(p.s)}${p.b?` <span class="muted">(${t('davon','de ellos')} ${p.b} ${t('Joker-Bonus','por comodines')})</span>`:''}</li>`).join('')}</ul></div>
+ <div class="row"><button class="btn red" id="again">${t('Neues Spiel','Nueva partida')}</button></div></div>`;
  $('again').onclick=setup;showTag();
 }
 
 function finishSolo(){
  const p=S.players[0],max=S.rounds+(S.master?S.mn+2:0)+2,q=p.s/max;
  const stufe=q>=.85?3:q>=.65?2:q>=.4?1:0;track('finish',{...gameInfo(),pts:p.s,max,rank:stufe});
- const rang=['Markenkäufer','Stammkundschaft','Filialleitung','Handelsmarken-Master'][stufe];
- const txt=`Ich habe im DisQuiz ${p.s} von ${max} Punkten geholt (${rang}). Schaffst du mehr?`;
- $('stage').innerHTML=`<div class="tag new"><span class="kind">Kassensturz</span>
- <div class="q">${p.s} von ${max} Punkten: <em>${esc(rang)}</em></div>
- <p class="quip" style="margin-top:-8px">${esc(quip('r'+stufe))}</p>
- ${p.b?`<p class="muted">Davon ${p.b} Joker-Bonus.</p>`:''}
- <div class="row"><button class="btn red" id="again">Nochmal</button><button class="btn" id="share">Ergebnis teilen</button></div>
- ${UNI?`<div class="reveal"><b>Zu zweit wird es erst richtig gut</b>
- <div class="fact">Einen zweiten Spieler legst du oben im gelben Band an, ohne Anmeldung. Ab drei Spielern kommt „Nenne 3“ dazu.</div></div>
- <div class="row"><button class="btn" id="duo">Zu zweit spielen</button></div></div>`:`<div class="reveal"><b>Mit mehreren wird es erst richtig gut</b>
+ const rang=(UL==='es'?['Comprador de marcas','Cliente habitual','Encargado de tienda','Máster de marcas blancas']:['Markenkäufer','Stammkundschaft','Filialleitung','Handelsmarken-Master'])[stufe];
+ const txt=t(`Ich habe im DisQuiz ${p.s} von ${max} Punkten geholt (${rang}). Schaffst du mehr?`,`He conseguido ${p.s} de ${max} puntos en DisQuiz (${rang}). ¿Puedes superarlo?`);
+ $('stage').innerHTML=`<div class="tag new"><span class="kind">${t('Kassensturz','Cierre de caja')}</span>
+ <div class="q">${p.s} ${t('von','de')} ${max} ${t('Punkten','puntos')}: <em>${esc(rang)}</em></div>
+ <p class="quip" style="margin-top:-8px">${esc(quip('r'+stufe,{},UL))}</p>
+ ${p.b?`<p class="muted">${t('Davon','De ellos,')} ${p.b} ${t('Joker-Bonus','por comodines')}.</p>`:''}
+ <div class="row"><button class="btn red" id="again">${t('Nochmal','Otra vez')}</button><button class="btn" id="share">${t('Ergebnis teilen','Compartir resultado')}</button></div>
+ ${UNI?`<div class="reveal"><b>${t('Zu zweit wird es erst richtig gut','En pareja es mucho mejor')}</b>
+ <div class="fact">${t('Einen zweiten Spieler legst du oben im gelben Band an, ohne Anmeldung. Ab drei Spielern kommt „Nenne 3“ dazu.','Añade un segundo jugador arriba, en la franja amarilla, sin cuenta. A partir de tres jugadores se suma «Di 3».')}</div></div>
+ <div class="row"><button class="btn" id="duo">${t('Zu zweit spielen','Jugar en pareja')}</button></div></div>`:`<div class="reveal"><b>Mit mehreren wird es erst richtig gut</b>
  <div class="fact">In der Party-Version spielen bis zu 8 Teams reihum gegeneinander. Dazu kommt „Nenne 3“: Marken aus dem Kopf aufsagen, die anderen decken auf.</div></div>
  <div class="row"><a class="btn" href="${PARTY_URL}">Zur Party-Version</a></div></div>`}`;
  $('again').onclick=setup;
- if(UNI)$('duo').onclick=()=>{S.names=[S.names[0]||'Du','Spieler 2'];saveNames();setup();$('score').querySelectorAll('input')[1].select()};
+ if(UNI)$('duo').onclick=()=>{S.names=[S.names[0]||t('Du','Tú'),t('Spieler 2','Jugador 2')];saveNames();setup();$('score').querySelectorAll('input')[1].select()};
  $('share').onclick=async()=>{
   try{if(navigator.share){await navigator.share({text:txt,url:SOLO_URL});return}
-   await navigator.clipboard.writeText(txt+' '+SOLO_URL);$('share').textContent='Kopiert'}
-  catch(e){if(e.name!=='AbortError')$('share').textContent='Teilen nicht möglich'}
+   await navigator.clipboard.writeText(txt+' '+SOLO_URL);$('share').textContent=t('Kopiert','Copiado')}
+  catch(e){if(e.name!=='AbortError')$('share').textContent=t('Teilen nicht möglich','No se puede compartir')}
  };
  showTag();
 }
@@ -944,10 +961,13 @@ function table(){
 ['fq','fk','fc'].forEach(id=>$(id).addEventListener('input',table));
 if(SOLO){document.title='DisQuiz Solo – das Handelsmarken-Quiz';
  document.querySelector('header p').textContent='Parkside, Milsani, BioBio: Welche Eigenmarke gehört zu welcher Kette? Teste dich in zwei Minuten.'}
+/* Kopf, Fuß und Seitensprache in der Spielsprache. Markendatenbank, Quellen und Rechtliches bleiben deutsch */
+const STATIC={h1:['DisQuiz – das Handelsmarken-Quiz','DisQuiz – el quiz de marcas blancas'],lead:['Parkside, Milsani, BioBio: Welche Eigenmarke gehört zu welcher Kette? Reihum ziehen, raten, punkten.','Hacendado, Milbona, Parkside: ¿qué marca blanca es de qué cadena? Por turnos: sacar, adivinar, puntuar.'],fnote:['Markennamen gehören den jeweiligen Handelsunternehmen.','Las marcas pertenecen a sus respectivas cadenas.'],fdb:['Markendatenbank','Base de datos (en alemán)'],fmk:['Eigenmarke melden','Avisar de una marca'],fqu:["Quellen","Fuentes"],fds:['Datenschutz','Privacidad']};
+function applyUL(){if(!LAENDER)return;document.documentElement.lang=UL;for(const [id,v] of Object.entries(STATIC)){const e=$(id);if(e)e.textContent=v[UL==='es'?1:0]}account()}
 /* Die Markendatenbank ist eine eigene Ansicht derselben Seite: Aufruf mit ?marken, verlinkt im Fuß */
 if(new URLSearchParams(location.search).has('marken')){$('stage').style.display='none';$('score').style.display='none';document.title='DisQuiz – Markendatenbank';
  document.querySelector('header p').innerHTML='<a href="'+location.pathname+'" style="color:inherit;font-weight:600">Zurück zum Spiel</a>';bars();table()}
-else{$('db').style.display='none';bars();table();renderScore();A.init().finally(setup);track('visit')}
+else{$('db').style.display='none';bars();table();renderScore();applyUL();A.init().finally(setup);track('visit')}
 }
 </script>
 </body></html>
