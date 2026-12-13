@@ -1,5 +1,5 @@
 {
- "_info": "Handelsmarken-Datenbank v0.9 (Stand 09.12.2026). quelle: o = offizielle Seite oder Pressemitteilung der Kette, p = Fachpresse oder Preisportal, k = kaufDA-Liste (März 2022), w = Allgemeinwissen, noch prüfen. sub = Unterkategorie für die Master-Frage (optional).",
+ "_info": "Handelsmarken-Datenbank v0.9 (Stand 09.12.2026). quelle: o = offizielle Seite oder Pressemitteilung der Kette, p = Fachpresse oder Preisportal, k = kaufDA-Liste (März 2022), w = Allgemeinwissen, noch prüfen. sub = Unterkategorie für die Master-Frage (optional). es = auch in Spanien erhältlich (o = laut lidl.es/aldi.es bzw. offizieller Seite, p = laut Portal). ketten_es = Ketten, die es nur in Spanien gibt. nurEs = Lidl/Aldi-Marke, die es nur in Spanien gibt.",
  "ketten": [
   "Aldi",
   "Lidl",
@@ -22,7 +22,8 @@
    "kette": "Aldi",
    "kat": "Milch & Käse",
    "quelle": "o",
-   "sub": "Milch & Molkerei"
+   "sub": "Milch & Molkerei",
+   "es": "o"
   },
   {
    "name": "Meine Käsetheke",
@@ -71,7 +72,8 @@
    "kat": "Süßwaren & Eis",
    "seg": "Premium",
    "quelle": "o",
-   "sub": "Schokolade"
+   "sub": "Schokolade",
+   "es": "o"
   },
   {
    "name": "Choceur",
@@ -196,7 +198,8 @@
    "name": "Golden Seafood",
    "kette": "Aldi",
    "kat": "Fisch",
-   "quelle": "o"
+   "quelle": "o",
+   "es": "o"
   },
   {
    "name": "Goldähren",
@@ -268,21 +271,24 @@
    "kette": "Aldi",
    "kat": "Drogerie & Kosmetik",
    "quelle": "o",
-   "sub": "Körperpflege"
+   "sub": "Körperpflege",
+   "es": "o"
   },
   {
    "name": "Mamia",
    "kette": "Aldi",
    "kat": "Baby & Kind",
    "quelle": "o",
-   "sub": "Windeln & Babypflege"
+   "sub": "Windeln & Babypflege",
+   "es": "o"
   },
   {
    "name": "Tandil",
    "kette": "Aldi",
    "kat": "Haushalt & Putzen",
    "quelle": "o",
-   "sub": "Wasch- & Putzmittel"
+   "sub": "Wasch- & Putzmittel",
+   "es": "o"
   },
   {
    "name": "Workzone",
@@ -302,7 +308,8 @@
    "name": "Gardenline",
    "kette": "Aldi",
    "kat": "Werkzeug & Garten",
-   "quelle": "o"
+   "quelle": "o",
+   "es": "o"
   },
   {
    "name": "Crane",
@@ -316,7 +323,8 @@
    "kette": "Aldi",
    "kat": "Elektro & Küche",
    "quelle": "o",
-   "notiz": "Küchengeräte, früher nur bei Aldi Süd"
+   "notiz": "Küchengeräte, früher nur bei Aldi Süd",
+   "es": "o"
   },
   {
    "name": "Quigg",
@@ -416,7 +424,8 @@
    "kat": "Milch & Käse",
    "quelle": "o",
    "notiz": "2026: Kaffee im Parkside-Look",
-   "sub": "Milch & Molkerei"
+   "sub": "Milch & Molkerei",
+   "es": "p"
   },
   {
    "name": "Bioorganic",
@@ -437,7 +446,8 @@
    "kette": "Lidl",
    "kat": "Snacks & Nüsse",
    "quelle": "o",
-   "notiz": "Nüsse & Trockenfrüchte"
+   "notiz": "Nüsse & Trockenfrüchte",
+   "es": "o"
   },
   {
    "name": "Snack Day",
@@ -467,14 +477,16 @@
    "kat": "Getränke",
    "quelle": "o",
    "notiz": "Softdrinks",
-   "sub": "Cola & Limo"
+   "sub": "Cola & Limo",
+   "es": "p"
   },
   {
    "name": "Solevita",
    "kette": "Lidl",
    "kat": "Getränke",
    "quelle": "o",
-   "notiz": "Säfte"
+   "notiz": "Säfte",
+   "es": "p"
   },
   {
    "name": "Kong Strong",
@@ -497,7 +509,8 @@
    "kette": "Lidl",
    "kat": "Kaffee & Tee",
    "quelle": "k",
-   "sub": "Kaffee"
+   "sub": "Kaffee",
+   "es": "p"
   },
   {
    "name": "Lord Nelson",
@@ -524,14 +537,16 @@
    "name": "Grillmeister",
    "kette": "Lidl",
    "kat": "Fleisch, Wurst & Grill",
-   "quelle": "k"
+   "quelle": "k",
+   "es": "o"
   },
   {
    "name": "Nixe",
    "kette": "Lidl",
    "kat": "Fisch",
    "quelle": "k",
-   "notiz": "Fischkonserven"
+   "notiz": "Fischkonserven",
+   "es": "p"
   },
   {
    "name": "Unser Brot",
@@ -544,14 +559,16 @@
    "kette": "Lidl",
    "kat": "Brot & Backen",
    "quelle": "k",
-   "notiz": "Backzutaten"
+   "notiz": "Backzutaten",
+   "es": "p"
   },
   {
    "name": "Crownfield",
    "kette": "Lidl",
    "kat": "Vorrat & Gewürze",
    "quelle": "k",
-   "notiz": "Cerealien & Müsli"
+   "notiz": "Cerealien & Müsli",
+   "es": "p"
   },
   {
    "name": "Golden Sun",
@@ -565,7 +582,8 @@
    "kette": "Lidl",
    "kat": "Vorrat & Gewürze",
    "quelle": "k",
-   "notiz": "Pasta & Saucen"
+   "notiz": "Pasta & Saucen",
+   "es": "p"
   },
   {
    "name": "Freshona",
@@ -613,7 +631,8 @@
    "kette": "Lidl",
    "kat": "Süßwaren & Eis",
    "quelle": "k",
-   "notiz": "Kekse"
+   "notiz": "Kekse",
+   "es": "p"
   },
   {
    "name": "Chef Select",
@@ -647,7 +666,8 @@
    "kette": "Lidl",
    "kat": "Länderküche",
    "quelle": "o",
-   "notiz": "Asiatisch"
+   "notiz": "Asiatisch",
+   "es": "p"
   },
   {
    "name": "McEnnedy",
@@ -668,7 +688,8 @@
    "kat": "Premium & Feinkost",
    "seg": "Premium",
    "quelle": "o",
-   "notiz": "Inzwischen auch im Dauersortiment"
+   "notiz": "Inzwischen auch im Dauersortiment",
+   "es": "p"
   },
   {
    "name": "Coshida",
@@ -691,7 +712,8 @@
    "kette": "Lidl",
    "kat": "Haushalt & Putzen",
    "quelle": "k",
-   "sub": "Wasch- & Putzmittel"
+   "sub": "Wasch- & Putzmittel",
+   "es": "o"
   },
   {
    "name": "Formil",
@@ -699,14 +721,16 @@
    "kat": "Haushalt & Putzen",
    "quelle": "k",
    "notiz": "Waschmittel",
-   "sub": "Wasch- & Putzmittel"
+   "sub": "Wasch- & Putzmittel",
+   "es": "o"
   },
   {
    "name": "Cien",
    "kette": "Lidl",
    "kat": "Drogerie & Kosmetik",
    "quelle": "o",
-   "sub": "Körperpflege"
+   "sub": "Körperpflege",
+   "es": "p"
   },
   {
    "name": "Dentalux",
@@ -714,21 +738,24 @@
    "kat": "Drogerie & Kosmetik",
    "quelle": "o",
    "notiz": "Zahnpflege",
-   "sub": "Zahnpflege"
+   "sub": "Zahnpflege",
+   "es": "p"
   },
   {
    "name": "Lupilu",
    "kette": "Lidl",
    "kat": "Baby & Kind",
    "quelle": "o",
-   "sub": "Windeln & Babypflege"
+   "sub": "Windeln & Babypflege",
+   "es": "o"
   },
   {
    "name": "Playtive",
    "kette": "Lidl",
    "kat": "Baby & Kind",
    "quelle": "o",
-   "notiz": "Spielzeug"
+   "notiz": "Spielzeug",
+   "es": "o"
   },
   {
    "name": "Parkside",
@@ -738,62 +765,71 @@
    "notiz": "Seit 2023 auch bei Kaufland. Zum 30. Jubiläum 2026 gab es grünen Berliner, Salami und Kaffee",
    "auch": [
     "Kaufland"
-   ]
+   ],
+   "es": "o"
   },
   {
    "name": "Silvercrest",
    "kette": "Lidl",
    "kat": "Elektro & Küche",
-   "quelle": "o"
+   "quelle": "o",
+   "es": "o"
   },
   {
    "name": "Ernesto",
    "kette": "Lidl",
    "kat": "Elektro & Küche",
    "quelle": "o",
-   "notiz": "Kochgeschirr"
+   "notiz": "Kochgeschirr",
+   "es": "o"
   },
   {
    "name": "Crivit",
    "kette": "Lidl",
    "kat": "Mode, Sport & Wohnen",
    "quelle": "o",
-   "notiz": "Sport"
+   "notiz": "Sport",
+   "es": "o"
   },
   {
    "name": "Esmara",
    "kette": "Lidl",
    "kat": "Mode, Sport & Wohnen",
    "quelle": "o",
-   "notiz": "Damenmode"
+   "notiz": "Damenmode",
+   "es": "o"
   },
   {
    "name": "Livergy",
    "kette": "Lidl",
    "kat": "Mode, Sport & Wohnen",
    "quelle": "o",
-   "notiz": "Herrenmode"
+   "notiz": "Herrenmode",
+   "es": "o"
   },
   {
    "name": "Livarno",
    "kette": "Lidl",
    "kat": "Mode, Sport & Wohnen",
    "quelle": "o",
-   "notiz": "Wohnen"
+   "notiz": "Wohnen",
+   "es": "o"
   },
   {
    "name": "Pepperts",
    "kette": "Lidl",
    "kat": "Baby & Kind",
    "quelle": "o",
-   "notiz": "Kinderkleidung"
+   "notiz": "Kinderkleidung",
+   "es": "o"
   },
   {
    "name": "Ultimate Speed",
    "kette": "Lidl",
    "kat": "Werkzeug & Garten",
    "quelle": "o",
-   "notiz": "Autozubehör"
+   "notiz": "Autozubehör",
+   "es": "o"
   },
   {
    "name": "Rocktrail",
@@ -807,28 +843,32 @@
    "kette": "Lidl",
    "kat": "Tiernahrung",
    "quelle": "o",
-   "notiz": "Tierbedarf"
+   "notiz": "Tierbedarf",
+   "es": "o"
   },
   {
    "name": "Crelando",
    "kette": "Lidl",
    "kat": "Mode, Sport & Wohnen",
    "quelle": "o",
-   "notiz": "Basteln & Nähen"
+   "notiz": "Basteln & Nähen",
+   "es": "o"
   },
   {
    "name": "Sensiplast",
    "kette": "Lidl",
    "kat": "Drogerie & Kosmetik",
    "quelle": "o",
-   "notiz": "Pflaster & Erste Hilfe"
+   "notiz": "Pflaster & Erste Hilfe",
+   "es": "o"
   },
   {
    "name": "Auriol",
    "kette": "Lidl",
    "kat": "Elektro & Küche",
    "quelle": "o",
-   "notiz": "Uhren & Wecker"
+   "notiz": "Uhren & Wecker",
+   "es": "o"
   },
   {
    "name": "Nevadent",
@@ -843,7 +883,8 @@
    "kette": "Lidl",
    "kat": "Vorrat & Gewürze",
    "quelle": "o",
-   "notiz": "Konfitüre & Aufstriche"
+   "notiz": "Konfitüre & Aufstriche",
+   "es": "p"
   },
   {
    "name": "Floralys",
@@ -851,7 +892,8 @@
    "kat": "Haushalt & Putzen",
    "quelle": "p",
    "notiz": "Toilettenpapier, teils mit Blauem Engel",
-   "sub": "Toilettenpapier"
+   "sub": "Toilettenpapier",
+   "es": "p"
   },
   {
    "name": "Siempre",
@@ -2542,6 +2584,482 @@
    "kat": "Kaffee & Tee",
    "quelle": "o",
    "notiz": "Eigenes Teehandelshaus, auch bei Rossmann und Rewe"
+  },
+  {
+   "name": "Eroski",
+   "kette": "Eroski",
+   "kat": "Vorrat & Gewürze",
+   "quelle": "p",
+   "es": "p",
+   "notiz": "Hauptmarke, Lebensmittel allgemein"
+  },
+  {
+   "name": "Eroski Basic",
+   "kette": "Eroski",
+   "kat": "Preiseinstieg",
+   "quelle": "p",
+   "es": "p",
+   "seg": "Preiseinstieg"
+  },
+  {
+   "name": "Eroski Natur",
+   "kette": "Eroski",
+   "kat": "Obst & Gemüse",
+   "quelle": "o",
+   "es": "o",
+   "notiz": "Frischeprodukte, über 1.700 Artikel"
+  },
+  {
+   "name": "SeleQtia",
+   "kette": "Eroski",
+   "kat": "Premium & Feinkost",
+   "quelle": "o",
+   "es": "o",
+   "seg": "Premium",
+   "notiz": "Premiummarke"
+  },
+  {
+   "name": "Eroski Bio",
+   "kette": "Eroski",
+   "kat": "Bio",
+   "quelle": "p",
+   "es": "p"
+  },
+  {
+   "name": "Eroski Sin Gluten",
+   "kette": "Eroski",
+   "kat": "Frei von",
+   "quelle": "o",
+   "es": "o",
+   "notiz": "Glutenfrei"
+  },
+  {
+   "name": "belle",
+   "kette": "Eroski",
+   "kat": "Drogerie & Kosmetik",
+   "quelle": "p",
+   "es": "p",
+   "notiz": "Kosmetik und Körperpflege",
+   "sub": "Kosmetik"
+  },
+  {
+   "name": "Ecron",
+   "kette": "Eroski",
+   "kat": "Elektro & Küche",
+   "quelle": "p",
+   "es": "p",
+   "notiz": "Elektrogeräte"
+  },
+  {
+   "name": "Aurum",
+   "kette": "Eroski",
+   "kat": "Getränke",
+   "quelle": "p",
+   "es": "p",
+   "notiz": "Bier",
+   "sub": "Bier"
+  },
+  {
+   "name": "Visto Bueno",
+   "kette": "Eroski",
+   "kat": "Mode, Sport & Wohnen",
+   "quelle": "o",
+   "es": "o",
+   "notiz": "Mode; zuletzt im Eroski-Bericht 2019 belegt"
+  },
+  {
+   "name": "Romester",
+   "kette": "Eroski",
+   "kat": "Mode, Sport & Wohnen",
+   "quelle": "o",
+   "es": "o",
+   "notiz": "Sportbekleidung; zuletzt im Eroski-Bericht 2018 belegt"
+  },
+  {
+   "name": "Hacendado",
+   "kette": "Mercadona",
+   "kat": "Vorrat & Gewürze",
+   "quelle": "o",
+   "es": "o",
+   "notiz": "Lebensmittel allgemein"
+  },
+  {
+   "name": "Deliplus",
+   "kette": "Mercadona",
+   "kat": "Drogerie & Kosmetik",
+   "quelle": "o",
+   "es": "o",
+   "notiz": "Kosmetik und Körperpflege",
+   "sub": "Kosmetik"
+  },
+  {
+   "name": "Bosque Verde",
+   "kette": "Mercadona",
+   "kat": "Haushalt & Putzen",
+   "quelle": "o",
+   "es": "o",
+   "notiz": "Putzmittel und Toilettenpapier"
+  },
+  {
+   "name": "Compy",
+   "kette": "Mercadona",
+   "kat": "Tiernahrung",
+   "quelle": "o",
+   "es": "o"
+  },
+  {
+   "name": "Steinburg",
+   "kette": "Mercadona",
+   "kat": "Getränke",
+   "quelle": "p",
+   "es": "p",
+   "notiz": "Bier",
+   "sub": "Bier"
+  },
+  {
+   "name": "1897",
+   "kette": "Mercadona",
+   "kat": "Getränke",
+   "quelle": "p",
+   "es": "p",
+   "notiz": "Zweite Biermarke",
+   "sub": "Bier"
+  },
+  {
+   "name": "BM",
+   "kette": "BM",
+   "kat": "Vorrat & Gewürze",
+   "quelle": "p",
+   "es": "p",
+   "notiz": "Seit 2023 Einheitsmarke von Uvesco, rund 1.200 Artikel"
+  },
+  {
+   "name": "BM Selecta",
+   "kette": "BM",
+   "kat": "Premium & Feinkost",
+   "quelle": "p",
+   "es": "p",
+   "seg": "Premium",
+   "notiz": "Premium und Frische"
+  },
+  {
+   "name": "Carrefour Classic",
+   "kette": "Carrefour",
+   "kat": "Vorrat & Gewürze",
+   "quelle": "o",
+   "es": "o",
+   "notiz": "Lebensmittel allgemein"
+  },
+  {
+   "name": "Carrefour Bio",
+   "kette": "Carrefour",
+   "kat": "Bio",
+   "quelle": "o",
+   "es": "o"
+  },
+  {
+   "name": "Carrefour Sensation",
+   "kette": "Carrefour",
+   "kat": "Vegan & Veggie",
+   "quelle": "o",
+   "es": "o"
+  },
+  {
+   "name": "Carrefour Soft",
+   "kette": "Carrefour",
+   "kat": "Drogerie & Kosmetik",
+   "quelle": "o",
+   "es": "o"
+  },
+  {
+   "name": "Carrefour Essential",
+   "kette": "Carrefour",
+   "kat": "Haushalt & Putzen",
+   "quelle": "o",
+   "es": "o"
+  },
+  {
+   "name": "Carrefour Baby",
+   "kette": "Carrefour",
+   "kat": "Baby & Kind",
+   "quelle": "o",
+   "es": "o"
+  },
+  {
+   "name": "Simpl",
+   "kette": "Carrefour",
+   "kat": "Preiseinstieg",
+   "quelle": "o",
+   "es": "o",
+   "seg": "Preiseinstieg",
+   "notiz": "Lebensmittel und Basics"
+  },
+  {
+   "name": "De Nuestra Tierra",
+   "kette": "Carrefour",
+   "kat": "Regional",
+   "quelle": "o",
+   "es": "o",
+   "notiz": "Regionale Spezialitäten"
+  },
+  {
+   "name": "Companino",
+   "kette": "Carrefour",
+   "kat": "Tiernahrung",
+   "quelle": "p",
+   "es": "p"
+  },
+  {
+   "name": "Miguau",
+   "kette": "Carrefour",
+   "kat": "Tiernahrung",
+   "quelle": "p",
+   "es": "p",
+   "notiz": "Hundefutter"
+  },
+  {
+   "name": "Mimiau",
+   "kette": "Carrefour",
+   "kat": "Tiernahrung",
+   "quelle": "p",
+   "es": "p",
+   "notiz": "Katzenfutter"
+  },
+  {
+   "name": "Tex Home",
+   "kette": "Carrefour",
+   "kat": "Mode, Sport & Wohnen",
+   "quelle": "o",
+   "es": "o",
+   "notiz": "Heimtextilien"
+  },
+  {
+   "name": "Dia",
+   "kette": "Dia",
+   "kat": "Vorrat & Gewürze",
+   "quelle": "p",
+   "es": "p",
+   "notiz": "Hauptmarke; „Nueva Calidad Dia“ ist nur ein Qualitätssiegel"
+  },
+  {
+   "name": "Ramblers",
+   "kette": "Dia",
+   "kat": "Getränke",
+   "quelle": "p",
+   "es": "p",
+   "notiz": "Bier",
+   "sub": "Bier"
+  },
+  {
+   "name": "Hola Cola",
+   "kette": "Dia",
+   "kat": "Getränke",
+   "quelle": "p",
+   "es": "p",
+   "notiz": "Cola"
+  },
+  {
+   "name": "Arom'Arte",
+   "kette": "Dia",
+   "kat": "Kaffee & Tee",
+   "quelle": "p",
+   "es": "p",
+   "notiz": "Kaffeekapseln"
+  },
+  {
+   "name": "Dia Láctea",
+   "kette": "Dia",
+   "kat": "Milch & Käse",
+   "quelle": "p",
+   "es": "p",
+   "notiz": "Milch und Joghurt"
+  },
+  {
+   "name": "Imaqe",
+   "kette": "Dia",
+   "kat": "Drogerie & Kosmetik",
+   "quelle": "p",
+   "es": "p",
+   "notiz": "Kosmetik und Sonnenschutz",
+   "sub": "Kosmetik"
+  },
+  {
+   "name": "Planeta Bebé",
+   "kette": "Dia",
+   "kat": "Baby & Kind",
+   "quelle": "p",
+   "es": "p",
+   "notiz": "Babynahrung, Windeln, Pflege"
+  },
+  {
+   "name": "Deligato",
+   "kette": "Dia",
+   "kat": "Tiernahrung",
+   "quelle": "p",
+   "es": "p",
+   "notiz": "Katzenfutter, seit 2025"
+  },
+  {
+   "name": "Deliperro",
+   "kette": "Dia",
+   "kat": "Tiernahrung",
+   "quelle": "p",
+   "es": "p",
+   "notiz": "Hundefutter, seit 2025"
+  },
+  {
+   "name": "Auchan",
+   "kette": "Alcampo",
+   "kat": "Vorrat & Gewürze",
+   "quelle": "p",
+   "es": "p",
+   "notiz": "Lebensmittel und Getränke; Alcampo gehört zum französischen Auchan-Konzern"
+  },
+  {
+   "name": "Auchan Collection",
+   "kette": "Alcampo",
+   "kat": "Premium & Feinkost",
+   "quelle": "p",
+   "es": "p",
+   "seg": "Premium"
+  },
+  {
+   "name": "Auchan Bio",
+   "kette": "Alcampo",
+   "kat": "Bio",
+   "quelle": "p",
+   "es": "p"
+  },
+  {
+   "name": "Cultivamos lo Bueno",
+   "kette": "Alcampo",
+   "kat": "Obst & Gemüse",
+   "quelle": "p",
+   "es": "p",
+   "notiz": "Siegel für Frischeprodukte aus kontrollierter Erzeugung"
+  },
+  {
+   "name": "Pulgar Amarillo",
+   "kette": "Alcampo",
+   "kat": "Preiseinstieg",
+   "quelle": "p",
+   "es": "p",
+   "seg": "Preiseinstieg"
+  },
+  {
+   "name": "Cosmia",
+   "kette": "Alcampo",
+   "kat": "Drogerie & Kosmetik",
+   "quelle": "p",
+   "es": "p",
+   "notiz": "Kosmetik, 385 Artikel",
+   "sub": "Kosmetik"
+  },
+  {
+   "name": "Actuel",
+   "kette": "Alcampo",
+   "kat": "Mode, Sport & Wohnen",
+   "quelle": "p",
+   "es": "p",
+   "notiz": "Haushaltswaren"
+  },
+  {
+   "name": "OneTwoFun",
+   "kette": "Alcampo",
+   "kat": "Baby & Kind",
+   "quelle": "p",
+   "es": "p",
+   "notiz": "Spielwaren"
+  },
+  {
+   "name": "Qilive",
+   "kette": "Alcampo",
+   "kat": "Elektro & Küche",
+   "quelle": "p",
+   "es": "p",
+   "notiz": "Elektronik"
+  },
+  {
+   "name": "Inextenso",
+   "kette": "Alcampo",
+   "kat": "Mode, Sport & Wohnen",
+   "quelle": "p",
+   "es": "p",
+   "notiz": "Mode"
+  },
+  {
+   "name": "Holbrand",
+   "kette": "Alcampo",
+   "kat": "Getränke",
+   "quelle": "p",
+   "es": "p",
+   "notiz": "Bier",
+   "sub": "Bier"
+  },
+  {
+   "name": "Argus",
+   "kette": "Lidl",
+   "kat": "Getränke",
+   "quelle": "p",
+   "es": "p",
+   "notiz": "Bier, nur in Spanien",
+   "sub": "Bier",
+   "nurEs": true
+  },
+  {
+   "name": "Karlsquell",
+   "kette": "Aldi",
+   "kat": "Getränke",
+   "quelle": "p",
+   "es": "p",
+   "notiz": "Bier, nur in Spanien",
+   "sub": "Bier",
+   "nurEs": true
+  },
+  {
+   "name": "Special",
+   "kette": "Aldi",
+   "kat": "Premium & Feinkost",
+   "quelle": "o",
+   "es": "o",
+   "seg": "Premium",
+   "notiz": "Gourmet-Linie von Aldi Spanien",
+   "nurEs": true
+  },
+  {
+   "name": "El Horno",
+   "kette": "Aldi",
+   "kat": "Brot & Backen",
+   "quelle": "o",
+   "es": "o",
+   "notiz": "Brot und Gebäck bei Aldi Spanien",
+   "nurEs": true
+  },
+  {
+   "name": "La Tabla",
+   "kette": "Aldi",
+   "kat": "Fleisch, Wurst & Grill",
+   "quelle": "o",
+   "es": "o",
+   "notiz": "Wurst und Käse bei Aldi Spanien",
+   "nurEs": true
+  },
+  {
+   "name": "Esselt",
+   "kette": "Aldi",
+   "kat": "Haushalt & Putzen",
+   "quelle": "o",
+   "es": "o",
+   "notiz": "Putzmittel bei Aldi Spanien",
+   "nurEs": true
   }
+ ],
+ "ketten_es": [
+  "Eroski",
+  "Mercadona",
+  "BM",
+  "Carrefour",
+  "Dia",
+  "Alcampo"
  ]
 }

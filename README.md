@@ -29,7 +29,7 @@ Keine Frage kommt in einem Spiel doppelt vor. Nenne 3 gibt es nur für Kategorie
 
 ## Datenbank
 
-`marken.json` enthält 344 Marken von 14 Ketten (Aldi, Lidl, Netto, Penny, Rewe, Edeka, Kaufland, dm, Rossmann, Müller, Norma, Netto Scottie, famila Nordost, Combi / famila Nordwest), Stand Dezember 2026. „Netto“ ist Netto Marken-Discount (Edeka), „Netto Scottie“ der Netto mit dem Hund (Salling Group). famila Nordost gehört zu Bartels-Langness, famila Nordwest und Combi zu Bünting und teilen sich deren Marken. Norma, Netto Scottie, famila Nordost und Combi / famila Nordwest sind nur regional verbreitet und deshalb beim Spielstart nicht vorausgewählt.
+`marken.json` enthält 401 Marken: 344 von 14 deutschen Ketten, dazu spanische Daten (Feld `es`, Ketten in `ketten_es`, `nurEs` für Lidl/Aldi-Marken, die es nur in Spanien gibt). Die deutschen Marken stammen von 14 Ketten (Aldi, Lidl, Netto, Penny, Rewe, Edeka, Kaufland, dm, Rossmann, Müller, Norma, Netto Scottie, famila Nordost, Combi / famila Nordwest), Stand Dezember 2026. „Netto“ ist Netto Marken-Discount (Edeka), „Netto Scottie“ der Netto mit dem Hund (Salling Group). famila Nordost gehört zu Bartels-Langness, famila Nordwest und Combi zu Bünting und teilen sich deren Marken. Norma, Netto Scottie, famila Nordost und Combi / famila Nordwest sind nur regional verbreitet und deshalb beim Spielstart nicht vorausgewählt.
 
 | Feld | Bedeutung |
 |---|---|
@@ -99,3 +99,7 @@ Manche Marken stehen bei zwei Ketten desselben Konzerns im Regal (Lidl und Kaufl
 ## Eigenmarke oder Herstellermarke?
 
 Ein eigener Fragetyp zeigt drei Eigenmarken und eine Herstellermarke, die man im Regal leicht für eine Eigenmarke hält (JUMA, acao, FOQUS, Wostok, Hülsenreich …). Bewusst nur wenig bekannte Marken. Die Liste `HERST` steht in `index.html`, mit Kategorie und, wo bekannt, dem Hersteller. Je Team kommt der Typ höchstens einmal je sechs Fragen. Für `#sanse`-Teams ist er abgeschaltet, weil die Liste deutsche Marken enthält.
+
+## Länder (Test auf /beta)
+
+Mit `const LAENDER=true;` (setzt `build.py` nur für /beta) trägt jeder Spieler und jedes Team im Kopf eine Flagge, 🇩🇪 oder 🇪🇸; Antippen wechselt. 🇪🇸 bekommt Fragen zu Marken, die es in Spanien gibt (Eroski, Mercadona, BM, Carrefour, Dia, Alcampo sowie Lidl und Aldi Spanien), 🇩🇪 wie bisher zu den gewählten deutschen Ketten. Das ersetzt mittelfristig die Spanien-Ausgabe /sanse mit dem Namens-Tag #sanse. Ohne den Schalter filtert die Seite spanische Ketten und `nurEs`-Marken heraus und verhält sich wie vorher.
