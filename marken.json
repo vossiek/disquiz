@@ -1,5 +1,5 @@
 {
- "_info": "Handelsmarken-Datenbank v0.9 (Stand 09.12.2026). quelle: o = offizielle Seite oder Pressemitteilung der Kette, p = Fachpresse oder Preisportal, k = kaufDA-Liste (März 2022), w = Allgemeinwissen, noch prüfen. sub = Unterkategorie für die Master-Frage (optional). Länder: es/at/ch/nl/be/lu/fr = auch in Spanien/Österreich/der Schweiz/den Niederlanden/Belgien/Luxemburg/Frankreich erhältlich (o = offizielle Seite, p = Presse, Portal oder Wikipedia, w = noch prüfen). nur = Marke gibt es nur in diesem Land. laender.<land>.ketten = Ketten, die es nur dort gibt.",
+ "_info": "Handelsmarken-Datenbank v0.9 (Stand 09.12.2026). quelle: o = offizielle Seite oder Pressemitteilung der Kette, p = Fachpresse oder Preisportal, k = kaufDA-Liste (März 2022), w = Allgemeinwissen, noch prüfen. sub = Unterkategorie für die Master-Frage (optional). Länder: es/at/ch/nl/be/lu/fr/dk = auch in Spanien/Österreich/der Schweiz/den Niederlanden/Belgien/Luxemburg/Frankreich/Dänemark erhältlich (o = offizielle Seite, p = Presse, Portal oder Wikipedia, w = noch prüfen). nur = Marke gibt es nur in diesem Land. laender.<land>.ketten = Ketten, die es nur dort gibt.",
  "ketten": [
   "Aldi",
   "Lidl",
@@ -429,7 +429,8 @@
    "nl": "w",
    "be": "w",
    "lu": "w",
-   "fr": "w"
+   "fr": "w",
+   "dk": "w"
   },
   {
    "name": "Bioorganic",
@@ -456,7 +457,8 @@
    "nl": "w",
    "be": "w",
    "lu": "w",
-   "fr": "w"
+   "fr": "w",
+   "dk": "w"
   },
   {
    "name": "Snack Day",
@@ -491,7 +493,8 @@
    "nl": "w",
    "be": "w",
    "lu": "w",
-   "fr": "w"
+   "fr": "w",
+   "dk": "w"
   },
   {
    "name": "Solevita",
@@ -503,7 +506,8 @@
    "nl": "w",
    "be": "w",
    "lu": "w",
-   "fr": "w"
+   "fr": "w",
+   "dk": "w"
   },
   {
    "name": "Kong Strong",
@@ -531,7 +535,8 @@
    "nl": "w",
    "be": "w",
    "lu": "w",
-   "fr": "w"
+   "fr": "w",
+   "dk": "w"
   },
   {
    "name": "Lord Nelson",
@@ -563,7 +568,8 @@
    "nl": "w",
    "be": "w",
    "lu": "w",
-   "fr": "w"
+   "fr": "w",
+   "dk": "w"
   },
   {
    "name": "Nixe",
@@ -575,7 +581,8 @@
    "nl": "w",
    "be": "w",
    "lu": "w",
-   "fr": "w"
+   "fr": "w",
+   "dk": "w"
   },
   {
    "name": "Unser Brot",
@@ -593,7 +600,8 @@
    "nl": "w",
    "be": "w",
    "lu": "w",
-   "fr": "w"
+   "fr": "w",
+   "dk": "w"
   },
   {
    "name": "Crownfield",
@@ -605,7 +613,8 @@
    "nl": "w",
    "be": "w",
    "lu": "w",
-   "fr": "w"
+   "fr": "w",
+   "dk": "w"
   },
   {
    "name": "Golden Sun",
@@ -624,7 +633,8 @@
    "nl": "w",
    "be": "w",
    "lu": "w",
-   "fr": "w"
+   "fr": "w",
+   "dk": "w"
   },
   {
    "name": "Freshona",
@@ -677,7 +687,8 @@
    "nl": "w",
    "be": "w",
    "lu": "w",
-   "fr": "w"
+   "fr": "w",
+   "dk": "w"
   },
   {
    "name": "Chef Select",
@@ -717,7 +728,8 @@
    "nl": "w",
    "be": "w",
    "lu": "w",
-   "fr": "w"
+   "fr": "w",
+   "dk": "w"
   },
   {
    "name": "McEnnedy",
@@ -746,7 +758,8 @@
    "nl": "w",
    "be": "w",
    "lu": "w",
-   "fr": "w"
+   "fr": "w",
+   "dk": "w"
   },
   {
    "name": "Coshida",
@@ -774,7 +787,8 @@
    "nl": "w",
    "be": "w",
    "lu": "w",
-   "fr": "w"
+   "fr": "w",
+   "dk": "w"
   },
   {
    "name": "Formil",
@@ -787,7 +801,8 @@
    "nl": "w",
    "be": "w",
    "lu": "w",
-   "fr": "w"
+   "fr": "w",
+   "dk": "w"
   },
   {
    "name": "Cien",
@@ -800,7 +815,8 @@
    "nl": "w",
    "be": "w",
    "lu": "w",
-   "fr": "w"
+   "fr": "w",
+   "dk": "w"
   },
   {
    "name": "Dentalux",
@@ -813,7 +829,8 @@
    "nl": "w",
    "be": "w",
    "lu": "w",
-   "fr": "w"
+   "fr": "w",
+   "dk": "w"
   },
   {
    "name": "Lupilu",
@@ -827,7 +844,8 @@
    "nl": "w",
    "be": "w",
    "lu": "w",
-   "fr": "w"
+   "fr": "w",
+   "dk": "w"
   },
   {
    "name": "Playtive",
@@ -839,7 +857,8 @@
    "nl": "w",
    "be": "w",
    "lu": "w",
-   "fr": "w"
+   "fr": "w",
+   "dk": "w"
   },
   {
    "name": "Parkside",
@@ -856,7 +875,8 @@
    "nl": "w",
    "be": "w",
    "lu": "w",
-   "fr": "w"
+   "fr": "w",
+   "dk": "w"
   },
   {
    "name": "Silvercrest",
@@ -868,7 +888,8 @@
    "nl": "w",
    "be": "w",
    "lu": "w",
-   "fr": "w"
+   "fr": "w",
+   "dk": "w"
   },
   {
    "name": "Ernesto",
@@ -880,7 +901,8 @@
    "nl": "w",
    "be": "w",
    "lu": "w",
-   "fr": "w"
+   "fr": "w",
+   "dk": "w"
   },
   {
    "name": "Crivit",
@@ -894,7 +916,8 @@
    "nl": "w",
    "be": "w",
    "lu": "w",
-   "fr": "w"
+   "fr": "w",
+   "dk": "w"
   },
   {
    "name": "Esmara",
@@ -907,7 +930,8 @@
    "nl": "w",
    "be": "w",
    "lu": "w",
-   "fr": "w"
+   "fr": "w",
+   "dk": "w"
   },
   {
    "name": "Livergy",
@@ -919,7 +943,8 @@
    "nl": "w",
    "be": "w",
    "lu": "w",
-   "fr": "w"
+   "fr": "w",
+   "dk": "w"
   },
   {
    "name": "Livarno",
@@ -933,7 +958,8 @@
    "nl": "w",
    "be": "w",
    "lu": "w",
-   "fr": "w"
+   "fr": "w",
+   "dk": "w"
   },
   {
    "name": "Pepperts",
@@ -945,7 +971,8 @@
    "nl": "w",
    "be": "w",
    "lu": "w",
-   "fr": "w"
+   "fr": "w",
+   "dk": "w"
   },
   {
    "name": "Ultimate Speed",
@@ -957,7 +984,8 @@
    "nl": "w",
    "be": "w",
    "lu": "w",
-   "fr": "w"
+   "fr": "w",
+   "dk": "w"
   },
   {
    "name": "Rocktrail",
@@ -976,7 +1004,8 @@
    "nl": "w",
    "be": "w",
    "lu": "w",
-   "fr": "w"
+   "fr": "w",
+   "dk": "w"
   },
   {
    "name": "Crelando",
@@ -988,7 +1017,8 @@
    "nl": "w",
    "be": "w",
    "lu": "w",
-   "fr": "w"
+   "fr": "w",
+   "dk": "w"
   },
   {
    "name": "Sensiplast",
@@ -1000,7 +1030,8 @@
    "nl": "w",
    "be": "w",
    "lu": "w",
-   "fr": "w"
+   "fr": "w",
+   "dk": "w"
   },
   {
    "name": "Auriol",
@@ -1012,7 +1043,8 @@
    "nl": "w",
    "be": "w",
    "lu": "w",
-   "fr": "w"
+   "fr": "w",
+   "dk": "w"
   },
   {
    "name": "Nevadent",
@@ -1032,7 +1064,8 @@
    "nl": "w",
    "be": "w",
    "lu": "w",
-   "fr": "w"
+   "fr": "w",
+   "dk": "w"
   },
   {
    "name": "Floralys",
@@ -1045,7 +1078,8 @@
    "nl": "w",
    "be": "w",
    "lu": "w",
-   "fr": "w"
+   "fr": "w",
+   "dk": "w"
   },
   {
    "name": "Siempre",
@@ -2633,7 +2667,12 @@
    "kette": "Netto Scottie",
    "kat": "Premium & Feinkost",
    "quelle": "o",
-   "notiz": "Ersetzt die Marke Premieur; Salling ist der dänische Mutterkonzern"
+   "notiz": "Ersetzt die Marke Premieur; Salling ist der dänische Mutterkonzern",
+   "dk": "o",
+   "auch": [
+    "føtex",
+    "Bilka"
+   ]
   },
   {
    "name": "Choco Bella",
@@ -4749,6 +4788,94 @@
    "quelle": "p",
    "fr": "p",
    "nur": "fr"
+  },
+  {
+   "name": "Salling",
+   "kette": "føtex",
+   "kat": "Vorrat & Gewürze",
+   "quelle": "p",
+   "auch": [
+    "Bilka"
+   ],
+   "notiz": "Dachmarke seit 2021 für über 6.000 Produkte, ersetzt „Vores“",
+   "dk": "p",
+   "nur": "dk"
+  },
+  {
+   "name": "Salling ØKO",
+   "kette": "føtex",
+   "kat": "Bio",
+   "quelle": "p",
+   "auch": [
+    "Bilka"
+   ],
+   "notiz": "Biolinie",
+   "dk": "p",
+   "nur": "dk"
+  },
+  {
+   "name": "Salling Fri",
+   "kette": "føtex",
+   "kat": "Frei von",
+   "quelle": "p",
+   "auch": [
+    "Bilka"
+   ],
+   "notiz": "glutenfrei, laktosefrei, vegan",
+   "dk": "p",
+   "nur": "dk"
+  },
+  {
+   "name": "Øgo",
+   "kette": "Netto Scottie",
+   "kat": "Bio",
+   "quelle": "p",
+   "notiz": "Biomarke von Netto in Dänemark, rund 180 Produkte",
+   "dk": "p",
+   "nur": "dk"
+  },
+  {
+   "name": "Spir",
+   "kette": "Netto Scottie",
+   "kat": "Baby & Kind",
+   "quelle": "w",
+   "notiz": "Serie von Netto in Dänemark",
+   "dk": "w",
+   "nur": "dk"
+  },
+  {
+   "name": "Nemt",
+   "kette": "Netto Scottie",
+   "kat": "Fertiggerichte & To-go",
+   "quelle": "w",
+   "notiz": "Serie von Netto in Dänemark",
+   "dk": "w",
+   "nur": "dk"
+  },
+  {
+   "name": "Änglamark",
+   "kette": "SuperBrugsen",
+   "kat": "Bio",
+   "quelle": "p",
+   "auch": [
+    "Kvickly",
+    "Coop 365"
+   ],
+   "notiz": "Bio- und Nachhaltigkeitsmarke von Coop, auch in Schweden",
+   "dk": "p",
+   "nur": "dk"
+  },
+  {
+   "name": "Irma",
+   "kette": "SuperBrugsen",
+   "kat": "Premium & Feinkost",
+   "quelle": "p",
+   "auch": [
+    "Kvickly"
+   ],
+   "notiz": "Marke der früheren Kette Irma, heute Coop-Eigenmarke",
+   "dk": "p",
+   "nur": "dk"
   }
  ],
  "laender": {
@@ -4814,6 +4941,12 @@
     "Intermarché",
     "Système U",
     "Monoprix"
+   ]
+  },
+  "dk": {
+   "ketten": [
+    "føtex",
+    "SuperBrugsen"
    ]
   }
  }
