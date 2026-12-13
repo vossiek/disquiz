@@ -1,5 +1,5 @@
 {
- "_info": "Handelsmarken-Datenbank v0.9 (Stand 09.12.2026). quelle: o = offizielle Seite oder Pressemitteilung der Kette, p = Fachpresse oder Preisportal, k = kaufDA-Liste (März 2022), w = Allgemeinwissen, noch prüfen. sub = Unterkategorie für die Master-Frage (optional). Länder: es/at/ch/nl/be/lu/fr/dk = auch in Spanien/Österreich/der Schweiz/den Niederlanden/Belgien/Luxemburg/Frankreich/Dänemark erhältlich (o = offizielle Seite, p = Presse, Portal oder Wikipedia, w = noch prüfen). nur = Marke gibt es nur in diesem Land. laender.<land>.ketten = Ketten, die es nur dort gibt.",
+ "_info": "Handelsmarken-Datenbank v0.9 (Stand 09.12.2026). quelle: o = offizielle Seite oder Pressemitteilung der Kette, p = Fachpresse oder Preisportal, k = kaufDA-Liste (März 2022), w = Allgemeinwissen, noch prüfen. sub = Unterkategorie für die Master-Frage (optional). Länder: es/at/ch/nl/be/lu/fr/dk/no = auch in Spanien/Österreich/der Schweiz/den Niederlanden/Belgien/Luxemburg/Frankreich/Dänemark/Norwegen erhältlich (o = offizielle Seite, p = Presse, Portal oder Wikipedia, w = noch prüfen). nur = Marke gibt es nur in diesem Land. laender.<land>.ketten = Ketten, die es nur dort gibt.",
  "ketten": [
   "Aldi",
   "Lidl",
@@ -4876,6 +4876,179 @@
    "notiz": "Marke der früheren Kette Irma, heute Coop-Eigenmarke",
    "dk": "p",
    "nur": "dk"
+  },
+  {
+   "name": "First Price",
+   "kette": "Kiwi",
+   "kat": "Preiseinstieg",
+   "quelle": "p",
+   "seg": "Preiseinstieg",
+   "auch": [
+    "Meny",
+    "Spar",
+    "Joker"
+   ],
+   "notiz": "Niedrigpreismarke von NorgesGruppen, verwaltet von Unil",
+   "no": "p",
+   "nur": "no"
+  },
+  {
+   "name": "Eldorado",
+   "kette": "Kiwi",
+   "kat": "Vorrat & Gewürze",
+   "quelle": "p",
+   "auch": [
+    "Meny",
+    "Spar",
+    "Joker"
+   ],
+   "notiz": "Grundsortiment von NorgesGruppen",
+   "no": "p",
+   "nur": "no"
+  },
+  {
+   "name": "Fiskemannen",
+   "kette": "Kiwi",
+   "kat": "Fisch",
+   "quelle": "p",
+   "auch": [
+    "Meny",
+    "Spar",
+    "Joker"
+   ],
+   "notiz": "Fisch und Meeresfrüchte von NorgesGruppen",
+   "no": "p",
+   "nur": "no"
+  },
+  {
+   "name": "Fersk & ferdig",
+   "kette": "Kiwi",
+   "kat": "Fertiggerichte & To-go",
+   "quelle": "p",
+   "auch": [
+    "Meny",
+    "Spar",
+    "Joker"
+   ],
+   "no": "p",
+   "nur": "no"
+  },
+  {
+   "name": "Folkets",
+   "kette": "Kiwi",
+   "kat": "Vorrat & Gewürze",
+   "quelle": "p",
+   "auch": [
+    "Meny",
+    "Spar",
+    "Joker"
+   ],
+   "no": "p",
+   "nur": "no"
+  },
+  {
+   "name": "Seidel",
+   "kette": "Kiwi",
+   "kat": "Getränke",
+   "quelle": "p",
+   "auch": [
+    "Meny",
+    "Spar",
+    "Joker"
+   ],
+   "notiz": "Bier",
+   "sub": "Bier",
+   "no": "p",
+   "nur": "no"
+  },
+  {
+   "name": "Fauna",
+   "kette": "Kiwi",
+   "kat": "Tiernahrung",
+   "quelle": "p",
+   "auch": [
+    "Meny",
+    "Spar",
+    "Joker"
+   ],
+   "no": "p",
+   "nur": "no"
+  },
+  {
+   "name": "Jacobs Utvalgte",
+   "kette": "Meny",
+   "kat": "Premium & Feinkost",
+   "quelle": "p",
+   "seg": "Premium",
+   "auch": [
+    "Kiwi",
+    "Spar",
+    "Joker"
+   ],
+   "notiz": "Premiumlinie von NorgesGruppen",
+   "no": "p",
+   "nur": "no"
+  },
+  {
+   "name": "Solvinge",
+   "kette": "REMA 1000",
+   "kat": "Fleisch, Wurst & Grill",
+   "quelle": "p",
+   "notiz": "Geflügel",
+   "no": "p",
+   "nur": "no"
+  },
+  {
+   "name": "Godehav",
+   "kette": "REMA 1000",
+   "kat": "Fisch",
+   "quelle": "p",
+   "notiz": "Fisch und Meeresfrüchte",
+   "no": "p",
+   "nur": "no"
+  },
+  {
+   "name": "SoftStyle",
+   "kette": "REMA 1000",
+   "kat": "Drogerie & Kosmetik",
+   "quelle": "p",
+   "notiz": "Hygieneartikel",
+   "sub": "Körperpflege",
+   "no": "p",
+   "nur": "no"
+  },
+  {
+   "name": "Kolonihagen",
+   "kette": "REMA 1000",
+   "kat": "Bio",
+   "quelle": "p",
+   "notiz": "Biomarke, gehört zur Reitan-Gruppe",
+   "no": "p",
+   "nur": "no"
+  },
+  {
+   "name": "Kjeldsberg",
+   "kette": "REMA 1000",
+   "kat": "Kaffee & Tee",
+   "quelle": "p",
+   "notiz": "Kaffee, gehört zur Reitan-Gruppe",
+   "sub": "Kaffee",
+   "no": "p",
+   "nur": "no"
+  },
+  {
+   "name": "X-tra",
+   "kette": "Coop Extra",
+   "kat": "Preiseinstieg",
+   "quelle": "p",
+   "seg": "Preiseinstieg",
+   "auch": [
+    "Coop Mega",
+    "Coop Prix"
+   ],
+   "notiz": "Niedrigpreismarke von Coop Norge",
+   "no": "p",
+   "nur": "no"
   }
  ],
  "laender": {
@@ -4947,6 +5120,14 @@
    "ketten": [
     "føtex",
     "SuperBrugsen"
+   ]
+  },
+  "no": {
+   "ketten": [
+    "Kiwi",
+    "Meny",
+    "REMA 1000",
+    "Coop Extra"
    ]
   }
  }
