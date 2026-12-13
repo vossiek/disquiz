@@ -74,7 +74,7 @@
    "quelle": "o",
    "sub": "Schokolade",
    "es": "o",
-   "uk": "w",
+   "uk": "p",
    "ie": "w"
   },
   {
@@ -82,7 +82,8 @@
    "kette": "Aldi",
    "kat": "Süßwaren & Eis",
    "quelle": "k",
-   "sub": "Schokolade"
+   "sub": "Schokolade",
+   "uk": "p"
   },
   {
    "name": "Biscotto",
@@ -883,7 +884,7 @@
    "cz": "w",
    "it": "w",
    "uk": "p",
-   "ie": "p"
+   "ie": "o"
   },
   {
    "name": "Coshida",
@@ -5765,7 +5766,7 @@
    "cz": "p",
    "nur": "cz",
    "uk": "o",
-   "ie": "p"
+   "ie": "o"
   },
   {
    "name": "Tesco Value",
@@ -5966,37 +5967,39 @@
    "name": "Stockwell & Co.",
    "kette": "Tesco",
    "kat": "Preiseinstieg",
-   "quelle": "p",
+   "quelle": "o",
    "seg": "Preiseinstieg",
-   "notiz": "eine der Tesco-Preiseinstiegsmarken seit 2018",
-   "uk": "p",
+   "notiz": "Vorratsartikel wie Tee, Kaffee und Müsli, ersetzt seit 2018 „Everyday Value“",
+   "uk": "o",
    "nur": "uk"
   },
   {
    "name": "Hearty Food Co.",
    "kette": "Tesco",
    "kat": "Fertiggerichte & To-go",
-   "quelle": "p",
+   "quelle": "o",
    "seg": "Preiseinstieg",
-   "uk": "p",
-   "nur": "uk"
+   "uk": "o",
+   "nur": "uk",
+   "notiz": "Fertiggerichte, Pasta und Pizza"
   },
   {
    "name": "Ms Molly's",
    "kette": "Tesco",
    "kat": "Süßwaren & Eis",
-   "quelle": "p",
+   "quelle": "o",
    "seg": "Preiseinstieg",
-   "uk": "p",
-   "nur": "uk"
+   "uk": "o",
+   "nur": "uk",
+   "notiz": "Kuchen, Kekse und Eis"
   },
   {
    "name": "Grower's Harvest",
    "kette": "Tesco",
    "kat": "Obst & Gemüse",
-   "quelle": "p",
+   "quelle": "o",
    "seg": "Preiseinstieg",
-   "uk": "p",
+   "uk": "o",
    "nur": "uk"
   },
   {
@@ -6004,7 +6007,7 @@
    "kette": "Tesco",
    "kat": "Fleisch, Wurst & Grill",
    "quelle": "p",
-   "notiz": "eine der Tesco-„Bauernhof“-Marken",
+   "notiz": "Schweinefleisch; eine der 2016 erfundenen Tesco-„Bauernhof“-Marken",
    "uk": "p",
    "nur": "uk"
   },
@@ -6012,19 +6015,18 @@
    "name": "Creamfields",
    "kette": "Tesco",
    "kat": "Milch & Käse",
-   "quelle": "p",
+   "quelle": "o",
    "seg": "Preiseinstieg",
-   "uk": "p",
+   "uk": "o",
    "nur": "uk"
   },
   {
    "name": "F&F",
    "kette": "Tesco",
    "kat": "Mode, Sport & Wohnen",
-   "quelle": "o",
-   "notiz": "Kleidung",
-   "ie": "p",
-   "uk": "o",
+   "quelle": "p",
+   "notiz": "Kleidung, seit 2001 (früher Florence & Fred)",
+   "uk": "p",
    "nur": "uk"
   },
   {
@@ -6040,19 +6042,11 @@
    "name": "Stamford Street Co.",
    "kette": "Sainsbury's",
    "kat": "Preiseinstieg",
-   "quelle": "p",
+   "quelle": "o",
    "seg": "Preiseinstieg",
-   "uk": "p",
-   "nur": "uk"
-  },
-  {
-   "name": "Hubbub",
-   "kette": "Sainsbury's",
-   "kat": "Baby & Kind",
-   "quelle": "p",
-   "notiz": "Essen für Kinder",
-   "uk": "p",
-   "nur": "uk"
+   "uk": "o",
+   "nur": "uk",
+   "notiz": "seit 2023 die Preiseinstiegsmarke"
   },
   {
    "name": "Tu",
@@ -6069,7 +6063,7 @@
    "kat": "Premium & Feinkost",
    "quelle": "p",
    "seg": "Premium",
-   "notiz": "wird seit 2024 durch „Exceptional by Asda“ abgelöst",
+   "notiz": "seit 2024 kommt „Exceptional by Asda“ dazu und soll sie ablösen",
    "uk": "p",
    "nur": "uk"
   },
@@ -6077,28 +6071,28 @@
    "name": "Just Essentials",
    "kette": "Asda",
    "kat": "Preiseinstieg",
-   "quelle": "p",
+   "quelle": "o",
    "seg": "Preiseinstieg",
    "notiz": "seit 2022, Nachfolger von Smart Price",
-   "uk": "p",
+   "uk": "o",
    "nur": "uk"
   },
   {
    "name": "George",
    "kette": "Asda",
    "kat": "Mode, Sport & Wohnen",
-   "quelle": "o",
-   "notiz": "Kleidung",
-   "uk": "o",
+   "quelle": "p",
+   "notiz": "Kleidung, seit 1989",
+   "uk": "p",
    "nur": "uk"
   },
   {
    "name": "The Best",
    "kette": "Morrisons",
    "kat": "Premium & Feinkost",
-   "quelle": "p",
+   "quelle": "o",
    "seg": "Premium",
-   "uk": "p",
+   "uk": "o",
    "nur": "uk"
   },
   {
@@ -6114,9 +6108,9 @@
    "name": "Market Street",
    "kette": "Morrisons",
    "kat": "Fleisch, Wurst & Grill",
-   "quelle": "p",
-   "notiz": "Frischetheken",
-   "uk": "p",
+   "quelle": "o",
+   "notiz": "Frischetheken, seit 1985",
+   "uk": "o",
    "nur": "uk"
   },
   {
@@ -6132,9 +6126,9 @@
    "name": "Duchy Organic",
    "kette": "Waitrose",
    "kat": "Bio",
-   "quelle": "p",
+   "quelle": "o",
    "notiz": "mit der Duchy-Stiftung von König Charles",
-   "uk": "p",
+   "uk": "o",
    "nur": "uk"
   },
   {
@@ -6151,7 +6145,7 @@
    "kette": "M&S",
    "kat": "Süßwaren & Eis",
    "quelle": "p",
-   "notiz": "Fruchtgummi-Schweinchen seit 1992",
+   "notiz": "Fruchtgummi seit 1992, über 400 Millionen Stück im Jahr",
    "uk": "p",
    "nur": "uk"
   },
@@ -6188,20 +6182,20 @@
    "name": "Harvest Morn",
    "kette": "Aldi",
    "kat": "Vorrat & Gewürze",
-   "quelle": "p",
+   "quelle": "o",
    "notiz": "Frühstücksflocken",
    "ie": "w",
-   "uk": "p",
+   "uk": "o",
    "nur": "uk"
   },
   {
    "name": "Brooklea",
    "kette": "Aldi",
    "kat": "Milch & Käse",
-   "quelle": "p",
+   "quelle": "w",
    "notiz": "Joghurt",
    "ie": "w",
-   "uk": "p",
+   "uk": "w",
    "nur": "uk"
   },
   {
@@ -6214,21 +6208,13 @@
    "nur": "uk"
   },
   {
-   "name": "Ashfield Farm",
-   "kette": "Aldi",
-   "kat": "Fleisch, Wurst & Grill",
-   "quelle": "p",
-   "uk": "p",
-   "nur": "uk"
-  },
-  {
    "name": "Snackrite",
    "kette": "Aldi",
    "kat": "Snacks & Nüsse",
-   "quelle": "p",
+   "quelle": "o",
    "notiz": "Crisps",
    "ie": "w",
-   "uk": "p",
+   "uk": "o",
    "nur": "uk"
   },
   {
@@ -6246,27 +6232,28 @@
    "name": "The Fishmonger",
    "kette": "Aldi",
    "kat": "Fisch",
-   "quelle": "p",
+   "quelle": "o",
    "ie": "w",
-   "uk": "p",
+   "uk": "o",
    "nur": "uk"
   },
   {
    "name": "Rowan Hill Bakery",
    "kette": "Lidl",
    "kat": "Brot & Backen",
-   "quelle": "w",
+   "quelle": "p",
    "ie": "w",
-   "uk": "w",
+   "uk": "p",
    "nur": "uk"
   },
   {
    "name": "Birchwood",
    "kette": "Lidl",
    "kat": "Fleisch, Wurst & Grill",
-   "quelle": "w",
-   "uk": "w",
-   "nur": "uk"
+   "quelle": "o",
+   "uk": "o",
+   "nur": "uk",
+   "notiz": "Fleisch"
   },
   {
    "name": "Simply Better",
@@ -6274,27 +6261,37 @@
    "kat": "Premium & Feinkost",
    "quelle": "o",
    "seg": "Premium",
-   "notiz": "irische Premiummarke seit 2015",
+   "notiz": "Premiummarke seit 2015, mehrfach „Own Label Brand of the Year“",
    "ie": "o",
-   "nur": "ie"
-  },
-  {
-   "name": "St Bernard",
-   "kette": "Dunnes Stores",
-   "kat": "Mode, Sport & Wohnen",
-   "quelle": "p",
-   "notiz": "traditionelle Hausmarke",
-   "ie": "p",
    "nur": "ie"
   },
   {
    "name": "Signature Tastes",
    "kette": "SuperValu",
    "kat": "Premium & Feinkost",
-   "quelle": "p",
+   "quelle": "o",
    "seg": "Premium",
-   "ie": "p",
+   "ie": "o",
    "nur": "ie"
+  },
+  {
+   "name": "Savida",
+   "kette": "Dunnes Stores",
+   "kat": "Mode, Sport & Wohnen",
+   "quelle": "p",
+   "ie": "p",
+   "nur": "ie",
+   "notiz": "Kleidung"
+  },
+  {
+   "name": "Daily Basics",
+   "kette": "SuperValu",
+   "kat": "Preiseinstieg",
+   "quelle": "p",
+   "ie": "p",
+   "nur": "ie",
+   "seg": "Preiseinstieg",
+   "notiz": "Preiseinstiegsmarke von Musgrave"
   }
  ],
  "laender": {
