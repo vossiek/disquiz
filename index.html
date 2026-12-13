@@ -143,7 +143,8 @@ const AUTH_ON=!SOLO&&!!(AUTH.url&&AUTH.key);
 const CONSENT_V='2026-12-v1';
 const CONSENT_TXT='Ich möchte Neuigkeiten und Angebote von DisQuiz per E-Mail bekommen. Das ist freiwillig und lässt sich jederzeit abbestellen.';
 const A={
- s:null,err:'',
+ s:null,err:'',note:'',
+ was(){try{return !!localStorage.getItem('dq-was')}catch(e){return false}},
  save(s){this.s=s;try{s?localStorage.setItem('dq-auth',JSON.stringify(s)):localStorage.removeItem('dq-auth')}catch(e){}},
  async api(path,{method='GET',body,token}={}){
   const r=await fetch(AUTH.url+path,{method,headers:{apikey:AUTH.key,'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},body:body?JSON.stringify(body):undefined});
@@ -153,7 +154,7 @@ const A={
  consent(on){return {marketing:!!on,marketing_text:CONSENT_V,marketing_at:new Date().toISOString()}},
  /* Die Einwilligung wird beim ersten Login mit dem Konto angelegt; der Klick auf den Link bestätigt die Adresse */
  send(email,on){try{localStorage.setItem('dq-mk',on?'1':'')}catch(e){}return this.api('/auth/v1/otp?redirect_to='+encodeURIComponent(location.origin+location.pathname),{method:'POST',body:{email,create_user:true,data:this.consent(on)}})},
- take(t,u){this.save({at:t.access_token,rt:t.refresh_token,exp:Date.now()+(+t.expires_in||3600)*1000,email:u.email,marketing:!!(u.user_metadata&&u.user_metadata.marketing)})},
+ take(t,u){try{localStorage.setItem('dq-was','1')}catch(e){}this.save({at:t.access_token,rt:t.refresh_token,exp:Date.now()+(+t.expires_in||3600)*1000,email:u.email,marketing:!!(u.user_metadata&&u.user_metadata.marketing)})},
  async init(){
   if(!AUTH_ON)return;
   try{this.s=JSON.parse(localStorage.getItem('dq-auth')||'null')}catch(e){}
@@ -184,9 +185,10 @@ const A={
  async out(){const t=this.s&&this.s.at;this.save(null);if(t)await this.api('/auth/v1/logout',{method:'POST',token:t}).catch(()=>{})}
 };
 function loginCard(){
+ const back=UNI&&A.was();
  $('stage').innerHTML=`<div class="tag new"><span class="kind">${UNI?'Ab 3 Spielern oder Teams':'Party-Version'}</span>
- <div class="q">${UNI?'Melde dich an, dann spielen bis zu 8 Spieler oder Teams':'Melde dich an und spiel mit Freunden'}</div>
- <p class="muted" style="margin-top:-8px">${UNI?'Allein und zu zweit geht es ohne Konto. Ab drei Spielern oder Teams brauchst du ein kostenloses Konto, dafür gibt es Nenne 3 und ab fünf den K.-o.-Modus. Du bekommst einen Link per E-Mail, ein Passwort brauchst du nicht.':'Bis zu 8 Teams, Nenne 3 und Master-Runde. Du bekommst einen Link per E-Mail, ein Passwort brauchst du nicht.'}</p>
+ <div class="q">${back?'Melde dich wieder an':UNI?'Melde dich an, dann spielen bis zu 8 Spieler oder Teams':'Melde dich an und spiel mit Freunden'}</div>
+ <p class="muted" style="margin-top:-8px">${back?'Auf diesem Gerät warst du schon angemeldet, hast dich aber abgemeldet oder die Anmeldung ist abgelaufen. Dein Konto gibt es noch. DisQuiz hat kein Passwort, deshalb meldest du dich immer mit einem Link per E-Mail an: Adresse eingeben, Link öffnen, weiterspielen. Solange du dich nicht abmeldest, bleibst du in diesem Browser angemeldet.':UNI?'Allein und zu zweit geht es ohne Konto. Ab drei Spielern oder Teams brauchst du ein kostenloses Konto, dafür gibt es Nenne 3 und ab fünf den K.-o.-Modus. Du bekommst einen Link per E-Mail, ein Passwort brauchst du nicht.':'Bis zu 8 Teams, Nenne 3 und Master-Runde. Du bekommst einen Link per E-Mail, ein Passwort brauchst du nicht.'}</p>
  ${A.err?`<div class="reveal"><b>${esc(A.err)}</b></div>`:''}
  <form class="setup" id="lf">
   <label>Deine E-Mail-Adresse<input id="mail" type="email" required autocomplete="email" placeholder="name@beispiel.de"></label>
@@ -210,10 +212,10 @@ function loginCard(){
 /* Zeile oben rechts im Kopf: wer angemeldet ist, Newsletter an/aus, Abmelden */
 function account(){
  if(!AUTH_ON||!A.s){$('acct').innerHTML='';return}
- $('acct').innerHTML=`<span>Angemeldet als <b>${esc(A.s.email)}</b></span><button class="link" id="nl">Newsletter: ${A.s.marketing?'an':'aus'}</button><button class="link" id="out">Abmelden</button>`;
+ $('acct').innerHTML=`<span>Angemeldet als <b>${esc(A.s.email)}</b></span><button class="link" id="nl">Newsletter: ${A.s.marketing?'an':'aus'}</button><button class="link" id="out" title="Löscht die Anmeldung in diesem Browser. Dein Konto bleibt bestehen.">Abmelden</button>`;
  $('nl').onclick=async()=>{const on=!A.s.marketing;if(on&&!confirm(CONSENT_TXT))return;
   try{await A.setMarketing(on);$('nl').textContent='Newsletter: '+(A.s.marketing?'an':'aus')}catch(e){$('nl').textContent='Hat nicht geklappt, noch einmal?'}};
- $('out').onclick=async()=>{await A.out();S.card=null;S.players=[];renderScore();setup()};
+ $('out').onclick=async()=>{await A.out();A.note='out';S.card=null;S.players=[];renderScore();setup()};
 }
 /* Anonyme Nutzungszahlen: nur Zähler (Besuch, Spielstart, Spielende) mit den gewählten Einstellungen.
    Keine Cookies, keine Kennung, keine Namen. Wer im Browser „Do Not Track“ eingeschaltet hat, wird nicht gezählt. */
@@ -438,9 +440,10 @@ function setupUni(){
  S.names=N.slice(0,8);saveNames();S.card=null;S.done=false;S.ko=null;editChips();
  const n=S.names.length,P=S.pref||(S.pref={}),solo=n===1;
  const chips=`<div class="chips">${KET.map(k=>`<label class="chip"><input type="checkbox" value="${esc(k)}"${(P.ch?P.ch.includes(k):!OPTIONAL.includes(k))?' checked':''}> ${esc(k)}${OPTIONAL.includes(k)?' <span class="muted">(regional)</span>':''}</label>`).join('')}</div>`;
- const rd=P.rounds||(solo?8:5);
+ const rd=P.rounds||(solo?8:5),note=A.note;A.note='';
  $('stage').innerHTML=`<div class="tag new"><span class="kind">${solo?'Solo-Runde':'Neues Spiel'}</span>
  <div class="q">${solo?'Wie gut kennst du die Eigenmarken?':n+' Spieler oder Teams am Start'}</div>
+ ${note==='out'?`<div class="reveal"><b>Du bist abgemeldet.</b> Dein Konto bleibt bestehen. Allein und zu zweit spielst du ohne Anmeldung weiter. Für drei oder mehr Spieler oder Teams schickst du dir einfach wieder einen Link, ein Passwort brauchst du nicht.</div>`:''}
  <p class="muted" style="margin-top:-8px">Spieler oder Teams fügst du oben im gelben Band hinzu, umbenennen geht per Klick auf den Namen.${AUTH_ON&&!A.s?` Allein und zu zweit ohne Anmeldung, ab drei mit kostenlosem Konto.`:''}${n<3?' Statt „Nenne 3“ gibt es die Lückensilbe.':''}</p>
  <div class="setup" id="su">
   <label><span id="rlab">${solo?'Fragen':'Runden pro Spieler'}</span><select id="rounds">${[3,5,8,10].map(x=>`<option value="${x}"${x===rd?' selected':''}>${x}</option>`).join('')}</select></label>
