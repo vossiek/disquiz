@@ -130,8 +130,10 @@ const $=id=>document.getElementById(id);
 /* Regional verbreitete Ketten sind beim Spielstart nicht vorausgewählt */
 /* Solo-Ausgabe (Ordner solo/, erzeugt von build.py): ein Spieler, feste Länge, kein Nenne 3, keine Datenbank zum Nachschlagen */
 const SOLO=false;
-/* Gemeinsame Ausgabe (nur /beta, gesetzt von build.py): Spieler im Kopf, allein und zu zweit ohne Konto, ab 3 Spielern mit Anmeldung */
+/* Gemeinsame Ausgabe: Spieler im Kopf, allein und zu zweit ohne Konto, ab 3 Spielern mit Anmeldung (build.py schaltet es für /solo ab) */
 const UNI=true;
+/* Testseite /beta (gesetzt von build.py), nur für die Zähler */
+const BETA=true;
 const alone=()=>SOLO||UNI&&!S.ko&&S.players.length===1;
 const SOLO_ROUNDS=8, PARTY_URL='../', SOLO_PATH='../solo/', SOLO_URL='https://disquiz.vossiek.io/solo/';
 /* Login für die Party-Version (Supabase, Anmeldung per Link in der E-Mail). Solange url und key leer sind, ist der Login aus.
@@ -208,7 +210,7 @@ function account(){
 /* Anonyme Nutzungszahlen: nur Zähler (Besuch, Spielstart, Spielende) mit den gewählten Einstellungen.
    Keine Cookies, keine Kennung, keine Namen. Wer im Browser „Do Not Track“ eingeschaltet hat, wird nicht gezählt. */
 const METRICS={url:'https://sdyojumdrtjrfljfxqpe.supabase.co',key:'sb_publishable_E0Qjvu7braUzNvZI1Sa8rg_j_Jg2XWp'};
-const PAGE=SOLO?'solo':AUTH_ON?'beta':'party';
+const PAGE=SOLO?'solo':BETA?'beta':'party';
 const FREE=2; /* so viele Spieler gehen in /beta ohne Konto */
 function track(ev,data){
  try{if(!METRICS.url||location.hostname!=='disquiz.vossiek.io'||navigator.doNotTrack==='1')return;
