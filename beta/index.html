@@ -168,9 +168,17 @@ const A={
    catch(e){this.err='Die Anmeldung hat nicht geklappt. Fordere einen neuen Link an.'}
    return}
   /* Abgelaufene Sitzung erneuern. Ohne Netz bleibt man angemeldet, damit das Spiel auch im Funkloch läuft */
-  if(this.s&&this.s.exp<Date.now()+60000)await this.fresh().catch(e=>{if(e.status)this.save(null)});
+  if(this.s&&this.s.exp<Date.now()+60000)await this.fresh().catch(()=>{});
  },
- async fresh(){const t=await this.api('/auth/v1/token?grant_type=refresh_token',{method:'POST',body:{refresh_token:this.s.rt}});this.take(t,t.user);return this.s.at},
+ /* Erneuern. Hat ein anderer Tab die Sitzung schon erneuert, wird dessen Stand übernommen.
+    Abgemeldet wird nur, wenn Supabase den Schlüssel ausdrücklich ablehnt, nicht bei Netz- oder Serverfehlern */
+ async fresh(){
+  const disk=()=>{try{return JSON.parse(localStorage.getItem('dq-auth')||'null')}catch(e){return null}};
+  const d=disk();if(d&&d.rt!==this.s.rt){this.s=d;if(d.exp>Date.now()+60000)return d.at}
+  const rt=this.s.rt;
+  try{const t=await this.api('/auth/v1/token?grant_type=refresh_token',{method:'POST',body:{refresh_token:rt}});this.take(t,t.user);return this.s.at}
+  catch(e){const n=disk();if(n&&n.rt!==rt){this.s=n;return n.at}
+   if(e.status===400||e.status===401||e.status===403)this.save(null);throw e}},
  async token(){return this.s.exp<Date.now()+60000?this.fresh():this.s.at},
  async setMarketing(on){const u=await this.api('/auth/v1/user',{method:'PUT',token:await this.token(),body:{data:this.consent(on)}});this.save({...this.s,marketing:!!u.user_metadata.marketing})},
  async out(){const t=this.s&&this.s.at;this.save(null);if(t)await this.api('/auth/v1/logout',{method:'POST',token:t}).catch(()=>{})}
