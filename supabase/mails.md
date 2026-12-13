@@ -8,8 +8,19 @@ DisQuiz verschickt zwei Arten von Mails:
 
 `{{ .ConfirmationURL }}` muss genau so stehen bleiben, Supabase setzt dort den Link ein.
 
-Absendername und -adresse (`Supabase Auth <noreply@mail.app.supabase.io>`) lassen sich nur mit eigenem SMTP ändern
-(Authentication → Emails → SMTP Settings), z. B. auf `DisQuiz <disquiz@vossiek.io>`.
+Absender: **DisQuiz <disquiz@vossiek.io>** über Brevo-SMTP (Domain vossiek.io bei Brevo authentifiziert,
+DKIM `brevo1/brevo2._domainkey`, SPF mit `include:spf.brevo.com`).
+
+Einzutragen unter **Authentication → Emails → SMTP Settings**:
+
+| Feld | Wert |
+|---|---|
+| Sender email | `disquiz@vossiek.io` |
+| Sender name | `DisQuiz` |
+| Host | `smtp-relay.brevo.com` |
+| Port | `587` |
+| Username | SMTP-Login aus Brevo (SMTP & API → SMTP) |
+| Password | SMTP-Schlüssel aus Brevo (nicht der API-Schlüssel, nie ins Repo) |
 
 ---
 
