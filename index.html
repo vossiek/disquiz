@@ -74,6 +74,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 #mkdlg{max-width:440px;width:calc(100% - 32px);border:0;border-radius:6px;padding:18px 20px;background:#fff;color:#17171a}
 #mkdlg::backdrop{background:rgba(0,0,0,.55)}
 #mkdlg h2{margin:0 0 6px}#mkdlg label{display:block;margin:10px 0 0;font-weight:700}#mkdlg label input,#mkdlg label select{margin-top:4px;font-weight:400}
+.lhead{margin:10px 0 4px;font-weight:700}
 .footbtn{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer}
 .step{display:flex;gap:6px;align-items:center}.step span{min-width:9.5em;font-weight:600}
 .step button{width:44px;height:44px;border-radius:4px;border:2px solid #17171a;background:#fff;color:#17171a;font:800 18px "Barlow Condensed";cursor:pointer}
@@ -310,16 +311,20 @@ const lc=()=>landP().toLowerCase();
 const fremd=()=>landP()!=='DE';
 const withType=(L,fn)=>{const o=S.force;S.force=L;try{return fn()}finally{S.force=o}};
 const LK={};LANDS.slice(1).forEach(L=>{const l=L.toLowerCase();LK[L]=[...new Set(M.filter(m=>m[l]).map(m=>m.kette)),...((DB.laender||{})[l]||{ketten:[]}).ketten].filter((k,i,a)=>a.indexOf(k)===i)});
+const OPT_L={AT:['MPreis']}; /* regional, deshalb vorab nicht angehakt */
+const lkDef=L=>LK[L].filter(k=>!(OPT_L[L]||[]).includes(k));
+const lkSel=L=>(S.lk&&S.lk[L])||lkDef(L); /* im Ausland gewählte Ketten */
+const inL=(m,L)=>m[L.toLowerCase()]&&lkSel(L).includes(m.kette);
 const deOk=m=>S.chains.includes(m.kette)&&!m.nur;
-const chainsNow=()=>fremd()?LK[landP()]:S.chains;
-function pool(){const l=lc();return fremd()?M.filter(m=>m[l]&&!tells(m)):M.filter(m=>deOk(m)&&!tells(m))}
+const chainsNow=()=>fremd()?lkSel(landP()):S.chains;
+function pool(){const L=landP();return fremd()?M.filter(m=>inL(m,L)&&!tells(m)):M.filter(m=>deOk(m)&&!tells(m))}
 /* Bei Nenne 3 zählen sie als Antwort mit, bringen aber keinen Kettenpunkt */
 /* Marken, die es in zwei Ketten desselben Konzerns gibt (Feld „auch“): Antwort ist dann z. B. „Edeka / Netto“ */
 const PAARE=[['Lidl','Kaufland'],['Rewe','Penny'],['Edeka','Netto']];
 const also=m=>(m.auch||[]).filter(k=>S.chains.includes(k));
 const at=(m,k)=>m.kette===k||(m.auch||[]).includes(k);
 const wo=m=>[m.kette,...(m.auch||[])].join(' / ');
-function poolAll(){const l=lc();return fremd()?M.filter(m=>m[l]):M.filter(deOk)}
+function poolAll(){const L=landP();return fremd()?M.filter(m=>inL(m,L)):M.filter(deOk)}
 
 /* Kommentare mit Haltung gibt es immer. SHOCK schaltet zusätzlich erfundene Marken und den Fragetyp „Echt oder erfunden?“ ein (in allen Ausgaben an) */
 const SHOCK=true;
@@ -408,7 +413,7 @@ const LUECKE=[['Mil|bo|na',['sa','va','do'],['schmo','fu']], ['Mil|sa|ni',['va',
  .map(([w,alt,fun])=>{const [pre,ans,post]=w.split('|'),m=M.find(x=>x.name===pre+ans+post),real=new Set([...M,...HERST].map(x=>x.name.toLowerCase())),ok=a=>!real.has((pre+a+post).toLowerCase());
   return m&&{pre,ans,post,m,alt:alt.filter(ok),fun:fun.filter(ok)}}).filter(x=>x&&x.alt.length>=2&&x.fun.length>=1);
 const lueckeMode=()=>UNI&&!S.ko&&S.players.length<3;
-const lueckeList=()=>{const l=lc();return LUECKE.filter(x=>fremd()?M.some(m=>m.name===x.m.name&&m[l]):S.chains.includes(x.m.kette))};
+const lueckeList=()=>{const L=landP();return LUECKE.filter(x=>fremd()?M.some(m=>m.name===x.m.name&&inL(m,L)):S.chains.includes(x.m.kette))};
 /* Kartentypen */
 const TYPES={
  kette(){let P=pool();const e=fremd();
@@ -461,7 +466,7 @@ const TYPES={
   return {kind:'Master-Frage',master:true,cat:pre+s,q:`${esc(s)}: Welche Marke gehört zu welcher Kette?`,sub:`Je richtige Zuordnung 1 Punkt, alle ${n===3?'drei':'vier'} richtig: 2 Bonuspunkte. Joker gelten hier nicht.`,list:pick,chains:shuf(pick.map(m=>m.kette))}},
  luecke(){const lk=x=>'lu:'+lc()+':'+x.m.name,L0=lueckeList().filter(x=>!S.used.has(lk(x))),L1=L0.filter(x=>!S.used.has(x.m.name)),L=L1.length?L1:L0;if(!L.length)return null;
   /* Lieber eine Marke, die noch in keiner Frage war; bei kleinem Vorrat (Ausland) darf sie schon in einer anderen Frageart vorgekommen sein */
-  const x=rnd(L);S.used.add(lk(x));const l=lc(),mm=fremd()&&M.find(m=>m.name===x.m.name&&m[l])||x.m; /* im Ausland die Kette vor Ort, z. B. Hofer statt Aldi */
+  const x=rnd(L);S.used.add(lk(x));const l=lc(),mm=fremd()&&M.find(m=>m.name===x.m.name&&inL(m,landP()))||x.m; /* im Ausland die Kette vor Ort, z. B. Hofer statt Aldi */
   return {kind:'Lückensilbe',luecke:x,q:`Was fehlt? <em>${esc(x.pre)}<span class="gap">?</span>${esc(x.post)}</em>`,sub:`Eigenmarke von ${esc(wo(mm))}, ${esc(mm.kat)}`,opts:shuf([x.ans,...shuf(x.alt).slice(0,2),rnd(x.fun)]),ans:x.ans,m:mm}},
  nenne(){const ok=nenneKats().filter(c=>!S.used.has('nenne:'+c));if(!ok.length)return null;
   const c=rnd(ok);return {kind:'Nenne 3',cat:c,q:`Nenne 3 Handelsmarken aus <em>${esc(c)}</em>${fremd()?', die es '+LANDIN[landP()]+' gibt':''}.`,sub:'Zusatzpunkt je richtig genannter Kette. Steckt die Kette schon im Namen (z. B. Rewe Bio), gibt es nur den Markenpunkt.',open:true,list:nenneList(c).sort((x,y)=>tells(x)-tells(y))}}
@@ -547,12 +552,17 @@ function setupUni(){
  if(AUTH_ON&&!A.s)N=N.slice(0,FREE);
  S.names=N.slice(0,8);saveNames();S.card=null;S.done=false;S.ko=null;editChips();
  const n=S.names.length,P=S.pref||(S.pref={}),solo=n===1;
- const chips=`<div class="chips">${KET.map(k=>`<label class="chip"><input type="checkbox" value="${esc(k)}"${(P.ch?P.ch.includes(k):!OPTIONAL.includes(k))?' checked':''}> ${esc(k)}${OPTIONAL.includes(k)?' <span class="muted">(regional)</span>':''}</label>`).join('')}</div>`;
+ const deChips=`<div class="chips" data-l="DE">${KET.map(k=>`<label class="chip"><input type="checkbox" value="${esc(k)}"${(P.ch?P.ch.includes(k):!OPTIONAL.includes(k))?' checked':''}> ${esc(k)}${OPTIONAL.includes(k)?' <span class="muted">(regional)</span>':''}</label>`).join('')}</div>`;
+ /* Mit Länderflaggen: eine Kettenauswahl je Land, das jemand am Tisch trägt */
+ const here=LAENDER?LANDS.filter(L=>S.names.some((_,i)=>landOf(i)===L)):['DE'];
+ const lChips=L=>`<div class="chips" data-l="${L}">${LK[L].map(k=>`<label class="chip"><input type="checkbox" value="${esc(k)}"${((P.lk||{})[L]||lkDef(L)).includes(k)?' checked':''}> ${esc(k)}${(OPT_L[L]||[]).includes(k)?' <span class="muted">(regional)</span>':''}</label>`).join('')}</div>`;
+ const chips=LAENDER?here.map(L=>`<p class="lhead">${FLAG[L]} ${LANDNAME[L]}</p>${L==='DE'?deChips:lChips(L)}`).join(''):deChips;
+ const pick=L=>[...document.querySelectorAll(`.chips[data-l="${L}"] input:checked`)].map(i=>i.value);
  const rd=P.rounds||(solo?8:5),note=A.note;A.note='';
  $('stage').innerHTML=`<div class="tag new"><span class="kind">${solo?'Solo-Runde':'Neues Spiel'}</span>
  <div class="q">${solo?'Wie gut kennst du die Eigenmarken?':n+' Spieler oder Teams am Start'}</div>
  ${note==='out'?`<div class="reveal"><b>Du bist abgemeldet.</b> Dein Konto bleibt bestehen. Allein und zu zweit spielst du ohne Anmeldung weiter. Für drei oder mehr Spieler oder Teams schickst du dir einfach wieder einen Link, ein Passwort brauchst du nicht.</div>`:''}
- <p class="muted" style="margin-top:-8px">Spieler oder Teams fügst du oben im gelben Band hinzu, umbenennen geht per Klick auf den Namen.${AUTH_ON&&!A.s?` Allein und zu zweit ohne Anmeldung, ab drei mit kostenlosem Konto.`:''}${n<3?' Statt „Nenne 3“ gibt es die Lückensilbe.':''}${LAENDER?` Die Flagge zeigt, wo jemand einkauft, antippen wechselt: ${FLAG.DE} die Ketten unten, ${LANDS.slice(1).map(L=>FLAG[L]+' '+LK[L].join(', ')).join('; ')}.`:''}</p>
+ <p class="muted" style="margin-top:-8px">Spieler oder Teams fügst du oben im gelben Band hinzu, umbenennen geht per Klick auf den Namen.${AUTH_ON&&!A.s?` Allein und zu zweit ohne Anmeldung, ab drei mit kostenlosem Konto.`:''}${n<3?' Statt „Nenne 3“ gibt es die Lückensilbe.':''}${LAENDER?` Die Flagge zeigt, wo jemand einkauft, antippen wechselt (${LANDS.map(L=>FLAG[L]).join(' ')}). Die Ketten wählst du unten je Land.`:''}</p>
  <div class="setup" id="su">
   <label><span id="rlab">${solo?'Fragen':'Runden pro Spieler'}</span><select id="rounds">${[3,5,8,10].map(x=>`<option value="${x}"${x===rd?' selected':''}>${x}</option>`).join('')}</select></label>
   ${n>=5?`<label class="chip" style="justify-self:start;align-items:flex-start;white-space:normal;border-radius:8px"><input type="checkbox" id="ko"${P.ko?' checked':''} style="flex:none;margin:3px 8px 0 0"> <span><b>K.-o.-Modus</b>: Nach jeder Etappe fliegt das letzte Team raus, bei Gleichstand hinten entscheidet ein Stechen. Die letzten zwei spielen das Finale, am Ende mit je einer Master-Frage.</span></label>`:`<p class="kohint"><b>K.-o.-Turnier</b> ab 5 Spielern oder Teams${AUTH_ON&&!A.s?' mit kostenlosem Konto':''}: Nach jeder Etappe fliegt das letzte Team raus, bis zwei im Finale stehen. Noch ${5-n} oben im gelben Band hinzufügen.</p>`}
@@ -563,12 +573,14 @@ function setupUni(){
  const ko=()=>!!($('ko')&&$('ko').checked);
  const sync=()=>{$('master').disabled=ko();$('rlab').textContent=ko()?'Runden pro Spieler in Etappe 1':solo?'Fragen':'Runden pro Spieler'};sync();
  $('su').onchange=e=>{if(e.target.id==='rounds')P.rounds=+e.target.value;else if(e.target.id==='ko'){P.ko=ko();if(P.ko&&+$('rounds').value>5){$('rounds').value=3;P.rounds=3}}else if(e.target.id==='master')P.master=e.target.checked;
-  else P.ch=[...document.querySelectorAll('.chips input:checked')].map(i=>i.value);sync()};
+  else{const L=e.target.closest('.chips')?.dataset.l;if(L==='DE')P.ch=pick('DE');else if(L)(P.lk||(P.lk={}))[L]=pick(L)}sync()};
  $('go').onclick=()=>{
-  const ch=[...document.querySelectorAll('.chips input:checked')].map(i=>i.value);
-  if(ch.length<4){$('go').textContent='Mindestens 4 Ketten';return}
+  const ch=here.includes('DE')?pick('DE'):P.ch||KET.filter(k=>!OPTIONAL.includes(k)),lk={};
+  here.filter(L=>L!=='DE').forEach(L=>lk[L]=pick(L));
+  const few=here.find(L=>(L==='DE'?ch:lk[L]).length<4);
+  if(few){$('go').textContent=`Mindestens 4 Ketten${LAENDER?' für '+FLAG[few]+' '+LANDNAME[few]:''}`;return}
   const names=S.names.map((x,i)=>x.trim()||(i?'Spieler '+(i+1):'Du')),k=ko();
-  S={...S,players:names.map((x,i)=>({n:x,land:landOf(i),s:0,j:true,t:true})),turn:0,round:1,rounds:+$('rounds').value,chains:ch,done:false,ko:k?{stage:0,phase:'stage',all:null}:null};
+  S={...S,players:names.map((x,i)=>({n:x,land:landOf(i),s:0,j:true,t:true})),turn:0,round:1,rounds:+$('rounds').value,chains:ch,lk,done:false,ko:k?{stage:0,phase:'stage',all:null}:null};
   if(k)S.ko.all=S.players;
   const nD=S.players.filter(p=>p.land==='DE').length;
   S.used=new Set();S.plan=plan(S.rounds,S.players.length);S.mn=withType('DE',()=>masterSize(Math.max(nD,1)));S.master=!k&&$('master').checked&&withType('DE',masterSubs).length>=nD;

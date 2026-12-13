@@ -108,7 +108,7 @@ Mit `const LAENDER=true;` (setzt `build.py` nur für /beta) trägt jeder Spieler
 - 🇨🇭 Migros, Coop, Denner, Spar, Volg sowie Lidl und Aldi Suisse
 - 🇪🇸 Eroski, Mercadona, BM, Carrefour, Dia, Alcampo sowie Lidl und Aldi Spanien
 
-🇩🇪 spielt wie bisher mit den gewählten deutschen Ketten. Das ersetzt mittelfristig die Spanien-Ausgabe /sanse mit dem Namens-Tag #sanse. Ohne den Schalter filtert die Seite ausländische Ketten und `nur`-Marken heraus und verhält sich wie vorher.
+Unter „Bei diesen Ketten kaufst du ein“ gibt es eine Auswahl je Land, das jemand am Tisch trägt, mindestens 4 Ketten pro Land. MPreis ist als regionale Kette vorab nicht angehakt. 🇩🇪 spielt wie bisher mit den gewählten deutschen Ketten. Das ersetzt mittelfristig die Spanien-Ausgabe /sanse mit dem Namens-Tag #sanse. Ohne den Schalter filtert die Seite ausländische Ketten und `nur`-Marken heraus und verhält sich wie vorher.
 
 Quellen Österreich: billa.at (Eigenmarken), spar.at/eigenmarken, penny.at/sortiment/meine-marken, mpreis.at/vielfalt/unsere-marken, dm.at/marken, lidl.at, Tourismusseite und Pressemitteilung zu BIPA, Wikipedia (Hofer), news.at und 5min.at. Schweiz: volg.ch/sortiment/volg-eigenmarken, Horizont (Spar Schweiz), report.coop.ch (Nachhaltigkeitsbericht 2025), Wikipedia (Migros, Coop, Denner, Aldi Suisse), migros.ch, lidl.ch.
 
