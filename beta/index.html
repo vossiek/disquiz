@@ -29,6 +29,8 @@ h1,h2,.cond{font-family:"Barlow Condensed",Barlow,sans-serif}
 .pl.out{background:#77756b;color:#fff}.pl.out b{color:#fff}
 .pl.on{background:var(--r)}.pl.on b{color:#fff}
 .pl.ed{padding:2px 2px 2px 14px;align-items:center;gap:2px}.pl.ed input{min-height:34px;width:auto;max-width:12em;border:0;background:transparent;color:#fff;font:600 16px Barlow;padding:2px 0}.pl .x{width:34px;height:34px;border:0;border-radius:50%;background:none;color:#fff;font:600 20px/1 Barlow;cursor:pointer}.pl .x:hover{background:#ffffff26}.fl{font-size:1.15em;line-height:1;margin-right:4px}
+/* Flaggen mit schwarzem Rand (🇧🇪, 🇩🇪) verschwinden sonst auf den schwarzen Chips: feiner heller Saum */
+.pl .fl{filter:drop-shadow(0 0 .6px rgba(255,255,255,.95)) drop-shadow(0 0 .6px rgba(255,255,255,.95))}
 .pl.ed .lgb{background:none;border:1px solid rgba(255,255,255,.5);border-radius:4px;color:#fff;font:700 11px/1 Barlow;padding:3px 4px;margin-right:4px;cursor:pointer}
 .tr2{display:block;margin-top:4px;font-size:.85em;font-weight:500;font-style:italic;opacity:.85}.muted .tr2{font-size:1em}
 .pl.ed .fl{background:none;border:0;padding:0 2px 0 0;cursor:pointer;font:inherit;font-size:1.2em}
