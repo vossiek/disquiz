@@ -20,7 +20,7 @@ h1,h2,.cond{font-family:"Barlow Condensed",Barlow,sans-serif}
 .top h1{font-size:clamp(32px,6vw,52px);line-height:1.05;margin:0;font-weight:800;text-wrap:balance}
 .top p{margin:4px 0 0;max-width:62ch}
 .wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
-.hrow{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px 14px;margin-bottom:8px}.hrow:has(.uil[hidden]):has(.acct:empty){display:none}
+.hrow{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px 14px;margin-bottom:8px}.hrow:has(.uil[hidden]):has(.acct:empty):has(.quit[hidden]){display:none}.quit{font-size:14px;font-weight:700}.quit[hidden]{display:none}
 .acct{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:2px 14px;font-size:14px;margin-left:auto}
 .acct:empty{display:none}
 .score{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
@@ -115,7 +115,7 @@ footer a{color:inherit}
 @media(prefers-reduced-motion:no-preference){.tag.new{animation:drop .35s ease-out}@keyframes drop{from{transform:translateY(-14px) rotate(-1.5deg);opacity:0}}}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
 <header class="top"><div class="wrap">
-<div class="hrow"><div class="uil" id="uil" hidden></div><div class="acct" id="acct"></div></div>
+<div class="hrow"><div class="uil" id="uil" hidden></div><button class="link quit" id="quit" type="button" hidden></button><div class="acct" id="acct"></div></div>
 <h1 id="h1">DisQuiz – das Handelsmarken-Quiz</h1>
 <p id="lead">Parkside, Milsani, BioBio: Welche Eigenmarke gehört zu welcher Kette? Reihum ziehen, raten, punkten.</p>
 <div class="score" id="score"></div>
@@ -409,6 +409,8 @@ const LANG={
  de:{name:'Deutsch',code:'DE'},
  es:{name:'Español',code:'ES',
   ui:{
+  "Spiel abbrechen":"Abandonar partida",
+  "Spiel wirklich abbrechen? Der Punktestand geht verloren.":"¿Seguro que quieres abandonar la partida? Se perderá la puntuación.",
   "Ich möchte Neuigkeiten und Angebote von DisQuiz per E-Mail bekommen. Das ist freiwillig und lässt sich jederzeit abbestellen.":"Quiero recibir novedades y ofertas de DisQuiz por correo electrónico. Es voluntario y puedo darme de baja en cualquier momento.",
   "Der Link ist abgelaufen oder wurde schon benutzt. Fordere einen neuen an.":"El enlace ha caducado o ya se ha usado. Pide uno nuevo.",
   "Die Anmeldung hat nicht geklappt. Fordere einen neuen Link an.":"No se ha podido iniciar sesión. Pide un enlace nuevo.",
@@ -627,6 +629,8 @@ const LANG={
  },
  fr:{name:"Français",code:"FR",
   ui:{
+  "Spiel abbrechen":"Abandonner la partie",
+  "Spiel wirklich abbrechen? Der Punktestand geht verloren.":"Vraiment abandonner la partie ? Les scores seront perdus.",
   "Ich möchte Neuigkeiten und Angebote von DisQuiz per E-Mail bekommen. Das ist freiwillig und lässt sich jederzeit abbestellen.":"Je souhaite recevoir les nouveautés et offres de DisQuiz par e-mail. C’est facultatif et je peux me désabonner à tout moment.",
   "Der Link ist abgelaufen oder wurde schon benutzt. Fordere einen neuen an.":"Le lien a expiré ou a déjà été utilisé. Demandes-en un nouveau.",
   "Die Anmeldung hat nicht geklappt. Fordere einen neuen Link an.":"La connexion n’a pas fonctionné. Demande un nouveau lien.",
@@ -810,6 +814,8 @@ const LANG={
  },
  it:{name:"Italiano",code:"IT",
   ui:{
+  "Spiel abbrechen":"Interrompi partita",
+  "Spiel wirklich abbrechen? Der Punktestand geht verloren.":"Vuoi davvero interrompere la partita? Il punteggio andrà perso.",
   "Ich möchte Neuigkeiten und Angebote von DisQuiz per E-Mail bekommen. Das ist freiwillig und lässt sich jederzeit abbestellen.":"Desidero ricevere novità e offerte di DisQuiz via e-mail. È facoltativo e posso disiscrivermi in qualsiasi momento.",
   "Der Link ist abgelaufen oder wurde schon benutzt. Fordere einen neuen an.":"Il link è scaduto o è già stato usato. Richiedine uno nuovo.",
   "Die Anmeldung hat nicht geklappt. Fordere einen neuen Link an.":"L’accesso non è riuscito. Richiedi un nuovo link.",
@@ -1165,7 +1171,10 @@ function showTag(){
  if(r.top<0||r.top>innerHeight*0.4)t.scrollIntoView({block:'start'});
 }
 
-function renderScore(){
+/* Spiel abbrechen: im Kopf, solange ein Spiel läuft (auch zwischen K.-o.-Etappen), mit Rückfrage */
+function quitBtn(on){const q=$('quit');if(!q)return;q.hidden=!on;if(!on)return;q.textContent='✕ '+t('Spiel abbrechen');
+ q.onclick=()=>{if(!confirm(t('Spiel wirklich abbrechen? Der Punktestand geht verloren.')))return;S.ko=null;S.card=null;S.done=false;S.players=[];quitBtn(false);setup();scrollTo(0,0)}}
+function renderScore(){quitBtn(!S.done&&!!(S.players&&S.players.length));
  $('score').innerHTML=(S.ko?S.ko.all:S.players).map(p=>`<div class="pl${p.out?' out':''}${p===S.players[S.turn]&&!S.done&&S.card?' on':''}${S.done&&S.ko&&!p.out?' on':''}">${LAENDER?`<span class="fl" title="${landName(p.land||'DE')}">${FLAG[p.land||'DE']}</span>${(p.lg||['de']).join('+')!=='de'?`<i class="jk" title="${t("Sprache der Fragen")}">${lgLab((p.lg||['de']).join('+'))}</i>`:''}`:''}${esc(p.n)} <b>${p.s}</b>${p.j?`<i class="jk" title="${t("50:50-Joker noch verfügbar")}">50:50</i>`:''}${p.t?`<i class="jk" title="${t("Tausch-Joker noch verfügbar")}">⇄</i>`:''}</div>`).join('');
 }
 
@@ -1247,7 +1256,7 @@ function setupUni(){
  };
 }
 
-function setup(){
+function setup(){quitBtn(false);
  account();
  if(UNI)return setupUni();
  if(AUTH_ON&&!A.s)return loginCard();
