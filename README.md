@@ -111,7 +111,7 @@ Mit `const LAENDER=true;` (setzt `build.py` nur für /beta) trägt jeder Spieler
 - 🇧🇪 Colruyt, Delhaize, Carrefour, Albert Heijn, Jumbo, Kruidvat sowie Lidl
 - 🇫🇷 E.Leclerc, Carrefour, Intermarché, Système U, Monoprix sowie Lidl (Lidl-Marken für Frankreich noch ungeprüft übernommen)
 - 🇩🇰 føtex (Salling-Marken, auch Bilka), Netto (als „Netto Scottie“, dieselbe Kette), SuperBrugsen (Coop, auch Kvickly und Coop 365) sowie Lidl
-- 🇳🇴 Kiwi und Meny (NorgesGruppen-Marken, auch Spar und Joker), REMA 1000, Coop Extra; Lidl gibt es in Norwegen nicht
+- 🇳🇴 Kiwi, Meny und Joker (NorgesGruppen-Marken, auch bei Spar), REMA 1000, Coop Extra; Lidl gibt es in Norwegen nicht
 - 🇸🇪 ICA, Willys und Hemköp (Axfood), Coop sowie Lidl
 - 🇱🇺 Cactus, Delhaize sowie Lidl (nur 3 Ketten, deshalb gilt dort „alle vorhandenen“ statt mindestens 4)
 
