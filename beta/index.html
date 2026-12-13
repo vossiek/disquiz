@@ -3080,9 +3080,12 @@ function koOut(p,los){
  <div class="row"><button class="btn red" id="nx">${fin?t("Finale starten"):t("Etappe {stage} starten",{stage:K.stage+1})}</button></div></div></div>`;
  $('nx').onclick=()=>{S.rounds=+$('krounds').value;koStart()};showTag();
 }
+/* Kassensturz kann erneut gezeichnet werden (z. B. nach Sprachwechsel); Bonus und Zählung nur beim ersten Mal */
+const firstEnd=()=>{const k=S.ko?S.ko.all:S.players,f=S.endFor!==k;S.endFor=k;return f};
 function koFinish(){
  const K=S.ko,w=koRest()[0],r=[w,...K.all.filter(p=>p.out).sort((a,b)=>b.out-a.out)];
- S.done=true;S.card=null;renderScore();track('finish',{...gameInfo(),stages:K.stage});
+ S.endFn=koFinish;const first=firstEnd();
+ S.done=true;S.card=null;renderScore();if(first)track('finish',{...gameInfo(),stages:K.stage});
  $('stage').innerHTML=`<div class="tag new"><span class="kind">${t("Kassensturz")}</span>
  <div class="q">${t("{n} gewinnt das K.-o.-Turnier!",{n:esc(w.n)})}</div>
  <p class="muted" style="margin-top:-8px">${t("Finale")}: ${esc(w.n)} ${w.s}, ${esc(r[1].n)} ${r[1].s}. ${t("Oben stehen die Punkte aller Teams aus ihrer letzten Etappe.")}</p>
@@ -3190,11 +3193,12 @@ function revealOpen(){
 }
 
 function finish(){
+ S.endFn=finish;const first=firstEnd();
  /* Jeder nicht eingesetzte Joker bringt am Ende einen Bonuspunkt */
- S.players.forEach(p=>{p.b=(p.j?1:0)+(p.t?1:0);p.s+=p.b;p.j=p.t=false});
+ if(first)S.players.forEach(p=>{p.b=(p.j?1:0)+(p.t?1:0);p.s+=p.b;p.j=p.t=false});
  S.done=true;S.card=null;renderScore();
- if(alone())return finishSolo();
- track('finish',gameInfo());
+ if(alone())return finishSolo(first);
+ if(first)track('finish',gameInfo());
  const r=[...S.players].sort((a,b)=>b.s-a.s);
  const pk=s=>`${s} ${s===1?t("Punkt"):t("Punkten")}`,pp=s=>`${s} ${s===1?t("Punkt"):t("Punkte")}`;
  /* Gleiche Punktzahl = gleicher Platz (1., 1., 3.) */
@@ -3208,9 +3212,9 @@ function finish(){
  $('again').onclick=setup;showTag();
 }
 
-function finishSolo(){
+function finishSolo(first=true){
  const p=S.players[0],max=S.rounds+(S.master?S.mn+2:0)+2,q=p.s/max;
- const stufe=q>=.85?3:q>=.65?2:q>=.4?1:0;track('finish',{...gameInfo(),pts:p.s,max,rank:stufe});
+ const stufe=q>=.85?3:q>=.65?2:q>=.4?1:0;if(first)track('finish',{...gameInfo(),pts:p.s,max,rank:stufe});
  const rang=[t("Markenkäufer"),t("Stammkundschaft"),t("Filialleitung"),t("Handelsmarken-Master")][stufe];
  const txt=t("Ich habe im DisQuiz {x} von {max} Punkten geholt ({rang}). Schaffst du mehr?",{x:p.s,max:max,rang:rang});
  $('stage').innerHTML=`<div class="tag new"><span class="kind">${t("Kassensturz")}</span>
@@ -3257,7 +3261,7 @@ function applyUL(){if(!LAENDER)return;document.documentElement.lang=UL;
  const u=$('uil');u.hidden=false;
  u.innerHTML=`<span class="globe" aria-hidden="true">🌐</span><select aria-label="Language">${LANGS.map(l=>`<option value="${l}" lang="${l}"${l===UL?' selected':''}>${esc(LANG[l].name)}</option>`).join('')}</select>`;
  u.querySelector('select').onchange=e=>{UL=e.target.value;try{localStorage.setItem('dq-ui',UL)}catch(x){}applyUL();
-  if(S.card)renderScore();else if(S.done)return;else if($('su'))setup();else if($('lf'))loginCard()};for(const [id,v] of Object.entries(STATIC())){const e=$(id);if(e)e.textContent=v}account()}
+  if(S.card)renderScore();else if(S.done){if(S.endFn)S.endFn();return}else if($('su'))setup();else if($('lf'))loginCard()};for(const [id,v] of Object.entries(STATIC())){const e=$(id);if(e)e.textContent=v}account()}
 /* Die Markendatenbank ist eine eigene Ansicht derselben Seite: Aufruf mit ?marken, verlinkt im Fuß */
 if(new URLSearchParams(location.search).has('marken')){$('stage').style.display='none';$('score').style.display='none';document.title='DisQuiz – Markendatenbank';
  document.querySelector('header p').innerHTML='<a href="'+location.pathname+'" style="color:inherit;font-weight:600">Zurück zum Spiel</a>';bars();table()}
