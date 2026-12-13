@@ -1,5 +1,5 @@
 {
- "_info": "Handelsmarken-Datenbank v0.9 (Stand 09.12.2026). quelle: o = offizielle Seite oder Pressemitteilung der Kette, p = Fachpresse oder Preisportal, k = kaufDA-Liste (März 2022), w = Allgemeinwissen, noch prüfen. sub = Unterkategorie für die Master-Frage (optional). Länder: es/at/ch = auch in Spanien/Österreich/der Schweiz erhältlich (o = offizielle Seite, p = Presse, Portal oder Wikipedia). nur = Marke gibt es nur in diesem Land. laender.<land>.ketten = Ketten, die es nur dort gibt.",
+ "_info": "Handelsmarken-Datenbank v0.9 (Stand 09.12.2026). quelle: o = offizielle Seite oder Pressemitteilung der Kette, p = Fachpresse oder Preisportal, k = kaufDA-Liste (März 2022), w = Allgemeinwissen, noch prüfen. sub = Unterkategorie für die Master-Frage (optional). Länder: es/at/ch/nl/be/lu = auch in Spanien/Österreich/der Schweiz/den Niederlanden/Belgien/Luxemburg erhältlich (o = offizielle Seite, p = Presse, Portal oder Wikipedia, w = noch prüfen). nur = Marke gibt es nur in diesem Land. laender.<land>.ketten = Ketten, die es nur dort gibt.",
  "ketten": [
   "Aldi",
   "Lidl",
@@ -425,7 +425,10 @@
    "quelle": "o",
    "notiz": "2026: Kaffee im Parkside-Look",
    "sub": "Milch & Molkerei",
-   "es": "p"
+   "es": "p",
+   "nl": "w",
+   "be": "w",
+   "lu": "w"
   },
   {
    "name": "Bioorganic",
@@ -448,7 +451,10 @@
    "quelle": "o",
    "notiz": "Nüsse & Trockenfrüchte",
    "es": "o",
-   "at": "o"
+   "at": "o",
+   "nl": "w",
+   "be": "w",
+   "lu": "w"
   },
   {
    "name": "Snack Day",
@@ -479,7 +485,10 @@
    "quelle": "o",
    "notiz": "Softdrinks",
    "sub": "Cola & Limo",
-   "es": "p"
+   "es": "p",
+   "nl": "w",
+   "be": "w",
+   "lu": "w"
   },
   {
    "name": "Solevita",
@@ -487,7 +496,10 @@
    "kat": "Getränke",
    "quelle": "o",
    "notiz": "Säfte",
-   "es": "p"
+   "es": "p",
+   "nl": "w",
+   "be": "w",
+   "lu": "w"
   },
   {
    "name": "Kong Strong",
@@ -511,7 +523,10 @@
    "kat": "Kaffee & Tee",
    "quelle": "k",
    "sub": "Kaffee",
-   "es": "p"
+   "es": "p",
+   "nl": "w",
+   "be": "w",
+   "lu": "w"
   },
   {
    "name": "Lord Nelson",
@@ -539,7 +554,10 @@
    "kette": "Lidl",
    "kat": "Fleisch, Wurst & Grill",
    "quelle": "k",
-   "es": "o"
+   "es": "o",
+   "nl": "w",
+   "be": "w",
+   "lu": "w"
   },
   {
    "name": "Nixe",
@@ -547,7 +565,10 @@
    "kat": "Fisch",
    "quelle": "k",
    "notiz": "Fischkonserven",
-   "es": "p"
+   "es": "p",
+   "nl": "w",
+   "be": "w",
+   "lu": "w"
   },
   {
    "name": "Unser Brot",
@@ -561,7 +582,10 @@
    "kat": "Brot & Backen",
    "quelle": "k",
    "notiz": "Backzutaten",
-   "es": "p"
+   "es": "p",
+   "nl": "w",
+   "be": "w",
+   "lu": "w"
   },
   {
    "name": "Crownfield",
@@ -569,7 +593,10 @@
    "kat": "Vorrat & Gewürze",
    "quelle": "k",
    "notiz": "Cerealien & Müsli",
-   "es": "p"
+   "es": "p",
+   "nl": "w",
+   "be": "w",
+   "lu": "w"
   },
   {
    "name": "Golden Sun",
@@ -584,7 +611,10 @@
    "kat": "Vorrat & Gewürze",
    "quelle": "k",
    "notiz": "Pasta & Saucen",
-   "es": "p"
+   "es": "p",
+   "nl": "w",
+   "be": "w",
+   "lu": "w"
   },
   {
    "name": "Freshona",
@@ -633,7 +663,10 @@
    "kat": "Süßwaren & Eis",
    "quelle": "k",
    "notiz": "Kekse",
-   "es": "p"
+   "es": "p",
+   "nl": "w",
+   "be": "w",
+   "lu": "w"
   },
   {
    "name": "Chef Select",
@@ -669,7 +702,10 @@
    "kat": "Länderküche",
    "quelle": "o",
    "notiz": "Asiatisch",
-   "es": "p"
+   "es": "p",
+   "nl": "w",
+   "be": "w",
+   "lu": "w"
   },
   {
    "name": "McEnnedy",
@@ -694,7 +730,10 @@
    "notiz": "Inzwischen auch im Dauersortiment",
    "es": "p",
    "at": "o",
-   "ch": "o"
+   "ch": "o",
+   "nl": "w",
+   "be": "w",
+   "lu": "w"
   },
   {
    "name": "Coshida",
@@ -718,7 +757,10 @@
    "kat": "Haushalt & Putzen",
    "quelle": "k",
    "sub": "Wasch- & Putzmittel",
-   "es": "o"
+   "es": "o",
+   "nl": "w",
+   "be": "w",
+   "lu": "w"
   },
   {
    "name": "Formil",
@@ -727,7 +769,10 @@
    "quelle": "k",
    "notiz": "Waschmittel",
    "sub": "Wasch- & Putzmittel",
-   "es": "o"
+   "es": "o",
+   "nl": "w",
+   "be": "w",
+   "lu": "w"
   },
   {
    "name": "Cien",
@@ -736,7 +781,10 @@
    "quelle": "o",
    "sub": "Körperpflege",
    "es": "p",
-   "ch": "o"
+   "ch": "o",
+   "nl": "w",
+   "be": "w",
+   "lu": "w"
   },
   {
    "name": "Dentalux",
@@ -745,7 +793,10 @@
    "quelle": "o",
    "notiz": "Zahnpflege",
    "sub": "Zahnpflege",
-   "es": "p"
+   "es": "p",
+   "nl": "w",
+   "be": "w",
+   "lu": "w"
   },
   {
    "name": "Lupilu",
@@ -755,7 +806,10 @@
    "sub": "Windeln & Babypflege",
    "es": "o",
    "at": "o",
-   "ch": "o"
+   "ch": "o",
+   "nl": "w",
+   "be": "w",
+   "lu": "w"
   },
   {
    "name": "Playtive",
@@ -763,7 +817,10 @@
    "kat": "Baby & Kind",
    "quelle": "o",
    "notiz": "Spielzeug",
-   "es": "o"
+   "es": "o",
+   "nl": "w",
+   "be": "w",
+   "lu": "w"
   },
   {
    "name": "Parkside",
@@ -776,7 +833,10 @@
    ],
    "es": "o",
    "at": "o",
-   "ch": "o"
+   "ch": "o",
+   "nl": "w",
+   "be": "w",
+   "lu": "w"
   },
   {
    "name": "Silvercrest",
@@ -784,7 +844,10 @@
    "kat": "Elektro & Küche",
    "quelle": "o",
    "es": "o",
-   "ch": "o"
+   "ch": "o",
+   "nl": "w",
+   "be": "w",
+   "lu": "w"
   },
   {
    "name": "Ernesto",
@@ -792,7 +855,10 @@
    "kat": "Elektro & Küche",
    "quelle": "o",
    "notiz": "Kochgeschirr",
-   "es": "o"
+   "es": "o",
+   "nl": "w",
+   "be": "w",
+   "lu": "w"
   },
   {
    "name": "Crivit",
@@ -802,7 +868,10 @@
    "notiz": "Sport",
    "es": "o",
    "at": "o",
-   "ch": "o"
+   "ch": "o",
+   "nl": "w",
+   "be": "w",
+   "lu": "w"
   },
   {
    "name": "Esmara",
@@ -811,7 +880,10 @@
    "quelle": "o",
    "notiz": "Damenmode",
    "es": "o",
-   "at": "o"
+   "at": "o",
+   "nl": "w",
+   "be": "w",
+   "lu": "w"
   },
   {
    "name": "Livergy",
@@ -819,7 +891,10 @@
    "kat": "Mode, Sport & Wohnen",
    "quelle": "o",
    "notiz": "Herrenmode",
-   "es": "o"
+   "es": "o",
+   "nl": "w",
+   "be": "w",
+   "lu": "w"
   },
   {
    "name": "Livarno",
@@ -829,7 +904,10 @@
    "notiz": "Wohnen",
    "es": "o",
    "at": "o",
-   "ch": "o"
+   "ch": "o",
+   "nl": "w",
+   "be": "w",
+   "lu": "w"
   },
   {
    "name": "Pepperts",
@@ -837,7 +915,10 @@
    "kat": "Baby & Kind",
    "quelle": "o",
    "notiz": "Kinderkleidung",
-   "es": "o"
+   "es": "o",
+   "nl": "w",
+   "be": "w",
+   "lu": "w"
   },
   {
    "name": "Ultimate Speed",
@@ -845,7 +926,10 @@
    "kat": "Werkzeug & Garten",
    "quelle": "o",
    "notiz": "Autozubehör",
-   "es": "o"
+   "es": "o",
+   "nl": "w",
+   "be": "w",
+   "lu": "w"
   },
   {
    "name": "Rocktrail",
@@ -860,7 +944,10 @@
    "kat": "Tiernahrung",
    "quelle": "o",
    "notiz": "Tierbedarf",
-   "es": "o"
+   "es": "o",
+   "nl": "w",
+   "be": "w",
+   "lu": "w"
   },
   {
    "name": "Crelando",
@@ -868,7 +955,10 @@
    "kat": "Mode, Sport & Wohnen",
    "quelle": "o",
    "notiz": "Basteln & Nähen",
-   "es": "o"
+   "es": "o",
+   "nl": "w",
+   "be": "w",
+   "lu": "w"
   },
   {
    "name": "Sensiplast",
@@ -876,7 +966,10 @@
    "kat": "Drogerie & Kosmetik",
    "quelle": "o",
    "notiz": "Pflaster & Erste Hilfe",
-   "es": "o"
+   "es": "o",
+   "nl": "w",
+   "be": "w",
+   "lu": "w"
   },
   {
    "name": "Auriol",
@@ -884,7 +977,10 @@
    "kat": "Elektro & Küche",
    "quelle": "o",
    "notiz": "Uhren & Wecker",
-   "es": "o"
+   "es": "o",
+   "nl": "w",
+   "be": "w",
+   "lu": "w"
   },
   {
    "name": "Nevadent",
@@ -900,7 +996,10 @@
    "kat": "Vorrat & Gewürze",
    "quelle": "o",
    "notiz": "Konfitüre & Aufstriche",
-   "es": "p"
+   "es": "p",
+   "nl": "w",
+   "be": "w",
+   "lu": "w"
   },
   {
    "name": "Floralys",
@@ -909,7 +1008,10 @@
    "quelle": "p",
    "notiz": "Toilettenpapier, teils mit Blauem Engel",
    "sub": "Toilettenpapier",
-   "es": "p"
+   "es": "p",
+   "nl": "w",
+   "be": "w",
+   "lu": "w"
   },
   {
    "name": "Siempre",
@@ -2793,21 +2895,24 @@
    "kat": "Vorrat & Gewürze",
    "quelle": "o",
    "es": "o",
-   "notiz": "Lebensmittel allgemein"
+   "notiz": "Lebensmittel allgemein",
+   "be": "p"
   },
   {
    "name": "Carrefour Bio",
    "kette": "Carrefour",
    "kat": "Bio",
    "quelle": "o",
-   "es": "o"
+   "es": "o",
+   "be": "p"
   },
   {
    "name": "Carrefour Sensation",
    "kette": "Carrefour",
    "kat": "Vegan & Veggie",
    "quelle": "o",
-   "es": "o"
+   "es": "o",
+   "be": "p"
   },
   {
    "name": "Carrefour Soft",
@@ -2837,7 +2942,8 @@
    "quelle": "o",
    "es": "o",
    "seg": "Preiseinstieg",
-   "notiz": "Lebensmittel und Basics"
+   "notiz": "Lebensmittel und Basics",
+   "be": "p"
   },
   {
    "name": "De Nuestra Tierra",
@@ -4165,6 +4271,250 @@
    "ch": "o",
    "nur": "ch",
    "notiz": "aus dem Dorf"
+  },
+  {
+   "name": "AH Excellent",
+   "kette": "Albert Heijn",
+   "kat": "Premium & Feinkost",
+   "quelle": "o",
+   "nl": "o",
+   "be": "o",
+   "nur": "nl",
+   "seg": "Premium",
+   "notiz": "Premiumlinie mit besonderer Zubereitung oder Herkunft"
+  },
+  {
+   "name": "AH Terra",
+   "kette": "Albert Heijn",
+   "kat": "Vegan & Veggie",
+   "quelle": "o",
+   "nl": "o",
+   "nur": "nl",
+   "notiz": "pflanzliche Milch, Käse, Aufstriche, Snacks"
+  },
+  {
+   "name": "AH Basic",
+   "kette": "Albert Heijn",
+   "kat": "Preiseinstieg",
+   "quelle": "o",
+   "nl": "o",
+   "nur": "nl",
+   "seg": "Preiseinstieg",
+   "notiz": "seit 2021, ersetzt Euro Shopper"
+  },
+  {
+   "name": "AH Biologisch",
+   "kette": "Albert Heijn",
+   "kat": "Bio",
+   "quelle": "o",
+   "nl": "w",
+   "be": "o",
+   "nur": "nl"
+  },
+  {
+   "name": "Prijsfavorieten",
+   "kette": "Albert Heijn",
+   "kat": "Preiseinstieg",
+   "quelle": "o",
+   "be": "o",
+   "nur": "be",
+   "seg": "Preiseinstieg",
+   "notiz": "Preiseinstieg bei Albert Heijn Belgien"
+  },
+  {
+   "name": "Jumbo",
+   "kette": "Jumbo",
+   "kat": "Vorrat & Gewürze",
+   "quelle": "p",
+   "nl": "p",
+   "be": "p",
+   "nur": "nl",
+   "notiz": "Standard-Eigenmarke, rund 10.000 Produkte"
+  },
+  {
+   "name": "Jumbo's",
+   "kette": "Jumbo",
+   "kat": "Premium & Feinkost",
+   "quelle": "p",
+   "nl": "p",
+   "nur": "nl",
+   "seg": "Premium",
+   "notiz": "Premiumlinie zwischen Eigenmarke und Markenartikel"
+  },
+  {
+   "name": "Klaverland",
+   "kette": "PLUS",
+   "kat": "Milch & Käse",
+   "quelle": "o",
+   "nl": "o",
+   "nur": "nl",
+   "notiz": "Käse"
+  },
+  {
+   "name": "Korenlanders",
+   "kette": "PLUS",
+   "kat": "Brot & Backen",
+   "quelle": "o",
+   "nl": "o",
+   "nur": "nl",
+   "notiz": "Brot und Backwaren"
+  },
+  {
+   "name": "Boerentrots",
+   "kette": "PLUS",
+   "kat": "Fleisch, Wurst & Grill",
+   "quelle": "o",
+   "nl": "o",
+   "nur": "nl",
+   "notiz": "Fleisch"
+  },
+  {
+   "name": "Puur van Smaak",
+   "kette": "PLUS",
+   "kat": "Fleisch, Wurst & Grill",
+   "quelle": "o",
+   "nl": "o",
+   "nur": "nl",
+   "notiz": "Aufschnitt"
+  },
+  {
+   "name": "Laagblijvers",
+   "kette": "PLUS",
+   "kat": "Preiseinstieg",
+   "quelle": "o",
+   "nl": "o",
+   "nur": "nl",
+   "seg": "Preiseinstieg",
+   "notiz": "Dauertiefpreise, lila Logo"
+  },
+  {
+   "name": "g'woon",
+   "kette": "Hoogvliet",
+   "auch": [
+    "Vomar"
+   ],
+   "kat": "Vorrat & Gewürze",
+   "quelle": "o",
+   "nl": "o",
+   "nur": "nl",
+   "notiz": "Marke des Einkaufsverbunds Superunie, auch bei weiteren Mitgliedern"
+  },
+  {
+   "name": "1 de Beste",
+   "kette": "Dirk",
+   "auch": [
+    "DekaMarkt"
+   ],
+   "kat": "Vorrat & Gewürze",
+   "quelle": "p",
+   "nl": "p",
+   "nur": "nl",
+   "notiz": "Superunie-Marke für Dirk und DekaMarkt"
+  },
+  {
+   "name": "Kruidvat",
+   "kette": "Kruidvat",
+   "kat": "Drogerie & Kosmetik",
+   "quelle": "o",
+   "nl": "o",
+   "be": "w",
+   "nur": "nl",
+   "notiz": "Drogeriemarkt-Eigenmarke, auch Babynahrung"
+  },
+  {
+   "name": "Etos",
+   "kette": "Etos",
+   "kat": "Drogerie & Kosmetik",
+   "quelle": "o",
+   "nl": "o",
+   "nur": "nl",
+   "notiz": "Drogerie-Eigenmarke, auch bei Albert Heijn"
+  },
+  {
+   "name": "Boni Selection",
+   "kette": "Colruyt",
+   "kat": "Vorrat & Gewürze",
+   "quelle": "o",
+   "be": "o",
+   "nur": "be",
+   "notiz": "über 3.500 Produkte, auch bei Okay, Spar und Bio-Planet"
+  },
+  {
+   "name": "Everyday",
+   "kette": "Colruyt",
+   "kat": "Preiseinstieg",
+   "quelle": "o",
+   "be": "o",
+   "nur": "be",
+   "seg": "Preiseinstieg",
+   "notiz": "wird seit 2025 zugunsten von Boni abgebaut"
+  },
+  {
+   "name": "Graindor",
+   "kette": "Colruyt",
+   "kat": "Kaffee & Tee",
+   "quelle": "o",
+   "be": "o",
+   "nur": "be",
+   "notiz": "Kaffee"
+  },
+  {
+   "name": "365",
+   "kette": "Delhaize",
+   "kat": "Preiseinstieg",
+   "quelle": "p",
+   "be": "p",
+   "lu": "w",
+   "nur": "be",
+   "seg": "Preiseinstieg",
+   "notiz": "wird seit 2025 abgebaut"
+  },
+  {
+   "name": "Taste of Inspirations",
+   "kette": "Delhaize",
+   "kat": "Premium & Feinkost",
+   "quelle": "p",
+   "be": "p",
+   "nur": "be",
+   "seg": "Premium"
+  },
+  {
+   "name": "Delhaize",
+   "kette": "Delhaize",
+   "kat": "Vorrat & Gewürze",
+   "quelle": "p",
+   "be": "p",
+   "lu": "w",
+   "nur": "be",
+   "notiz": "Standard-Eigenmarke"
+  },
+  {
+   "name": "Carrefour Extra",
+   "kette": "Carrefour",
+   "kat": "Premium & Feinkost",
+   "quelle": "p",
+   "be": "p",
+   "nur": "be",
+   "seg": "Premium",
+   "notiz": "Feinkostlinie von Carrefour Belgien"
+  },
+  {
+   "name": "Cactus",
+   "kette": "Cactus",
+   "kat": "Vorrat & Gewürze",
+   "quelle": "p",
+   "lu": "p",
+   "nur": "lu",
+   "notiz": "Eigenmarke der größten Luxemburger Kette"
+  },
+  {
+   "name": "Vum Lëtzebuerger Bauer",
+   "kette": "Cactus",
+   "kat": "Regional",
+   "quelle": "p",
+   "lu": "p",
+   "nur": "lu",
+   "notiz": "Dachmarke für Erzeugnisse Luxemburger Bauern, seit 2026"
   }
  ],
  "laender": {
@@ -4195,6 +4545,33 @@
     "Denner",
     "Spar",
     "Volg"
+   ]
+  },
+  "nl": {
+   "ketten": [
+    "Albert Heijn",
+    "Jumbo",
+    "PLUS",
+    "Dirk",
+    "Hoogvliet",
+    "Kruidvat",
+    "Etos"
+   ]
+  },
+  "be": {
+   "ketten": [
+    "Colruyt",
+    "Delhaize",
+    "Carrefour",
+    "Albert Heijn",
+    "Jumbo",
+    "Kruidvat"
+   ]
+  },
+  "lu": {
+   "ketten": [
+    "Cactus",
+    "Delhaize"
    ]
   }
  }
