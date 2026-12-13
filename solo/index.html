@@ -54,6 +54,7 @@ h1,h2,.cond{font-family:"Barlow Condensed",Barlow,sans-serif}
 .mo:disabled{cursor:default}.btn:disabled{opacity:.4;cursor:not-allowed}
 .opt.gone{opacity:.25;text-decoration:line-through}
 .joker{background:#fff;color:#17171a;border:2px solid #17171a}
+.lgc{font:700 11px/1 Barlow;font-style:normal;border:1px solid currentColor;border-radius:4px;padding:2px 4px;margin-right:4px;opacity:.85}
 .jk{font:700 12px/1 Barlow;border:1px solid var(--y);color:var(--y);border-radius:999px;padding:3px 7px}
 .reveal{margin-top:16px;background:#fff;color:#17171a;border-radius:4px;padding:14px 16px}
 .reveal ul{margin:6px 0 0;padding-left:20px;columns:2;column-gap:24px}
@@ -292,7 +293,7 @@ function markeForm(){
  d.innerHTML=`<form id="mkf"><h2>${t("Eigenmarke melden")}</h2><p class="muted" style="margin:0">${t("Fehlt eine Marke, hat eine Kette eine neue oder ist eine verschwunden? Wir prüfen jeden Hinweis, bevor er ins Spiel kommt.")}</p>
  <label>${t("Marke")}<input name="marke" required maxlength="60" autocomplete="off"></label>
  <label>${t("Kette")}<input name="kette" required maxlength="40" list="mkk" autocomplete="off"></label><datalist id="mkk">${ks.map(k=>`<option value="${esc(k)}">`).join('')}</datalist>
- <label>${t("Land")}<select name="land">${LANDS.map(L=>`<option value="${L}">${FLAG[L]} ${landName(L)}</option>`).join('')}</select></label>
+ <label>${t("Land")}<select name="land">${LORD.map(L=>`<option value="${L}">${FLAG[L]} ${landName(L)}</option>`).join('')}</select></label>
  <label>${t("Was gibt es unter der Marke?")} <span class="muted" style="font-weight:400">${t("optional")}</span><input name="notiz" maxlength="200" placeholder="${t("z. B. Kaffee, neu seit 2026, oder: gibt es nicht mehr")}" autocomplete="off"></label>
  <p class="muted fbmsg" style="margin:8px 0 0"></p>
  <div class="row" style="margin-top:12px"><button class="btn">${t("Melden")}</button><button class="btn alt" type="button" id="mkx">${t("Abbrechen")}</button></div></form>`;
@@ -2689,7 +2690,10 @@ const LANG={
   quips:{"ok": ["Correct. You clearly spend too much time in the supermarket.", "Right. Someone actually reads the labels.", "Correct. Your shopping list has a degree.", "Well done. That pile of leaflets in the hall finally paid off."], "no": ["Wrong. The receipt doesn’t lie.", "Wrong. But with conviction, and that counts… sadly not.", "No. Not even the bottle machine would take that.", "Sorry. Back to the aisle."], "kette": ["{m} at {p}? Now {k} is offended.", "{m} and {p} have never met. It was {k}.", "You’ll look for {m} at {p} in vain. Try {k}."], "half": ["50:50 used and still wrong. That takes talent.", "One of two, and you picked the other one.", "Even at 50:50 the coin landed wrong."], "herstOk": ["Correct, {a} doesn’t belong to any chain. It’s on every shelf.", "Right: {a} is a big brand, sold everywhere.", "Correct. {a} has no boss in the shop."], "herstNo": ["{p} is an own brand. The big brand was {a}.", "No, {p} belongs to a chain. The odd one was {a}.", "Wrong: the big brand was {a}, not {p}."], "lueckeOk": ["Correct, {a}. Sounds like a typo, but that’s what’s on the shelf.", "Right, {a}. The marketing team is proud.", "Correct: {a}. You couldn’t make it up."], "lueckeNo": ["{p}? Sounds great, but doesn’t exist. On the shelf it’s {a}.", "{p} would be a nice brand. The real one is {a}.", "Not {p} but {a}. We’ll trademark yours later."], "fakeOk": ["Correct, {a} doesn’t exist. Yet. Filing the trademark now.", "Right: we made up {a}.", "Correct. {a} only exists in our heads."], "fakeNo": ["{p} really exists. Honestly. The made-up one was {a}.", "No, {p} is real. We made up {a}.", "Wrong: {a} was invented, {p} is on the shelf."], "trapOk": ["Correct, {m} is made up. You can’t be fooled.", "Right: {m} doesn’t exist.", "Correct. {m} was our trap."], "trapHit": ["{m} at {p}? We made that brand up five minutes ago.", "{m} doesn’t exist anywhere, least of all at {p}.", "Caught out! {m} is pure fantasy."], "trapNo": ["It’s real: {m} is at {k}, if you want to look.", "{m} is real: you’ll find it at {k}.", "Not made up: {m} belongs to {k}."], "decoy": ["{p} doesn’t exist anywhere. We made it up, and you fell for it.", "{p}? Pure fantasy on our part.", "Caught out: {p} doesn’t exist."], "m0": ["None right. Statistically that’s harder than it looks.", "Not one. The shelf remains a mystery.", "Zero. At least it’s clear."], "mAll": ["All correct. You’re stacking shelves tomorrow.", "Flawless. The manager is taking notes.", "Perfect. You know the shop better than its floor plan."], "mMid": ["Solid. Good enough for the till, not for management.", "Middling. A shopping list would help.", "Half known, half guessed. We won’t say which half."], "r0": ["You seem to shop by packaging colour. Another round before anyone notices?", "That was the shop of someone who always orders delivery. Again, eyes open this time.", "At least you found the entrance. It can only get better."], "r1": ["Regular. You know the way to the fridges but not what’s in them. Again?", "Middling. The manager hasn’t noticed you yet. One more round might do it.", "You say hello at the till, but they don’t know your name. That can change."], "r2": ["Store manager, but only covering. A few points short of the permanent job.", "Nearly at the top. Just missing what the leaflet readers know. Again?", "Very good. But ‘knew nearly everything’ won’t fit on a name badge."], "r3": ["Own-brand master. Either talent or a family matter. Can you do it twice?", "It doesn’t get better. Prove it wasn’t luck.", "Almost scary. Once is luck, twice is knowledge."], "out": ["{n} is out and on drinks duty from now on.", "{n} watches the rest from the tills.", "The shop is closed for {n}.", "{n} leaves the shop. Don’t forget to return the trolley."], "last": ["Wooden spoon for {n}. Someone has to take the bottles back.", "Today {n} carries the bags. All of them.", "{n} finishes last and returns the trolley.", "Last place: {n}. You can keep the trolley pound."]}
  }
 };
-const LANGS=Object.keys(LANG);
+const LANGS=Object.keys(LANG).sort((a,b)=>LANG[a].name.localeCompare(LANG[b].name,'de'));
+/* Hauptsprache je Land: Wer die Flagge wechselt, bekommt diese Sprache für die Fragen. Flaggen laufen in der Reihenfolge der Sprachen */
+const LLG={DE:'de',AT:'de',CH:'de',ES:'es',NL:'nl',BE:'nl',LU:'fr',FR:'fr',DK:'da',NO:'nb',SE:'sv',FI:'fi',PT:'pt',PL:'pl',CZ:'cs',IT:'it',EN:'en',SC:'en',WA:'en',IE:'en'};
+const LORD=LANDS.map((L,i)=>[L,i]).sort((a,b)=>LANGS.indexOf(LLG[a[0]])-LANGS.indexOf(LLG[b[0]])||a[1]-b[1]).map(x=>x[0]);
 function tl(l,k,v){const L=LANG[l],x=(L&&L.ui&&L.ui[k])??k;return v?x.replace(/\{(\w+)\}/g,(m,y)=>y in v?v[y]:m):x}
 const part=(l,n,k)=>(LANG[l]&&LANG[l][n]&&LANG[l][n][k])||k;
 const landL=(l,L)=>(LANG[l]&&LANG[l].land&&LANG[l].land[L])||LANDNAME[L];
@@ -2870,7 +2874,7 @@ function showTag(){
 function quitBtn(on){const q=$('quit');if(!q)return;q.hidden=!on;if(!on)return;q.textContent='✕ '+t('Spiel abbrechen');
  q.onclick=()=>{if(!confirm(t('Spiel wirklich abbrechen? Der Punktestand geht verloren.')))return;S.ko=null;S.card=null;S.done=false;S.players=[];quitBtn(false);setup();scrollTo(0,0)}}
 function renderScore(){quitBtn(!S.done&&!!(S.players&&S.players.length));
- $('score').innerHTML=(S.ko?S.ko.all:S.players).map(p=>`<div class="pl${p.out?' out':''}${p===S.players[S.turn]&&!S.done&&S.card?' on':''}${S.done&&S.ko&&!p.out?' on':''}">${LAENDER?`<span class="fl" title="${landName(p.land||'DE')}">${FLAG[p.land||'DE']}</span>${(p.lg||['de']).join('+')!=='de'?`<i class="jk" title="${t("Sprache der Fragen")}">${lgLab((p.lg||['de']).join('+'))}</i>`:''}`:''}${esc(p.n)} <b>${p.s}</b>${p.j?`<i class="jk" title="${t("50:50-Joker noch verfügbar")}">50:50</i>`:''}${p.t?`<i class="jk" title="${t("Tausch-Joker noch verfügbar")}">⇄</i>`:''}</div>`).join('');
+ $('score').innerHTML=(S.ko?S.ko.all:S.players).map(p=>`<div class="pl${p.out?' out':''}${p===S.players[S.turn]&&!S.done&&S.card?' on':''}${S.done&&S.ko&&!p.out?' on':''}">${LAENDER?`<span class="fl" title="${landName(p.land||'DE')}">${FLAG[p.land||'DE']}</span>${(p.lg||['de']).join('+')!==(LLG[p.land||'DE']||'de')?`<i class="lgc" title="${t("Sprache der Fragen")}: ${lgName((p.lg||['de']).join('+'))}">💬 ${lgLab((p.lg||['de']).join('+'))}</i>`:''}`:''}${esc(p.n)} <b>${p.s}</b>${p.j?`<i class="jk" title="${t("50:50-Joker noch verfügbar")}">50:50</i>`:''}${p.t?`<i class="jk" title="${t("Tausch-Joker noch verfügbar")}">⇄</i>`:''}</div>`).join('');
 }
 
 /* /beta: Spieler werden im Kopf als Chips angelegt, umbenannt und entfernt */
@@ -2890,13 +2894,13 @@ function lgDialog(i){
  d.showModal()}
 function editChips(){
  const N=S.names;
- $('score').innerHTML=N.map((n,i)=>`<span class="pl ed">${LAENDER?`<button class="fl" data-i="${i}" title="${landName(landOf(i))}: ${t("antippen zum Wechseln")}" aria-label="${t("Land von")} ${esc(n)}: ${landName(landOf(i))}">${FLAG[landOf(i)]}</button><button class="lgb" data-i="${i}" title="${t("Sprache der Fragen")}: ${lgName(lgAt(i))}" aria-label="${t("Sprache von")} ${esc(n)}: ${lgName(lgAt(i))}">${lgLab(lgAt(i))}</button>`:''}<input value="${esc(n)}" data-i="${i}" maxlength="20" size="${Math.max(3,n.length)}" autocomplete="off" aria-label="${t("Name von Spieler oder Team")} ${i+1}">${N.length>1?`<button class="x" data-i="${i}" aria-label="${esc(n)} ${t("entfernen")}">×</button>`:''}</span>`).join('')+
+ $('score').innerHTML=N.map((n,i)=>`<span class="pl ed">${LAENDER?`<button class="fl" data-i="${i}" title="${landName(landOf(i))}: ${t("antippen zum Wechseln")}" aria-label="${t("Land von")} ${esc(n)}: ${landName(landOf(i))}">${FLAG[landOf(i)]}</button><button class="lgb" data-i="${i}" title="${t("Sprache der Fragen")}: ${lgName(lgAt(i))}" aria-label="${t("Sprache von")} ${esc(n)}: ${lgName(lgAt(i))}">💬 ${lgLab(lgAt(i))}</button>`:''}<input value="${esc(n)}" data-i="${i}" maxlength="20" size="${Math.max(3,n.length)}" autocomplete="off" aria-label="${t("Name von Spieler oder Team")} ${i+1}">${N.length>1?`<button class="x" data-i="${i}" aria-label="${esc(n)} ${t("entfernen")}">×</button>`:''}</span>`).join('')+
   (N.length<8?`<button class="pl add" id="padd">${t("+ Spieler/Team")}${needLogin(N.length+1)?` <i class="jk">${t("mit Konto")}</i>`:''}</button>`:'');
  $('score').querySelectorAll('input').forEach(x=>{x.oninput=()=>{S.names[+x.dataset.i]=x.value;x.size=Math.max(3,x.value.length);saveNames()};
   x.onblur=()=>{const i=+x.dataset.i;if(!x.value.trim()){x.value=S.names[i]=i?t("Spieler {x}",{x:i+1}):t("Du");saveNames()}}});
  $('score').querySelectorAll('.x').forEach(b=>b.onclick=()=>{S.names.splice(+b.dataset.i,1);if(S.lands)S.lands.splice(+b.dataset.i,1);if(S.lgs)S.lgs.splice(+b.dataset.i,1);saveNames();setup()});
  $('score').querySelectorAll('.lgb').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;S.lgs=S.names.map((_,j)=>lgAt(j));lgDialog(i)});
- $('score').querySelectorAll('.fl').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;S.lands=S.names.map((_,j)=>landOf(j));S.lands[i]=LANDS[(LANDS.indexOf(S.lands[i])+1)%LANDS.length];saveNames();setup()});
+ $('score').querySelectorAll('.fl').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;S.lands=S.names.map((_,j)=>landOf(j));S.lands[i]=LORD[(LORD.indexOf(S.lands[i])+1)%LORD.length];S.lgs=S.names.map((_,j)=>lgAt(j));if(LANG[LLG[S.lands[i]]])S.lgs[i]=LLG[S.lands[i]];saveNames();setup()});
  $('padd')&&($('padd').onclick=()=>{
   if(needLogin(N.length+1)){try{localStorage.setItem('dq-want','1')}catch(e){}return loginCard()}
   S.names.push(t("Spieler {x}",{x:N.length+1}));saveNames();setup();const ins=$('score').querySelectorAll('input');ins[ins.length-1].select()});
@@ -2911,14 +2915,14 @@ function setupUni(){
  const n=S.names.length,P=S.pref||(S.pref={}),solo=n===1;
  const deChips=`<div class="chips" data-l="DE">${KET.map(k=>`<label class="chip"><input type="checkbox" value="${esc(k)}"${(P.ch?P.ch.includes(k):!OPTIONAL.includes(k))?' checked':''}> ${esc(k)}${OPTIONAL.includes(k)?` <span class="muted">${t("(regional)")}</span>`:''}</label>`).join('')}</div>`;
  /* Mit Länderflaggen: eine Kettenauswahl je Land, das jemand am Tisch trägt */
- const here=LAENDER?LANDS.filter(L=>S.names.some((_,i)=>landOf(i)===L)):['DE'];
+ const here=LAENDER?LORD.filter(L=>S.names.some((_,i)=>landOf(i)===L)):['DE'];
  const lChips=L=>`<div class="chips" data-l="${L}">${LK[L].map(k=>`<label class="chip"><input type="checkbox" value="${esc(k)}"${((P.lk||{})[L]||lkDef(L)).includes(k)?' checked':''}> ${esc(k)}${(OPT_L[L]||[]).includes(k)?' <span class="muted">(regional)</span>':''}</label>`).join('')}</div>`;
  const chips=LAENDER?here.map(L=>`<p class="lhead">${FLAG[L]} ${landName(L)}</p>${L==='DE'?deChips:lChips(L)}`).join(''):deChips;
  const pick=L=>[...document.querySelectorAll(`.chips[data-l="${L}"] input:checked`)].map(i=>i.value);
  const rd=P.rounds||(solo?8:5),note=A.note;A.note='';
- const flags=LANDS.map(L=>FLAG[L]).join(' '),more=5-n;
+ const flags=LORD.map(L=>FLAG[L]).join(' '),more=5-n;
  $('stage').innerHTML=`<div class="tag new"><span class="kind">${solo?t("Solo-Runde"):t("Neues Spiel")}</span>
- <div class="q">${solo?t("Wie gut kennst du die Eigenmarken?"):t("{n} Spieler oder Teams am Start",{n:n})}</div>
+ <div class="q">${solo?t("Wie gut kennst du die Eigenmarken?"):t("{n} Spieler oder Teams am Start",{n:n})+(LAENDER?` <span class="flags">${S.names.map((_,i)=>FLAG[landOf(i)]).join(' ')}</span>`:'')}</div>
  ${note==='out'?t("<div class=\"reveal\"><b>Du bist abgemeldet.</b> Dein Konto bleibt bestehen. Allein und zu zweit spielst du ohne Anmeldung weiter. Für drei oder mehr Spieler oder Teams schickst du dir einfach wieder einen Link, ein Passwort brauchst du nicht.</div>"):''}
  <p class="muted" style="margin-top:-8px">${t("Spieler oder Teams fügst du oben im gelben Band hinzu, umbenennen geht per Klick auf den Namen.")}${AUTH_ON&&!A.s?' '+t("Allein und zu zweit ohne Anmeldung, ab drei mit kostenlosem Konto."):''}${n<3?' '+t("Statt „Nenne 3“ gibt es die Lückensilbe."):''}${LAENDER?' '+t("Die Flagge zeigt, wo jemand einkauft, antippen wechselt ({flags}). Die Ketten wählst du unten je Land. Daneben stellst du die Sprache der Fragen ein, für gemischte Teams auch zwei.",{flags:flags}):''}</p>
  <div class="setup" id="su">
