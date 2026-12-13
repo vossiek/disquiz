@@ -1,5 +1,5 @@
 {
- "_info": "Handelsmarken-Datenbank v0.9 (Stand 09.12.2026). quelle: o = offizielle Seite oder Pressemitteilung der Kette, p = Fachpresse oder Preisportal, k = kaufDA-Liste (März 2022), w = Allgemeinwissen, noch prüfen. sub = Unterkategorie für die Master-Frage (optional). Länder: es/at/ch/nl/be/lu/fr/dk/no/se = auch in Spanien/Österreich/der Schweiz/den Niederlanden/Belgien/Luxemburg/Frankreich/Dänemark/Norwegen/Schweden erhältlich (o = offizielle Seite, p = Presse, Portal oder Wikipedia, w = noch prüfen). nur = Marke gibt es nur in diesem Land. laender.<land>.ketten = Ketten, die es nur dort gibt.",
+ "_info": "Handelsmarken-Datenbank v0.9 (Stand 09.12.2026). quelle: o = offizielle Seite oder Pressemitteilung der Kette, p = Fachpresse oder Preisportal, k = kaufDA-Liste (März 2022), w = Allgemeinwissen, noch prüfen. sub = Unterkategorie für die Master-Frage (optional). Länder: es/at/ch/nl/be/lu/fr/dk/no/se/fi/pt/pl/cz/it = auch in Spanien/Österreich/der Schweiz/den Niederlanden/Belgien/Luxemburg/Frankreich/Dänemark/Norwegen/Schweden/Finnland/Portugal/Polen/Tschechien/Italien erhältlich (o = offizielle Seite, p = Presse, Portal oder Wikipedia, w = noch prüfen). nur = Marke gibt es nur in diesem Land. laender.<land>.ketten = Ketten, die es nur dort gibt.",
  "ketten": [
   "Aldi",
   "Lidl",
@@ -431,7 +431,12 @@
    "lu": "w",
    "fr": "w",
    "dk": "w",
-   "se": "w"
+   "se": "w",
+   "fi": "w",
+   "pt": "w",
+   "pl": "w",
+   "cz": "w",
+   "it": "w"
   },
   {
    "name": "Bioorganic",
@@ -460,7 +465,12 @@
    "lu": "w",
    "fr": "w",
    "dk": "w",
-   "se": "w"
+   "se": "w",
+   "fi": "w",
+   "pt": "w",
+   "pl": "w",
+   "cz": "w",
+   "it": "w"
   },
   {
    "name": "Snack Day",
@@ -497,7 +507,12 @@
    "lu": "w",
    "fr": "w",
    "dk": "w",
-   "se": "w"
+   "se": "w",
+   "fi": "w",
+   "pt": "w",
+   "pl": "w",
+   "cz": "w",
+   "it": "w"
   },
   {
    "name": "Solevita",
@@ -511,7 +526,12 @@
    "lu": "w",
    "fr": "w",
    "dk": "w",
-   "se": "w"
+   "se": "w",
+   "fi": "w",
+   "pt": "w",
+   "pl": "w",
+   "cz": "w",
+   "it": "w"
   },
   {
    "name": "Kong Strong",
@@ -541,7 +561,12 @@
    "lu": "w",
    "fr": "w",
    "dk": "w",
-   "se": "w"
+   "se": "w",
+   "fi": "w",
+   "pt": "w",
+   "pl": "w",
+   "cz": "w",
+   "it": "w"
   },
   {
    "name": "Lord Nelson",
@@ -575,7 +600,12 @@
    "lu": "w",
    "fr": "w",
    "dk": "w",
-   "se": "w"
+   "se": "w",
+   "fi": "w",
+   "pt": "w",
+   "pl": "w",
+   "cz": "w",
+   "it": "w"
   },
   {
    "name": "Nixe",
@@ -589,7 +619,12 @@
    "lu": "w",
    "fr": "w",
    "dk": "w",
-   "se": "w"
+   "se": "w",
+   "fi": "w",
+   "pt": "w",
+   "pl": "w",
+   "cz": "w",
+   "it": "w"
   },
   {
    "name": "Unser Brot",
@@ -609,7 +644,12 @@
    "lu": "w",
    "fr": "w",
    "dk": "w",
-   "se": "w"
+   "se": "w",
+   "fi": "w",
+   "pt": "w",
+   "pl": "w",
+   "cz": "w",
+   "it": "w"
   },
   {
    "name": "Crownfield",
@@ -623,7 +663,12 @@
    "lu": "w",
    "fr": "w",
    "dk": "w",
-   "se": "w"
+   "se": "w",
+   "fi": "w",
+   "pt": "w",
+   "pl": "w",
+   "cz": "w",
+   "it": "w"
   },
   {
    "name": "Golden Sun",
@@ -644,7 +689,12 @@
    "lu": "w",
    "fr": "w",
    "dk": "w",
-   "se": "w"
+   "se": "w",
+   "fi": "w",
+   "pt": "w",
+   "pl": "w",
+   "cz": "w",
+   "it": "w"
   },
   {
    "name": "Freshona",
@@ -699,7 +749,12 @@
    "lu": "w",
    "fr": "w",
    "dk": "w",
-   "se": "w"
+   "se": "w",
+   "fi": "w",
+   "pt": "w",
+   "pl": "w",
+   "cz": "w",
+   "it": "w"
   },
   {
    "name": "Chef Select",
@@ -741,7 +796,12 @@
    "lu": "w",
    "fr": "w",
    "dk": "w",
-   "se": "w"
+   "se": "w",
+   "fi": "w",
+   "pt": "w",
+   "pl": "w",
+   "cz": "w",
+   "it": "w"
   },
   {
    "name": "McEnnedy",
@@ -772,7 +832,12 @@
    "lu": "w",
    "fr": "w",
    "dk": "w",
-   "se": "w"
+   "se": "w",
+   "fi": "w",
+   "pt": "w",
+   "pl": "w",
+   "cz": "w",
+   "it": "w"
   },
   {
    "name": "Coshida",
@@ -802,7 +867,12 @@
    "lu": "w",
    "fr": "w",
    "dk": "w",
-   "se": "w"
+   "se": "w",
+   "fi": "w",
+   "pt": "w",
+   "pl": "w",
+   "cz": "w",
+   "it": "w"
   },
   {
    "name": "Formil",
@@ -817,7 +887,12 @@
    "lu": "w",
    "fr": "w",
    "dk": "w",
-   "se": "w"
+   "se": "w",
+   "fi": "w",
+   "pt": "w",
+   "pl": "w",
+   "cz": "w",
+   "it": "w"
   },
   {
    "name": "Cien",
@@ -832,7 +907,12 @@
    "lu": "w",
    "fr": "w",
    "dk": "w",
-   "se": "w"
+   "se": "w",
+   "fi": "w",
+   "pt": "w",
+   "pl": "w",
+   "cz": "w",
+   "it": "w"
   },
   {
    "name": "Dentalux",
@@ -847,7 +927,12 @@
    "lu": "w",
    "fr": "w",
    "dk": "w",
-   "se": "w"
+   "se": "w",
+   "fi": "w",
+   "pt": "w",
+   "pl": "w",
+   "cz": "w",
+   "it": "w"
   },
   {
    "name": "Lupilu",
@@ -863,7 +948,12 @@
    "lu": "w",
    "fr": "w",
    "dk": "w",
-   "se": "w"
+   "se": "w",
+   "fi": "w",
+   "pt": "w",
+   "pl": "w",
+   "cz": "w",
+   "it": "w"
   },
   {
    "name": "Playtive",
@@ -877,7 +967,12 @@
    "lu": "w",
    "fr": "w",
    "dk": "w",
-   "se": "w"
+   "se": "w",
+   "fi": "w",
+   "pt": "w",
+   "pl": "w",
+   "cz": "w",
+   "it": "w"
   },
   {
    "name": "Parkside",
@@ -896,7 +991,12 @@
    "lu": "w",
    "fr": "w",
    "dk": "w",
-   "se": "w"
+   "se": "w",
+   "fi": "w",
+   "pt": "w",
+   "pl": "w",
+   "cz": "w",
+   "it": "w"
   },
   {
    "name": "Silvercrest",
@@ -910,7 +1010,12 @@
    "lu": "w",
    "fr": "w",
    "dk": "w",
-   "se": "w"
+   "se": "w",
+   "fi": "w",
+   "pt": "w",
+   "pl": "w",
+   "cz": "w",
+   "it": "w"
   },
   {
    "name": "Ernesto",
@@ -924,7 +1029,12 @@
    "lu": "w",
    "fr": "w",
    "dk": "w",
-   "se": "w"
+   "se": "w",
+   "fi": "w",
+   "pt": "w",
+   "pl": "w",
+   "cz": "w",
+   "it": "w"
   },
   {
    "name": "Crivit",
@@ -940,7 +1050,12 @@
    "lu": "w",
    "fr": "w",
    "dk": "w",
-   "se": "w"
+   "se": "w",
+   "fi": "w",
+   "pt": "w",
+   "pl": "w",
+   "cz": "w",
+   "it": "w"
   },
   {
    "name": "Esmara",
@@ -955,7 +1070,12 @@
    "lu": "w",
    "fr": "w",
    "dk": "w",
-   "se": "w"
+   "se": "w",
+   "fi": "w",
+   "pt": "w",
+   "pl": "w",
+   "cz": "w",
+   "it": "w"
   },
   {
    "name": "Livergy",
@@ -969,7 +1089,12 @@
    "lu": "w",
    "fr": "w",
    "dk": "w",
-   "se": "w"
+   "se": "w",
+   "fi": "w",
+   "pt": "w",
+   "pl": "w",
+   "cz": "w",
+   "it": "w"
   },
   {
    "name": "Livarno",
@@ -985,7 +1110,12 @@
    "lu": "w",
    "fr": "w",
    "dk": "w",
-   "se": "w"
+   "se": "w",
+   "fi": "w",
+   "pt": "w",
+   "pl": "w",
+   "cz": "w",
+   "it": "w"
   },
   {
    "name": "Pepperts",
@@ -999,7 +1129,12 @@
    "lu": "w",
    "fr": "w",
    "dk": "w",
-   "se": "w"
+   "se": "w",
+   "fi": "w",
+   "pt": "w",
+   "pl": "w",
+   "cz": "w",
+   "it": "w"
   },
   {
    "name": "Ultimate Speed",
@@ -1013,7 +1148,12 @@
    "lu": "w",
    "fr": "w",
    "dk": "w",
-   "se": "w"
+   "se": "w",
+   "fi": "w",
+   "pt": "w",
+   "pl": "w",
+   "cz": "w",
+   "it": "w"
   },
   {
    "name": "Rocktrail",
@@ -1034,7 +1174,12 @@
    "lu": "w",
    "fr": "w",
    "dk": "w",
-   "se": "w"
+   "se": "w",
+   "fi": "w",
+   "pt": "w",
+   "pl": "w",
+   "cz": "w",
+   "it": "w"
   },
   {
    "name": "Crelando",
@@ -1048,7 +1193,12 @@
    "lu": "w",
    "fr": "w",
    "dk": "w",
-   "se": "w"
+   "se": "w",
+   "fi": "w",
+   "pt": "w",
+   "pl": "w",
+   "cz": "w",
+   "it": "w"
   },
   {
    "name": "Sensiplast",
@@ -1062,7 +1212,12 @@
    "lu": "w",
    "fr": "w",
    "dk": "w",
-   "se": "w"
+   "se": "w",
+   "fi": "w",
+   "pt": "w",
+   "pl": "w",
+   "cz": "w",
+   "it": "w"
   },
   {
    "name": "Auriol",
@@ -1076,7 +1231,12 @@
    "lu": "w",
    "fr": "w",
    "dk": "w",
-   "se": "w"
+   "se": "w",
+   "fi": "w",
+   "pt": "w",
+   "pl": "w",
+   "cz": "w",
+   "it": "w"
   },
   {
    "name": "Nevadent",
@@ -1098,7 +1258,12 @@
    "lu": "w",
    "fr": "w",
    "dk": "w",
-   "se": "w"
+   "se": "w",
+   "fi": "w",
+   "pt": "w",
+   "pl": "w",
+   "cz": "w",
+   "it": "w"
   },
   {
    "name": "Floralys",
@@ -1113,7 +1278,12 @@
    "lu": "w",
    "fr": "w",
    "dk": "w",
-   "se": "w"
+   "se": "w",
+   "fi": "w",
+   "pt": "w",
+   "pl": "w",
+   "cz": "w",
+   "it": "w"
   },
   {
    "name": "Siempre",
@@ -1874,7 +2044,9 @@
    "kat": "Preiseinstieg",
    "quelle": "o",
    "seg": "Preiseinstieg",
-   "notiz": "Von Aufbackbrötchen bis Zahncreme"
+   "notiz": "Von Aufbackbrötchen bis Zahncreme",
+   "pl": "w",
+   "cz": "w"
   },
   {
    "name": "K-Gold Edition",
@@ -3004,7 +3176,9 @@
    "es": "o",
    "notiz": "Lebensmittel allgemein",
    "be": "p",
-   "fr": "p"
+   "fr": "p",
+   "it": "w",
+   "pl": "w"
   },
   {
    "name": "Carrefour Bio",
@@ -3013,7 +3187,9 @@
    "quelle": "o",
    "es": "o",
    "be": "p",
-   "fr": "p"
+   "fr": "p",
+   "it": "w",
+   "pl": "w"
   },
   {
    "name": "Carrefour Sensation",
@@ -3443,7 +3619,8 @@
    "quelle": "o",
    "at": "o",
    "nur": "at",
-   "seg": "Preiseinstieg"
+   "seg": "Preiseinstieg",
+   "cz": "p"
   },
   {
    "name": "Da komm' ich her!",
@@ -4607,7 +4784,8 @@
    "be": "p",
    "seg": "Premium",
    "notiz": "Feinkostlinie von Carrefour Belgien",
-   "fr": "p"
+   "fr": "p",
+   "pl": "p"
   },
   {
    "name": "Cactus",
@@ -5202,6 +5380,497 @@
    "notiz": "Niedrigpreismarke von Coop Sverige",
    "se": "p",
    "nur": "se"
+  },
+  {
+   "name": "Pirkka",
+   "kette": "K-Citymarket",
+   "kat": "Vorrat & Gewürze",
+   "quelle": "o",
+   "auch": [
+    "K-Supermarket",
+    "K-Market"
+   ],
+   "notiz": "Hauptmarke von Kesko seit 1986, über 2.500 Produkte",
+   "fi": "o",
+   "nur": "fi"
+  },
+  {
+   "name": "Pirkka Parhaat",
+   "kette": "K-Citymarket",
+   "kat": "Premium & Feinkost",
+   "quelle": "w",
+   "seg": "Premium",
+   "auch": [
+    "K-Supermarket",
+    "K-Market"
+   ],
+   "fi": "w",
+   "nur": "fi"
+  },
+  {
+   "name": "Pirkka Luomu",
+   "kette": "K-Citymarket",
+   "kat": "Bio",
+   "quelle": "w",
+   "auch": [
+    "K-Supermarket",
+    "K-Market"
+   ],
+   "fi": "w",
+   "nur": "fi"
+  },
+  {
+   "name": "K-Menu",
+   "kette": "K-Citymarket",
+   "kat": "Preiseinstieg",
+   "quelle": "o",
+   "seg": "Preiseinstieg",
+   "auch": [
+    "K-Supermarket",
+    "K-Market"
+   ],
+   "fi": "o",
+   "nur": "fi"
+  },
+  {
+   "name": "mywear",
+   "kette": "K-Citymarket",
+   "kat": "Mode, Sport & Wohnen",
+   "quelle": "o",
+   "auch": [
+    "K-Supermarket",
+    "K-Market"
+   ],
+   "notiz": "Kleidung",
+   "fi": "o",
+   "nur": "fi"
+  },
+  {
+   "name": "Kotimaista",
+   "kette": "Prisma",
+   "kat": "Regional",
+   "quelle": "p",
+   "auch": [
+    "S-market",
+    "Sale",
+    "Alepa"
+   ],
+   "notiz": "finnische Produkte der S-Gruppe",
+   "fi": "p",
+   "nur": "fi"
+  },
+  {
+   "name": "Rainbow",
+   "kette": "Prisma",
+   "kat": "Vorrat & Gewürze",
+   "quelle": "p",
+   "auch": [
+    "S-market",
+    "Sale",
+    "Alepa"
+   ],
+   "notiz": "älteste Eigenmarke der S-Gruppe, läuft aus und wird durch Coop ersetzt",
+   "fi": "p",
+   "nur": "fi"
+  },
+  {
+   "name": "Go Bio",
+   "kette": "Pingo Doce",
+   "kat": "Bio",
+   "quelle": "o",
+   "notiz": "Biomarke seit 2018",
+   "pt": "o",
+   "nur": "pt"
+  },
+  {
+   "name": "Pura Vida",
+   "kette": "Pingo Doce",
+   "kat": "Frei von",
+   "quelle": "p",
+   "notiz": "für besondere Ernährung",
+   "pt": "p",
+   "nur": "pt"
+  },
+  {
+   "name": "Go Active",
+   "kette": "Pingo Doce",
+   "kat": "Vegan & Veggie",
+   "quelle": "p",
+   "notiz": "vegan und vegetarisch, seit 2021",
+   "pt": "p",
+   "nur": "pt"
+  },
+  {
+   "name": "Cuida Bebé",
+   "kette": "Pingo Doce",
+   "kat": "Baby & Kind",
+   "quelle": "w",
+   "pt": "w",
+   "nur": "pt"
+  },
+  {
+   "name": "Continente Seleção",
+   "kette": "Continente",
+   "kat": "Premium & Feinkost",
+   "quelle": "w",
+   "seg": "Premium",
+   "pt": "w",
+   "nur": "pt"
+  },
+  {
+   "name": "Continente Equilíbrio",
+   "kette": "Continente",
+   "kat": "Frei von",
+   "quelle": "w",
+   "pt": "w",
+   "nur": "pt"
+  },
+  {
+   "name": "Polegar",
+   "kette": "Auchan",
+   "kat": "Preiseinstieg",
+   "quelle": "w",
+   "seg": "Preiseinstieg",
+   "pt": "w",
+   "nur": "pt"
+  },
+  {
+   "name": "Dada",
+   "kette": "Biedronka",
+   "kat": "Baby & Kind",
+   "quelle": "p",
+   "notiz": "Windeln und Kinderkost",
+   "sub": "Windeln & Babypflege",
+   "pl": "p",
+   "nur": "pl"
+  },
+  {
+   "name": "Kraina Wędlin",
+   "kette": "Biedronka",
+   "kat": "Fleisch, Wurst & Grill",
+   "quelle": "p",
+   "pl": "p",
+   "nur": "pl"
+  },
+  {
+   "name": "Be Beauty",
+   "kette": "Biedronka",
+   "kat": "Drogerie & Kosmetik",
+   "quelle": "o",
+   "sub": "Kosmetik",
+   "pl": "o",
+   "nur": "pl"
+  },
+  {
+   "name": "Magnetic",
+   "kette": "Biedronka",
+   "kat": "Süßwaren & Eis",
+   "quelle": "p",
+   "sub": "Schokolade",
+   "pl": "p",
+   "nur": "pl"
+  },
+  {
+   "name": "Green Go",
+   "kette": "Żabka",
+   "kat": "Fertiggerichte & To-go",
+   "quelle": "p",
+   "notiz": "frische Gerichte, seit 2017",
+   "pl": "p",
+   "nur": "pl"
+  },
+  {
+   "name": "K-Stąd Takie Dobre",
+   "kette": "Kaufland",
+   "kat": "Regional",
+   "quelle": "p",
+   "pl": "p",
+   "nur": "pl"
+  },
+  {
+   "name": "K-Favourites",
+   "kette": "Kaufland",
+   "kat": "Länderküche",
+   "quelle": "p",
+   "pl": "p",
+   "nur": "pl"
+  },
+  {
+   "name": "Pilos",
+   "kette": "Lidl",
+   "kat": "Milch & Käse",
+   "quelle": "p",
+   "notiz": "Milch und Käse, auch in Tschechien",
+   "sub": "Milch & Molkerei",
+   "pl": "p",
+   "nur": "pl",
+   "cz": "w"
+  },
+  {
+   "name": "Albert Excellent",
+   "kette": "Albert",
+   "kat": "Premium & Feinkost",
+   "quelle": "p",
+   "seg": "Premium",
+   "cz": "p",
+   "nur": "cz"
+  },
+  {
+   "name": "Albert Quality",
+   "kette": "Albert",
+   "kat": "Preiseinstieg",
+   "quelle": "p",
+   "seg": "Preiseinstieg",
+   "cz": "p",
+   "nur": "cz"
+  },
+  {
+   "name": "Česká chuť",
+   "kette": "Albert",
+   "kat": "Regional",
+   "quelle": "p",
+   "notiz": "tschechische Herkunft",
+   "cz": "p",
+   "nur": "cz"
+  },
+  {
+   "name": "Srdce domova",
+   "kette": "Billa",
+   "kat": "Regional",
+   "quelle": "p",
+   "notiz": "rund 140 Produkte",
+   "cz": "p",
+   "nur": "cz"
+  },
+  {
+   "name": "Billa Premium",
+   "kette": "Billa",
+   "kat": "Premium & Feinkost",
+   "quelle": "p",
+   "seg": "Premium",
+   "cz": "p",
+   "nur": "cz"
+  },
+  {
+   "name": "Boni",
+   "kette": "Penny",
+   "kat": "Vorrat & Gewürze",
+   "quelle": "p",
+   "cz": "p",
+   "nur": "cz"
+  },
+  {
+   "name": "Exquisit",
+   "kette": "Kaufland",
+   "kat": "Premium & Feinkost",
+   "quelle": "p",
+   "seg": "Premium",
+   "cz": "p",
+   "nur": "cz"
+  },
+  {
+   "name": "Tesco Finest",
+   "kette": "Tesco",
+   "kat": "Premium & Feinkost",
+   "quelle": "p",
+   "seg": "Premium",
+   "cz": "p",
+   "nur": "cz"
+  },
+  {
+   "name": "Tesco Value",
+   "kette": "Tesco",
+   "kat": "Preiseinstieg",
+   "quelle": "p",
+   "seg": "Preiseinstieg",
+   "cz": "p",
+   "nur": "cz"
+  },
+  {
+   "name": "Globus Gold",
+   "kette": "Globus",
+   "kat": "Premium & Feinkost",
+   "quelle": "p",
+   "seg": "Premium",
+   "cz": "p",
+   "nur": "cz"
+  },
+  {
+   "name": "Sapori&Dintorni",
+   "kette": "Conad",
+   "kat": "Premium & Feinkost",
+   "quelle": "o",
+   "seg": "Premium",
+   "notiz": "regionale Spezialitäten, über 420 Produkte",
+   "it": "o",
+   "nur": "it"
+  },
+  {
+   "name": "Verso Natura",
+   "kette": "Conad",
+   "kat": "Bio",
+   "quelle": "o",
+   "notiz": "nachhaltig und bio",
+   "it": "o",
+   "nur": "it"
+  },
+  {
+   "name": "Percorso Qualità",
+   "kette": "Conad",
+   "kat": "Obst & Gemüse",
+   "quelle": "p",
+   "notiz": "kontrollierte Lieferkette",
+   "it": "p",
+   "nur": "it"
+  },
+  {
+   "name": "Fior Fiore",
+   "kette": "Coop",
+   "kat": "Premium & Feinkost",
+   "quelle": "p",
+   "seg": "Premium",
+   "notiz": "Coop Italia",
+   "it": "p",
+   "nur": "it"
+  },
+  {
+   "name": "Vivi Verde",
+   "kette": "Coop",
+   "kat": "Bio",
+   "quelle": "p",
+   "notiz": "Coop Italia",
+   "it": "p",
+   "nur": "it"
+  },
+  {
+   "name": "Crescendo",
+   "kette": "Coop",
+   "kat": "Baby & Kind",
+   "quelle": "p",
+   "notiz": "Coop Italia",
+   "it": "p",
+   "nur": "it"
+  },
+  {
+   "name": "Top",
+   "kette": "Esselunga",
+   "kat": "Premium & Feinkost",
+   "quelle": "p",
+   "seg": "Premium",
+   "it": "p",
+   "nur": "it"
+  },
+  {
+   "name": "Smart",
+   "kette": "Esselunga",
+   "kat": "Preiseinstieg",
+   "quelle": "p",
+   "seg": "Preiseinstieg",
+   "it": "p",
+   "nur": "it"
+  },
+  {
+   "name": "Naturama",
+   "kette": "Esselunga",
+   "kat": "Obst & Gemüse",
+   "quelle": "p",
+   "notiz": "Obst, Gemüse und Fleisch",
+   "it": "p",
+   "nur": "it"
+  },
+  {
+   "name": "Terre d'Italia",
+   "kette": "Carrefour",
+   "kat": "Regional",
+   "quelle": "p",
+   "notiz": "italienische Spezialitäten",
+   "it": "p",
+   "nur": "it"
+  },
+  {
+   "name": "Auchan",
+   "kat": "Vorrat & Gewürze",
+   "kette": "Auchan",
+   "quelle": "w",
+   "fr": "w",
+   "pt": "w",
+   "nur": "fr",
+   "notiz": "Lebensmittel und Getränke"
+  },
+  {
+   "name": "Auchan Bio",
+   "kat": "Bio",
+   "kette": "Auchan",
+   "quelle": "w",
+   "fr": "w",
+   "pt": "w",
+   "nur": "fr"
+  },
+  {
+   "name": "Auchan Collection",
+   "kat": "Premium & Feinkost",
+   "seg": "Premium",
+   "kette": "Auchan",
+   "quelle": "w",
+   "fr": "w",
+   "pt": "w",
+   "nur": "fr"
+  },
+  {
+   "name": "Cosmia",
+   "kat": "Drogerie & Kosmetik",
+   "sub": "Kosmetik",
+   "kette": "Auchan",
+   "quelle": "p",
+   "fr": "p",
+   "pt": "w",
+   "nur": "fr"
+  },
+  {
+   "name": "Actuel",
+   "kat": "Mode, Sport & Wohnen",
+   "kette": "Auchan",
+   "quelle": "w",
+   "fr": "w",
+   "pt": "w",
+   "nur": "fr"
+  },
+  {
+   "name": "OneTwoFun",
+   "kat": "Baby & Kind",
+   "kette": "Auchan",
+   "quelle": "w",
+   "fr": "w",
+   "pt": "w",
+   "nur": "fr"
+  },
+  {
+   "name": "Qilive",
+   "kat": "Elektro & Küche",
+   "kette": "Auchan",
+   "quelle": "w",
+   "fr": "w",
+   "pt": "w",
+   "nur": "fr"
+  },
+  {
+   "name": "Inextenso",
+   "kat": "Mode, Sport & Wohnen",
+   "kette": "Auchan",
+   "quelle": "w",
+   "fr": "w",
+   "pt": "w",
+   "nur": "fr"
+  },
+  {
+   "name": "Pouce",
+   "kette": "Auchan",
+   "kat": "Preiseinstieg",
+   "quelle": "w",
+   "fr": "w",
+   "nur": "fr",
+   "seg": "Preiseinstieg",
+   "notiz": "Niedrigpreismarke, entspricht Pulgar Amarillo in Spanien und Polegar in Portugal"
   }
  ],
  "laender": {
@@ -5266,7 +5935,8 @@
     "E.Leclerc",
     "Intermarché",
     "Système U",
-    "Monoprix"
+    "Monoprix",
+    "Auchan"
    ]
   },
   "dk": {
@@ -5290,6 +5960,40 @@
     "Willys",
     "Hemköp",
     "Coop"
+   ]
+  },
+  "fi": {
+   "ketten": [
+    "Prisma",
+    "S-market",
+    "K-Citymarket",
+    "K-Supermarket"
+   ]
+  },
+  "pt": {
+   "ketten": [
+    "Continente",
+    "Pingo Doce",
+    "Auchan"
+   ]
+  },
+  "pl": {
+   "ketten": [
+    "Biedronka",
+    "Żabka"
+   ]
+  },
+  "cz": {
+   "ketten": [
+    "Albert",
+    "Tesco",
+    "Globus"
+   ]
+  },
+  "it": {
+   "ketten": [
+    "Conad",
+    "Esselunga"
    ]
   }
  }
