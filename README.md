@@ -110,7 +110,7 @@ Mit `const LAENDER=true;` (setzt `build.py` nur für /beta) trägt jeder Spieler
 
 Unter „Bei diesen Ketten kaufst du ein“ gibt es eine Auswahl je Land, das jemand am Tisch trägt, mindestens 4 Ketten pro Land. MPreis ist als regionale Kette vorab nicht angehakt. 🇩🇪 spielt wie bisher mit den gewählten deutschen Ketten. Das ersetzt mittelfristig die Spanien-Ausgabe /sanse mit dem Namens-Tag #sanse. Ohne den Schalter filtert die Seite ausländische Ketten und `nur`-Marken heraus und verhält sich wie vorher.
 
-Spielsprache: Unter „Optionen“ wählt man Deutsch oder Español für die Bedienung (Spielstart, Anmeldung, Spielablauf, Kassensturz, K.-o.-Modus, Hinweise, Kopf und Fuß). Start nach Browsersprache, die Wahl wird gemerkt (dq-ui). Neue Spieler bekommen die Spielsprache als Fragensprache. Markendatenbank, Quellen, Impressum, Datenschutz und die Anmeldemail von Supabase bleiben deutsch.
+Spielsprache: Oben im Kopf schaltet 🌐 Deutsch | Español die Bedienung um (mitten im Spiel ab der nächsten Karte) (Spielstart, Anmeldung, Spielablauf, Kassensturz, K.-o.-Modus, Hinweise, Kopf und Fuß). Start nach Browsersprache, die Wahl wird gemerkt (dq-ui). Neue Spieler bekommen die Spielsprache als Fragensprache. Markendatenbank, Quellen, Impressum, Datenschutz und die Anmeldemail von Supabase bleiben deutsch.
 
 Sprache der Fragen: Neben der Flagge trägt jeder Chip ein Sprachfeld (DE, ES, DE+ES). Die Fragekarte erscheint in der Sprache des Teams, bei DE+ES zweisprachig untereinander. Übersetzt sind Fragen, Kategorien, Sprüche, Auflösungen und Joker. Marken- und Kettennamen bleiben, Notizen zu Marken gibt es nur auf Deutsch, Spielstart und Kassensturz bleiben deutsch. Die Lückensilbe spielt mit deutschen Wortwitzen.
 

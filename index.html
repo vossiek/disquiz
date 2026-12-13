@@ -20,7 +20,8 @@ h1,h2,.cond{font-family:"Barlow Condensed",Barlow,sans-serif}
 .top h1{font-size:clamp(32px,6vw,52px);line-height:1.05;margin:0;font-weight:800;text-wrap:balance}
 .top p{margin:4px 0 0;max-width:62ch}
 .wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
-.acct{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:2px 14px;font-size:14px;margin-bottom:8px}
+.hrow{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px 14px;margin-bottom:8px}.hrow:has(.uil[hidden]):has(.acct:empty){display:none}
+.acct{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:2px 14px;font-size:14px;margin-left:auto}
 .acct:empty{display:none}
 .score{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .pl{background:#17171a;color:#fff;border-radius:999px;padding:6px 14px;font-weight:600;display:flex;gap:10px;align-items:baseline}
@@ -79,7 +80,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 .lhead{margin:10px 0 4px;font-weight:700}
 .opt-x{justify-self:start;align-items:flex-start;white-space:normal;border-radius:8px}.chip.opt-x input{flex:none;margin:3px 8px 0 0;accent-color:var(--r)}
 .opthead{margin-bottom:-8px}
-.uil{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-weight:600}.uil span{margin-right:4px}.uil button{border:2px solid #17171a;background:#fff;color:#17171a;border-radius:999px;padding:5px 14px;font:600 15px Barlow;cursor:pointer}.uil button[aria-pressed=true]{background:#17171a;color:#fff}
+.uil{display:inline-flex;border:2px solid #17171a;border-radius:999px;overflow:hidden}.uil[hidden]{display:none}.uil .globe{display:flex;align-items:center;padding:0 4px 0 10px;background:#fff}.uil button{border:0;background:#fff;color:#17171a;padding:4px 12px;font:700 14px Barlow;cursor:pointer}.uil button[aria-pressed=true]{background:#17171a;color:#fff}
 .chainbox{border-top:2px solid currentColor;padding-top:14px;margin-top:6px}
 .footbtn{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer}
 .step{display:flex;gap:6px;align-items:center}.step span{min-width:9.5em;font-weight:600}
@@ -114,7 +115,7 @@ footer a{color:inherit}
 @media(prefers-reduced-motion:no-preference){.tag.new{animation:drop .35s ease-out}@keyframes drop{from{transform:translateY(-14px) rotate(-1.5deg);opacity:0}}}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
 <header class="top"><div class="wrap">
-<div class="acct" id="acct"></div>
+<div class="hrow"><div class="uil" id="uil" hidden></div><div class="acct" id="acct"></div></div>
 <h1 id="h1">DisQuiz – das Handelsmarken-Quiz</h1>
 <p id="lead">Parkside, Milsani, BioBio: Welche Eigenmarke gehört zu welcher Kette? Reihum ziehen, raten, punkten.</p>
 <div class="score" id="score"></div>
@@ -639,14 +640,13 @@ function setupUni(){
  <p class="muted" style="margin-top:-8px">${es?`Los jugadores o equipos se añaden arriba, en la franja amarilla; para cambiar el nombre, toca sobre él.${AUTH_ON&&!A.s?' Solo o en pareja sin cuenta; a partir de tres, con cuenta gratuita.':''}${n<3?' En lugar de «Di 3» se juega a la sílaba perdida.':''}${LAENDER?` La bandera indica dónde compra cada uno; tócala para cambiarla (${LANDS.map(L=>FLAG[L]).join(' ')}). Las cadenas se eligen abajo, por país. Al lado se elige el idioma de las preguntas: DE, ES o ambos para equipos mixtos.`:''}`:`Spieler oder Teams fügst du oben im gelben Band hinzu, umbenennen geht per Klick auf den Namen.${AUTH_ON&&!A.s?` Allein und zu zweit ohne Anmeldung, ab drei mit kostenlosem Konto.`:''}${n<3?' Statt „Nenne 3“ gibt es die Lückensilbe.':''}${LAENDER?` Die Flagge zeigt, wo jemand einkauft, antippen wechselt (${LANDS.map(L=>FLAG[L]).join(' ')}). Die Ketten wählst du unten je Land. Daneben stellst du die Sprache der Fragen ein: DE, ES oder beides für gemischte Teams.`:''}`}</p>
  <div class="setup" id="su">
   <b class="opthead">${t('Optionen','Opciones')}</b>
-  ${LAENDER?`<div class="uil" role="group" aria-label="${t('Spielsprache','Idioma del juego')}"><span>${t('Spielsprache','Idioma del juego')}</span>${[['de','Deutsch'],['es','Español']].map(([k,l])=>`<button type="button" data-ul="${k}" aria-pressed="${UL===k}">${l}</button>`).join('')}</div>`:''}
   <label><span id="rlab"></span><select id="rounds">${[3,5,8,10].map(x=>`<option value="${x}"${x===rd?' selected':''}>${x}</option>`).join('')}</select></label>
   ${n>=5?`<label class="chip opt-x"><input type="checkbox" id="ko"${P.ko?' checked':''}> <span>${t('<b>K.-o.-Modus</b>: Nach jeder Etappe fliegt das letzte Team raus, bei Gleichstand hinten entscheidet ein Stechen. Die letzten zwei spielen das Finale, am Ende mit je einer Master-Frage.','<b>Modo eliminatoria</b>: tras cada etapa queda fuera el último equipo; si hay empate abajo, se desempata. Los dos últimos juegan la final, que termina con una pregunta máster para cada uno.')}</span></label>`:`<p class="kohint">${es?`<b>Torneo eliminatorio</b> a partir de 5 jugadores o equipos${AUTH_ON&&!A.s?' con cuenta gratuita':''}: tras cada etapa queda fuera el último equipo, hasta que dos llegan a la final. Añade ${5-n} más arriba, en la franja amarilla.`:`<b>K.-o.-Turnier</b> ab 5 Spielern oder Teams${AUTH_ON&&!A.s?' mit kostenlosem Konto':''}: Nach jeder Etappe fliegt das letzte Team raus, bis zwei im Finale stehen. Noch ${5-n} oben im gelben Band hinzufügen.`}</p>`}
   <label class="chip opt-x"><input type="checkbox" id="master"${P.master===false?'':' checked'}> <span>${es?`<b>${solo?'Pregunta máster':'Ronda máster'}</b>: ${solo?'Al final asignas varias marcas a su cadena.':'Al final cada jugador o equipo asigna varias marcas a su cadena.'} Todo correcto da 2 puntos extra.<span id="mko" class="muted" hidden> En el modo eliminatoria siempre se incluye: la final termina con preguntas máster.</span>`:`<b>${solo?'Master-Frage':'Master-Runde'}</b>: ${solo?'Zum Schluss ordnest du mehrere Marken ihren Ketten zu.':'Zum Schluss ordnet jeder Spieler oder jedes Team mehrere Marken ihren Ketten zu.'} Alles richtig bringt 2 Bonuspunkte.<span id="mko" class="muted" hidden> Im K.-o.-Modus immer dabei: Das Finale endet mit Master-Fragen.</span>`}</span></label>
   <div class="chainbox"><b>${solo?t('Bei diesen Ketten kaufst du ein','Compras en estas cadenas'):t('Diese Ketten sind im Spiel','Cadenas en juego')}</b>${chips}</div>
   <div class="row"><button class="btn red" id="go">${t('Los geht’s','¡Empezamos!')}</button></div>
  </div></div>`;
- document.querySelectorAll('[data-ul]').forEach(b=>b.onclick=()=>{UL=b.dataset.ul;try{localStorage.setItem('dq-ui',UL)}catch(e){}applyUL();setup()});
+
  const ko=()=>!!($('ko')&&$('ko').checked);
  /* Im K.-o.-Modus gehört die Master-Frage zum Finale: angehakt und nicht abwählbar, danach gilt wieder die eigene Wahl */
  const sync=()=>{const m=$('master');m.checked=ko()||P.master!==false;$('mko').hidden=!ko();$('rlab').textContent=ko()?t('Runden pro Spieler in Etappe 1','Rondas por jugador en la etapa 1'):solo?t('Fragen','Preguntas'):t('Runden pro Spieler','Rondas por jugador')};sync();
@@ -963,7 +963,12 @@ if(SOLO){document.title='DisQuiz Solo – das Handelsmarken-Quiz';
  document.querySelector('header p').textContent='Parkside, Milsani, BioBio: Welche Eigenmarke gehört zu welcher Kette? Teste dich in zwei Minuten.'}
 /* Kopf, Fuß und Seitensprache in der Spielsprache. Markendatenbank, Quellen und Rechtliches bleiben deutsch */
 const STATIC={h1:['DisQuiz – das Handelsmarken-Quiz','DisQuiz – el quiz de marcas blancas'],lead:['Parkside, Milsani, BioBio: Welche Eigenmarke gehört zu welcher Kette? Reihum ziehen, raten, punkten.','Hacendado, Milbona, Parkside: ¿qué marca blanca es de qué cadena? Por turnos: sacar, adivinar, puntuar.'],fnote:['Markennamen gehören den jeweiligen Handelsunternehmen.','Las marcas pertenecen a sus respectivas cadenas.'],fdb:['Markendatenbank','Base de datos (en alemán)'],fmk:['Eigenmarke melden','Avisar de una marca'],fqu:["Quellen","Fuentes"],fds:['Datenschutz','Privacidad']};
-function applyUL(){if(!LAENDER)return;document.documentElement.lang=UL;for(const [id,v] of Object.entries(STATIC)){const e=$(id);if(e)e.textContent=v[UL==='es'?1:0]}account()}
+function applyUL(){if(!LAENDER)return;document.documentElement.lang=UL;
+ /* Umschalter im Kopf. Im Spielstart wird sofort neu aufgebaut; mitten im Spiel gilt die neue Sprache ab der nächsten Karte, die aktuelle bleibt stehen */
+ const u=$('uil');u.hidden=false;u.setAttribute('role','group');u.setAttribute('aria-label','Deutsch / Español');u.removeAttribute('title');
+ u.innerHTML='<span class="globe" aria-hidden="true">🌐</span>'+[['de','Deutsch'],['es','Español']].map(([k,l])=>`<button type="button" lang="${k}" data-ul="${k}" aria-pressed="${UL===k}">${l}</button>`).join('');
+ u.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(UL===b.dataset.ul)return;UL=b.dataset.ul;try{localStorage.setItem('dq-ui',UL)}catch(e){}applyUL();
+  if(S.card)renderScore();else if(S.done)return;else if($('su'))setup();else if($('lf'))loginCard()});for(const [id,v] of Object.entries(STATIC)){const e=$(id);if(e)e.textContent=v[UL==='es'?1:0]}account()}
 /* Die Markendatenbank ist eine eigene Ansicht derselben Seite: Aufruf mit ?marken, verlinkt im Fuß */
 if(new URLSearchParams(location.search).has('marken')){$('stage').style.display='none';$('score').style.display='none';document.title='DisQuiz – Markendatenbank';
  document.querySelector('header p').innerHTML='<a href="'+location.pathname+'" style="color:inherit;font-weight:600">Zurück zum Spiel</a>';bars();table()}
