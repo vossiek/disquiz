@@ -1187,19 +1187,22 @@
    "kette": "Penny",
    "kat": "Vegan & Veggie",
    "quelle": "o",
-   "notiz": "2020: erste vegane Eigenmarke im deutschen Discount"
+   "notiz": "2020: erste vegane Eigenmarke im deutschen Discount",
+   "at": "o"
   },
   {
    "name": "Butcher's",
    "kette": "Penny",
    "kat": "Fleisch, Wurst & Grill",
-   "quelle": "o"
+   "quelle": "o",
+   "at": "o"
   },
   {
    "name": "Penny Ready",
    "kette": "Penny",
    "kat": "Fertiggerichte & To-go",
-   "quelle": "o"
+   "quelle": "o",
+   "at": "o"
   },
   {
    "name": "Marktliebe Regional",
@@ -1227,14 +1230,16 @@
    "name": "Bäckerkrönung",
    "kette": "Penny",
    "kat": "Brot & Backen",
-   "quelle": "p"
+   "quelle": "p",
+   "at": "o"
   },
   {
    "name": "San Fabio",
    "kette": "Penny",
    "kat": "Länderküche",
    "quelle": "p",
-   "notiz": "Italienisch"
+   "notiz": "Italienisch",
+   "at": "o"
   },
   {
    "name": "Comet",
@@ -1272,7 +1277,8 @@
    "kette": "Penny",
    "kat": "Haushalt & Putzen",
    "quelle": "p",
-   "sub": "Wasch- & Putzmittel"
+   "sub": "Wasch- & Putzmittel",
+   "at": "o"
   },
   {
    "name": "Grill Party",
@@ -3838,6 +3844,327 @@
    "ch": "p",
    "nur": "ch",
    "notiz": "Aldi Suisse"
+  },
+  {
+   "name": "Ich bin Österreich",
+   "kette": "Penny",
+   "kat": "Regional",
+   "quelle": "o",
+   "at": "o",
+   "nur": "at"
+  },
+  {
+   "name": "Echt Bio!",
+   "kette": "Penny",
+   "kat": "Bio",
+   "quelle": "o",
+   "at": "o",
+   "nur": "at"
+  },
+  {
+   "name": "Oxxenkracherl",
+   "kette": "Penny",
+   "kat": "Getränke",
+   "quelle": "o",
+   "at": "o",
+   "nur": "at",
+   "notiz": "Energydrink"
+  },
+  {
+   "name": "Delikatessa",
+   "kette": "Penny",
+   "kat": "Vorrat & Gewürze",
+   "quelle": "o",
+   "at": "o",
+   "nur": "at",
+   "notiz": "Gewürze, Saucen, Grundnahrungsmittel"
+  },
+  {
+   "name": "Bravo Snacks",
+   "kette": "Penny",
+   "kat": "Snacks & Nüsse",
+   "quelle": "o",
+   "at": "o",
+   "nur": "at"
+  },
+  {
+   "name": "today",
+   "kette": "Penny",
+   "kat": "Drogerie & Kosmetik",
+   "quelle": "o",
+   "at": "o",
+   "nur": "at",
+   "notiz": "Körperpflege"
+  },
+  {
+   "name": "Berida",
+   "kette": "Penny",
+   "kat": "Fisch",
+   "quelle": "o",
+   "at": "o",
+   "nur": "at",
+   "notiz": "Räucherlachs"
+  },
+  {
+   "name": "Federike",
+   "kette": "Penny",
+   "kat": "Frei von",
+   "quelle": "o",
+   "at": "o",
+   "nur": "at",
+   "notiz": "gluten- und laktosefrei"
+  },
+  {
+   "name": "Simply Sunny",
+   "kette": "Penny",
+   "kat": "Snacks & Nüsse",
+   "quelle": "o",
+   "at": "o",
+   "nur": "at",
+   "notiz": "Trockenfrüchte"
+  },
+  {
+   "name": "Paradiso",
+   "kette": "Penny",
+   "kat": "Getränke",
+   "quelle": "o",
+   "at": "o",
+   "nur": "at",
+   "notiz": "Säfte und Sirupe"
+  },
+  {
+   "name": "Ricki & Rocky",
+   "kette": "Penny",
+   "kat": "Tiernahrung",
+   "quelle": "o",
+   "at": "o",
+   "nur": "at"
+  },
+  {
+   "name": "Greenland",
+   "kette": "Penny",
+   "kat": "Tiefkühl",
+   "quelle": "o",
+   "at": "o",
+   "nur": "at",
+   "notiz": "Tiefkühlgemüse"
+  },
+  {
+   "name": "Rios",
+   "kette": "Penny",
+   "kat": "Süßwaren & Eis",
+   "quelle": "o",
+   "at": "o",
+   "nur": "at",
+   "notiz": "Waffeln"
+  },
+  {
+   "name": "Covo",
+   "kette": "Penny",
+   "kat": "Süßwaren & Eis",
+   "quelle": "o",
+   "at": "o",
+   "nur": "at",
+   "notiz": "Schokolade"
+  },
+  {
+   "name": "Choco'la",
+   "kette": "Penny",
+   "kat": "Süßwaren & Eis",
+   "quelle": "o",
+   "at": "o",
+   "nur": "at",
+   "notiz": "Schokolade"
+  },
+  {
+   "name": "Best Moments",
+   "kette": "Penny",
+   "kat": "Süßwaren & Eis",
+   "quelle": "o",
+   "at": "o",
+   "nur": "at",
+   "notiz": "Weihnachten"
+  },
+  {
+   "name": "Douceur",
+   "kette": "Penny",
+   "kat": "Süßwaren & Eis",
+   "quelle": "o",
+   "at": "o",
+   "nur": "at",
+   "notiz": "Weihnachten"
+  },
+  {
+   "name": "bi good",
+   "kette": "BIPA",
+   "kat": "Drogerie & Kosmetik",
+   "quelle": "p",
+   "at": "p",
+   "nur": "at",
+   "notiz": "Naturkosmetik"
+  },
+  {
+   "name": "BI CARE",
+   "kette": "BIPA",
+   "kat": "Drogerie & Kosmetik",
+   "quelle": "p",
+   "at": "p",
+   "nur": "at"
+  },
+  {
+   "name": "BI COMFORT",
+   "kette": "BIPA",
+   "kat": "Drogerie & Kosmetik",
+   "quelle": "p",
+   "at": "p",
+   "nur": "at"
+  },
+  {
+   "name": "BI HOME",
+   "kette": "BIPA",
+   "kat": "Haushalt & Putzen",
+   "quelle": "p",
+   "at": "p",
+   "nur": "at"
+  },
+  {
+   "name": "BI KIDS",
+   "kette": "BIPA",
+   "kat": "Baby & Kind",
+   "quelle": "p",
+   "at": "p",
+   "nur": "at"
+  },
+  {
+   "name": "BI LIFE",
+   "kette": "BIPA",
+   "kat": "Drogerie & Kosmetik",
+   "quelle": "p",
+   "at": "p",
+   "nur": "at"
+  },
+  {
+   "name": "BI STYLED",
+   "kette": "BIPA",
+   "kat": "Drogerie & Kosmetik",
+   "quelle": "p",
+   "at": "p",
+   "nur": "at",
+   "notiz": "Haarstyling"
+  },
+  {
+   "name": "Babywell",
+   "kette": "BIPA",
+   "kat": "Baby & Kind",
+   "quelle": "p",
+   "at": "p",
+   "nur": "at"
+  },
+  {
+   "name": "Look by BIPA",
+   "kette": "BIPA",
+   "kat": "Drogerie & Kosmetik",
+   "quelle": "p",
+   "at": "p",
+   "nur": "at",
+   "notiz": "Make-up"
+  },
+  {
+   "name": "Bäckerei Therese Mölk",
+   "kette": "MPreis",
+   "kat": "Brot & Backen",
+   "quelle": "o",
+   "at": "o",
+   "nur": "at"
+  },
+  {
+   "name": "Baguette",
+   "kette": "MPreis",
+   "kat": "Fertiggerichte & To-go",
+   "quelle": "o",
+   "at": "o",
+   "nur": "at",
+   "notiz": "Bistro und Snacks"
+  },
+  {
+   "name": "Bio vom Berg",
+   "kette": "MPreis",
+   "kat": "Bio",
+   "quelle": "o",
+   "at": "o",
+   "nur": "at"
+  },
+  {
+   "name": "Jeden Tag",
+   "kette": "MPreis",
+   "kat": "Preiseinstieg",
+   "quelle": "o",
+   "at": "o",
+   "nur": "at",
+   "seg": "Preiseinstieg"
+  },
+  {
+   "name": "Alpenmetzgerei",
+   "kette": "MPreis",
+   "kat": "Fleisch, Wurst & Grill",
+   "quelle": "o",
+   "at": "o",
+   "nur": "at"
+  },
+  {
+   "name": "No1",
+   "kette": "Spar",
+   "kat": "Preiseinstieg",
+   "quelle": "p",
+   "ch": "p",
+   "nur": "ch",
+   "notiz": "früher „Jeden Tag“",
+   "seg": "Preiseinstieg"
+  },
+  {
+   "name": "Spar Natural",
+   "kette": "Spar",
+   "kat": "Bio",
+   "quelle": "p",
+   "ch": "p",
+   "nur": "ch"
+  },
+  {
+   "name": "Volg",
+   "kette": "Volg",
+   "kat": "Vorrat & Gewürze",
+   "quelle": "o",
+   "ch": "o",
+   "nur": "ch",
+   "notiz": "rund 250 Artikel"
+  },
+  {
+   "name": "Volg Familienpreis",
+   "kette": "Volg",
+   "kat": "Preiseinstieg",
+   "quelle": "o",
+   "ch": "o",
+   "nur": "ch",
+   "notiz": "Familienpackungen",
+   "seg": "Preiseinstieg"
+  },
+  {
+   "name": "Agri Natura",
+   "kette": "Volg",
+   "kat": "Fleisch, Wurst & Grill",
+   "quelle": "o",
+   "ch": "o",
+   "nur": "ch",
+   "notiz": "Nachhaltigkeitslabel, 100 % Schweiz"
+  },
+  {
+   "name": "Feins vom Dorf",
+   "kette": "Volg",
+   "kat": "Regional",
+   "quelle": "o",
+   "ch": "o",
+   "nur": "ch",
+   "notiz": "aus dem Dorf"
   }
  ],
  "laender": {
@@ -3855,14 +4182,19 @@
    "ketten": [
     "Hofer",
     "Billa",
-    "Spar"
+    "Spar",
+    "Penny",
+    "BIPA",
+    "MPreis"
    ]
   },
   "ch": {
    "ketten": [
     "Migros",
     "Coop",
-    "Denner"
+    "Denner",
+    "Spar",
+    "Volg"
    ]
   }
  }

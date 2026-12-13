@@ -29,7 +29,7 @@ Keine Frage kommt in einem Spiel doppelt vor. Nenne 3 gibt es nur für Kategorie
 
 ## Datenbank
 
-`marken.json` enthält 488 Marken: 344 von 14 deutschen Ketten, dazu Länderdaten für Österreich, die Schweiz und Spanien (Felder `at`, `ch`, `es` = dort erhältlich; `nur` = gibt es nur in diesem Land; Ketten, die es nur dort gibt, in `laender.<land>.ketten`). Die deutschen Marken stammen von 14 Ketten (Aldi, Lidl, Netto, Penny, Rewe, Edeka, Kaufland, dm, Rossmann, Müller, Norma, Netto Scottie, famila Nordost, Combi / famila Nordwest), Stand Dezember 2026. „Netto“ ist Netto Marken-Discount (Edeka), „Netto Scottie“ der Netto mit dem Hund (Salling Group). famila Nordost gehört zu Bartels-Langness, famila Nordwest und Combi zu Bünting und teilen sich deren Marken. Norma, Netto Scottie, famila Nordost und Combi / famila Nordwest sind nur regional verbreitet und deshalb beim Spielstart nicht vorausgewählt.
+`marken.json` enthält 525 Marken: 344 von 14 deutschen Ketten, dazu Länderdaten für Österreich, die Schweiz und Spanien (Felder `at`, `ch`, `es` = dort erhältlich; `nur` = gibt es nur in diesem Land; Ketten, die es nur dort gibt, in `laender.<land>.ketten`). Die deutschen Marken stammen von 14 Ketten (Aldi, Lidl, Netto, Penny, Rewe, Edeka, Kaufland, dm, Rossmann, Müller, Norma, Netto Scottie, famila Nordost, Combi / famila Nordwest), Stand Dezember 2026. „Netto“ ist Netto Marken-Discount (Edeka), „Netto Scottie“ der Netto mit dem Hund (Salling Group). famila Nordost gehört zu Bartels-Langness, famila Nordwest und Combi zu Bünting und teilen sich deren Marken. Norma, Netto Scottie, famila Nordost und Combi / famila Nordwest sind nur regional verbreitet und deshalb beim Spielstart nicht vorausgewählt.
 
 | Feld | Bedeutung |
 |---|---|
@@ -104,10 +104,18 @@ Ein eigener Fragetyp zeigt drei Eigenmarken und eine Herstellermarke, die man im
 
 Mit `const LAENDER=true;` (setzt `build.py` nur für /beta) trägt jeder Spieler und jedes Team im Kopf eine Flagge: 🇩🇪, 🇦🇹, 🇨🇭 oder 🇪🇸; Antippen wechselt der Reihe nach. Wer eine ausländische Flagge trägt, bekommt Fragen zu Marken, die es dort gibt:
 
-- 🇦🇹 Hofer, Billa, Spar sowie Lidl und dm Österreich
-- 🇨🇭 Migros, Coop, Denner sowie Lidl und Aldi Suisse
+- 🇦🇹 Hofer, Billa, Spar, Penny, BIPA, MPreis sowie Lidl und dm Österreich
+- 🇨🇭 Migros, Coop, Denner, Spar, Volg sowie Lidl und Aldi Suisse
 - 🇪🇸 Eroski, Mercadona, BM, Carrefour, Dia, Alcampo sowie Lidl und Aldi Spanien
 
 🇩🇪 spielt wie bisher mit den gewählten deutschen Ketten. Das ersetzt mittelfristig die Spanien-Ausgabe /sanse mit dem Namens-Tag #sanse. Ohne den Schalter filtert die Seite ausländische Ketten und `nur`-Marken heraus und verhält sich wie vorher.
 
-Quellen Österreich: billa.at (Eigenmarken), spar.at/eigenmarken, dm.at/marken, lidl.at, Wikipedia (Hofer), news.at und 5min.at. Schweiz: report.coop.ch (Nachhaltigkeitsbericht 2025), Wikipedia (Migros, Coop, Denner, Aldi Suisse), migros.ch, lidl.ch.
+Quellen Österreich: billa.at (Eigenmarken), spar.at/eigenmarken, penny.at/sortiment/meine-marken, mpreis.at/vielfalt/unsere-marken, dm.at/marken, lidl.at, Tourismusseite und Pressemitteilung zu BIPA, Wikipedia (Hofer), news.at und 5min.at. Schweiz: volg.ch/sortiment/volg-eigenmarken, Horizont (Spar Schweiz), report.coop.ch (Nachhaltigkeitsbericht 2025), Wikipedia (Migros, Coop, Denner, Aldi Suisse), migros.ch, lidl.ch.
+
+## Hinweise von Spielern
+
+Unter jeder aufgelösten Frage steht „Stimmt hier was nicht?“. Spieler wählen einen Grund (Antwort falsch, Frage irreführend, keine Eigenmarke, gibt es dort nicht mehr, etwas anderes) und können einen Text dazuschreiben. Im Fuß und in der Markendatenbank führt „Eigenmarke melden“ zu einem Formular für fehlende, neue oder verschwundene Marken. Beides geht anonym mit der Frage und den Antworten, aber ohne Spielernamen, in die Tabelle `dq_feedback`.
+
+- Einrichtung: `supabase/feedback.sql` einmal im SQL-Editor von Supabase ausführen (nach `metrics.sql`).
+- Lesen: `/stats/`, Abschnitt „Hinweise“, offene zuerst, mit „Erledigt“ zum Abhaken. `/stats/?demo` zeigt zwei Beispiele.
+- Korrekturen trägt man in `marken.json` ein, danach `python3 build.py`.

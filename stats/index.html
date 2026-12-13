@@ -44,6 +44,7 @@ details summary{cursor:pointer;font-weight:600}
 form{display:grid;gap:12px;max-width:420px}
 input[type=email]{font:inherit;padding:10px 12px;border:1px solid var(--grid);border-radius:8px;background:var(--surface);color:var(--ink);width:100%}
 .btn{font:inherit;font-weight:600;border:0;border-radius:8px;background:var(--ink);color:var(--surface);padding:10px 16px;min-height:44px;cursor:pointer;justify-self:start}
+.fbi{border-top:1px solid var(--grid);padding:10px 0}.fbi p{margin:4px 0}.fbi.done{opacity:.55}
 .note{background:var(--surface);border:1px solid var(--grid);border-left:4px solid var(--accent);border-radius:8px;padding:10px 14px;margin:16px 0}
 footer{padding:24px 0 40px;color:var(--ink2);font-size:14px}
 footer a{color:inherit}
@@ -146,6 +147,32 @@ function render(D){
  $('out')&&($('out').onclick=()=>{save(null);login()});
  stacked($('c1'),dates,pages,D.daily.filter(x=>x.ev==='visit'),'Besuche');
  stacked($('c2'),dates,pages,D.daily.filter(x=>x.ev==='start'),'Spielstarts');
+ feedback();
+}
+/* Hinweise der Spieler: Fehler in Fragen und gemeldete Eigenmarken. Liegen in dq_feedback (supabase/feedback.sql). */
+const GRUND={antwort:'Antwort stimmt nicht',frage:'Frage irreführend',keine:'Keine Eigenmarke',alt:'Gibt es dort nicht (mehr)',sonst:'Etwas anderes'};
+let fbAll=false,fbDemo=null;
+async function feedback(){
+ const el=document.createElement('div');el.className='card';el.id='fb';$('app').appendChild(el);
+ let L;
+ if(DEMO)L=fbDemo=fbDemo||[{id:2,ts:new Date().toISOString(),kind:'frage',page:'beta',erledigt:false,data:{typ:'Kettenfrage',frage:'Zu welcher Kette gehört diese Marke?',antwort:'Hofer',marke:'Milsani (Hofer)',land:'AT',grund:'antwort',text:'Milsani gibt es auch bei Aldi Süd'}},
+  {id:1,ts:new Date(Date.now()-864e5).toISOString(),kind:'marke',page:'party',erledigt:false,data:{marke:'Beispielmarke',kette:'Rewe',land:'DE',notiz:'Kaffee, neu seit 2026'}}];
+ else try{L=await api('/rest/v1/rpc/dq_feedback_list',{method:'POST',token:await token(),body:{days:3650}})}
+ catch(e){el.innerHTML=`<h2>Hinweise</h2><p class="muted">${e.code==='PGRST202'||e.status===404?'Noch nicht eingerichtet: supabase/feedback.sql im SQL-Editor von Supabase ausführen.':'Konnten nicht geladen werden.'}</p>`;return}
+ const open=L.filter(x=>!x.erledigt),show=fbAll?L:open;
+ const when=t=>new Date(t).toLocaleString('de-DE',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
+ const item=x=>{const d=x.data||{};
+  const head=x.kind==='marke'?`<b>Eigenmarke gemeldet: ${esc(d.marke)}</b> · ${esc(d.kette)} · ${esc(d.land)}`:`<b>${esc(GRUND[d.grund]||d.grund||'Hinweis')}</b> · ${esc(d.typ||'')} · ${esc(d.land||'')}`;
+  const body=x.kind==='marke'?(d.notiz?`<p>${esc(d.notiz)}</p>`:''):
+   `<p>${esc(d.frage)}${d.zusatz?` <span class="muted">${esc(d.zusatz)}</span>`:''}</p>${d.marke?`<p class="muted" style="margin:0">Marke: ${esc(d.marke)}${d.antwort?` · richtige Antwort laut Spiel: ${esc(d.antwort)}`:''}</p>`:d.antwort?`<p class="muted" style="margin:0">Richtige Antwort laut Spiel: ${esc(d.antwort)}</p>`:''}${d.optionen?`<p class="muted" style="margin:0">Auswahl: ${esc(d.optionen.join(' · '))}</p>`:''}${d.liste?`<details><summary class="muted">Gültige Antworten (${d.liste.length})</summary><p class="muted">${esc(d.liste.join(', '))}</p></details>`:''}${d.text?`<p>„${esc(d.text)}“</p>`:''}`;
+  return `<div class="fbi${x.erledigt?' done':''}"><div class="muted">${when(x.ts)} · ${esc(x.page)}</div>${head}${body}<button class="link" data-id="${x.id}" data-done="${!x.erledigt}">${x.erledigt?'Wieder öffnen':'Erledigt'}</button></div>`};
+ el.innerHTML=`<h2>Hinweise (${open.length} offen)</h2><p class="muted">Gemeldete Fehler in Fragen und fehlende Eigenmarken. Korrekturen trägst du in marken.json ein.${L.length>open.length?` <button class="link" id="fball">${fbAll?'Nur offene zeigen':`Auch erledigte zeigen (${L.length-open.length})`}</button>`:''}</p>
+ ${show.length?show.map(item).join(''):'<p class="muted">Keine offenen Hinweise.</p>'}`;
+ $('fball')&&($('fball').onclick=()=>{fbAll=!fbAll;el.remove();feedback()});
+ el.querySelectorAll('[data-id]').forEach(b=>b.onclick=async()=>{
+  if(DEMO){L.find(x=>x.id==b.dataset.id).erledigt=b.dataset.done==='true'}
+  else try{await api('/rest/v1/rpc/dq_feedback_done',{method:'POST',token:await token(),body:{fid:+b.dataset.id,done:b.dataset.done==='true'}})}catch(e){b.textContent='Ging nicht';return}
+  el.remove();feedback()});
 }
 /* Gestapelte Säulen pro Tag: 2 px Abstand zwischen Segmenten, oben abgerundet, Tooltip je Tag */
 function stacked(el,dates,pages,data,label){
