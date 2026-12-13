@@ -110,6 +110,8 @@ Mit `const LAENDER=true;` (setzt `build.py` nur für /beta) trägt jeder Spieler
 
 Unter „Bei diesen Ketten kaufst du ein“ gibt es eine Auswahl je Land, das jemand am Tisch trägt, mindestens 4 Ketten pro Land. MPreis ist als regionale Kette vorab nicht angehakt. 🇩🇪 spielt wie bisher mit den gewählten deutschen Ketten. Das ersetzt mittelfristig die Spanien-Ausgabe /sanse mit dem Namens-Tag #sanse. Ohne den Schalter filtert die Seite ausländische Ketten und `nur`-Marken heraus und verhält sich wie vorher.
 
+Sprache der Fragen: Neben der Flagge trägt jeder Chip ein Sprachfeld (DE, ES, DE+ES). Die Fragekarte erscheint in der Sprache des Teams, bei DE+ES zweisprachig untereinander. Übersetzt sind Fragen, Kategorien, Sprüche, Auflösungen und Joker. Marken- und Kettennamen bleiben, Notizen zu Marken gibt es nur auf Deutsch, Spielstart und Kassensturz bleiben deutsch. Die Lückensilbe spielt mit deutschen Wortwitzen.
+
 Quellen Österreich: billa.at (Eigenmarken), spar.at/eigenmarken, penny.at/sortiment/meine-marken, mpreis.at/vielfalt/unsere-marken, dm.at/marken, lidl.at, Tourismusseite und Pressemitteilung zu BIPA, Wikipedia (Hofer), news.at und 5min.at. Schweiz: volg.ch/sortiment/volg-eigenmarken, Horizont (Spar Schweiz), report.coop.ch (Nachhaltigkeitsbericht 2025), Wikipedia (Migros, Coop, Denner, Aldi Suisse), migros.ch, lidl.ch.
 
 ## Hinweise von Spielern

@@ -28,6 +28,8 @@ h1,h2,.cond{font-family:"Barlow Condensed",Barlow,sans-serif}
 .pl.out{background:#77756b;color:#fff}.pl.out b{color:#fff}
 .pl.on{background:var(--r)}.pl.on b{color:#fff}
 .pl.ed{padding:2px 2px 2px 14px;align-items:center;gap:2px}.pl.ed input{min-height:34px;width:auto;max-width:12em;border:0;background:transparent;color:#fff;font:600 16px Barlow;padding:2px 0}.pl .x{width:34px;height:34px;border:0;border-radius:50%;background:none;color:#fff;font:600 20px/1 Barlow;cursor:pointer}.pl .x:hover{background:#ffffff26}.fl{font-size:1.15em;line-height:1;margin-right:4px}
+.pl.ed .lgb{background:none;border:1px solid rgba(255,255,255,.5);border-radius:4px;color:#fff;font:700 11px/1 Barlow;padding:3px 4px;margin-right:4px;cursor:pointer}
+.tr2{display:block;margin-top:4px;font-size:.85em;font-weight:500;font-style:italic;opacity:.85}.muted .tr2{font-size:1em}
 .pl.ed .fl{background:none;border:0;padding:0 2px 0 0;cursor:pointer;font:inherit;font-size:1.2em}
 .kohint{margin:0;padding:8px 12px;border:1px dashed currentColor;border-radius:8px;opacity:.75;font-size:.92em}
 .pl.add{background:transparent;color:#17171a;border:2px dashed #17171a;font:600 16px Barlow;cursor:pointer;min-height:40px;align-items:center}.pl.add .jk{color:#17171a;border-color:#17171a}
@@ -302,6 +304,7 @@ const OPTIONAL=['Norma','Netto Scottie','famila Nordost','Combi / famila Nordwes
 let S={force:null,players:[],turn:0,round:1,rounds:5,chains:KET.filter(k=>!OPTIONAL.includes(k)),card:null,done:false};
 try{const p=JSON.parse(localStorage.getItem('rs-names')||'null');if(p)S.names=p}catch(e){}
 try{const l=JSON.parse(localStorage.getItem('dq-lands')||'null');if(Array.isArray(l))S.lands=l}catch(e){}
+try{const l=JSON.parse(localStorage.getItem('dq-lgs')||'null');if(Array.isArray(l))S.lgs=l}catch(e){}
 
 /* Marken, deren Name die Kette verrät (Rewe Bio, K-Classic, dmBio, Edeka Herzstücke …), kommen in keiner Frage vor */
 const ALIAS={Alcampo:'auchan'}; /* Alcampo gehört zu Auchan */
@@ -373,8 +376,9 @@ const QUIPS={
  last:['Die rote Laterne geht an {n}. Jemand muss ja die Pfandflaschen wegbringen.','{n} trägt heute die Einkaufstüten. Für alle.','{n} wird Letzter und bringt dafür den Einkaufswagen zurück.','Letzter Platz für {n}. Den Chip für den Wagen bitte trotzdem abgeben.']
 };
 const quipBag={};
-function quip(kind,v={}){const b=quipBag[kind]&&quipBag[kind].length?quipBag[kind]:(quipBag[kind]=shuf(QUIPS[kind]));return b.pop().replace(/\{(\w)\}/g,(_,x)=>v[x]??'')}
-function quipFor(c,right,pick){
+const quipL=(k,v,l)=>quip(k,v,l);
+function quip(kind,v={},l='de'){const Q=l==='es'&&QUIPS_ES[kind]?QUIPS_ES:QUIPS,bk=(Q===QUIPS?'':'es:')+kind,b=quipBag[bk]&&quipBag[bk].length?quipBag[bk]:(quipBag[bk]=shuf(Q[kind]));return b.pop().replace(/\{(\w)\}/g,(_,x)=>v[x]??'')}
+function quipFor(c,right,pick,l='de'){const quip=(k,v)=>quipL(k,v,l);
  if(c.luecke)return quip(right?'lueckeOk':'lueckeNo',{a:c.m.name,p:c.luecke.pre+pick+c.luecke.post});
  if(c.herst)return quip(right?'herstOk':'herstNo',{a:c.ans,p:pick});
  if(c.fake)return quip(right?'fakeOk':'fakeNo',{a:c.ans,p:pick});
@@ -386,6 +390,59 @@ function quipFor(c,right,pick){
  if(c.half)return quip('half');
  if(c.kind==='Wo gibt’s das?'&&Math.random()<.7)return quip('kette',{m:c.m.name,p:pick,k:c.ans});
  return quip('no')}
+
+/* Anzeigesprache pro Spieler oder Team (nur mit Länderflaggen, also /beta). Die Fragekarte erscheint in der Sprache des Teams,
+   bei gemischten Teams in zwei Sprachen untereinander. Die Bedienung (Spielstart, Kassensturz) bleibt deutsch.
+   Marken- und Kettennamen werden nicht übersetzt, Notizen zu Marken gibt es nur auf Deutsch. */
+const LGS=['de','es','de+es'],LGLAB={de:'DE','es':'ES','de+es':'DE+ES'},LGNAME={de:'Deutsch',es:'Spanisch','de+es':'Deutsch und Spanisch'};
+const lgAt=i=>LAENDER&&S.lgs&&LGS.includes(S.lgs[i])?S.lgs[i]:'de';
+const lgOf=p=>(p&&p.lg)||['de'];
+const KAT_ES={'Baby & Kind':'Bebé y niños','Bio':'Ecológico','Brot & Backen':'Pan y bollería','Drogerie & Kosmetik':'Droguería y cosmética','Elektro & Küche':'Electro y cocina','Fertiggerichte & To-go':'Platos preparados','Fisch':'Pescado','Fleisch, Wurst & Grill':'Carne, embutido y barbacoa','Frei von':'Sin gluten ni lactosa','Getränke':'Bebidas','Haushalt & Putzen':'Hogar y limpieza','Kaffee & Tee':'Café e infusiones','Länderküche':'Cocina del mundo','Milch & Käse':'Lácteos y quesos','Mode, Sport & Wohnen':'Moda, deporte y hogar','Obst & Gemüse':'Frutas y verduras','Preiseinstieg':'Primer precio','Premium & Feinkost':'Gourmet','Regional':'Productos locales','Snacks & Nüsse':'Snacks y frutos secos','Süßwaren & Eis':'Dulces y helados','Tiefkühl':'Congelados','Tiernahrung':'Mascotas','Vegan & Veggie':'Vegano y vegetariano','Vorrat & Gewürze':'Despensa y especias','Werkzeug & Garten':'Bricolaje y jardín',
+ 'Drogerie, Baby und Haushalt':'Droguería, bebé y hogar','Mode, Technik und Werkzeug':'Moda, tecnología y bricolaje','Lebensmittel und Getränke':'Alimentación y bebidas'};
+const SUB_ES={'Batterien':'Pilas','Bier':'Cerveza','Bio-Lebensmittel':'Alimentos ecológicos','Chips & Knabbereien':'Patatas fritas y aperitivos','Cola & Limo':'Refrescos','Damenhygiene':'Higiene femenina','Eis':'Helados','Energy-Drinks':'Bebidas energéticas','Hunde- & Katzenfutter':'Comida para perros y gatos','Kaffee':'Café','Kosmetik':'Cosmética','Körperpflege':'Cuidado corporal','Milch & Molkerei':'Leche y lácteos','Mineralwasser':'Agua mineral','Nahrungsergänzung':'Complementos alimenticios','Naturkosmetik':'Cosmética natural','Schokolade':'Chocolate','Sonnenschutz':'Protección solar','Sportnahrung & Protein':'Nutrición deportiva','Tee':'Té e infusiones','Toilettenpapier':'Papel higiénico','Wasch- & Putzmittel':'Detergentes y limpieza','Windeln & Babypflege':'Pañales y cuidado del bebé','Zahnpflege':'Higiene dental'};
+const LANDNAME_ES={DE:'Alemania',AT:'Austria',CH:'Suiza',ES:'España'};
+const KIND_ES={'Wo gibt’s das?':'¿Dónde lo encuentro?','Was steckt drin?':'¿Qué hay dentro?','Eigenmarke gesucht':'Se busca marca blanca','Kuckucksei':'El intruso','Eigenmarke oder Herstellermarke?':'¿Marca blanca o de fabricante?','Echt oder erfunden?':'¿Real o inventada?','Master-Frage':'Pregunta máster','Lückensilbe':'La sílaba perdida','Nenne 3':'Di 3'};
+const UI={de:{pt1:'+1 Punkt',pt0:'Kein Punkt',unchecked:'Eintrag noch ungeprüft',valid:'Gültige Antworten',j50:'50:50-Joker',jsw:'Frage tauschen',allOk:'Alles richtig, 2 Bonuspunkte!',res:(ok,n,p)=>`${ok} von ${n} richtig: +${p} ${p===1?'Punkt':'Punkte'}`},
+ es:{pt1:'+1 punto',pt0:'Sin punto',unchecked:'Dato aún sin verificar',valid:'Respuestas válidas',j50:'Comodín 50:50',jsw:'Cambiar pregunta',allOk:'¡Todo correcto, 2 puntos extra!',res:(ok,n,p)=>`${ok} de ${n} correctas: +${p} ${p===1?'punto':'puntos'}`}};
+const trKat=(k,l)=>l==='es'?KAT_ES[k]||k:k;
+/* Text einer Antwortmöglichkeit: nur Kategorien und „Gibt es gar nicht“ werden übersetzt */
+const trOpt=(o,c,l)=>l==='de'?o:o===NIX?'No existe':c.kind==='Was steckt drin?'?trKat(o,l):o;
+function cardTx(c,l){
+ if(l!=='es')return {kind:c.kind,q:c.q,sub:c.sub||'',fact:c.fact||(c.m&&c.m.notiz?`${c.m.name}: ${c.m.notiz}`:'')};
+ const m=c.m||{},n=esc(m.name||''),t={kind:KIND_ES[c.kind]||c.kind,q:c.q,sub:'',fact:''};
+ switch(c.kind){
+  case 'Wo gibt’s das?':t.q=`¿De qué cadena es <em>${n}</em>?`;if(c.trap)t.fact=`${m.name} nos la hemos inventado.`;break;
+  case 'Was steckt drin?':t.q=`¿Qué es <em>${n}</em>?`;t.sub=`Marca de ${esc(m.kette)}`;break;
+  case 'Eigenmarke gesucht':t.q=`¿Qué marca de «${esc(trKat(m.kat,l))}» hay en <em>${esc(m.kette)}</em>?`;if(c.decoy)t.fact=`${c.decoy} era inventada.`;break;
+  case 'Kuckucksei':t.q=`Tres son de <em>${esc(c.k)}</em>. ¿Cuál no?`;t.fact=c.oddFake?`${m.name} no es de nadie. Nos hemos inventado la marca.`:`${m.name} es de ${wo(m)}.`;break;
+  case 'Eigenmarke oder Herstellermarke?':t.q='Tres son marcas blancas de una cadena. ¿Cuál es una <em>marca de fabricante</em>?';t.fact=`${c.h.name} no pertenece a ninguna cadena. Marcas blancas: ${c.real.map(x=>`${x.name} (${wo(x)})`).join(', ')}.`;break;
+  case 'Echt oder erfunden?':t.q='Tres de estas marcas blancas existen. ¿Cuál nos hemos <em>inventado</em>?';t.fact='Son reales: '+c.real.map(x=>`${x.name} (${x.kette}, ${trKat(x.kat,l)})`).join('; ')+'.';break;
+  case 'Master-Frage':{const k=c.list.length;t.q=`${c.spez?'Especial '+LANDNAME_ES[c.spez]:esc(SUB_ES[c.ms]||c.ms)}: ¿Qué marca es de qué cadena?`;t.sub=`1 punto por acierto; las ${k===3?'tres':'cuatro'} correctas: 2 puntos extra. Aquí no valen comodines.`;break}
+  case 'Lückensilbe':t.q=`¿Qué falta? <em>${esc(c.luecke.pre)}<span class="gap">?</span>${esc(c.luecke.post)}</em>`;t.sub=`Marca blanca de ${esc(wo(m))}, ${esc(trKat(m.kat,l))}`;break;
+  case 'Nenne 3':t.q=`Di 3 marcas blancas de <em>${esc(trKat(c.cat,l))}</em>${c.land&&c.land!=='DE'?' que haya en '+LANDNAME_ES[c.land]:''}.`;t.sub='Punto extra por cada cadena correcta. Si la cadena ya está en el nombre (p. ej. Rewe Bio), solo cuenta el punto de la marca.';break;
+ }
+ return t}
+/* Zweite Sprache: kleiner und gedämpft unter der ersten */
+const tx2=(a,b,cls='tr2')=>b&&b!==a?`<span class="${cls}">${b}</span>`:'';
+const QUIPS_ES={
+ ok:['Correcto. Está claro que pasas demasiado tiempo en el súper.','Bien. Alguien sí que lee las etiquetas.','Correcto. Tu lista de la compra tiene carrera universitaria.','Exacto. Los folletos del buzón por fin sirven para algo.','Acierto. Te has ganado los puntos de la tarjeta de cliente.','Correcto. Seguro que tu nevera está ordenada alfabéticamente.','Bien visto. Los reponedores ya te saludan por tu nombre.','Correcto. Otros tienen aficiones; tú tienes esto.'],
+ no:['Pues no. El ticket no miente.','Fallo. Con mucha convicción, eso sí. Pero no.','Ay. Devuélvelo a la estantería, por favor.','Incorrecto. Ni la cajera más paciente te lo habría aceptado.','No. Tú vas solo por el pan, ¿verdad?','Fallo. ¿Quién te ha dejado la moneda del carro?','Nop. Eso ha sido a ojo, y mal.','No. Pero qué seguridad, eso sí.'],
+ kette:['¿{m} en {p}? {k} se ha ofendido.','Acabas de mandar {m} a {p}. En {k} ya lo están buscando.','¿{p}? Casi, pero tienda equivocada. Era {k}.','Si preguntas por {m} en {p}, te mandan a {k}. Y con razón.','{m} y {p} ni se conocen. Era {k}.'],
+ half:['Con el 50:50 y aun así fallas. Eso tiene mérito.','Dos opciones y eliges la mala. Chapeau.','El comodín te quitó la mitad. El resto ya fue cosa tuya.'],
+ herstOk:['Correcto, {a} no es de ninguna cadena. Solo aparece en todas las estanterías.','Exacto, {a} es una marca de fabricante. Las otras tres se las inventó un supermercado.','Correcto. {a} tiene empresa propia; las otras, solo un departamento de compras.'],
+ herstNo:['{p} es marca blanca. La de fabricante era {a}.','No, {p} pertenece a una cadena. {a}, en cambio, va por libre.','{p} es de la casa. Buscábamos {a}, una marca de fabricante de verdad.'],
+ lueckeOk:['Correcto, {a}. Parece una errata, pero está así en la estantería.','Exacto, {a}. Alguien en marketing cobró por esto.','Correcto. {a}, así se llama la cosa.'],
+ lueckeNo:['¿{p}? Suena genial, pero no existe. En la estantería pone {a}.','{p}: lo registramos ahora mismo como marca. Lo correcto era {a}.','{p}. Buen nombre para una mascota. La marca es {a}.'],
+ fakeOk:['Correcto, {a} no existe. Todavía. Ahora mismo la registramos.','Exacto, {a} es pura invención. Las demás solo lo parecen.','Correcto. {a} solo existe en nuestra libreta.'],
+ fakeNo:['{p} existe de verdad. Sí, en serio. La inventada era {a}.','Pues {p} está en la estantería; {a}, solo en nuestra imaginación.','No, {p} es real. {a} nos la inventamos a la hora de comer.'],
+ trapOk:['Correcto, {m} es inventada. A ti no te la cuelan.','Exacto, {m} no existe. Bien visto.','Correcto. {m} era una trampa y la has esquivado.'],
+ trapHit:['¿{m} en {p}? Esa marca nos la inventamos hace cinco minutos.','Ya puedes buscar {m} en {p}. No existe.','Le has buscado casa a {m} en {p}. Qué tierno, pero la marca no existe.'],
+ trapNo:['Sí, {m} existe de verdad. En {k}, por si te pasas.','{m} suena a inventada, pero está en {k}.','Demasiada desconfianza. {m} existe, y está en {k}.'],
+ decoy:['{p} no existe en ningún sitio. Nos la inventamos y has picado.','¿{p}? Inventada. Pero gracias por la confianza.','{p} sonaba bien, ¿eh? Por eso nos la inventamos.'],
+ m0:['Ni un acierto. Estadísticamente, eso es más difícil de lo que parece.','Nada. Seguro que compras por internet.','Cero. Con un dado te habría ido mejor.'],
+ mAll:['Todo correcto. Mañana empiezas a reponer.','Pleno. En algún sitio un jefe de zona asiente con orgullo.','Perfecto. No te vayas a la competencia.'],
+ mMid:['Aceptable. Para caja vale; para encargado, todavía no.','Regular. La lista de la compra habría ayudado.','Mitad sabido, mitad adivinado. No diremos qué mitad.']
+};
 
 /* Herstellermarken, die man im Regal leicht für Eigenmarken hält. Sie gehören keiner Kette. Wer hier eine Eigenmarke entdeckt: bitte streichen */
 const HERST=[{"name":"JUMA","kat":"Getränke","von":"Vivaris, Berentzen-Gruppe"},{"name":"acao","kat":"Getränke","von":"acao GmbH, Wiesbaden"},{"name":"FOQUS","kat":"Getränke","von":"Naturwirkt GmbH"},{"name":"Wostok","kat":"Getränke","von":"Baikal Getränke, Berlin"},{"name":"Elephant Bay","kat":"Getränke","von":"Elephant Bay GmbH, Stuttgart"},{"name":"Kloster Kitchen","kat":"Getränke","von":"Ingwer-Shots, curameo AG"},{"name":"Mio Mio","kat":"Getränke","von":"Mate-Limonade aus Berlin"},{"name":"Gönrgy","kat":"Getränke","von":"Energydrink eines Streamers"},{"name":"Dirtea","kat":"Getränke","von":"Eistee einer Rapperin"},{"name":"Bratee","kat":"Getränke","von":"Eistee eines Rappers"},{"name":"ChariTea","kat":"Getränke","von":"Lemonaid Beverages, Hamburg"},{"name":"Carpe Diem","kat":"Getränke","von":"Kombucha aus Österreich"},{"name":"Koawach","kat":"Getränke","von":"Kakao mit Guarana, Berlin"},{"name":"Hülsenreich","kat":"Snacks & Nüsse","von":"Kichererbsen-Snacks, Leipzig"},{"name":"Naughty Nuts","kat":"Snacks & Nüsse","von":"Nussmus, Köln"},{"name":"Heimatgut","kat":"Snacks & Nüsse","von":"Gemüsechips, Hamburg"},{"name":"KoRo","kat":"Snacks & Nüsse","von":"KoRo, Berlin"},{"name":"Dr. Karg's","kat":"Snacks & Nüsse","von":"Knäckebrot, Schwabach"},{"name":"MOGLi","kat":"Baby & Kind","von":"Kindersnacks"},{"name":"Freche Freunde","kat":"Baby & Kind","von":"erdbär GmbH, Berlin"},{"name":"FruchtBar","kat":"Baby & Kind","von":"Kindersnacks"},{"name":"Lillydoo","kat":"Baby & Kind","von":"Windeln, Frankfurt"},{"name":"nucao","kat":"Süßwaren & Eis","von":"the nu company, Leipzig"},{"name":"Lycka","kat":"Süßwaren & Eis","von":"Eis, Hamburg"},{"name":"Lord of Tofu","kat":"Vegan & Veggie","von":"Tofu, Lörrach"},{"name":"Wheaty","kat":"Vegan & Veggie","von":"Seitan, Topas GmbH"},{"name":"bedda","kat":"Vegan & Veggie","von":"vegane Käsealternativen"},{"name":"Wholey","kat":"Vegan & Veggie","von":"Tiefkühl-Bowls, Berlin"},{"name":"SimplyV","kat":"Vegan & Veggie","von":"vegane Käsealternativen"},{"name":"3Bears","kat":"Vorrat & Gewürze","von":"Porridge, München"},{"name":"Tante Fanny","kat":"Brot & Backen","von":"Frischteig aus Österreich"},{"name":"followfood","kat":"Fisch","von":"followfood, Friedrichshafen"},{"name":"Duschbrocken","kat":"Drogerie & Kosmetik","von":"feste Dusche, Stuttgart"},{"name":"Nø Cosmetics","kat":"Drogerie & Kosmetik","von":"Hautpflege"},{"name":"Hydrophil","kat":"Drogerie & Kosmetik","von":"Zahnpflege, Hamburg"},{"name":"Foamie","kat":"Drogerie & Kosmetik","von":"feste Shampoos"},{"name":"Jean&Len","kat":"Drogerie & Kosmetik","von":"Jean&Len GmbH"},{"name":"Hej Organic","kat":"Drogerie & Kosmetik","von":"HEJ Organic GmbH"},{"name":"happybrush","kat":"Drogerie & Kosmetik","von":"Zahnbürsten, München"},{"name":"Junglück","kat":"Drogerie & Kosmetik","von":"Hautpflege, München"},{"name":"everdrop","kat":"Haushalt & Putzen","von":"Putzmittel-Tabs, München"},{"name":"Edgard & Cooper","kat":"Tiernahrung","von":"Tierfutter aus Belgien"}]
@@ -445,34 +502,34 @@ const TYPES={
   let cand=P.filter(m=>!at(m,k));if(kl){const c2=cand.filter(m=>klang(m)===kl);if(c2.length)cand=c2}
   const odd=rnd(cand);
   const f=SHOCK&&Math.random()<.2&&(kl?fakePick(kl==='es'?FAKES_ES:FAKES):fakeName());
-  if(f)return {kind:'Kuckucksei',q:`Drei sind von <em>${esc(k)}</em>. Welche Marke nicht?`,opts:shuf([...own.map(m=>m.name),f]),ans:f,m:{name:f},oddFake:true,fact:`${f} ist von niemandem. Die Marke haben wir uns ausgedacht.`};
-  return {kind:'Kuckucksei',q:`Drei sind von <em>${esc(k)}</em>. Welche Marke nicht?`,opts:shuf([...own.map(m=>m.name),odd.name]),ans:odd.name,m:odd,fact:`${odd.name} ist von ${wo(odd)}.`}},
+  if(f)return {kind:'Kuckucksei',q:`Drei sind von <em>${esc(k)}</em>. Welche Marke nicht?`,opts:shuf([...own.map(m=>m.name),f]),ans:f,m:{name:f},k,oddFake:true,fact:`${f} ist von niemandem. Die Marke haben wir uns ausgedacht.`};
+  return {kind:'Kuckucksei',q:`Drei sind von <em>${esc(k)}</em>. Welche Marke nicht?`,opts:shuf([...own.map(m=>m.name),odd.name]),ans:odd.name,m:odd,k,fact:`${odd.name} ist von ${wo(odd)}.`}},
  /* Eigenmarke oder Herstellermarke: drei Eigenmarken, eine Marke eines Herstellers, die nur im Regal steht */
  herst(){const hs=HERST.filter(h=>!S.used.has(h.name));if(!hs.length||fremd())return null;
   const h=rnd(hs),P=pool().filter(m=>!S.used.has(m.name)),same=shuf(P.filter(m=>m.kat===h.kat)),real=[...same,...shuf(P.filter(m=>m.kat!==h.kat))].slice(0,3);if(real.length<3)return null;
-  return {kind:'Eigenmarke oder Herstellermarke?',herst:true,q:'Drei davon sind Eigenmarken einer Kette. Welche ist eine <em>Herstellermarke</em>?',opts:shuf([h.name,...real.map(m=>m.name)]),ans:h.name,m:{name:h.name},fact:`${h.name} gehört keiner Kette${h.von?' ('+h.von+')':''}. Eigenmarken sind: ${real.map(m=>`${m.name} (${wo(m)})`).join(', ')}.`}},
+  return {kind:'Eigenmarke oder Herstellermarke?',herst:true,q:'Drei davon sind Eigenmarken einer Kette. Welche ist eine <em>Herstellermarke</em>?',opts:shuf([h.name,...real.map(m=>m.name)]),ans:h.name,m:{name:h.name},h,real,fact:`${h.name} gehört keiner Kette${h.von?' ('+h.von+')':''}. Eigenmarken sind: ${real.map(m=>`${m.name} (${wo(m)})`).join(', ')}.`}},
  /* Echt oder erfunden: drei echte Marken, eine ausgedachte */
  fake(){const f=fakeName(),real=shuf(pool().filter(m=>!S.used.has(m.name))).slice(0,3);if(!f||real.length<3)return null;
-  return {kind:'Echt oder erfunden?',fake:true,q:'Drei dieser Eigenmarken gibt es wirklich. Welche haben wir uns <em>ausgedacht</em>?',opts:shuf([f,...real.map(m=>m.name)]),ans:f,m:{name:f},fact:'Echt sind: '+real.map(m=>`${m.name} (${m.kette}, ${m.notiz||m.kat})`).join('; ')+'.'}},
+  return {kind:'Echt oder erfunden?',fake:true,q:'Drei dieser Eigenmarken gibt es wirklich. Welche haben wir uns <em>ausgedacht</em>?',opts:shuf([f,...real.map(m=>m.name)]),ans:f,m:{name:f},real,fact:'Echt sind: '+real.map(m=>`${m.name} (${m.kette}, ${m.notiz||m.kat})`).join('; ')+'.'}},
  /* Master-Frage: vier Marken einer Unterkategorie von vier Ketten zuordnen */
  master(){const e=fremd(),pre=e?lc()+':':'',ok=masterSubs().filter(s=>!S.used.has('master:'+pre+s));
   if(!ok.length){if(!e)return null;
    /* Länder-Spezial, falls die Unterkategorien aufgebraucht sind: vier Marken von vier Ketten quer durchs Sortiment */
    const P=shuf(pool()),f=P.filter(m=>!S.used.has(m.name)),src=f.length>=4?f:P,ks=shuf([...new Set(src.map(m=>m.kette))]).slice(0,S.mn||4),pick=ks.map(k=>src.find(m=>m.kette===k));
    pick.forEach(m=>S.used.add(m.name));
-   return {kind:'Master-Frage',master:true,cat:pre+pick.map(m=>m.name).join('|'),q:`${LANDNAME[landP()]}-Spezial: Welche Marke gehört zu welcher Kette?`,sub:`Je richtige Zuordnung 1 Punkt, alle ${pick.length===3?'drei':'vier'} richtig: 2 Bonuspunkte. Joker gelten hier nicht.`,list:pick,chains:shuf(ks)}}
+   return {kind:'Master-Frage',master:true,cat:pre+pick.map(m=>m.name).join('|'),spez:landP(),q:`${LANDNAME[landP()]}-Spezial: Welche Marke gehört zu welcher Kette?`,sub:`Je richtige Zuordnung 1 Punkt, alle ${pick.length===3?'drei':'vier'} richtig: 2 Bonuspunkte. Joker gelten hier nicht.`,list:pick,chains:shuf(ks)}}
   /* Zuerst Unterkategorien, die auf diesem Gerät zuletzt nicht dran waren; sonst die, die am längsten her ist */
   const rec=masterRecent(),neu=ok.filter(s=>!rec.includes(s));
   const s=neu.length?rnd(neu):ok.reduce((a,b)=>rec.lastIndexOf(b)<rec.lastIndexOf(a)?b:a),pick=[],ks=new Set(),n=S.mn||4;
   try{localStorage.setItem('dq-master',JSON.stringify([...rec.filter(x=>x!==s),s].slice(-12)))}catch(e){}
   for(const m of shuf(pool().filter(m=>m.sub===s))){if(!ks.has(m.kette)&&!(m.auch||[]).some(k=>ks.has(k))&&!pick.some(x=>at(x,m.kette))){ks.add(m.kette);pick.push(m)}if(pick.length===n)break}
-  return {kind:'Master-Frage',master:true,cat:pre+s,q:`${esc(s)}: Welche Marke gehört zu welcher Kette?`,sub:`Je richtige Zuordnung 1 Punkt, alle ${n===3?'drei':'vier'} richtig: 2 Bonuspunkte. Joker gelten hier nicht.`,list:pick,chains:shuf(pick.map(m=>m.kette))}},
+  return {kind:'Master-Frage',master:true,cat:pre+s,ms:s,q:`${esc(s)}: Welche Marke gehört zu welcher Kette?`,sub:`Je richtige Zuordnung 1 Punkt, alle ${n===3?'drei':'vier'} richtig: 2 Bonuspunkte. Joker gelten hier nicht.`,list:pick,chains:shuf(pick.map(m=>m.kette))}},
  luecke(){const lk=x=>'lu:'+lc()+':'+x.m.name,L0=lueckeList().filter(x=>!S.used.has(lk(x))),L1=L0.filter(x=>!S.used.has(x.m.name)),L=L1.length?L1:L0;if(!L.length)return null;
   /* Lieber eine Marke, die noch in keiner Frage war; bei kleinem Vorrat (Ausland) darf sie schon in einer anderen Frageart vorgekommen sein */
   const x=rnd(L);S.used.add(lk(x));const l=lc(),mm=fremd()&&M.find(m=>m.name===x.m.name&&inL(m,landP()))||x.m; /* im Ausland die Kette vor Ort, z. B. Hofer statt Aldi */
   return {kind:'Lückensilbe',luecke:x,q:`Was fehlt? <em>${esc(x.pre)}<span class="gap">?</span>${esc(x.post)}</em>`,sub:`Eigenmarke von ${esc(wo(mm))}, ${esc(mm.kat)}`,opts:shuf([x.ans,...shuf(x.alt).slice(0,2),rnd(x.fun)]),ans:x.ans,m:mm}},
  nenne(){const ok=nenneKats().filter(c=>!S.used.has('nenne:'+c));if(!ok.length)return null;
-  const c=rnd(ok);return {kind:'Nenne 3',cat:c,q:`Nenne 3 Handelsmarken aus <em>${esc(c)}</em>${fremd()?', die es '+LANDIN[landP()]+' gibt':''}.`,sub:'Zusatzpunkt je richtig genannter Kette. Steckt die Kette schon im Namen (z. B. Rewe Bio), gibt es nur den Markenpunkt.',open:true,list:nenneList(c).sort((x,y)=>tells(x)-tells(y))}}
+  const c=rnd(ok);return {kind:'Nenne 3',cat:c,land:landP(),q:`Nenne 3 Handelsmarken aus <em>${esc(c)}</em>${fremd()?', die es '+LANDIN[landP()]+' gibt':''}.`,sub:'Zusatzpunkt je richtig genannter Kette. Steckt die Kette schon im Namen (z. B. Rewe Bio), gibt es nur den Markenpunkt.',open:true,list:nenneList(c).sort((x,y)=>tells(x)-tells(y))}}
 };
 const WEIGHT=['kette','kette','kat','suche','suche','kuckuck','herst',...(SHOCK?['fake','fake']:[])];
 /* Spieler im Ausland: weniger „Wo gibt’s das?“ (wenige Ketten), keine Herstellermarken (die sind deutsch) */
@@ -528,20 +585,21 @@ function showTag(){
 }
 
 function renderScore(){
- $('score').innerHTML=(S.ko?S.ko.all:S.players).map(p=>`<div class="pl${p.out?' out':''}${p===S.players[S.turn]&&!S.done&&S.card?' on':''}${S.done&&S.ko&&!p.out?' on':''}">${LAENDER?`<span class="fl" title="${LANDNAME[p.land||'DE']}">${FLAG[p.land||'DE']}</span>`:''}${esc(p.n)} <b>${p.s}</b>${p.j?'<i class="jk" title="50:50-Joker noch verfügbar">50:50</i>':''}${p.t?'<i class="jk" title="Tausch-Joker noch verfügbar">⇄</i>':''}</div>`).join('');
+ $('score').innerHTML=(S.ko?S.ko.all:S.players).map(p=>`<div class="pl${p.out?' out':''}${p===S.players[S.turn]&&!S.done&&S.card?' on':''}${S.done&&S.ko&&!p.out?' on':''}">${LAENDER?`<span class="fl" title="${LANDNAME[p.land||'DE']}">${FLAG[p.land||'DE']}</span>${lgOf(p).join('+')!=='de'?`<i class="jk" title="Sprache der Fragen">${lgOf(p).join('+').toUpperCase()}</i>`:''}`:''}${esc(p.n)} <b>${p.s}</b>${p.j?'<i class="jk" title="50:50-Joker noch verfügbar">50:50</i>':''}${p.t?'<i class="jk" title="Tausch-Joker noch verfügbar">⇄</i>':''}</div>`).join('');
 }
 
 /* /beta: Spieler werden im Kopf als Chips angelegt, umbenannt und entfernt */
-function saveNames(){try{localStorage.setItem('rs-names',JSON.stringify(S.names));if(LAENDER)localStorage.setItem('dq-lands',JSON.stringify(S.lands||[]))}catch(e){}}
+function saveNames(){try{localStorage.setItem('rs-names',JSON.stringify(S.names));if(LAENDER){localStorage.setItem('dq-lands',JSON.stringify(S.lands||[]));localStorage.setItem('dq-lgs',JSON.stringify(S.lgs||[]))}}catch(e){}}
 const landOf=i=>LAENDER&&S.lands&&LANDS.includes(S.lands[i])?S.lands[i]:'DE';
 const needLogin=n=>AUTH_ON&&!A.s&&n>FREE;
 function editChips(){
  const N=S.names;
- $('score').innerHTML=N.map((n,i)=>`<span class="pl ed">${LAENDER?`<button class="fl" data-i="${i}" title="${LANDNAME[landOf(i)]}: antippen zum Wechseln" aria-label="Land von ${esc(n)}: ${LANDNAME[landOf(i)]}, antippen zum Wechseln">${FLAG[landOf(i)]}</button>`:''}<input value="${esc(n)}" data-i="${i}" maxlength="20" size="${Math.max(3,n.length)}" autocomplete="off" aria-label="Name von Spieler oder Team ${i+1}">${N.length>1?`<button class="x" data-i="${i}" aria-label="${esc(n)} entfernen">×</button>`:''}</span>`).join('')+
+ $('score').innerHTML=N.map((n,i)=>`<span class="pl ed">${LAENDER?`<button class="fl" data-i="${i}" title="${LANDNAME[landOf(i)]}: antippen zum Wechseln" aria-label="Land von ${esc(n)}: ${LANDNAME[landOf(i)]}, antippen zum Wechseln">${FLAG[landOf(i)]}</button><button class="lgb" data-i="${i}" title="Sprache der Fragen: ${LGNAME[lgAt(i)]}, antippen zum Wechseln" aria-label="Sprache von ${esc(n)}: ${LGNAME[lgAt(i)]}, antippen zum Wechseln">${LGLAB[lgAt(i)]}</button>`:''}<input value="${esc(n)}" data-i="${i}" maxlength="20" size="${Math.max(3,n.length)}" autocomplete="off" aria-label="Name von Spieler oder Team ${i+1}">${N.length>1?`<button class="x" data-i="${i}" aria-label="${esc(n)} entfernen">×</button>`:''}</span>`).join('')+
   (N.length<8?`<button class="pl add" id="padd">+ Spieler/Team${needLogin(N.length+1)?' <i class="jk">mit Konto</i>':''}</button>`:'');
  $('score').querySelectorAll('input').forEach(x=>{x.oninput=()=>{S.names[+x.dataset.i]=x.value;x.size=Math.max(3,x.value.length);saveNames()};
   x.onblur=()=>{const i=+x.dataset.i;if(!x.value.trim()){x.value=S.names[i]=i?'Spieler '+(i+1):'Du';saveNames()}}});
- $('score').querySelectorAll('.x').forEach(b=>b.onclick=()=>{S.names.splice(+b.dataset.i,1);if(S.lands)S.lands.splice(+b.dataset.i,1);saveNames();setup()});
+ $('score').querySelectorAll('.x').forEach(b=>b.onclick=()=>{S.names.splice(+b.dataset.i,1);if(S.lands)S.lands.splice(+b.dataset.i,1);if(S.lgs)S.lgs.splice(+b.dataset.i,1);saveNames();setup()});
+ $('score').querySelectorAll('.lgb').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;S.lgs=S.names.map((_,j)=>lgAt(j));S.lgs[i]=LGS[(LGS.indexOf(S.lgs[i])+1)%LGS.length];saveNames();editChips()});
  $('score').querySelectorAll('.fl').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;S.lands=S.names.map((_,j)=>landOf(j));S.lands[i]=LANDS[(LANDS.indexOf(S.lands[i])+1)%LANDS.length];saveNames();setup()});
  $('padd')&&($('padd').onclick=()=>{
   if(needLogin(N.length+1)){try{localStorage.setItem('dq-want','1')}catch(e){}return loginCard()}
@@ -565,7 +623,7 @@ function setupUni(){
  $('stage').innerHTML=`<div class="tag new"><span class="kind">${solo?'Solo-Runde':'Neues Spiel'}</span>
  <div class="q">${solo?'Wie gut kennst du die Eigenmarken?':n+' Spieler oder Teams am Start'}</div>
  ${note==='out'?`<div class="reveal"><b>Du bist abgemeldet.</b> Dein Konto bleibt bestehen. Allein und zu zweit spielst du ohne Anmeldung weiter. Für drei oder mehr Spieler oder Teams schickst du dir einfach wieder einen Link, ein Passwort brauchst du nicht.</div>`:''}
- <p class="muted" style="margin-top:-8px">Spieler oder Teams fügst du oben im gelben Band hinzu, umbenennen geht per Klick auf den Namen.${AUTH_ON&&!A.s?` Allein und zu zweit ohne Anmeldung, ab drei mit kostenlosem Konto.`:''}${n<3?' Statt „Nenne 3“ gibt es die Lückensilbe.':''}${LAENDER?` Die Flagge zeigt, wo jemand einkauft, antippen wechselt (${LANDS.map(L=>FLAG[L]).join(' ')}). Die Ketten wählst du unten je Land.`:''}</p>
+ <p class="muted" style="margin-top:-8px">Spieler oder Teams fügst du oben im gelben Band hinzu, umbenennen geht per Klick auf den Namen.${AUTH_ON&&!A.s?` Allein und zu zweit ohne Anmeldung, ab drei mit kostenlosem Konto.`:''}${n<3?' Statt „Nenne 3“ gibt es die Lückensilbe.':''}${LAENDER?` Die Flagge zeigt, wo jemand einkauft, antippen wechselt (${LANDS.map(L=>FLAG[L]).join(' ')}). Die Ketten wählst du unten je Land. Daneben stellst du die Sprache der Fragen ein: DE, ES oder beides für gemischte Teams.`:''}</p>
  <div class="setup" id="su">
   <b class="opthead">Optionen</b>
   <label><span id="rlab">${solo?'Fragen':'Runden pro Spieler'}</span><select id="rounds">${[3,5,8,10].map(x=>`<option value="${x}"${x===rd?' selected':''}>${x}</option>`).join('')}</select></label>
@@ -585,7 +643,7 @@ function setupUni(){
   const few=here.find(L=>(L==='DE'?ch:lk[L]).length<4);
   if(few){$('go').textContent=`Mindestens 4 Ketten${LAENDER?' für '+FLAG[few]+' '+LANDNAME[few]:''}`;return}
   const names=S.names.map((x,i)=>x.trim()||(i?'Spieler '+(i+1):'Du')),k=ko();
-  S={...S,players:names.map((x,i)=>({n:x,land:landOf(i),s:0,j:true,t:true})),turn:0,round:1,rounds:+$('rounds').value,chains:ch,lk,done:false,ko:k?{stage:0,phase:'stage',all:null}:null};
+  S={...S,players:names.map((x,i)=>({n:x,land:landOf(i),lg:lgAt(i).split('+'),s:0,j:true,t:true})),turn:0,round:1,rounds:+$('rounds').value,chains:ch,lk,done:false,ko:k?{stage:0,phase:'stage',all:null}:null};
   if(k)S.ko.all=S.players;
   const nD=S.players.filter(p=>p.land==='DE').length;
   S.used=new Set();S.plan=plan(S.rounds,S.players.length);S.mn=withType('DE',()=>masterSize(Math.max(nD,1)));S.master=!k&&$('master').checked&&withType('DE',masterSubs).length>=nD;
@@ -738,11 +796,13 @@ function nenneSpare(){
  return nenneKats().filter(k=>!S.used.has('nenne:'+k)).length>need;
 }
 function jokers(c,p){
- const b=(p.j&&!c.open?'<button class="btn joker" id="j50">50:50-Joker</button>':'')+(p.t&&(!c.open||nenneSpare())?'<button class="btn joker" id="jsw">Frage tauschen</button>':'');
+ const L=lgOf(p),lab=k=>[...new Set(L.map(l=>UI[l][k]))].join(' / ');
+ const b=(p.j&&!c.open?`<button class="btn joker" id="j50">${lab('j50')}</button>`:'')+(p.t&&(!c.open||nenneSpare())?`<button class="btn joker" id="jsw">${lab('jsw')}</button>`:'');
  return b?`<div class="row" id="jrow">${b}</div>`:'';
 }
 function renderCard(){
- const c=S.card,p=S.players[S.turn];
+ const c=S.card,p=S.players[S.turn],L=lgOf(p),T=L.map(l=>cardTx(c,l)),U=UI[L[0]];
+ const optLab=o=>esc(trOpt(o,c,L[0]))+(L[1]?tx2(esc(trOpt(o,c,L[0])),esc(trOpt(o,c,L[1])),'muted'):'');
  let body='';
  if(c.master){
   body=`${c.list.map((m,i)=>`<div class="mrow"><b>${esc(m.name)}</b><div class="mopts">${c.chains.map(k=>`<button class="mo" data-i="${i}" data-k="${esc(k)}">${esc(k)}</button>`).join('')}</div></div>`).join('')}
@@ -751,10 +811,10 @@ function renderCard(){
   /* Notizfelder statt Zettel: werden nicht ausgewertet, bleiben nach dem Auflösen zum Vergleichen stehen */
   body=`<div class="notes">${[1,2,3].map(n=>`<input class="note" maxlength="60" autocomplete="off" autocapitalize="words" enterkeyhint="${n<3?'next':'done'}" aria-label="Antwort ${n}" placeholder="${n}. Marke, Kette">`).join('')}</div><div class="row"><button class="btn" id="show">Auflösen</button></div>${jokers(c,p)}<div id="res"></div>`;
  }else{
-  body=`<div class="opts">${c.opts.map((o,i)=>`<button class="opt" data-i="${i}">${c.luecke?`<span class="syl">${esc(o)}</span><span class="muted">${esc(c.luecke.pre+o+c.luecke.post)}</span>`:esc(o)}</button>`).join('')}</div>${jokers(c,p)}<div id="res"></div>`;
+  body=`<div class="opts">${c.opts.map((o,i)=>`<button class="opt" data-i="${i}">${c.luecke?`<span class="syl">${esc(o)}</span><span class="muted">${esc(c.luecke.pre+o+c.luecke.post)}</span>`:optLab(o)}</button>`).join('')}</div>${jokers(c,p)}<div id="res"></div>`;
  }
- $('stage').innerHTML=`<div class="tag new"><span class="kind">${esc(c.kind)}</span><span class="who">${alone()?(c.master?'Finale':`Frage ${S.round}/${S.rounds}`):`${esc(p.n)} ist dran · ${S.ko?koLabel():c.master?'Master-Runde':`Runde ${S.round}/${S.rounds}`}`}</span>
- <div class="q">${c.q}</div>${c.sub?`<p class="muted" style="margin-top:-8px">${c.sub}</p>`:''}${body}</div>`;
+ $('stage').innerHTML=`<div class="tag new"><span class="kind">${esc([...new Set(T.map(t=>t.kind))].join(' · '))}</span><span class="who">${alone()?(c.master?'Finale':`Frage ${S.round}/${S.rounds}`):`${esc(p.n)} ist dran · ${S.ko?koLabel():c.master?'Master-Runde':`Runde ${S.round}/${S.rounds}`}`}</span>
+ <div class="q">${T[0].q}${T[1]?tx2(T[0].q,T[1].q):''}</div>${T[0].sub?`<p class="muted" style="margin-top:-8px">${T[0].sub}${T[1]?tx2(T[0].sub,T[1].sub):''}</p>`:''}${body}</div>`;
  showTag();
  if(c.master)return masterPlay(c,p);
  /* Tausch: Nenne 3 gegen Nenne 3, damit alle gleich viele bekommen */
@@ -773,8 +833,8 @@ function renderCard(){
   $('jrow')?.remove();
   document.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(c.opts[+x.dataset.i]===c.ans)x.classList.add('right')});
   if(!right)b.classList.add('wrong');else p.s+=1;
-  const m=c.m,fact=c.fact||(m.notiz?`${m.name}: ${m.notiz}`:'');
-  $('res').innerHTML=`<div class="reveal"><b>${esc(quipFor(c,right,pick))}</b><div class="muted">${right?'+1 Punkt':'Kein Punkt'}</div>${fact?`<div class="fact">${esc(fact)}</div>`:''}${m.quelle==='w'?'<div class="muted">Eintrag noch ungeprüft</div>':''}${fbBtn()}</div>
+  const m=c.m,facts=[...new Set(T.map(t=>t.fact).filter(Boolean))];
+  $('res').innerHTML=`<div class="reveal">${L.map((l,i)=>i?`<div class="tr2">${esc(quipFor(c,right,pick,l))}</div>`:`<b>${esc(quipFor(c,right,pick,l))}</b>`).join('')}<div class="muted">${right?U.pt1:U.pt0}</div>${facts.map(f=>`<div class="fact">${esc(f)}</div>`).join('')}${m.quelle==='w'?`<div class="muted">${U.unchecked}</div>`:''}${fbBtn()}</div>
   <div class="row"><button class="btn" id="nx">Nächstes Schild</button></div>`;
   renderScore();$('nx').onclick=()=>next();$('nx').focus();
  });
@@ -792,8 +852,8 @@ function masterPlay(c,p){
   c.list.forEach((m,i)=>{if(pick[i]===m.kette)ok++;
    document.querySelectorAll(`.mo[data-i="${i}"]`).forEach(x=>{x.disabled=true;x.classList.remove('sel');
     if(x.dataset.k===m.kette)x.classList.add('right');else if(x.dataset.k===pick[i])x.classList.add('wrong')})});
-  const pts=ok+(ok===c.list.length?2:0);p.s+=pts;$('mok').remove();
-  $('res').innerHTML=`<div class="reveal"><b>${ok} von ${c.list.length} richtig: +${pts} ${pts===1?'Punkt':'Punkte'}</b><div class="quip">${esc(quip(ok===c.list.length?'mAll':ok?'mMid':'m0'))}</div>${ok===c.list.length?'<div class="fact">Alles richtig, 2 Bonuspunkte!</div>':''}${fbBtn()}</div>
+  const pts=ok+(ok===c.list.length?2:0);p.s+=pts;$('mok').remove();const L=lgOf(p),qk=ok===c.list.length?'mAll':ok?'mMid':'m0';
+  $('res').innerHTML=`<div class="reveal"><b>${UI[L[0]].res(ok,c.list.length,pts)}</b>${L.map((l,i)=>`<div class="${i?'tr2':'quip'}">${esc(quip(qk,{},l))}</div>`).join('')}${ok===c.list.length?`<div class="fact">${[...new Set(L.map(l=>UI[l].allOk))].join(' ')}</div>`:''}${fbBtn()}</div>
   <div class="row"><button class="btn" id="nx">${S.ko?'Weiter':S.turn===S.players.length-1?'Zum Kassensturz':'Nächste Master-Frage'}</button></div>`;
   renderScore();$('nx').onclick=()=>next();$('nx').focus();
  };
@@ -808,7 +868,7 @@ function revealOpen(){
  /* Gültige Antworten: alphabetisch, auf Wunsch nach Kette gruppiert */
  const az=(x,y)=>x.name.localeCompare(y.name,'de',{sensitivity:'base'}),only=m=>tells(m)?' <span class="muted">(nur Markenpunkt)</span>':'';
  const valid=()=>{const L=[...c.list].sort(az),g=S.byChain;
-  $('valid').innerHTML=`<div class="vhead"><b>Gültige Antworten (${L.length})</b><button class="vsort" id="vsort">${g?'A–Z':'Nach Kette'}</button></div>`+
+  $('valid').innerHTML=`<div class="vhead"><b>${[...new Set(lgOf(p).map(l=>UI[l].valid))].join(' / ')} (${L.length})</b><button class="vsort" id="vsort">${g?'A–Z':'Nach Kette'}</button></div>`+
    (g?[...new Set(c.list.map(m=>m.kette))].sort((x,y)=>x.localeCompare(y,'de')).map(k=>`<p class="vk"><b>${esc(k)}</b> ${L.filter(m=>m.kette===k).map(m=>esc(m.name)+((m.auch||[]).length?' <span class="muted">(auch '+esc(m.auch.join(', '))+')</span>':'')+only(m)).join(', ')}</p>`).join('')
     :`<ul>${L.map(m=>`<li>${esc(m.name)} – ${esc(wo(m))}${only(m)}</li>`).join('')}</ul>`)+fbBtn();
   $('vsort').onclick=()=>{S.byChain=!S.byChain;valid()}};
