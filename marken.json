@@ -1,5 +1,5 @@
 {
- "_info": "Handelsmarken-Datenbank v0.9 (Stand 09.12.2026). quelle: o = offizielle Seite oder Pressemitteilung der Kette, p = Fachpresse oder Preisportal, k = kaufDA-Liste (März 2022), w = Allgemeinwissen, noch prüfen. sub = Unterkategorie für die Master-Frage (optional). Länder: es/at/ch/nl/be/lu = auch in Spanien/Österreich/der Schweiz/den Niederlanden/Belgien/Luxemburg erhältlich (o = offizielle Seite, p = Presse, Portal oder Wikipedia, w = noch prüfen). nur = Marke gibt es nur in diesem Land. laender.<land>.ketten = Ketten, die es nur dort gibt.",
+ "_info": "Handelsmarken-Datenbank v0.9 (Stand 09.12.2026). quelle: o = offizielle Seite oder Pressemitteilung der Kette, p = Fachpresse oder Preisportal, k = kaufDA-Liste (März 2022), w = Allgemeinwissen, noch prüfen. sub = Unterkategorie für die Master-Frage (optional). Länder: es/at/ch/nl/be/lu/fr = auch in Spanien/Österreich/der Schweiz/den Niederlanden/Belgien/Luxemburg/Frankreich erhältlich (o = offizielle Seite, p = Presse, Portal oder Wikipedia, w = noch prüfen). nur = Marke gibt es nur in diesem Land. laender.<land>.ketten = Ketten, die es nur dort gibt.",
  "ketten": [
   "Aldi",
   "Lidl",
@@ -428,7 +428,8 @@
    "es": "p",
    "nl": "w",
    "be": "w",
-   "lu": "w"
+   "lu": "w",
+   "fr": "w"
   },
   {
    "name": "Bioorganic",
@@ -454,7 +455,8 @@
    "at": "o",
    "nl": "w",
    "be": "w",
-   "lu": "w"
+   "lu": "w",
+   "fr": "w"
   },
   {
    "name": "Snack Day",
@@ -488,7 +490,8 @@
    "es": "p",
    "nl": "w",
    "be": "w",
-   "lu": "w"
+   "lu": "w",
+   "fr": "w"
   },
   {
    "name": "Solevita",
@@ -499,7 +502,8 @@
    "es": "p",
    "nl": "w",
    "be": "w",
-   "lu": "w"
+   "lu": "w",
+   "fr": "w"
   },
   {
    "name": "Kong Strong",
@@ -526,7 +530,8 @@
    "es": "p",
    "nl": "w",
    "be": "w",
-   "lu": "w"
+   "lu": "w",
+   "fr": "w"
   },
   {
    "name": "Lord Nelson",
@@ -557,7 +562,8 @@
    "es": "o",
    "nl": "w",
    "be": "w",
-   "lu": "w"
+   "lu": "w",
+   "fr": "w"
   },
   {
    "name": "Nixe",
@@ -568,7 +574,8 @@
    "es": "p",
    "nl": "w",
    "be": "w",
-   "lu": "w"
+   "lu": "w",
+   "fr": "w"
   },
   {
    "name": "Unser Brot",
@@ -585,7 +592,8 @@
    "es": "p",
    "nl": "w",
    "be": "w",
-   "lu": "w"
+   "lu": "w",
+   "fr": "w"
   },
   {
    "name": "Crownfield",
@@ -596,7 +604,8 @@
    "es": "p",
    "nl": "w",
    "be": "w",
-   "lu": "w"
+   "lu": "w",
+   "fr": "w"
   },
   {
    "name": "Golden Sun",
@@ -614,7 +623,8 @@
    "es": "p",
    "nl": "w",
    "be": "w",
-   "lu": "w"
+   "lu": "w",
+   "fr": "w"
   },
   {
    "name": "Freshona",
@@ -666,7 +676,8 @@
    "es": "p",
    "nl": "w",
    "be": "w",
-   "lu": "w"
+   "lu": "w",
+   "fr": "w"
   },
   {
    "name": "Chef Select",
@@ -705,7 +716,8 @@
    "es": "p",
    "nl": "w",
    "be": "w",
-   "lu": "w"
+   "lu": "w",
+   "fr": "w"
   },
   {
    "name": "McEnnedy",
@@ -733,7 +745,8 @@
    "ch": "o",
    "nl": "w",
    "be": "w",
-   "lu": "w"
+   "lu": "w",
+   "fr": "w"
   },
   {
    "name": "Coshida",
@@ -760,7 +773,8 @@
    "es": "o",
    "nl": "w",
    "be": "w",
-   "lu": "w"
+   "lu": "w",
+   "fr": "w"
   },
   {
    "name": "Formil",
@@ -772,7 +786,8 @@
    "es": "o",
    "nl": "w",
    "be": "w",
-   "lu": "w"
+   "lu": "w",
+   "fr": "w"
   },
   {
    "name": "Cien",
@@ -784,7 +799,8 @@
    "ch": "o",
    "nl": "w",
    "be": "w",
-   "lu": "w"
+   "lu": "w",
+   "fr": "w"
   },
   {
    "name": "Dentalux",
@@ -796,7 +812,8 @@
    "es": "p",
    "nl": "w",
    "be": "w",
-   "lu": "w"
+   "lu": "w",
+   "fr": "w"
   },
   {
    "name": "Lupilu",
@@ -809,7 +826,8 @@
    "ch": "o",
    "nl": "w",
    "be": "w",
-   "lu": "w"
+   "lu": "w",
+   "fr": "w"
   },
   {
    "name": "Playtive",
@@ -820,7 +838,8 @@
    "es": "o",
    "nl": "w",
    "be": "w",
-   "lu": "w"
+   "lu": "w",
+   "fr": "w"
   },
   {
    "name": "Parkside",
@@ -836,7 +855,8 @@
    "ch": "o",
    "nl": "w",
    "be": "w",
-   "lu": "w"
+   "lu": "w",
+   "fr": "w"
   },
   {
    "name": "Silvercrest",
@@ -847,7 +867,8 @@
    "ch": "o",
    "nl": "w",
    "be": "w",
-   "lu": "w"
+   "lu": "w",
+   "fr": "w"
   },
   {
    "name": "Ernesto",
@@ -858,7 +879,8 @@
    "es": "o",
    "nl": "w",
    "be": "w",
-   "lu": "w"
+   "lu": "w",
+   "fr": "w"
   },
   {
    "name": "Crivit",
@@ -871,7 +893,8 @@
    "ch": "o",
    "nl": "w",
    "be": "w",
-   "lu": "w"
+   "lu": "w",
+   "fr": "w"
   },
   {
    "name": "Esmara",
@@ -883,7 +906,8 @@
    "at": "o",
    "nl": "w",
    "be": "w",
-   "lu": "w"
+   "lu": "w",
+   "fr": "w"
   },
   {
    "name": "Livergy",
@@ -894,7 +918,8 @@
    "es": "o",
    "nl": "w",
    "be": "w",
-   "lu": "w"
+   "lu": "w",
+   "fr": "w"
   },
   {
    "name": "Livarno",
@@ -907,7 +932,8 @@
    "ch": "o",
    "nl": "w",
    "be": "w",
-   "lu": "w"
+   "lu": "w",
+   "fr": "w"
   },
   {
    "name": "Pepperts",
@@ -918,7 +944,8 @@
    "es": "o",
    "nl": "w",
    "be": "w",
-   "lu": "w"
+   "lu": "w",
+   "fr": "w"
   },
   {
    "name": "Ultimate Speed",
@@ -929,7 +956,8 @@
    "es": "o",
    "nl": "w",
    "be": "w",
-   "lu": "w"
+   "lu": "w",
+   "fr": "w"
   },
   {
    "name": "Rocktrail",
@@ -947,7 +975,8 @@
    "es": "o",
    "nl": "w",
    "be": "w",
-   "lu": "w"
+   "lu": "w",
+   "fr": "w"
   },
   {
    "name": "Crelando",
@@ -958,7 +987,8 @@
    "es": "o",
    "nl": "w",
    "be": "w",
-   "lu": "w"
+   "lu": "w",
+   "fr": "w"
   },
   {
    "name": "Sensiplast",
@@ -969,7 +999,8 @@
    "es": "o",
    "nl": "w",
    "be": "w",
-   "lu": "w"
+   "lu": "w",
+   "fr": "w"
   },
   {
    "name": "Auriol",
@@ -980,7 +1011,8 @@
    "es": "o",
    "nl": "w",
    "be": "w",
-   "lu": "w"
+   "lu": "w",
+   "fr": "w"
   },
   {
    "name": "Nevadent",
@@ -999,7 +1031,8 @@
    "es": "p",
    "nl": "w",
    "be": "w",
-   "lu": "w"
+   "lu": "w",
+   "fr": "w"
   },
   {
    "name": "Floralys",
@@ -1011,7 +1044,8 @@
    "es": "p",
    "nl": "w",
    "be": "w",
-   "lu": "w"
+   "lu": "w",
+   "fr": "w"
   },
   {
    "name": "Siempre",
@@ -2896,7 +2930,8 @@
    "quelle": "o",
    "es": "o",
    "notiz": "Lebensmittel allgemein",
-   "be": "p"
+   "be": "p",
+   "fr": "p"
   },
   {
    "name": "Carrefour Bio",
@@ -2904,7 +2939,8 @@
    "kat": "Bio",
    "quelle": "o",
    "es": "o",
-   "be": "p"
+   "be": "p",
+   "fr": "p"
   },
   {
    "name": "Carrefour Sensation",
@@ -2912,7 +2948,8 @@
    "kat": "Vegan & Veggie",
    "quelle": "o",
    "es": "o",
-   "be": "p"
+   "be": "p",
+   "fr": "p"
   },
   {
    "name": "Carrefour Soft",
@@ -2943,7 +2980,8 @@
    "es": "o",
    "seg": "Preiseinstieg",
    "notiz": "Lebensmittel und Basics",
-   "be": "p"
+   "be": "p",
+   "fr": "p"
   },
   {
    "name": "De Nuestra Tierra",
@@ -4494,9 +4532,9 @@
    "kat": "Premium & Feinkost",
    "quelle": "p",
    "be": "p",
-   "nur": "be",
    "seg": "Premium",
-   "notiz": "Feinkostlinie von Carrefour Belgien"
+   "notiz": "Feinkostlinie von Carrefour Belgien",
+   "fr": "p"
   },
   {
    "name": "Cactus",
@@ -4515,6 +4553,202 @@
    "lu": "p",
    "nur": "lu",
    "notiz": "Dachmarke für Erzeugnisse Luxemburger Bauern, seit 2026"
+  },
+  {
+   "name": "Marque Repère",
+   "kette": "E.Leclerc",
+   "kat": "Vorrat & Gewürze",
+   "quelle": "o",
+   "notiz": "Dachmarke mit über 6.000 Produkten",
+   "fr": "o",
+   "nur": "fr"
+  },
+  {
+   "name": "Eco+",
+   "kette": "E.Leclerc",
+   "kat": "Preiseinstieg",
+   "quelle": "p",
+   "seg": "Preiseinstieg",
+   "notiz": "rund 600 Produkte",
+   "fr": "p",
+   "nur": "fr"
+  },
+  {
+   "name": "Nos Régions ont du Talent",
+   "kette": "E.Leclerc",
+   "kat": "Regional",
+   "quelle": "o",
+   "notiz": "regionale Spezialitäten",
+   "fr": "o",
+   "nur": "fr"
+  },
+  {
+   "name": "Bio Village",
+   "kette": "E.Leclerc",
+   "kat": "Bio",
+   "quelle": "p",
+   "notiz": "über 300 Bioprodukte",
+   "fr": "p",
+   "nur": "fr"
+  },
+  {
+   "name": "Délisse",
+   "kette": "E.Leclerc",
+   "kat": "Milch & Käse",
+   "quelle": "o",
+   "notiz": "Molkereiprodukte",
+   "fr": "o",
+   "nur": "fr"
+  },
+  {
+   "name": "Tradizioni Italia",
+   "kette": "E.Leclerc",
+   "kat": "Länderküche",
+   "quelle": "o",
+   "notiz": "italienische Spezialitäten",
+   "fr": "o",
+   "nur": "fr"
+  },
+  {
+   "name": "Tissaia",
+   "kette": "E.Leclerc",
+   "kat": "Mode, Sport & Wohnen",
+   "quelle": "p",
+   "notiz": "Kleidung",
+   "fr": "p",
+   "nur": "fr"
+  },
+  {
+   "name": "Soutenons nos agriculteurs",
+   "kette": "E.Leclerc",
+   "kat": "Regional",
+   "quelle": "p",
+   "notiz": "seit 2022, faire Preise für Landwirte",
+   "fr": "p",
+   "nur": "fr"
+  },
+  {
+   "name": "Pâturages",
+   "kette": "Intermarché",
+   "kat": "Milch & Käse",
+   "quelle": "o",
+   "notiz": "Molkereiprodukte",
+   "fr": "o",
+   "nur": "fr"
+  },
+  {
+   "name": "Monique Ranou",
+   "kette": "Intermarché",
+   "kat": "Fleisch, Wurst & Grill",
+   "quelle": "o",
+   "notiz": "Wurst und Schinken",
+   "fr": "o",
+   "nur": "fr"
+  },
+  {
+   "name": "Chabrior",
+   "kette": "Intermarché",
+   "kat": "Brot & Backen",
+   "quelle": "o",
+   "notiz": "Kekse und Gebäck",
+   "fr": "o",
+   "nur": "fr"
+  },
+  {
+   "name": "Paquito",
+   "kette": "Intermarché",
+   "kat": "Getränke",
+   "quelle": "o",
+   "notiz": "Säfte",
+   "fr": "o",
+   "nur": "fr"
+  },
+  {
+   "name": "Saint Eloi",
+   "kette": "Intermarché",
+   "kat": "Vorrat & Gewürze",
+   "quelle": "o",
+   "notiz": "Konserven und Vorrat",
+   "fr": "o",
+   "nur": "fr"
+  },
+  {
+   "name": "U Saveurs",
+   "kette": "Système U",
+   "kat": "Premium & Feinkost",
+   "quelle": "p",
+   "seg": "Premium",
+   "fr": "p",
+   "nur": "fr"
+  },
+  {
+   "name": "Produits U",
+   "kette": "Système U",
+   "kat": "Vorrat & Gewürze",
+   "quelle": "w",
+   "notiz": "Standard-Eigenmarke mit dem U-Logo",
+   "fr": "w",
+   "nur": "fr"
+  },
+  {
+   "name": "Monoprix Gourmet",
+   "kette": "Monoprix",
+   "kat": "Premium & Feinkost",
+   "quelle": "p",
+   "seg": "Premium",
+   "fr": "p",
+   "nur": "fr"
+  },
+  {
+   "name": "Monoprix Bio",
+   "kette": "Monoprix",
+   "kat": "Bio",
+   "quelle": "w",
+   "fr": "w",
+   "nur": "fr"
+  },
+  {
+   "name": "Reflets de France",
+   "kette": "Carrefour",
+   "kat": "Regional",
+   "quelle": "o",
+   "notiz": "traditionelle Rezepte aus den Regionen, seit 1997",
+   "fr": "o",
+   "nur": "fr"
+  },
+  {
+   "name": "Filière Qualité Carrefour",
+   "kette": "Carrefour",
+   "kat": "Obst & Gemüse",
+   "quelle": "o",
+   "notiz": "Frischeprodukte von Partnerbetrieben, seit 1992",
+   "fr": "o",
+   "nur": "fr"
+  },
+  {
+   "name": "Carrefour Sélection",
+   "kette": "Carrefour",
+   "kat": "Premium & Feinkost",
+   "quelle": "p",
+   "seg": "Premium",
+   "fr": "p",
+   "nur": "fr"
+  },
+  {
+   "name": "Carrefour Veggie",
+   "kette": "Carrefour",
+   "kat": "Vegan & Veggie",
+   "quelle": "p",
+   "fr": "p",
+   "nur": "fr"
+  },
+  {
+   "name": "Carrefour No Gluten",
+   "kette": "Carrefour",
+   "kat": "Frei von",
+   "quelle": "p",
+   "fr": "p",
+   "nur": "fr"
   }
  ],
  "laender": {
@@ -4572,6 +4806,14 @@
    "ketten": [
     "Cactus",
     "Delhaize"
+   ]
+  },
+  "fr": {
+   "ketten": [
+    "E.Leclerc",
+    "Intermarché",
+    "Système U",
+    "Monoprix"
    ]
   }
  }
