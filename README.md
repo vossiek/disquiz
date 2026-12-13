@@ -29,7 +29,7 @@ Keine Frage kommt in einem Spiel doppelt vor. Nenne 3 gibt es nur für Kategorie
 
 ## Datenbank
 
-`marken.json` enthält 401 Marken: 344 von 14 deutschen Ketten, dazu spanische Daten (Feld `es`, Ketten in `ketten_es`, `nurEs` für Lidl/Aldi-Marken, die es nur in Spanien gibt). Die deutschen Marken stammen von 14 Ketten (Aldi, Lidl, Netto, Penny, Rewe, Edeka, Kaufland, dm, Rossmann, Müller, Norma, Netto Scottie, famila Nordost, Combi / famila Nordwest), Stand Dezember 2026. „Netto“ ist Netto Marken-Discount (Edeka), „Netto Scottie“ der Netto mit dem Hund (Salling Group). famila Nordost gehört zu Bartels-Langness, famila Nordwest und Combi zu Bünting und teilen sich deren Marken. Norma, Netto Scottie, famila Nordost und Combi / famila Nordwest sind nur regional verbreitet und deshalb beim Spielstart nicht vorausgewählt.
+`marken.json` enthält 488 Marken: 344 von 14 deutschen Ketten, dazu Länderdaten für Österreich, die Schweiz und Spanien (Felder `at`, `ch`, `es` = dort erhältlich; `nur` = gibt es nur in diesem Land; Ketten, die es nur dort gibt, in `laender.<land>.ketten`). Die deutschen Marken stammen von 14 Ketten (Aldi, Lidl, Netto, Penny, Rewe, Edeka, Kaufland, dm, Rossmann, Müller, Norma, Netto Scottie, famila Nordost, Combi / famila Nordwest), Stand Dezember 2026. „Netto“ ist Netto Marken-Discount (Edeka), „Netto Scottie“ der Netto mit dem Hund (Salling Group). famila Nordost gehört zu Bartels-Langness, famila Nordwest und Combi zu Bünting und teilen sich deren Marken. Norma, Netto Scottie, famila Nordost und Combi / famila Nordwest sind nur regional verbreitet und deshalb beim Spielstart nicht vorausgewählt.
 
 | Feld | Bedeutung |
 |---|---|
@@ -102,4 +102,12 @@ Ein eigener Fragetyp zeigt drei Eigenmarken und eine Herstellermarke, die man im
 
 ## Länder (Test auf /beta)
 
-Mit `const LAENDER=true;` (setzt `build.py` nur für /beta) trägt jeder Spieler und jedes Team im Kopf eine Flagge, 🇩🇪 oder 🇪🇸; Antippen wechselt. 🇪🇸 bekommt Fragen zu Marken, die es in Spanien gibt (Eroski, Mercadona, BM, Carrefour, Dia, Alcampo sowie Lidl und Aldi Spanien), 🇩🇪 wie bisher zu den gewählten deutschen Ketten. Das ersetzt mittelfristig die Spanien-Ausgabe /sanse mit dem Namens-Tag #sanse. Ohne den Schalter filtert die Seite spanische Ketten und `nurEs`-Marken heraus und verhält sich wie vorher.
+Mit `const LAENDER=true;` (setzt `build.py` nur für /beta) trägt jeder Spieler und jedes Team im Kopf eine Flagge: 🇩🇪, 🇦🇹, 🇨🇭 oder 🇪🇸; Antippen wechselt der Reihe nach. Wer eine ausländische Flagge trägt, bekommt Fragen zu Marken, die es dort gibt:
+
+- 🇦🇹 Hofer, Billa, Spar sowie Lidl und dm Österreich
+- 🇨🇭 Migros, Coop, Denner sowie Lidl und Aldi Suisse
+- 🇪🇸 Eroski, Mercadona, BM, Carrefour, Dia, Alcampo sowie Lidl und Aldi Spanien
+
+🇩🇪 spielt wie bisher mit den gewählten deutschen Ketten. Das ersetzt mittelfristig die Spanien-Ausgabe /sanse mit dem Namens-Tag #sanse. Ohne den Schalter filtert die Seite ausländische Ketten und `nur`-Marken heraus und verhält sich wie vorher.
+
+Quellen Österreich: billa.at (Eigenmarken), spar.at/eigenmarken, dm.at/marken, lidl.at, Wikipedia (Hofer), news.at und 5min.at. Schweiz: report.coop.ch (Nachhaltigkeitsbericht 2025), Wikipedia (Migros, Coop, Denner, Aldi Suisse), migros.ch, lidl.ch.

@@ -1,5 +1,5 @@
 {
- "_info": "Handelsmarken-Datenbank v0.9 (Stand 09.12.2026). quelle: o = offizielle Seite oder Pressemitteilung der Kette, p = Fachpresse oder Preisportal, k = kaufDA-Liste (März 2022), w = Allgemeinwissen, noch prüfen. sub = Unterkategorie für die Master-Frage (optional). es = auch in Spanien erhältlich (o = laut lidl.es/aldi.es bzw. offizieller Seite, p = laut Portal). ketten_es = Ketten, die es nur in Spanien gibt. nurEs = Lidl/Aldi-Marke, die es nur in Spanien gibt.",
+ "_info": "Handelsmarken-Datenbank v0.9 (Stand 09.12.2026). quelle: o = offizielle Seite oder Pressemitteilung der Kette, p = Fachpresse oder Preisportal, k = kaufDA-Liste (März 2022), w = Allgemeinwissen, noch prüfen. sub = Unterkategorie für die Master-Frage (optional). Länder: es/at/ch = auch in Spanien/Österreich/der Schweiz erhältlich (o = offizielle Seite, p = Presse, Portal oder Wikipedia). nur = Marke gibt es nur in diesem Land. laender.<land>.ketten = Ketten, die es nur dort gibt.",
  "ketten": [
   "Aldi",
   "Lidl",
@@ -447,7 +447,8 @@
    "kat": "Snacks & Nüsse",
    "quelle": "o",
    "notiz": "Nüsse & Trockenfrüchte",
-   "es": "o"
+   "es": "o",
+   "at": "o"
   },
   {
    "name": "Snack Day",
@@ -652,7 +653,8 @@
    "kette": "Lidl",
    "kat": "Länderküche",
    "quelle": "o",
-   "notiz": "Italien-Aktionswochen"
+   "notiz": "Italien-Aktionswochen",
+   "at": "o"
   },
   {
    "name": "Eridanous",
@@ -680,7 +682,8 @@
    "name": "Ein gutes Stück Heimat",
    "kette": "Lidl",
    "kat": "Regional",
-   "quelle": "k"
+   "quelle": "k",
+   "at": "o"
   },
   {
    "name": "Deluxe",
@@ -689,7 +692,9 @@
    "seg": "Premium",
    "quelle": "o",
    "notiz": "Inzwischen auch im Dauersortiment",
-   "es": "p"
+   "es": "p",
+   "at": "o",
+   "ch": "o"
   },
   {
    "name": "Coshida",
@@ -730,7 +735,8 @@
    "kat": "Drogerie & Kosmetik",
    "quelle": "o",
    "sub": "Körperpflege",
-   "es": "p"
+   "es": "p",
+   "ch": "o"
   },
   {
    "name": "Dentalux",
@@ -747,7 +753,9 @@
    "kat": "Baby & Kind",
    "quelle": "o",
    "sub": "Windeln & Babypflege",
-   "es": "o"
+   "es": "o",
+   "at": "o",
+   "ch": "o"
   },
   {
    "name": "Playtive",
@@ -766,14 +774,17 @@
    "auch": [
     "Kaufland"
    ],
-   "es": "o"
+   "es": "o",
+   "at": "o",
+   "ch": "o"
   },
   {
    "name": "Silvercrest",
    "kette": "Lidl",
    "kat": "Elektro & Küche",
    "quelle": "o",
-   "es": "o"
+   "es": "o",
+   "ch": "o"
   },
   {
    "name": "Ernesto",
@@ -789,7 +800,9 @@
    "kat": "Mode, Sport & Wohnen",
    "quelle": "o",
    "notiz": "Sport",
-   "es": "o"
+   "es": "o",
+   "at": "o",
+   "ch": "o"
   },
   {
    "name": "Esmara",
@@ -797,7 +810,8 @@
    "kat": "Mode, Sport & Wohnen",
    "quelle": "o",
    "notiz": "Damenmode",
-   "es": "o"
+   "es": "o",
+   "at": "o"
   },
   {
    "name": "Livergy",
@@ -813,7 +827,9 @@
    "kat": "Mode, Sport & Wohnen",
    "quelle": "o",
    "notiz": "Wohnen",
-   "es": "o"
+   "es": "o",
+   "at": "o",
+   "ch": "o"
   },
   {
    "name": "Pepperts",
@@ -1786,13 +1802,15 @@
    "kat": "Drogerie & Kosmetik",
    "quelle": "p",
    "notiz": "Seit 1995",
-   "sub": "Körperpflege"
+   "sub": "Körperpflege",
+   "at": "o"
   },
   {
    "name": "Balea Men",
    "kette": "dm",
    "kat": "Drogerie & Kosmetik",
-   "quelle": "p"
+   "quelle": "p",
+   "at": "o"
   },
   {
    "name": "Alverde",
@@ -1800,21 +1818,24 @@
    "kat": "Drogerie & Kosmetik",
    "quelle": "o",
    "notiz": "Naturkosmetik",
-   "sub": "Naturkosmetik"
+   "sub": "Naturkosmetik",
+   "at": "o"
   },
   {
    "name": "dmBio",
    "kette": "dm",
    "kat": "Bio",
    "quelle": "p",
-   "notiz": "Seit 2015, nach der Trennung von Alnatura"
+   "notiz": "Seit 2015, nach der Trennung von Alnatura",
+   "at": "o"
   },
   {
    "name": "babylove",
    "kette": "dm",
    "kat": "Baby & Kind",
    "quelle": "p",
-   "sub": "Windeln & Babypflege"
+   "sub": "Windeln & Babypflege",
+   "at": "o"
   },
   {
    "name": "Denk mit",
@@ -1822,7 +1843,8 @@
    "kat": "Haushalt & Putzen",
    "quelle": "p",
    "notiz": "Seit 1990",
-   "sub": "Wasch- & Putzmittel"
+   "sub": "Wasch- & Putzmittel",
+   "at": "o"
   },
   {
    "name": "Sun Dance",
@@ -1830,7 +1852,8 @@
    "kat": "Drogerie & Kosmetik",
    "quelle": "p",
    "notiz": "Sonnenschutz",
-   "sub": "Sonnenschutz"
+   "sub": "Sonnenschutz",
+   "at": "o"
   },
   {
    "name": "Mivolis",
@@ -1838,7 +1861,8 @@
    "kat": "Drogerie & Kosmetik",
    "quelle": "o",
    "notiz": "Hieß bis 2019 „Das gesunde Plus“",
-   "sub": "Nahrungsergänzung"
+   "sub": "Nahrungsergänzung",
+   "at": "o"
   },
   {
    "name": "Dontodent",
@@ -1846,21 +1870,24 @@
    "kat": "Drogerie & Kosmetik",
    "quelle": "p",
    "notiz": "Zahnpflege",
-   "sub": "Zahnpflege"
+   "sub": "Zahnpflege",
+   "at": "o"
   },
   {
    "name": "ebelin",
    "kette": "dm",
    "kat": "Drogerie & Kosmetik",
    "quelle": "p",
-   "notiz": "Make-up-Zubehör"
+   "notiz": "Make-up-Zubehör",
+   "at": "o"
   },
   {
    "name": "Profissimo",
    "kette": "dm",
    "kat": "Haushalt & Putzen",
    "quelle": "o",
-   "notiz": "Folien, Beutel, Kerzen"
+   "notiz": "Folien, Beutel, Kerzen",
+   "at": "o"
   },
   {
    "name": "Jessa",
@@ -1868,42 +1895,48 @@
    "kat": "Drogerie & Kosmetik",
    "quelle": "p",
    "notiz": "Damenhygiene",
-   "sub": "Damenhygiene"
+   "sub": "Damenhygiene",
+   "at": "o"
   },
   {
    "name": "SEINZ.",
    "kette": "dm",
    "kat": "Drogerie & Kosmetik",
    "quelle": "p",
-   "notiz": "Männerpflege"
+   "notiz": "Männerpflege",
+   "at": "o"
   },
   {
    "name": "trend !t up",
    "kette": "dm",
    "kat": "Drogerie & Kosmetik",
    "quelle": "p",
-   "notiz": "Make-up"
+   "notiz": "Make-up",
+   "at": "o"
   },
   {
    "name": "Langhaarmädchen",
    "kette": "dm",
    "kat": "Drogerie & Kosmetik",
    "quelle": "p",
-   "notiz": "Haarpflege"
+   "notiz": "Haarpflege",
+   "at": "o"
   },
   {
    "name": "Visiomax",
    "kette": "dm",
    "kat": "Drogerie & Kosmetik",
    "quelle": "o",
-   "notiz": "Kontaktlinsen & Augentropfen"
+   "notiz": "Kontaktlinsen & Augentropfen",
+   "at": "o"
   },
   {
    "name": "Dein Bestes",
    "kette": "dm",
    "kat": "Tiernahrung",
    "quelle": "p",
-   "sub": "Hunde- & Katzenfutter"
+   "sub": "Hunde- & Katzenfutter",
+   "at": "o"
   },
   {
    "name": "Ivorell",
@@ -1911,7 +1944,8 @@
    "kat": "Getränke",
    "quelle": "p",
    "notiz": "Erste dm-Getränkemarke, Mineralwasser",
-   "sub": "Mineralwasser"
+   "sub": "Mineralwasser",
+   "at": "o"
   },
   {
    "name": "Sportness",
@@ -1919,7 +1953,8 @@
    "kat": "Snacks & Nüsse",
    "quelle": "p",
    "notiz": "Sportnahrung",
-   "sub": "Sportnahrung & Protein"
+   "sub": "Sportnahrung & Protein",
+   "at": "o"
   },
   {
    "name": "Alana",
@@ -1932,14 +1967,16 @@
    "name": "SauBär",
    "kette": "dm",
    "kat": "Baby & Kind",
-   "quelle": "p"
+   "quelle": "p",
+   "at": "o"
   },
   {
    "name": "S-quito free",
    "kette": "dm",
    "kat": "Haushalt & Putzen",
    "quelle": "p",
-   "notiz": "Insektenschutz"
+   "notiz": "Insektenschutz",
+   "at": "o"
   },
   {
    "name": "Paradies",
@@ -1947,7 +1984,8 @@
    "kat": "Mode, Sport & Wohnen",
    "quelle": "o",
    "notiz": "Fotogeschenke, Kleber, Batterien",
-   "sub": "Batterien"
+   "sub": "Batterien",
+   "at": "o"
   },
   {
    "name": "Sanft&Sicher",
@@ -1955,7 +1993,8 @@
    "kat": "Haushalt & Putzen",
    "quelle": "o",
    "notiz": "Toilettenpapier, auch feucht",
-   "sub": "Toilettenpapier"
+   "sub": "Toilettenpapier",
+   "at": "o"
   },
   {
    "name": "Isana",
@@ -3004,7 +3043,7 @@
    "es": "p",
    "notiz": "Bier, nur in Spanien",
    "sub": "Bier",
-   "nurEs": true
+   "nur": "es"
   },
   {
    "name": "Karlsquell",
@@ -3014,7 +3053,7 @@
    "es": "p",
    "notiz": "Bier, nur in Spanien",
    "sub": "Bier",
-   "nurEs": true
+   "nur": "es"
   },
   {
    "name": "Special",
@@ -3024,7 +3063,7 @@
    "es": "o",
    "seg": "Premium",
    "notiz": "Gourmet-Linie von Aldi Spanien",
-   "nurEs": true
+   "nur": "es"
   },
   {
    "name": "El Horno",
@@ -3033,7 +3072,7 @@
    "quelle": "o",
    "es": "o",
    "notiz": "Brot und Gebäck bei Aldi Spanien",
-   "nurEs": true
+   "nur": "es"
   },
   {
    "name": "La Tabla",
@@ -3042,7 +3081,7 @@
    "quelle": "o",
    "es": "o",
    "notiz": "Wurst und Käse bei Aldi Spanien",
-   "nurEs": true
+   "nur": "es"
   },
   {
    "name": "Esselt",
@@ -3051,15 +3090,780 @@
    "quelle": "o",
    "es": "o",
    "notiz": "Putzmittel bei Aldi Spanien",
-   "nurEs": true
+   "nur": "es"
+  },
+  {
+   "name": "Zurück zum Ursprung",
+   "kette": "Hofer",
+   "kat": "Bio",
+   "quelle": "p",
+   "at": "p",
+   "nur": "at",
+   "notiz": "Bio-Linie"
+  },
+  {
+   "name": "Choceur",
+   "kette": "Hofer",
+   "kat": "Süßwaren & Eis",
+   "quelle": "p",
+   "at": "p",
+   "nur": "at",
+   "notiz": "Schokolade"
+  },
+  {
+   "name": "Milsani",
+   "kette": "Hofer",
+   "kat": "Milch & Käse",
+   "quelle": "p",
+   "at": "p",
+   "nur": "at"
+  },
+  {
+   "name": "Mamia",
+   "kette": "Hofer",
+   "kat": "Baby & Kind",
+   "quelle": "p",
+   "at": "p",
+   "nur": "at"
+  },
+  {
+   "name": "Back Family",
+   "kette": "Hofer",
+   "kat": "Brot & Backen",
+   "quelle": "p",
+   "at": "p",
+   "nur": "at",
+   "notiz": "Backzutaten"
+  },
+  {
+   "name": "Gourmet Finest Cuisine",
+   "kette": "Hofer",
+   "kat": "Premium & Feinkost",
+   "quelle": "p",
+   "at": "p",
+   "nur": "at",
+   "seg": "Premium"
+  },
+  {
+   "name": "Meine Kuchenwelt",
+   "kette": "Hofer",
+   "kat": "Brot & Backen",
+   "quelle": "p",
+   "at": "p",
+   "nur": "at"
+  },
+  {
+   "name": "Sonnhof",
+   "kette": "Hofer",
+   "kat": "Fleisch, Wurst & Grill",
+   "quelle": "p",
+   "at": "p",
+   "nur": "at",
+   "notiz": "Frischfleisch, seit 2026"
+  },
+  {
+   "name": "Vitaquelle",
+   "kette": "Hofer",
+   "kat": "Getränke",
+   "quelle": "p",
+   "at": "p",
+   "nur": "at",
+   "notiz": "Mineralwasser"
+  },
+  {
+   "name": "Flying Power",
+   "kette": "Hofer",
+   "kat": "Getränke",
+   "quelle": "p",
+   "at": "p",
+   "nur": "at",
+   "notiz": "Energydrink"
+  },
+  {
+   "name": "Genuss 100% aus Österreich",
+   "kette": "Hofer",
+   "kat": "Regional",
+   "quelle": "p",
+   "at": "p",
+   "nur": "at"
+  },
+  {
+   "name": "Billa Bio",
+   "kette": "Billa",
+   "kat": "Bio",
+   "quelle": "o",
+   "at": "o",
+   "nur": "at"
+  },
+  {
+   "name": "Billa Genusswelt",
+   "kette": "Billa",
+   "kat": "Premium & Feinkost",
+   "quelle": "o",
+   "at": "o",
+   "nur": "at",
+   "seg": "Premium"
+  },
+  {
+   "name": "Billa immer gut",
+   "kette": "Billa",
+   "kat": "Vorrat & Gewürze",
+   "quelle": "o",
+   "at": "o",
+   "nur": "at",
+   "notiz": "Standardsortiment"
+  },
+  {
+   "name": "clever",
+   "kette": "Billa",
+   "kat": "Preiseinstieg",
+   "quelle": "o",
+   "at": "o",
+   "nur": "at",
+   "seg": "Preiseinstieg"
+  },
+  {
+   "name": "Da komm' ich her!",
+   "kette": "Billa",
+   "kat": "Regional",
+   "quelle": "o",
+   "at": "o",
+   "nur": "at"
+  },
+  {
+   "name": "FranzLeopold",
+   "kette": "Billa",
+   "kat": "Getränke",
+   "quelle": "o",
+   "at": "o",
+   "nur": "at",
+   "notiz": "Edelbrände und Liköre"
+  },
+  {
+   "name": "Free",
+   "kette": "Billa",
+   "kat": "Frei von",
+   "quelle": "o",
+   "at": "o",
+   "nur": "at",
+   "notiz": "v. a. laktosefrei"
+  },
+  {
+   "name": "Full Speed",
+   "kette": "Billa",
+   "kat": "Getränke",
+   "quelle": "o",
+   "at": "o",
+   "nur": "at",
+   "notiz": "Energydrinks"
+  },
+  {
+   "name": "Hofstädter",
+   "kette": "Billa",
+   "kat": "Fleisch, Wurst & Grill",
+   "quelle": "o",
+   "at": "o",
+   "nur": "at"
+  },
+  {
+   "name": "Ja! Natürlich",
+   "kette": "Billa",
+   "kat": "Bio",
+   "quelle": "o",
+   "at": "o",
+   "nur": "at"
+  },
+  {
+   "name": "Larsini",
+   "kette": "Billa",
+   "kat": "Getränke",
+   "quelle": "o",
+   "at": "o",
+   "nur": "at",
+   "notiz": "Weincocktails"
+  },
+  {
+   "name": "Omis Schmankerl",
+   "kette": "Billa",
+   "kat": "Fertiggerichte & To-go",
+   "quelle": "o",
+   "at": "o",
+   "nur": "at"
+  },
+  {
+   "name": "Billa Simply Good",
+   "kette": "Billa",
+   "kat": "Fertiggerichte & To-go",
+   "quelle": "o",
+   "at": "o",
+   "nur": "at",
+   "notiz": "Bowls und Salate"
+  },
+  {
+   "name": "Tonis Freilandeier",
+   "kette": "Billa",
+   "kat": "Regional",
+   "quelle": "o",
+   "at": "o",
+   "nur": "at",
+   "notiz": "Eier"
+  },
+  {
+   "name": "Vegavita",
+   "kette": "Billa",
+   "kat": "Vegan & Veggie",
+   "quelle": "o",
+   "at": "o",
+   "nur": "at"
+  },
+  {
+   "name": "Wegenstein",
+   "kette": "Billa",
+   "kat": "Getränke",
+   "quelle": "o",
+   "at": "o",
+   "nur": "at",
+   "notiz": "Wein"
+  },
+  {
+   "name": "Die Wunderlinge",
+   "kette": "Billa",
+   "kat": "Obst & Gemüse",
+   "quelle": "o",
+   "at": "o",
+   "nur": "at",
+   "notiz": "Obst und Gemüse mit Schönheitsfehlern"
+  },
+  {
+   "name": "ZooRoyal",
+   "kette": "Billa",
+   "kat": "Tiernahrung",
+   "quelle": "o",
+   "at": "o",
+   "nur": "at"
+  },
+  {
+   "name": "Spar Qualitätsmarke",
+   "kette": "Spar",
+   "kat": "Vorrat & Gewürze",
+   "quelle": "o",
+   "at": "o",
+   "nur": "at"
+  },
+  {
+   "name": "Spar Natur*pur",
+   "kette": "Spar",
+   "kat": "Bio",
+   "quelle": "o",
+   "at": "o",
+   "nur": "at"
+  },
+  {
+   "name": "S-Budget",
+   "kette": "Spar",
+   "kat": "Preiseinstieg",
+   "quelle": "o",
+   "at": "o",
+   "nur": "at",
+   "seg": "Preiseinstieg"
+  },
+  {
+   "name": "Tann",
+   "kette": "Spar",
+   "kat": "Fleisch, Wurst & Grill",
+   "quelle": "o",
+   "at": "o",
+   "nur": "at"
+  },
+  {
+   "name": "Spar Premium",
+   "kette": "Spar",
+   "kat": "Premium & Feinkost",
+   "quelle": "o",
+   "at": "o",
+   "nur": "at",
+   "seg": "Premium"
+  },
+  {
+   "name": "Despar",
+   "kette": "Spar",
+   "kat": "Länderküche",
+   "quelle": "o",
+   "at": "o",
+   "nur": "at",
+   "notiz": "italienische Spezialitäten"
+  },
+  {
+   "name": "Spar Vital",
+   "kette": "Spar",
+   "kat": "Vorrat & Gewürze",
+   "quelle": "o",
+   "at": "o",
+   "nur": "at"
+  },
+  {
+   "name": "Spar Veggie",
+   "kette": "Spar",
+   "kat": "Vegan & Veggie",
+   "quelle": "o",
+   "at": "o",
+   "nur": "at"
+  },
+  {
+   "name": "Spar enjoy",
+   "kette": "Spar",
+   "kat": "Fertiggerichte & To-go",
+   "quelle": "o",
+   "at": "o",
+   "nur": "at"
+  },
+  {
+   "name": "Spar free from",
+   "kette": "Spar",
+   "kat": "Frei von",
+   "quelle": "o",
+   "at": "o",
+   "nur": "at"
+  },
+  {
+   "name": "Spar BBQ",
+   "kette": "Spar",
+   "kat": "Fleisch, Wurst & Grill",
+   "quelle": "o",
+   "at": "o",
+   "nur": "at"
+  },
+  {
+   "name": "Spar wie früher",
+   "kette": "Spar",
+   "kat": "Obst & Gemüse",
+   "quelle": "o",
+   "at": "o",
+   "nur": "at"
+  },
+  {
+   "name": "Spar Feine Küche",
+   "kette": "Spar",
+   "kat": "Fertiggerichte & To-go",
+   "quelle": "o",
+   "at": "o",
+   "nur": "at"
+  },
+  {
+   "name": "Weingut Schloss Fels",
+   "kette": "Spar",
+   "kat": "Getränke",
+   "quelle": "o",
+   "at": "o",
+   "nur": "at",
+   "notiz": "Wein"
+  },
+  {
+   "name": "Regio",
+   "kette": "Spar",
+   "kat": "Kaffee & Tee",
+   "quelle": "o",
+   "at": "o",
+   "nur": "at"
+  },
+  {
+   "name": "Simpex",
+   "kette": "Spar",
+   "kat": "Haushalt & Putzen",
+   "quelle": "o",
+   "at": "o",
+   "nur": "at"
+  },
+  {
+   "name": "Splendid",
+   "kette": "Spar",
+   "kat": "Haushalt & Putzen",
+   "quelle": "o",
+   "at": "o",
+   "nur": "at",
+   "notiz": "Putzmittel"
+  },
+  {
+   "name": "Beauty Kiss",
+   "kette": "Spar",
+   "kat": "Drogerie & Kosmetik",
+   "quelle": "o",
+   "at": "o",
+   "nur": "at"
+  },
+  {
+   "name": "Sun Kiss",
+   "kette": "Spar",
+   "kat": "Drogerie & Kosmetik",
+   "quelle": "o",
+   "at": "o",
+   "nur": "at",
+   "notiz": "Sonnenschutz"
+  },
+  {
+   "name": "Denta Kiss",
+   "kette": "Spar",
+   "kat": "Drogerie & Kosmetik",
+   "quelle": "o",
+   "at": "o",
+   "nur": "at",
+   "notiz": "Zahnpflege"
+  },
+  {
+   "name": "Lovely",
+   "kette": "Spar",
+   "kat": "Haushalt & Putzen",
+   "quelle": "o",
+   "at": "o",
+   "nur": "at",
+   "notiz": "Hygienepapier"
+  },
+  {
+   "name": "Pamina",
+   "kette": "Spar",
+   "kat": "Drogerie & Kosmetik",
+   "quelle": "o",
+   "at": "o",
+   "nur": "at",
+   "notiz": "Damenhygiene"
+  },
+  {
+   "name": "Pascarel",
+   "kette": "Spar",
+   "kat": "Mode, Sport & Wohnen",
+   "quelle": "o",
+   "at": "o",
+   "nur": "at",
+   "notiz": "Wäsche"
+  },
+  {
+   "name": "Rubin",
+   "kette": "Spar",
+   "kat": "Mode, Sport & Wohnen",
+   "quelle": "o",
+   "at": "o",
+   "nur": "at",
+   "notiz": "Handtücher"
+  },
+  {
+   "name": "Scotty",
+   "kette": "Spar",
+   "kat": "Tiernahrung",
+   "quelle": "o",
+   "at": "o",
+   "nur": "at"
+  },
+  {
+   "name": "Molly",
+   "kette": "Spar",
+   "kat": "Tiernahrung",
+   "quelle": "o",
+   "at": "o",
+   "nur": "at"
+  },
+  {
+   "name": "Fiffy",
+   "kette": "Spar",
+   "kat": "Tiernahrung",
+   "quelle": "o",
+   "at": "o",
+   "nur": "at"
+  },
+  {
+   "name": "Pretty Baby",
+   "kette": "Spar",
+   "kat": "Baby & Kind",
+   "quelle": "o",
+   "at": "o",
+   "nur": "at"
+  },
+  {
+   "name": "Barbecue",
+   "kette": "Spar",
+   "kat": "Werkzeug & Garten",
+   "quelle": "o",
+   "at": "o",
+   "nur": "at",
+   "notiz": "Griller und Zubehör"
+  },
+  {
+   "name": "Wiesentaler",
+   "kette": "Lidl",
+   "kat": "Fleisch, Wurst & Grill",
+   "quelle": "o",
+   "at": "o",
+   "nur": "at",
+   "notiz": "Aufschnitt"
+  },
+  {
+   "name": "Alpengut",
+   "kette": "Lidl",
+   "kat": "Milch & Käse",
+   "quelle": "o",
+   "at": "o",
+   "nur": "at"
+  },
+  {
+   "name": "M-Budget",
+   "kette": "Migros",
+   "kat": "Preiseinstieg",
+   "quelle": "p",
+   "ch": "p",
+   "nur": "ch",
+   "seg": "Preiseinstieg"
+  },
+  {
+   "name": "M-Classic",
+   "kette": "Migros",
+   "kat": "Vorrat & Gewürze",
+   "quelle": "p",
+   "ch": "p",
+   "nur": "ch",
+   "notiz": "Standardsortiment"
+  },
+  {
+   "name": "Migros Bio",
+   "kette": "Migros",
+   "kat": "Bio",
+   "quelle": "p",
+   "ch": "p",
+   "nur": "ch"
+  },
+  {
+   "name": "Migros Sélection",
+   "kette": "Migros",
+   "kat": "Premium & Feinkost",
+   "quelle": "p",
+   "ch": "p",
+   "nur": "ch",
+   "seg": "Premium"
+  },
+  {
+   "name": "Heidi",
+   "kette": "Migros",
+   "kat": "Milch & Käse",
+   "quelle": "p",
+   "ch": "p",
+   "nur": "ch",
+   "notiz": "Bergmilch"
+  },
+  {
+   "name": "Anna's Best",
+   "kette": "Migros",
+   "kat": "Fertiggerichte & To-go",
+   "quelle": "p",
+   "ch": "p",
+   "nur": "ch"
+  },
+  {
+   "name": "Frey",
+   "kette": "Migros",
+   "kat": "Süßwaren & Eis",
+   "quelle": "p",
+   "ch": "p",
+   "nur": "ch",
+   "notiz": "Schokolade"
+  },
+  {
+   "name": "Farmer",
+   "kette": "Migros",
+   "kat": "Snacks & Nüsse",
+   "quelle": "p",
+   "ch": "p",
+   "nur": "ch",
+   "notiz": "Müesliriegel"
+  },
+  {
+   "name": "Blévita",
+   "kette": "Migros",
+   "kat": "Brot & Backen",
+   "quelle": "p",
+   "ch": "p",
+   "nur": "ch",
+   "notiz": "Cracker"
+  },
+  {
+   "name": "Total",
+   "kette": "Migros",
+   "kat": "Haushalt & Putzen",
+   "quelle": "p",
+   "ch": "p",
+   "nur": "ch",
+   "notiz": "Waschmittel"
+  },
+  {
+   "name": "Aproz",
+   "kette": "Migros",
+   "kat": "Getränke",
+   "quelle": "p",
+   "ch": "p",
+   "nur": "ch",
+   "notiz": "Mineralwasser"
+  },
+  {
+   "name": "Handy",
+   "kette": "Migros",
+   "kat": "Haushalt & Putzen",
+   "quelle": "p",
+   "ch": "p",
+   "nur": "ch",
+   "notiz": "Geschirrspülmittel"
+  },
+  {
+   "name": "Naturaplan",
+   "kette": "Coop",
+   "kat": "Bio",
+   "quelle": "o",
+   "ch": "o",
+   "nur": "ch"
+  },
+  {
+   "name": "Naturafarm",
+   "kette": "Coop",
+   "kat": "Fleisch, Wurst & Grill",
+   "quelle": "o",
+   "ch": "o",
+   "nur": "ch"
+  },
+  {
+   "name": "Oecoplan",
+   "kette": "Coop",
+   "kat": "Haushalt & Putzen",
+   "quelle": "o",
+   "ch": "o",
+   "nur": "ch"
+  },
+  {
+   "name": "Naturaline",
+   "kette": "Coop",
+   "kat": "Mode, Sport & Wohnen",
+   "quelle": "o",
+   "ch": "o",
+   "nur": "ch",
+   "notiz": "Textilien und Kosmetik"
+  },
+  {
+   "name": "Pro Montagna",
+   "kette": "Coop",
+   "kat": "Regional",
+   "quelle": "o",
+   "ch": "o",
+   "nur": "ch",
+   "notiz": "aus den Bergregionen"
+  },
+  {
+   "name": "Karma",
+   "kette": "Coop",
+   "kat": "Vegan & Veggie",
+   "quelle": "o",
+   "ch": "o",
+   "nur": "ch"
+  },
+  {
+   "name": "Ünique",
+   "kette": "Coop",
+   "kat": "Obst & Gemüse",
+   "quelle": "o",
+   "ch": "o",
+   "nur": "ch",
+   "notiz": "Obst und Gemüse mit Schönheitsfehlern"
+  },
+  {
+   "name": "Prix Garantie",
+   "kette": "Coop",
+   "kat": "Preiseinstieg",
+   "quelle": "p",
+   "ch": "p",
+   "nur": "ch",
+   "seg": "Preiseinstieg"
+  },
+  {
+   "name": "Qualité & Prix",
+   "kette": "Coop",
+   "kat": "Vorrat & Gewürze",
+   "quelle": "p",
+   "ch": "p",
+   "nur": "ch",
+   "notiz": "wird bis 2028 in Coop umbenannt"
+  },
+  {
+   "name": "Betty Bossi",
+   "kette": "Coop",
+   "kat": "Fertiggerichte & To-go",
+   "quelle": "p",
+   "ch": "p",
+   "nur": "ch"
+  },
+  {
+   "name": "Swiss Alpina",
+   "kette": "Coop",
+   "kat": "Getränke",
+   "quelle": "p",
+   "ch": "p",
+   "nur": "ch",
+   "notiz": "Mineralwasser"
+  },
+  {
+   "name": "Denner",
+   "kette": "Denner",
+   "kat": "Vorrat & Gewürze",
+   "quelle": "p",
+   "ch": "p",
+   "nur": "ch"
+  },
+  {
+   "name": "Primess",
+   "kette": "Denner",
+   "kat": "Premium & Feinkost",
+   "quelle": "p",
+   "ch": "p",
+   "nur": "ch",
+   "notiz": "Festtagslinie",
+   "seg": "Premium"
+  },
+  {
+   "name": "Retour aux sources",
+   "kette": "Aldi",
+   "kat": "Bio",
+   "quelle": "p",
+   "ch": "p",
+   "nur": "ch",
+   "notiz": "Aldi Suisse"
+  },
+  {
+   "name": "Saveurs Suisses",
+   "kette": "Aldi",
+   "kat": "Regional",
+   "quelle": "p",
+   "ch": "p",
+   "nur": "ch",
+   "notiz": "Aldi Suisse"
   }
  ],
- "ketten_es": [
-  "Eroski",
-  "Mercadona",
-  "BM",
-  "Carrefour",
-  "Dia",
-  "Alcampo"
- ]
+ "laender": {
+  "es": {
+   "ketten": [
+    "Eroski",
+    "Mercadona",
+    "BM",
+    "Carrefour",
+    "Dia",
+    "Alcampo"
+   ]
+  },
+  "at": {
+   "ketten": [
+    "Hofer",
+    "Billa",
+    "Spar"
+   ]
+  },
+  "ch": {
+   "ketten": [
+    "Migros",
+    "Coop",
+    "Denner"
+   ]
+  }
+ }
 }
