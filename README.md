@@ -100,9 +100,9 @@ Manche Marken stehen bei zwei Ketten desselben Konzerns im Regal (Lidl und Kaufl
 
 Ein eigener Fragetyp zeigt drei Eigenmarken und eine Herstellermarke, die man im Regal leicht für eine Eigenmarke hält (JUMA, acao, FOQUS, Wostok, Hülsenreich …). Bewusst nur wenig bekannte Marken. Die Liste `HERST` steht in `index.html`, mit Kategorie und, wo bekannt, dem Hersteller. Je Team kommt der Typ höchstens einmal je sechs Fragen. Für `#sanse`-Teams ist er abgeschaltet, weil die Liste deutsche Marken enthält.
 
-## Länder (Test auf /beta)
+## Länder
 
-Mit `const LAENDER=true;` (setzt `build.py` nur für /beta) trägt jeder Spieler und jedes Team im Kopf eine Flagge: 🇩🇪, 🇦🇹, 🇨🇭, 🇪🇸, 🇳🇱, 🇧🇪, 🇱🇺, 🇫🇷, 🇩🇰, 🇳🇴, 🇸🇪, 🇫🇮, 🇵🇹, 🇵🇱, 🇨🇿, 🇮🇹, 🏴󠁧󠁢󠁥󠁮󠁧󠁿, 🏴󠁧󠁢󠁳󠁣󠁴󠁿, 🏴󠁧󠁢󠁷󠁬󠁳󠁿 oder 🇮🇪; Antippen wechselt der Reihe nach. Wer eine ausländische Flagge trägt, bekommt Fragen zu Marken, die es dort gibt:
+Mit `const LAENDER=true;` (Hauptseite und /beta; /solo bleibt ohne Länder) trägt jeder Spieler und jedes Team im Kopf eine Flagge: 🇩🇪, 🇦🇹, 🇨🇭, 🇪🇸, 🇳🇱, 🇧🇪, 🇱🇺, 🇫🇷, 🇩🇰, 🇳🇴, 🇸🇪, 🇫🇮, 🇵🇹, 🇵🇱, 🇨🇿, 🇮🇹, 🏴󠁧󠁢󠁥󠁮󠁧󠁿, 🏴󠁧󠁢󠁳󠁣󠁴󠁿, 🏴󠁧󠁢󠁷󠁬󠁳󠁿 oder 🇮🇪; Antippen wechselt der Reihe nach. Wer eine ausländische Flagge trägt, bekommt Fragen zu Marken, die es dort gibt:
 
 - 🇦🇹 Hofer, Billa, Spar, Penny, BIPA, MPreis sowie Lidl und dm Österreich
 - 🇨🇭 Migros, Coop, Denner, Spar, Volg sowie Lidl und Aldi Suisse
