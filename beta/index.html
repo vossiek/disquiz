@@ -34,6 +34,9 @@ h1,h2,.cond{font-family:"Barlow Condensed",Barlow,sans-serif}
 .pl.ed .lgb{background:none;border:1px solid rgba(255,255,255,.5);border-radius:4px;color:#fff;font:700 11px/1 Barlow;padding:3px 4px;margin-right:4px;cursor:pointer}
 .tr2{display:block;margin-top:4px;font-size:.85em;font-weight:500;font-style:italic;opacity:.85}.muted .tr2{font-size:1em}
 .pl.ed .fl{background:none;border:0;padding:0 2px 0 0;cursor:pointer;font:inherit;font-size:1.2em}
+.plist{display:grid;gap:8px}.prow{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr) 44px;grid-template-areas:"n l x" "a b .";gap:6px;align-items:center;padding:8px;border-radius:8px;background:rgba(0,0,0,.07)}.prow .pn{grid-area:n;min-width:0}.prow .pland{grid-area:l}.prow .plg{grid-area:a}.prow .plg2{grid-area:b}.prow .px{grid-area:x}.prow select{min-width:0;width:100%;padding:8px 4px 8px 6px}.prow .plg2 option[value=""]{color:#77756b}
+@media(min-width:700px){.prow{grid-template-columns:minmax(0,1.3fr) minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr) 44px;grid-template-areas:"n l a b x"}}
+.px{width:44px;height:44px;border:2px solid currentColor;border-radius:4px;background:none;color:inherit;font:600 22px/1 Barlow;cursor:pointer}.padd{justify-self:start}.phint{margin:0}
 .kohint{margin:0;padding:8px 12px;border:1px dashed currentColor;border-radius:8px;opacity:.75;font-size:.92em}
 .pl.add{background:transparent;color:#17171a;border:2px dashed #17171a;font:600 16px Barlow;cursor:pointer;min-height:40px;align-items:center}.pl.add .jk{color:#17171a;border-color:#17171a}
 .syl{display:block;font:800 24px/1.1 "Barlow Condensed"}.opt .muted{display:block;font-size:14px}.opt.right .muted,.opt.wrong .muted{color:#fff}.gap{display:inline-block;min-width:1.9em;padding:0 .12em;margin:0 .12em;border:2px dashed var(--y);border-radius:4px;color:var(--y);text-align:center;line-height:1}
@@ -423,6 +426,9 @@ const LANG={
  de:{name:'Deutsch',code:'DE'},
  es:{name:'Español',code:'ES',
   ui:{
+  "Spieler oder Teams":"Jugadores o equipos",
+  "2. Sprache":"2.º idioma",
+  "Je Spieler oder Team: Name, Land, in dem eingekauft wird, und Sprache der Fragen, für gemischte Teams auch eine zweite. Die Ketten wählst du unten je Land.":"Para cada jugador o equipo: nombre, país donde compra e idioma de las preguntas; para equipos mixtos, también un segundo. Las cadenas se eligen abajo, por país.",
   "Spiel abbrechen":"Abandonar partida",
   "Spiel wirklich abbrechen? Der Punktestand geht verloren.":"¿Seguro que quieres abandonar la partida? Se perderá la puntuación.",
   "Ich möchte Neuigkeiten und Angebote von DisQuiz per E-Mail bekommen. Das ist freiwillig und lässt sich jederzeit abbestellen.":"Quiero recibir novedades y ofertas de DisQuiz por correo electrónico. Es voluntario y puedo darme de baja en cualquier momento.",
@@ -480,7 +486,6 @@ const LANG={
   "Sprache der Fragen":"Idioma de las preguntas",
   "50:50-Joker noch verfügbar":"Comodín 50:50 disponible",
   "Tausch-Joker noch verfügbar":"Comodín de cambio disponible",
-  "antippen zum Wechseln":"toca para cambiar",
   "Land von":"País de",
   "Sprache von":"Idioma de",
   "Name von Spieler oder Team":"Nombre del jugador o equipo",
@@ -495,14 +500,12 @@ const LANG={
   "Wie gut kennst du die Eigenmarken?":"¿Cuánto sabes de marcas blancas?",
   "{n} Spieler oder Teams am Start":"{n} jugadores o equipos en juego",
   "<div class=\"reveal\"><b>Du bist abgemeldet.</b> Dein Konto bleibt bestehen. Allein und zu zweit spielst du ohne Anmeldung weiter. Für drei oder mehr Spieler oder Teams schickst du dir einfach wieder einen Link, ein Passwort brauchst du nicht.</div>":"<div class=\"reveal\"><b>Has cerrado sesión.</b> Tu cuenta se mantiene. Solo o en pareja sigues jugando sin cuenta. Para tres o más jugadores o equipos, pide otro enlace; no hace falta contraseña.</div>",
-  "Spieler oder Teams fügst du oben im gelben Band hinzu, umbenennen geht per Klick auf den Namen.":"Los jugadores o equipos se añaden arriba, en la franja amarilla; para cambiar el nombre, toca sobre él.",
   "Allein und zu zweit ohne Anmeldung, ab drei mit kostenlosem Konto.":"Solo o en pareja sin cuenta; a partir de tres, con cuenta gratuita.",
   "Statt „Nenne 3“ gibt es die Lückensilbe.":"En lugar de «Di 3» se juega a la sílaba perdida.",
-  "Die Flagge zeigt, wo jemand einkauft, antippen wechselt ({flags}). Die Ketten wählst du unten je Land. Daneben stellst du die Sprache der Fragen ein, für gemischte Teams auch zwei.":"La bandera indica dónde compra cada uno; tócala para cambiarla ({flags}). Las cadenas se eligen abajo, por país. Al lado se elige el idioma de las preguntas; para equipos mixtos, también dos.",
   "Optionen":"Opciones",
   "<b>K.-o.-Modus</b>: Nach jeder Etappe fliegt das letzte Team raus, bei Gleichstand hinten entscheidet ein Stechen. Die letzten zwei spielen das Finale, am Ende mit je einer Master-Frage.":"<b>Modo eliminatoria</b>: tras cada etapa queda fuera el último equipo; si hay empate abajo, se desempata. Los dos últimos juegan la final, que termina con una pregunta máster para cada uno.",
-  "<b>K.-o.-Turnier</b> ab 5 Spielern oder Teams mit kostenlosem Konto: Nach jeder Etappe fliegt das letzte Team raus, bis zwei im Finale stehen. Noch {more} oben im gelben Band hinzufügen.":"<b>Torneo eliminatorio</b> a partir de 5 jugadores o equipos con cuenta gratuita: tras cada etapa queda fuera el último equipo, hasta que dos llegan a la final. Añade {more} más arriba, en la franja amarilla.",
-  "<b>K.-o.-Turnier</b> ab 5 Spielern oder Teams: Nach jeder Etappe fliegt das letzte Team raus, bis zwei im Finale stehen. Noch {more} oben im gelben Band hinzufügen.":"<b>Torneo eliminatorio</b> a partir de 5 jugadores o equipos: tras cada etapa queda fuera el último equipo, hasta que dos llegan a la final. Añade {more} más arriba, en la franja amarilla.",
+  "<b>K.-o.-Turnier</b> ab 5 Spielern oder Teams mit kostenlosem Konto: Nach jeder Etappe fliegt das letzte Team raus, bis zwei im Finale stehen. Noch {more} hinzufügen.":"<b>Torneo eliminatorio</b> a partir de 5 jugadores o equipos con cuenta gratuita: tras cada etapa queda fuera el último equipo, hasta que dos llegan a la final. Añade {more} más.",
+  "<b>K.-o.-Turnier</b> ab 5 Spielern oder Teams: Nach jeder Etappe fliegt das letzte Team raus, bis zwei im Finale stehen. Noch {more} hinzufügen.":"<b>Torneo eliminatorio</b> a partir de 5 jugadores o equipos: tras cada etapa queda fuera el último equipo, hasta que dos llegan a la final. Añade {more} más.",
   "Master-Frage":"Pregunta máster",
   "Master-Runde":"Ronda máster",
   "Zum Schluss ordnest du mehrere Marken ihren Ketten zu.":"Al final asignas varias marcas a su cadena.",
@@ -574,7 +577,7 @@ const LANG={
   "Nochmal":"Otra vez",
   "Ergebnis teilen":"Compartir resultado",
   "Zu zweit wird es erst richtig gut":"En pareja es mucho mejor",
-  "Einen zweiten Spieler legst du oben im gelben Band an, ohne Anmeldung. Ab drei Spielern kommt „Nenne 3“ dazu.":"Añade un segundo jugador arriba, en la franja amarilla, sin cuenta. A partir de tres jugadores se suma «Di 3».",
+  "Mit „Zu zweit spielen“ kommt ein zweiter Spieler dazu, ohne Anmeldung. Ab drei Spielern kommt „Nenne 3“ dazu.":"Con «Jugar en pareja» se suma un segundo jugador, sin cuenta. A partir de tres jugadores se suma «Di 3».",
   "Zu zweit spielen":"Jugar en pareja",
   "Spieler 2":"Jugador 2",
   "Kopiert":"Copiado",
@@ -644,6 +647,9 @@ const LANG={
  },
  fr:{name:"Français",code:"FR",
   ui:{
+  "Spieler oder Teams":"Joueurs ou équipes",
+  "2. Sprache":"2e langue",
+  "Je Spieler oder Team: Name, Land, in dem eingekauft wird, und Sprache der Fragen, für gemischte Teams auch eine zweite. Die Ketten wählst du unten je Land.":"Pour chaque joueur ou équipe : nom, pays où il fait ses courses et langue des questions, et pour les équipes mixtes une deuxième. Les chaînes se choisissent plus bas, par pays.",
   "Spiel abbrechen":"Abandonner la partie",
   "Spiel wirklich abbrechen? Der Punktestand geht verloren.":"Vraiment abandonner la partie ? Les scores seront perdus.",
   "Ich möchte Neuigkeiten und Angebote von DisQuiz per E-Mail bekommen. Das ist freiwillig und lässt sich jederzeit abbestellen.":"Je souhaite recevoir les nouveautés et offres de DisQuiz par e-mail. C’est facultatif et je peux me désabonner à tout moment.",
@@ -701,7 +707,6 @@ const LANG={
   "Sprache der Fragen":"Langue des questions",
   "50:50-Joker noch verfügbar":"Joker 50:50 encore disponible",
   "Tausch-Joker noch verfügbar":"Joker d’échange encore disponible",
-  "antippen zum Wechseln":"touche pour changer",
   "Land von":"Pays de",
   "Sprache von":"Langue de",
   "Name von Spieler oder Team":"Nom du joueur ou de l’équipe",
@@ -716,14 +721,12 @@ const LANG={
   "Wie gut kennst du die Eigenmarken?":"Connais-tu bien les marques propres ?",
   "{n} Spieler oder Teams am Start":"{n} joueurs ou équipes en jeu",
   "<div class=\"reveal\"><b>Du bist abgemeldet.</b> Dein Konto bleibt bestehen. Allein und zu zweit spielst du ohne Anmeldung weiter. Für drei oder mehr Spieler oder Teams schickst du dir einfach wieder einen Link, ein Passwort brauchst du nicht.</div>":"<div class=\"reveal\"><b>Tu es déconnecté.</b> Ton compte est conservé. Seul ou à deux, tu continues sans connexion. Pour trois joueurs ou équipes ou plus, demande simplement un nouveau lien ; pas besoin de mot de passe.</div>",
-  "Spieler oder Teams fügst du oben im gelben Band hinzu, umbenennen geht per Klick auf den Namen.":"Ajoute les joueurs ou équipes en haut, dans la bande jaune ; pour renommer, touche le nom.",
   "Allein und zu zweit ohne Anmeldung, ab drei mit kostenlosem Konto.":"Seul ou à deux sans compte, dès trois avec un compte gratuit.",
   "Statt „Nenne 3“ gibt es die Lückensilbe.":"À la place de « Cite 3 », on joue à la syllabe manquante.",
-  "Die Flagge zeigt, wo jemand einkauft, antippen wechselt ({flags}). Die Ketten wählst du unten je Land. Daneben stellst du die Sprache der Fragen ein, für gemischte Teams auch zwei.":"Le drapeau indique où chacun fait ses courses ; touche-le pour changer ({flags}). Les chaînes se choisissent plus bas, par pays. À côté, tu règles la langue des questions ; pour les équipes mixtes, aussi deux.",
   "Optionen":"Options",
   "<b>K.-o.-Modus</b>: Nach jeder Etappe fliegt das letzte Team raus, bei Gleichstand hinten entscheidet ein Stechen. Die letzten zwei spielen das Finale, am Ende mit je einer Master-Frage.":"<b>Mode élimination</b> : après chaque étape, la dernière équipe sort ; en cas d’égalité en bas, un barrage décide. Les deux dernières jouent la finale, qui se termine par une question master chacune.",
-  "<b>K.-o.-Turnier</b> ab 5 Spielern oder Teams mit kostenlosem Konto: Nach jeder Etappe fliegt das letzte Team raus, bis zwei im Finale stehen. Noch {more} oben im gelben Band hinzufügen.":"<b>Tournoi à élimination</b> dès 5 joueurs ou équipes avec un compte gratuit : après chaque étape, la dernière équipe sort, jusqu’à ce que deux soient en finale. Ajoute-en encore {more} en haut, dans la bande jaune.",
-  "<b>K.-o.-Turnier</b> ab 5 Spielern oder Teams: Nach jeder Etappe fliegt das letzte Team raus, bis zwei im Finale stehen. Noch {more} oben im gelben Band hinzufügen.":"<b>Tournoi à élimination</b> dès 5 joueurs ou équipes : après chaque étape, la dernière équipe sort, jusqu’à ce que deux soient en finale. Ajoute-en encore {more} en haut, dans la bande jaune.",
+  "<b>K.-o.-Turnier</b> ab 5 Spielern oder Teams mit kostenlosem Konto: Nach jeder Etappe fliegt das letzte Team raus, bis zwei im Finale stehen. Noch {more} hinzufügen.":"<b>Tournoi à élimination</b> dès 5 joueurs ou équipes avec un compte gratuit : après chaque étape, la dernière équipe sort, jusqu’à ce que deux soient en finale. Ajoute-en encore {more}.",
+  "<b>K.-o.-Turnier</b> ab 5 Spielern oder Teams: Nach jeder Etappe fliegt das letzte Team raus, bis zwei im Finale stehen. Noch {more} hinzufügen.":"<b>Tournoi à élimination</b> dès 5 joueurs ou équipes : après chaque étape, la dernière équipe sort, jusqu’à ce que deux soient en finale. Ajoute-en encore {more}.",
   "Master-Frage":"Question master",
   "Master-Runde":"Manche master",
   "Zum Schluss ordnest du mehrere Marken ihren Ketten zu.":"À la fin, tu attribues plusieurs marques à leur chaîne.",
@@ -795,7 +798,7 @@ const LANG={
   "Nochmal":"Rejouer",
   "Ergebnis teilen":"Partager le résultat",
   "Zu zweit wird es erst richtig gut":"À deux, c’est bien mieux",
-  "Einen zweiten Spieler legst du oben im gelben Band an, ohne Anmeldung. Ab drei Spielern kommt „Nenne 3“ dazu.":"Ajoute un deuxième joueur en haut, dans la bande jaune, sans compte. Dès trois joueurs, « Cite 3 » s’ajoute.",
+  "Mit „Zu zweit spielen“ kommt ein zweiter Spieler dazu, ohne Anmeldung. Ab drei Spielern kommt „Nenne 3“ dazu.":"Avec « Jouer à deux », un deuxième joueur s’ajoute, sans compte. Dès trois joueurs, « Cite 3 » s’ajoute.",
   "Zu zweit spielen":"Jouer à deux",
   "Spieler 2":"Joueur 2",
   "Kopiert":"Copié",
@@ -830,6 +833,9 @@ const LANG={
  },
  it:{name:"Italiano",code:"IT",
   ui:{
+  "Spieler oder Teams":"Giocatori o squadre",
+  "2. Sprache":"2ª lingua",
+  "Je Spieler oder Team: Name, Land, in dem eingekauft wird, und Sprache der Fragen, für gemischte Teams auch eine zweite. Die Ketten wählst du unten je Land.":"Per ogni giocatore o squadra: nome, paese in cui fa la spesa e lingua delle domande; per squadre miste anche una seconda. Le catene si scelgono più sotto, per paese.",
   "Spiel abbrechen":"Interrompi partita",
   "Spiel wirklich abbrechen? Der Punktestand geht verloren.":"Vuoi davvero interrompere la partita? Il punteggio andrà perso.",
   "Ich möchte Neuigkeiten und Angebote von DisQuiz per E-Mail bekommen. Das ist freiwillig und lässt sich jederzeit abbestellen.":"Desidero ricevere novità e offerte di DisQuiz via e-mail. È facoltativo e posso disiscrivermi in qualsiasi momento.",
@@ -887,7 +893,6 @@ const LANG={
   "Sprache der Fragen":"Lingua delle domande",
   "50:50-Joker noch verfügbar":"Jolly 50:50 ancora disponibile",
   "Tausch-Joker noch verfügbar":"Jolly cambio ancora disponibile",
-  "antippen zum Wechseln":"tocca per cambiare",
   "Land von":"Paese di",
   "Sprache von":"Lingua di",
   "Name von Spieler oder Team":"Nome del giocatore o della squadra",
@@ -902,14 +907,12 @@ const LANG={
   "Wie gut kennst du die Eigenmarken?":"Quanto conosci i marchi propri?",
   "{n} Spieler oder Teams am Start":"{n} giocatori o squadre in gara",
   "<div class=\"reveal\"><b>Du bist abgemeldet.</b> Dein Konto bleibt bestehen. Allein und zu zweit spielst du ohne Anmeldung weiter. Für drei oder mehr Spieler oder Teams schickst du dir einfach wieder einen Link, ein Passwort brauchst du nicht.</div>":"<div class=\"reveal\"><b>Sei uscito.</b> Il tuo account resta. Da solo o in due continui senza accesso. Per tre o più giocatori o squadre richiedi semplicemente un nuovo link; la password non serve.</div>",
-  "Spieler oder Teams fügst du oben im gelben Band hinzu, umbenennen geht per Klick auf den Namen.":"Aggiungi giocatori o squadre in alto, nella fascia gialla; per rinominarli tocca il nome.",
   "Allein und zu zweit ohne Anmeldung, ab drei mit kostenlosem Konto.":"Da soli o in due senza account, da tre con un account gratuito.",
   "Statt „Nenne 3“ gibt es die Lückensilbe.":"Al posto di «Nomina 3» si gioca alla sillaba mancante.",
-  "Die Flagge zeigt, wo jemand einkauft, antippen wechselt ({flags}). Die Ketten wählst du unten je Land. Daneben stellst du die Sprache der Fragen ein, für gemischte Teams auch zwei.":"La bandiera indica dove fa la spesa ognuno; toccala per cambiarla ({flags}). Le catene si scelgono più sotto, per paese. Accanto imposti la lingua delle domande; per squadre miste anche due.",
   "Optionen":"Opzioni",
   "<b>K.-o.-Modus</b>: Nach jeder Etappe fliegt das letzte Team raus, bei Gleichstand hinten entscheidet ein Stechen. Die letzten zwei spielen das Finale, am Ende mit je einer Master-Frage.":"<b>Modalità a eliminazione</b>: dopo ogni tappa esce l’ultima squadra; in caso di parità in fondo decide uno spareggio. Le ultime due giocano la finale, che termina con una domanda master ciascuna.",
-  "<b>K.-o.-Turnier</b> ab 5 Spielern oder Teams mit kostenlosem Konto: Nach jeder Etappe fliegt das letzte Team raus, bis zwei im Finale stehen. Noch {more} oben im gelben Band hinzufügen.":"<b>Torneo a eliminazione</b> da 5 giocatori o squadre con account gratuito: dopo ogni tappa esce l’ultima squadra, finché due arrivano in finale. Aggiungine ancora {more} in alto, nella fascia gialla.",
-  "<b>K.-o.-Turnier</b> ab 5 Spielern oder Teams: Nach jeder Etappe fliegt das letzte Team raus, bis zwei im Finale stehen. Noch {more} oben im gelben Band hinzufügen.":"<b>Torneo a eliminazione</b> da 5 giocatori o squadre: dopo ogni tappa esce l’ultima squadra, finché due arrivano in finale. Aggiungine ancora {more} in alto, nella fascia gialla.",
+  "<b>K.-o.-Turnier</b> ab 5 Spielern oder Teams mit kostenlosem Konto: Nach jeder Etappe fliegt das letzte Team raus, bis zwei im Finale stehen. Noch {more} hinzufügen.":"<b>Torneo a eliminazione</b> da 5 giocatori o squadre con account gratuito: dopo ogni tappa esce l’ultima squadra, finché due arrivano in finale. Aggiungine ancora {more}.",
+  "<b>K.-o.-Turnier</b> ab 5 Spielern oder Teams: Nach jeder Etappe fliegt das letzte Team raus, bis zwei im Finale stehen. Noch {more} hinzufügen.":"<b>Torneo a eliminazione</b> da 5 giocatori o squadre: dopo ogni tappa esce l’ultima squadra, finché due arrivano in finale. Aggiungine ancora {more}.",
   "Master-Frage":"Domanda master",
   "Master-Runde":"Turno master",
   "Zum Schluss ordnest du mehrere Marken ihren Ketten zu.":"Alla fine abbini diversi marchi alla loro catena.",
@@ -981,7 +984,7 @@ const LANG={
   "Nochmal":"Ancora",
   "Ergebnis teilen":"Condividi il risultato",
   "Zu zweit wird es erst richtig gut":"In due è molto meglio",
-  "Einen zweiten Spieler legst du oben im gelben Band an, ohne Anmeldung. Ab drei Spielern kommt „Nenne 3“ dazu.":"Aggiungi un secondo giocatore in alto, nella fascia gialla, senza account. Da tre giocatori si aggiunge «Nomina 3».",
+  "Mit „Zu zweit spielen“ kommt ein zweiter Spieler dazu, ohne Anmeldung. Ab drei Spielern kommt „Nenne 3“ dazu.":"Con «Gioca in due» si aggiunge un secondo giocatore, senza account. Da tre giocatori si aggiunge «Nomina 3».",
   "Zu zweit spielen":"Gioca in due",
   "Spieler 2":"Giocatore 2",
   "Kopiert":"Copiato",
@@ -1016,6 +1019,9 @@ const LANG={
  },
  nl:{name:"Nederlands",code:"NL",
   ui:{
+  "Spieler oder Teams":"Spelers of teams",
+  "2. Sprache":"2e taal",
+  "Je Spieler oder Team: Name, Land, in dem eingekauft wird, und Sprache der Fragen, für gemischte Teams auch eine zweite. Die Ketten wählst du unten je Land.":"Per speler of team: naam, land waar boodschappen worden gedaan en taal van de vragen, voor gemengde teams ook een tweede. De ketens kies je hieronder per land.",
   "Spiel abbrechen":"Spel afbreken",
   "Spiel wirklich abbrechen? Der Punktestand geht verloren.":"Spel echt afbreken? De score gaat verloren.",
   "Ich möchte Neuigkeiten und Angebote von DisQuiz per E-Mail bekommen. Das ist freiwillig und lässt sich jederzeit abbestellen.":"Ik wil nieuws en aanbiedingen van DisQuiz per e-mail ontvangen. Dit is vrijwillig en ik kan me altijd afmelden.",
@@ -1073,7 +1079,6 @@ const LANG={
   "Sprache der Fragen":"Taal van de vragen",
   "50:50-Joker noch verfügbar":"50:50-joker nog beschikbaar",
   "Tausch-Joker noch verfügbar":"Wisseljoker nog beschikbaar",
-  "antippen zum Wechseln":"tik om te wisselen",
   "Land von":"Land van",
   "Sprache von":"Taal van",
   "Name von Spieler oder Team":"Naam van speler of team",
@@ -1088,14 +1093,12 @@ const LANG={
   "Wie gut kennst du die Eigenmarken?":"Hoe goed ken jij de huismerken?",
   "{n} Spieler oder Teams am Start":"{n} spelers of teams aan de start",
   "<div class=\"reveal\"><b>Du bist abgemeldet.</b> Dein Konto bleibt bestehen. Allein und zu zweit spielst du ohne Anmeldung weiter. Für drei oder mehr Spieler oder Teams schickst du dir einfach wieder einen Link, ein Passwort brauchst du nicht.</div>":"<div class=\"reveal\"><b>Je bent afgemeld.</b> Je account blijft bestaan. Alleen of met z’n tweeën speel je verder zonder inloggen. Voor drie of meer spelers of teams stuur je jezelf gewoon weer een link; een wachtwoord is niet nodig.</div>",
-  "Spieler oder Teams fügst du oben im gelben Band hinzu, umbenennen geht per Klick auf den Namen.":"Spelers of teams voeg je bovenaan in de gele balk toe; tik op een naam om hem te wijzigen.",
   "Allein und zu zweit ohne Anmeldung, ab drei mit kostenlosem Konto.":"Alleen of met z’n tweeën zonder account, vanaf drie met een gratis account.",
   "Statt „Nenne 3“ gibt es die Lückensilbe.":"In plaats van ‘Noem 3’ speel je de ontbrekende lettergreep.",
-  "Die Flagge zeigt, wo jemand einkauft, antippen wechselt ({flags}). Die Ketten wählst du unten je Land. Daneben stellst du die Sprache der Fragen ein, für gemischte Teams auch zwei.":"De vlag laat zien waar iemand boodschappen doet; tik om te wisselen ({flags}). De ketens kies je hieronder per land. Daarnaast stel je de taal van de vragen in, voor gemengde teams ook twee.",
   "Optionen":"Opties",
   "<b>K.-o.-Modus</b>: Nach jeder Etappe fliegt das letzte Team raus, bei Gleichstand hinten entscheidet ein Stechen. Die letzten zwei spielen das Finale, am Ende mit je einer Master-Frage.":"<b>Knock-outmodus</b>: na elke etappe valt het laatste team af; bij een gelijke stand onderaan beslist een barrage. De laatste twee spelen de finale, die eindigt met een mastervraag per team.",
-  "<b>K.-o.-Turnier</b> ab 5 Spielern oder Teams mit kostenlosem Konto: Nach jeder Etappe fliegt das letzte Team raus, bis zwei im Finale stehen. Noch {more} oben im gelben Band hinzufügen.":"<b>Knock-outtoernooi</b> vanaf 5 spelers of teams met een gratis account: na elke etappe valt het laatste team af, tot er twee in de finale staan. Voeg er bovenaan in de gele balk nog {more} toe.",
-  "<b>K.-o.-Turnier</b> ab 5 Spielern oder Teams: Nach jeder Etappe fliegt das letzte Team raus, bis zwei im Finale stehen. Noch {more} oben im gelben Band hinzufügen.":"<b>Knock-outtoernooi</b> vanaf 5 spelers of teams: na elke etappe valt het laatste team af, tot er twee in de finale staan. Voeg er bovenaan in de gele balk nog {more} toe.",
+  "<b>K.-o.-Turnier</b> ab 5 Spielern oder Teams mit kostenlosem Konto: Nach jeder Etappe fliegt das letzte Team raus, bis zwei im Finale stehen. Noch {more} hinzufügen.":"<b>Knock-outtoernooi</b> vanaf 5 spelers of teams met een gratis account: na elke etappe valt het laatste team af, tot er twee in de finale staan. Voeg er nog {more} toe.",
+  "<b>K.-o.-Turnier</b> ab 5 Spielern oder Teams: Nach jeder Etappe fliegt das letzte Team raus, bis zwei im Finale stehen. Noch {more} hinzufügen.":"<b>Knock-outtoernooi</b> vanaf 5 spelers of teams: na elke etappe valt het laatste team af, tot er twee in de finale staan. Voeg er nog {more} toe.",
   "Master-Frage":"Mastervraag",
   "Master-Runde":"Masterronde",
   "Zum Schluss ordnest du mehrere Marken ihren Ketten zu.":"Aan het eind koppel je een paar merken aan hun keten.",
@@ -1167,7 +1170,7 @@ const LANG={
   "Nochmal":"Nog een keer",
   "Ergebnis teilen":"Resultaat delen",
   "Zu zweit wird es erst richtig gut":"Met z’n tweeën wordt het pas echt leuk",
-  "Einen zweiten Spieler legst du oben im gelben Band an, ohne Anmeldung. Ab drei Spielern kommt „Nenne 3“ dazu.":"Een tweede speler voeg je bovenaan in de gele balk toe, zonder account. Vanaf drie spelers komt ‘Noem 3’ erbij.",
+  "Mit „Zu zweit spielen“ kommt ein zweiter Spieler dazu, ohne Anmeldung. Ab drei Spielern kommt „Nenne 3“ dazu.":"Met ‘Met z’n tweeën spelen’ komt er een tweede speler bij, zonder account. Vanaf drie spelers komt ‘Noem 3’ erbij.",
   "Zu zweit spielen":"Met z’n tweeën spelen",
   "Spieler 2":"Speler 2",
   "Kopiert":"Gekopieerd",
@@ -1202,6 +1205,9 @@ const LANG={
  },
  da:{name:"Dansk",code:"DA",
   ui:{
+  "Spieler oder Teams":"Spillere eller hold",
+  "2. Sprache":"2. sprog",
+  "Je Spieler oder Team: Name, Land, in dem eingekauft wird, und Sprache der Fragen, für gemischte Teams auch eine zweite. Die Ketten wählst du unten je Land.":"For hver spiller eller hvert hold: navn, land der handles i, og spørgsmålenes sprog, for blandede hold også et andet. Kæderne vælger du nedenfor for hvert land.",
   "Spiel abbrechen":"Afbryd spil",
   "Spiel wirklich abbrechen? Der Punktestand geht verloren.":"Vil du virkelig afbryde spillet? Pointene går tabt.",
   "Ich möchte Neuigkeiten und Angebote von DisQuiz per E-Mail bekommen. Das ist freiwillig und lässt sich jederzeit abbestellen.":"Jeg vil gerne have nyheder og tilbud fra DisQuiz på e-mail. Det er frivilligt, og jeg kan til enhver tid framelde mig.",
@@ -1259,7 +1265,6 @@ const LANG={
   "Sprache der Fragen":"Spørgsmålenes sprog",
   "50:50-Joker noch verfügbar":"50:50-joker stadig tilgængelig",
   "Tausch-Joker noch verfügbar":"Bytte-joker stadig tilgængelig",
-  "antippen zum Wechseln":"tryk for at skifte",
   "Land von":"Land for",
   "Sprache von":"Sprog for",
   "Name von Spieler oder Team":"Navn på spiller eller hold",
@@ -1274,14 +1279,12 @@ const LANG={
   "Wie gut kennst du die Eigenmarken?":"Hvor godt kender du kædernes egne mærker?",
   "{n} Spieler oder Teams am Start":"{n} spillere eller hold er med",
   "<div class=\"reveal\"><b>Du bist abgemeldet.</b> Dein Konto bleibt bestehen. Allein und zu zweit spielst du ohne Anmeldung weiter. Für drei oder mehr Spieler oder Teams schickst du dir einfach wieder einen Link, ein Passwort brauchst du nicht.</div>":"<div class=\"reveal\"><b>Du er logget ud.</b> Din konto bevares. Alene eller to spiller du videre uden login. Til tre eller flere spillere eller hold sender du bare dig selv et nyt link; du behøver ingen adgangskode.</div>",
-  "Spieler oder Teams fügst du oben im gelben Band hinzu, umbenennen geht per Klick auf den Namen.":"Spillere eller hold tilføjer du øverst i det gule bånd; tryk på et navn for at omdøbe.",
   "Allein und zu zweit ohne Anmeldung, ab drei mit kostenlosem Konto.":"Alene eller to uden login, fra tre med en gratis konto.",
   "Statt „Nenne 3“ gibt es die Lückensilbe.":"I stedet for ‘Nævn 3’ spiller I den manglende stavelse.",
-  "Die Flagge zeigt, wo jemand einkauft, antippen wechselt ({flags}). Die Ketten wählst du unten je Land. Daneben stellst du die Sprache der Fragen ein, für gemischte Teams auch zwei.":"Flaget viser, hvor man handler; tryk for at skifte ({flags}). Kæderne vælger du nedenfor for hvert land. Ved siden af vælger du spørgsmålenes sprog, for blandede hold også to.",
   "Optionen":"Indstillinger",
   "<b>K.-o.-Modus</b>: Nach jeder Etappe fliegt das letzte Team raus, bei Gleichstand hinten entscheidet ein Stechen. Die letzten zwei spielen das Finale, am Ende mit je einer Master-Frage.":"<b>Knockout</b>: efter hver etape ryger det sidste hold ud; ved lige stand i bunden afgør en omkamp. De sidste to spiller finalen, som slutter med et masterspørgsmål til hver.",
-  "<b>K.-o.-Turnier</b> ab 5 Spielern oder Teams mit kostenlosem Konto: Nach jeder Etappe fliegt das letzte Team raus, bis zwei im Finale stehen. Noch {more} oben im gelben Band hinzufügen.":"<b>Knockout-turnering</b> fra 5 spillere eller hold med en gratis konto: efter hver etape ryger det sidste hold ud, til to står i finalen. Tilføj {more} mere øverst i det gule bånd.",
-  "<b>K.-o.-Turnier</b> ab 5 Spielern oder Teams: Nach jeder Etappe fliegt das letzte Team raus, bis zwei im Finale stehen. Noch {more} oben im gelben Band hinzufügen.":"<b>Knockout-turnering</b> fra 5 spillere eller hold: efter hver etape ryger det sidste hold ud, til to står i finalen. Tilføj {more} mere øverst i det gule bånd.",
+  "<b>K.-o.-Turnier</b> ab 5 Spielern oder Teams mit kostenlosem Konto: Nach jeder Etappe fliegt das letzte Team raus, bis zwei im Finale stehen. Noch {more} hinzufügen.":"<b>Knockout-turnering</b> fra 5 spillere eller hold med en gratis konto: efter hver etape ryger det sidste hold ud, til to står i finalen. Tilføj {more} mere.",
+  "<b>K.-o.-Turnier</b> ab 5 Spielern oder Teams: Nach jeder Etappe fliegt das letzte Team raus, bis zwei im Finale stehen. Noch {more} hinzufügen.":"<b>Knockout-turnering</b> fra 5 spillere eller hold: efter hver etape ryger det sidste hold ud, til to står i finalen. Tilføj {more} mere.",
   "Master-Frage":"Masterspørgsmål",
   "Master-Runde":"Masterrunde",
   "Zum Schluss ordnest du mehrere Marken ihren Ketten zu.":"Til sidst parrer du flere mærker med deres kæder.",
@@ -1353,7 +1356,7 @@ const LANG={
   "Nochmal":"Igen",
   "Ergebnis teilen":"Del resultat",
   "Zu zweit wird es erst richtig gut":"To er meget sjovere",
-  "Einen zweiten Spieler legst du oben im gelben Band an, ohne Anmeldung. Ab drei Spielern kommt „Nenne 3“ dazu.":"En spiller mere tilføjer du øverst i det gule bånd, uden login. Fra tre spillere kommer ‘Nævn 3’ med.",
+  "Mit „Zu zweit spielen“ kommt ein zweiter Spieler dazu, ohne Anmeldung. Ab drei Spielern kommt „Nenne 3“ dazu.":"Med ‘Spil to’ kommer der en spiller mere med, uden login. Fra tre spillere kommer ‘Nævn 3’ med.",
   "Zu zweit spielen":"Spil to",
   "Spieler 2":"Spiller 2",
   "Kopiert":"Kopieret",
@@ -1388,6 +1391,9 @@ const LANG={
  },
  nb:{name:"Norsk",code:"NO",
   ui:{
+  "Spieler oder Teams":"Spillere eller lag",
+  "2. Sprache":"2. språk",
+  "Je Spieler oder Team: Name, Land, in dem eingekauft wird, und Sprache der Fragen, für gemischte Teams auch eine zweite. Die Ketten wählst du unten je Land.":"For hver spiller eller hvert lag: navn, land det handles i, og språk for spørsmålene, for blandede lag også et andre. Kjedene velger du nedenfor for hvert land.",
   "Spiel abbrechen":"Avbryt spillet",
   "Spiel wirklich abbrechen? Der Punktestand geht verloren.":"Vil du virkelig avbryte spillet? Poengene går tapt.",
   "Ich möchte Neuigkeiten und Angebote von DisQuiz per E-Mail bekommen. Das ist freiwillig und lässt sich jederzeit abbestellen.":"Jeg vil gjerne få nyheter og tilbud fra DisQuiz på e-post. Det er frivillig, og jeg kan når som helst melde meg av.",
@@ -1445,7 +1451,6 @@ const LANG={
   "Sprache der Fragen":"Språk for spørsmålene",
   "50:50-Joker noch verfügbar":"50:50-joker fortsatt tilgjengelig",
   "Tausch-Joker noch verfügbar":"Bytte-joker fortsatt tilgjengelig",
-  "antippen zum Wechseln":"trykk for å bytte",
   "Land von":"Land for",
   "Sprache von":"Språk for",
   "Name von Spieler oder Team":"Navn på spiller eller lag",
@@ -1460,14 +1465,12 @@ const LANG={
   "Wie gut kennst du die Eigenmarken?":"Hvor godt kjenner du kjedenes egne merker?",
   "{n} Spieler oder Teams am Start":"{n} spillere eller lag er med",
   "<div class=\"reveal\"><b>Du bist abgemeldet.</b> Dein Konto bleibt bestehen. Allein und zu zweit spielst du ohne Anmeldung weiter. Für drei oder mehr Spieler oder Teams schickst du dir einfach wieder einen Link, ein Passwort brauchst du nicht.</div>":"<div class=\"reveal\"><b>Du er logget ut.</b> Kontoen din beholdes. Alene eller to spiller du videre uten innlogging. For tre eller flere spillere eller lag sender du deg selv en ny lenke; du trenger ikke passord.</div>",
-  "Spieler oder Teams fügst du oben im gelben Band hinzu, umbenennen geht per Klick auf den Namen.":"Spillere eller lag legger du til øverst i det gule båndet; trykk på et navn for å endre det.",
   "Allein und zu zweit ohne Anmeldung, ab drei mit kostenlosem Konto.":"Alene eller to uten innlogging, fra tre med gratis konto.",
   "Statt „Nenne 3“ gibt es die Lückensilbe.":"I stedet for ‘Nevn 3’ spiller dere den manglende stavelsen.",
-  "Die Flagge zeigt, wo jemand einkauft, antippen wechselt ({flags}). Die Ketten wählst du unten je Land. Daneben stellst du die Sprache der Fragen ein, für gemischte Teams auch zwei.":"Flagget viser hvor man handler; trykk for å bytte ({flags}). Kjedene velger du nedenfor for hvert land. Ved siden av velger du språk for spørsmålene, for blandede lag også to.",
   "Optionen":"Innstillinger",
   "<b>K.-o.-Modus</b>: Nach jeder Etappe fliegt das letzte Team raus, bei Gleichstand hinten entscheidet ein Stechen. Die letzten zwei spielen das Finale, am Ende mit je einer Master-Frage.":"<b>Utslag</b>: etter hver etappe ryker det siste laget ut; ved likt nederst avgjør en omkamp. De to siste spiller finalen, som slutter med et mesterspørsmål til hvert lag.",
-  "<b>K.-o.-Turnier</b> ab 5 Spielern oder Teams mit kostenlosem Konto: Nach jeder Etappe fliegt das letzte Team raus, bis zwei im Finale stehen. Noch {more} oben im gelben Band hinzufügen.":"<b>Utslagsturnering</b> fra 5 spillere eller lag med gratis konto: etter hver etappe ryker det siste laget ut, til to står igjen i finalen. Legg til {more} til øverst i det gule båndet.",
-  "<b>K.-o.-Turnier</b> ab 5 Spielern oder Teams: Nach jeder Etappe fliegt das letzte Team raus, bis zwei im Finale stehen. Noch {more} oben im gelben Band hinzufügen.":"<b>Utslagsturnering</b> fra 5 spillere eller lag: etter hver etappe ryker det siste laget ut, til to står igjen i finalen. Legg til {more} til øverst i det gule båndet.",
+  "<b>K.-o.-Turnier</b> ab 5 Spielern oder Teams mit kostenlosem Konto: Nach jeder Etappe fliegt das letzte Team raus, bis zwei im Finale stehen. Noch {more} hinzufügen.":"<b>Utslagsturnering</b> fra 5 spillere eller lag med gratis konto: etter hver etappe ryker det siste laget ut, til to står igjen i finalen. Legg til {more} til.",
+  "<b>K.-o.-Turnier</b> ab 5 Spielern oder Teams: Nach jeder Etappe fliegt das letzte Team raus, bis zwei im Finale stehen. Noch {more} hinzufügen.":"<b>Utslagsturnering</b> fra 5 spillere eller lag: etter hver etappe ryker det siste laget ut, til to står igjen i finalen. Legg til {more} til.",
   "Master-Frage":"Mesterspørsmål",
   "Master-Runde":"Mesterrunde",
   "Zum Schluss ordnest du mehrere Marken ihren Ketten zu.":"Til slutt kobler du flere merker til riktig kjede.",
@@ -1539,7 +1542,7 @@ const LANG={
   "Nochmal":"En gang til",
   "Ergebnis teilen":"Del resultatet",
   "Zu zweit wird es erst richtig gut":"Det blir mye morsommere med to",
-  "Einen zweiten Spieler legst du oben im gelben Band an, ohne Anmeldung. Ab drei Spielern kommt „Nenne 3“ dazu.":"En spiller til legger du til øverst i det gule båndet, uten innlogging. Fra tre spillere kommer ‘Nevn 3’ med.",
+  "Mit „Zu zweit spielen“ kommt ein zweiter Spieler dazu, ohne Anmeldung. Ab drei Spielern kommt „Nenne 3“ dazu.":"Med ‘Spill to’ kommer en spiller til med, uten innlogging. Fra tre spillere kommer ‘Nevn 3’ med.",
   "Zu zweit spielen":"Spill to",
   "Spieler 2":"Spiller 2",
   "Kopiert":"Kopiert",
@@ -1574,6 +1577,9 @@ const LANG={
  },
  sv:{name:"Svenska",code:"SV",
   ui:{
+  "Spieler oder Teams":"Spelare eller lag",
+  "2. Sprache":"2:a språk",
+  "Je Spieler oder Team: Name, Land, in dem eingekauft wird, und Sprache der Fragen, für gemischte Teams auch eine zweite. Die Ketten wählst du unten je Land.":"För varje spelare eller lag: namn, land där man handlar och frågornas språk, för blandade lag även ett andra. Kedjorna väljer du nedan för varje land.",
   "Spiel abbrechen":"Avbryt spelet",
   "Spiel wirklich abbrechen? Der Punktestand geht verloren.":"Vill du verkligen avbryta spelet? Poängen går förlorade.",
   "Ich möchte Neuigkeiten und Angebote von DisQuiz per E-Mail bekommen. Das ist freiwillig und lässt sich jederzeit abbestellen.":"Jag vill få nyheter och erbjudanden från DisQuiz via e-post. Det är frivilligt och jag kan när som helst avsluta prenumerationen.",
@@ -1631,7 +1637,6 @@ const LANG={
   "Sprache der Fragen":"Frågornas språk",
   "50:50-Joker noch verfügbar":"50:50-joker finns kvar",
   "Tausch-Joker noch verfügbar":"Byt-joker finns kvar",
-  "antippen zum Wechseln":"tryck för att byta",
   "Land von":"Land för",
   "Sprache von":"Språk för",
   "Name von Spieler oder Team":"Namn på spelare eller lag",
@@ -1646,14 +1651,12 @@ const LANG={
   "Wie gut kennst du die Eigenmarken?":"Hur väl känner du kedjornas egna märken?",
   "{n} Spieler oder Teams am Start":"{n} spelare eller lag är med",
   "<div class=\"reveal\"><b>Du bist abgemeldet.</b> Dein Konto bleibt bestehen. Allein und zu zweit spielst du ohne Anmeldung weiter. Für drei oder mehr Spieler oder Teams schickst du dir einfach wieder einen Link, ein Passwort brauchst du nicht.</div>":"<div class=\"reveal\"><b>Du är utloggad.</b> Ditt konto finns kvar. Ensam eller två spelar du vidare utan inloggning. För tre eller fler spelare eller lag skickar du bara en ny länk till dig själv; inget lösenord behövs.</div>",
-  "Spieler oder Teams fügst du oben im gelben Band hinzu, umbenennen geht per Klick auf den Namen.":"Spelare eller lag lägger du till högst upp i det gula bandet; tryck på ett namn för att byta det.",
   "Allein und zu zweit ohne Anmeldung, ab drei mit kostenlosem Konto.":"Ensam eller två utan inloggning, från tre med gratis konto.",
   "Statt „Nenne 3“ gibt es die Lückensilbe.":"I stället för ‘Nämn 3’ spelar ni den saknade stavelsen.",
-  "Die Flagge zeigt, wo jemand einkauft, antippen wechselt ({flags}). Die Ketten wählst du unten je Land. Daneben stellst du die Sprache der Fragen ein, für gemischte Teams auch zwei.":"Flaggan visar var man handlar; tryck för att byta ({flags}). Kedjorna väljer du nedan för varje land. Bredvid väljer du frågornas språk, för blandade lag även två.",
   "Optionen":"Inställningar",
   "<b>K.-o.-Modus</b>: Nach jeder Etappe fliegt das letzte Team raus, bei Gleichstand hinten entscheidet ein Stechen. Die letzten zwei spielen das Finale, am Ende mit je einer Master-Frage.":"<b>Utslag</b>: efter varje etapp åker sista laget ut; vid lika längst ner avgör ett särspel. De två sista spelar finalen, som slutar med en mästarfråga per lag.",
-  "<b>K.-o.-Turnier</b> ab 5 Spielern oder Teams mit kostenlosem Konto: Nach jeder Etappe fliegt das letzte Team raus, bis zwei im Finale stehen. Noch {more} oben im gelben Band hinzufügen.":"<b>Utslagsturnering</b> från 5 spelare eller lag med gratis konto: efter varje etapp åker sista laget ut tills två står kvar i finalen. Lägg till {more} till högst upp i det gula bandet.",
-  "<b>K.-o.-Turnier</b> ab 5 Spielern oder Teams: Nach jeder Etappe fliegt das letzte Team raus, bis zwei im Finale stehen. Noch {more} oben im gelben Band hinzufügen.":"<b>Utslagsturnering</b> från 5 spelare eller lag: efter varje etapp åker sista laget ut tills två står kvar i finalen. Lägg till {more} till högst upp i det gula bandet.",
+  "<b>K.-o.-Turnier</b> ab 5 Spielern oder Teams mit kostenlosem Konto: Nach jeder Etappe fliegt das letzte Team raus, bis zwei im Finale stehen. Noch {more} hinzufügen.":"<b>Utslagsturnering</b> från 5 spelare eller lag med gratis konto: efter varje etapp åker sista laget ut tills två står kvar i finalen. Lägg till {more} till.",
+  "<b>K.-o.-Turnier</b> ab 5 Spielern oder Teams: Nach jeder Etappe fliegt das letzte Team raus, bis zwei im Finale stehen. Noch {more} hinzufügen.":"<b>Utslagsturnering</b> från 5 spelare eller lag: efter varje etapp åker sista laget ut tills två står kvar i finalen. Lägg till {more} till.",
   "Master-Frage":"Mästarfråga",
   "Master-Runde":"Mästarrunda",
   "Zum Schluss ordnest du mehrere Marken ihren Ketten zu.":"Till sist kopplar du ihop flera märken med rätt kedja.",
@@ -1725,7 +1728,7 @@ const LANG={
   "Nochmal":"En gång till",
   "Ergebnis teilen":"Dela resultatet",
   "Zu zweit wird es erst richtig gut":"Det blir mycket roligare med två",
-  "Einen zweiten Spieler legst du oben im gelben Band an, ohne Anmeldung. Ab drei Spielern kommt „Nenne 3“ dazu.":"En spelare till lägger du till högst upp i det gula bandet, utan inloggning. Från tre spelare kommer ‘Nämn 3’ med.",
+  "Mit „Zu zweit spielen“ kommt ein zweiter Spieler dazu, ohne Anmeldung. Ab drei Spielern kommt „Nenne 3“ dazu.":"Med ‘Spela två’ kommer en spelare till med, utan inloggning. Från tre spelare kommer ‘Nämn 3’ med.",
   "Zu zweit spielen":"Spela två",
   "Spieler 2":"Spelare 2",
   "Kopiert":"Kopierat",
@@ -1760,6 +1763,9 @@ const LANG={
  },
  fi:{name:"Suomi",code:"FI",
   ui:{
+  "Spieler oder Teams":"Pelaajat tai joukkueet",
+  "2. Sprache":"2. kieli",
+  "Je Spieler oder Team: Name, Land, in dem eingekauft wird, und Sprache der Fragen, für gemischte Teams auch eine zweite. Die Ketten wählst du unten je Land.":"Jokaiselle pelaajalle tai joukkueelle: nimi, maa, jossa käydään kaupassa, ja kysymysten kieli, sekajoukkueille myös toinen. Ketjut valitaan alla maittain.",
   "Spiel abbrechen":"Keskeytä peli",
   "Spiel wirklich abbrechen? Der Punktestand geht verloren.":"Haluatko varmasti keskeyttää pelin? Pisteet menetetään.",
   "Ich möchte Neuigkeiten und Angebote von DisQuiz per E-Mail bekommen. Das ist freiwillig und lässt sich jederzeit abbestellen.":"Haluan saada DisQuizin uutisia ja tarjouksia sähköpostilla. Tämä on vapaaehtoista, ja tilauksen voi perua milloin tahansa.",
@@ -1817,7 +1823,6 @@ const LANG={
   "Sprache der Fragen":"Kysymysten kieli",
   "50:50-Joker noch verfügbar":"50:50-jokeri käytettävissä",
   "Tausch-Joker noch verfügbar":"Vaihtojokeri käytettävissä",
-  "antippen zum Wechseln":"vaihda napauttamalla",
   "Land von":"Maa:",
   "Sprache von":"Kieli:",
   "Name von Spieler oder Team":"Pelaajan tai joukkueen nimi",
@@ -1832,14 +1837,12 @@ const LANG={
   "Wie gut kennst du die Eigenmarken?":"Kuinka hyvin tunnet kauppojen omat merkit?",
   "{n} Spieler oder Teams am Start":"{n} pelaajaa tai joukkuetta mukana",
   "<div class=\"reveal\"><b>Du bist abgemeldet.</b> Dein Konto bleibt bestehen. Allein und zu zweit spielst du ohne Anmeldung weiter. Für drei oder mehr Spieler oder Teams schickst du dir einfach wieder einen Link, ein Passwort brauchst du nicht.</div>":"<div class=\"reveal\"><b>Olet kirjautunut ulos.</b> Tilisi säilyy. Yksin tai kaksin voit pelata ilman kirjautumista. Kolmelle tai useammalle pelaajalle tai joukkueelle lähetä itsellesi uusi linkki; salasanaa ei tarvita.</div>",
-  "Spieler oder Teams fügst du oben im gelben Band hinzu, umbenennen geht per Klick auf den Namen.":"Lisää pelaajia tai joukkueita ylhäältä keltaisesta palkista; nimen voi vaihtaa napauttamalla sitä.",
   "Allein und zu zweit ohne Anmeldung, ab drei mit kostenlosem Konto.":"Yksin tai kaksin ilman kirjautumista, kolmesta alkaen ilmaisella tilillä.",
   "Statt „Nenne 3“ gibt es die Lückensilbe.":"‘Nimeä 3’ -kysymysten sijaan pelataan puuttuvaa tavua.",
-  "Die Flagge zeigt, wo jemand einkauft, antippen wechselt ({flags}). Die Ketten wählst du unten je Land. Daneben stellst du die Sprache der Fragen ein, für gemischte Teams auch zwei.":"Lippu näyttää, missä maassa kukin käy kaupassa; vaihda napauttamalla ({flags}). Ketjut valitaan alla maittain. Vieressä valitaan kysymysten kieli, sekajoukkueille myös kaksi.",
   "Optionen":"Asetukset",
   "<b>K.-o.-Modus</b>: Nach jeder Etappe fliegt das letzte Team raus, bei Gleichstand hinten entscheidet ein Stechen. Die letzten zwei spielen das Finale, am Ende mit je einer Master-Frage.":"<b>Pudotuspeli</b>: jokaisen etapin jälkeen viimeinen joukkue putoaa; tasatilanteessa ratkaisee uusinta. Kaksi viimeistä pelaa finaalin, joka päättyy mestarikysymykseen kummallekin.",
-  "<b>K.-o.-Turnier</b> ab 5 Spielern oder Teams mit kostenlosem Konto: Nach jeder Etappe fliegt das letzte Team raus, bis zwei im Finale stehen. Noch {more} oben im gelben Band hinzufügen.":"<b>Pudotusturnaus</b> vähintään 5 pelaajalle tai joukkueelle ilmaisella tilillä: jokaisen etapin jälkeen viimeinen putoaa, kunnes kaksi on finaalissa. Lisää vielä {more} keltaiseen palkkiin.",
-  "<b>K.-o.-Turnier</b> ab 5 Spielern oder Teams: Nach jeder Etappe fliegt das letzte Team raus, bis zwei im Finale stehen. Noch {more} oben im gelben Band hinzufügen.":"<b>Pudotusturnaus</b> vähintään 5 pelaajalle tai joukkueelle: jokaisen etapin jälkeen viimeinen putoaa, kunnes kaksi on finaalissa. Lisää vielä {more} keltaiseen palkkiin.",
+  "<b>K.-o.-Turnier</b> ab 5 Spielern oder Teams mit kostenlosem Konto: Nach jeder Etappe fliegt das letzte Team raus, bis zwei im Finale stehen. Noch {more} hinzufügen.":"<b>Pudotusturnaus</b> vähintään 5 pelaajalle tai joukkueelle ilmaisella tilillä: jokaisen etapin jälkeen viimeinen putoaa, kunnes kaksi on finaalissa. Lisää vielä {more}.",
+  "<b>K.-o.-Turnier</b> ab 5 Spielern oder Teams: Nach jeder Etappe fliegt das letzte Team raus, bis zwei im Finale stehen. Noch {more} hinzufügen.":"<b>Pudotusturnaus</b> vähintään 5 pelaajalle tai joukkueelle: jokaisen etapin jälkeen viimeinen putoaa, kunnes kaksi on finaalissa. Lisää vielä {more}.",
   "Master-Frage":"Mestarikysymys",
   "Master-Runde":"Mestarikierros",
   "Zum Schluss ordnest du mehrere Marken ihren Ketten zu.":"Lopuksi yhdistät useita merkkejä oikeisiin ketjuihin.",
@@ -1911,7 +1914,7 @@ const LANG={
   "Nochmal":"Uudestaan",
   "Ergebnis teilen":"Jaa tulos",
   "Zu zweit wird es erst richtig gut":"Kaksin on paljon hauskempaa",
-  "Einen zweiten Spieler legst du oben im gelben Band an, ohne Anmeldung. Ab drei Spielern kommt „Nenne 3“ dazu.":"Toisen pelaajan voi lisätä ylhäältä keltaisesta palkista ilman kirjautumista. Kolmesta pelaajasta alkaen mukaan tulee ‘Nimeä 3’.",
+  "Mit „Zu zweit spielen“ kommt ein zweiter Spieler dazu, ohne Anmeldung. Ab drei Spielern kommt „Nenne 3“ dazu.":"‘Pelaa kaksin’ lisää toisen pelaajan ilman kirjautumista. Kolmesta pelaajasta alkaen mukaan tulee ‘Nimeä 3’.",
   "Zu zweit spielen":"Pelaa kaksin",
   "Spieler 2":"Pelaaja 2",
   "Kopiert":"Kopioitu",
@@ -1946,6 +1949,9 @@ const LANG={
  },
  pt:{name:"Português",code:"PT",
   ui:{
+  "Spieler oder Teams":"Jogadores ou equipas",
+  "2. Sprache":"2.ª língua",
+  "Je Spieler oder Team: Name, Land, in dem eingekauft wird, und Sprache der Fragen, für gemischte Teams auch eine zweite. Die Ketten wählst du unten je Land.":"Para cada jogador ou equipa: nome, país onde faz compras e língua das perguntas, para equipas mistas também uma segunda. As cadeias escolhes em baixo, por país.",
   "Spiel abbrechen":"Terminar jogo",
   "Spiel wirklich abbrechen? Der Punktestand geht verloren.":"Queres mesmo terminar o jogo? A pontuação perde-se.",
   "Ich möchte Neuigkeiten und Angebote von DisQuiz per E-Mail bekommen. Das ist freiwillig und lässt sich jederzeit abbestellen.":"Quero receber novidades e ofertas do DisQuiz por e-mail. É opcional e posso cancelar a qualquer momento.",
@@ -2003,7 +2009,6 @@ const LANG={
   "Sprache der Fragen":"Língua das perguntas",
   "50:50-Joker noch verfügbar":"Ajuda 50:50 ainda disponível",
   "Tausch-Joker noch verfügbar":"Ajuda de troca ainda disponível",
-  "antippen zum Wechseln":"toca para mudar",
   "Land von":"País de",
   "Sprache von":"Língua de",
   "Name von Spieler oder Team":"Nome do jogador ou equipa",
@@ -2018,14 +2023,12 @@ const LANG={
   "Wie gut kennst du die Eigenmarken?":"Quão bem conheces as marcas próprias?",
   "{n} Spieler oder Teams am Start":"{n} jogadores ou equipas em jogo",
   "<div class=\"reveal\"><b>Du bist abgemeldet.</b> Dein Konto bleibt bestehen. Allein und zu zweit spielst du ohne Anmeldung weiter. Für drei oder mehr Spieler oder Teams schickst du dir einfach wieder einen Link, ein Passwort brauchst du nicht.</div>":"<div class=\"reveal\"><b>Terminaste a sessão.</b> A tua conta mantém-se. Sozinho ou a dois continuas a jogar sem sessão. Para três ou mais jogadores ou equipas, basta enviares outro link a ti próprio; não precisas de palavra-passe.</div>",
-  "Spieler oder Teams fügst du oben im gelben Band hinzu, umbenennen geht per Klick auf den Namen.":"Adiciona jogadores ou equipas na faixa amarela lá em cima; toca num nome para o mudar.",
   "Allein und zu zweit ohne Anmeldung, ab drei mit kostenlosem Konto.":"Sozinho ou a dois sem sessão, a partir de três com conta gratuita.",
   "Statt „Nenne 3“ gibt es die Lückensilbe.":"Em vez de ‘Diz 3’ joga-se a sílaba em falta.",
-  "Die Flagge zeigt, wo jemand einkauft, antippen wechselt ({flags}). Die Ketten wählst du unten je Land. Daneben stellst du die Sprache der Fragen ein, für gemischte Teams auch zwei.":"A bandeira mostra onde cada um faz compras; toca para mudar ({flags}). Escolhe as cadeias em baixo, por país. Ao lado escolhes a língua das perguntas, para equipas mistas até duas.",
   "Optionen":"Opções",
   "<b>K.-o.-Modus</b>: Nach jeder Etappe fliegt das letzte Team raus, bei Gleichstand hinten entscheidet ein Stechen. Die letzten zwei spielen das Finale, am Ende mit je einer Master-Frage.":"<b>Eliminatórias</b>: após cada etapa sai a última equipa; em caso de empate no fim decide um desempate. As duas últimas jogam a final, que acaba com uma pergunta mestra para cada.",
-  "<b>K.-o.-Turnier</b> ab 5 Spielern oder Teams mit kostenlosem Konto: Nach jeder Etappe fliegt das letzte Team raus, bis zwei im Finale stehen. Noch {more} oben im gelben Band hinzufügen.":"<b>Torneio a eliminar</b> a partir de 5 jogadores ou equipas com conta gratuita: após cada etapa sai a última equipa, até restarem duas na final. Adiciona mais {more} na faixa amarela.",
-  "<b>K.-o.-Turnier</b> ab 5 Spielern oder Teams: Nach jeder Etappe fliegt das letzte Team raus, bis zwei im Finale stehen. Noch {more} oben im gelben Band hinzufügen.":"<b>Torneio a eliminar</b> a partir de 5 jogadores ou equipas: após cada etapa sai a última equipa, até restarem duas na final. Adiciona mais {more} na faixa amarela.",
+  "<b>K.-o.-Turnier</b> ab 5 Spielern oder Teams mit kostenlosem Konto: Nach jeder Etappe fliegt das letzte Team raus, bis zwei im Finale stehen. Noch {more} hinzufügen.":"<b>Torneio a eliminar</b> a partir de 5 jogadores ou equipas com conta gratuita: após cada etapa sai a última equipa, até restarem duas na final. Adiciona mais {more}.",
+  "<b>K.-o.-Turnier</b> ab 5 Spielern oder Teams: Nach jeder Etappe fliegt das letzte Team raus, bis zwei im Finale stehen. Noch {more} hinzufügen.":"<b>Torneio a eliminar</b> a partir de 5 jogadores ou equipas: após cada etapa sai a última equipa, até restarem duas na final. Adiciona mais {more}.",
   "Master-Frage":"Pergunta mestra",
   "Master-Runde":"Ronda mestra",
   "Zum Schluss ordnest du mehrere Marken ihren Ketten zu.":"No fim, associas várias marcas às suas cadeias.",
@@ -2097,7 +2100,7 @@ const LANG={
   "Nochmal":"Outra vez",
   "Ergebnis teilen":"Partilhar resultado",
   "Zu zweit wird es erst richtig gut":"A dois é muito melhor",
-  "Einen zweiten Spieler legst du oben im gelben Band an, ohne Anmeldung. Ab drei Spielern kommt „Nenne 3“ dazu.":"Adiciona um segundo jogador na faixa amarela, sem iniciar sessão. A partir de três jogadores junta-se ‘Diz 3’.",
+  "Mit „Zu zweit spielen“ kommt ein zweiter Spieler dazu, ohne Anmeldung. Ab drei Spielern kommt „Nenne 3“ dazu.":"Com ‘Jogar a dois’ junta-se um segundo jogador, sem iniciar sessão. A partir de três jogadores junta-se ‘Diz 3’.",
   "Zu zweit spielen":"Jogar a dois",
   "Spieler 2":"Jogador 2",
   "Kopiert":"Copiado",
@@ -2132,6 +2135,9 @@ const LANG={
  },
  pl:{name:"Polski",code:"PL",
   ui:{
+  "Spieler oder Teams":"Gracze lub drużyny",
+  "2. Sprache":"2. język",
+  "Je Spieler oder Team: Name, Land, in dem eingekauft wird, und Sprache der Fragen, für gemischte Teams auch eine zweite. Die Ketten wählst du unten je Land.":"Dla każdego gracza lub drużyny: nazwa, kraj zakupów i język pytań, dla mieszanych drużyn także drugi. Sieci wybierasz poniżej dla każdego kraju.",
   "Spiel abbrechen":"Przerwij grę",
   "Spiel wirklich abbrechen? Der Punktestand geht verloren.":"Na pewno przerwać grę? Punkty przepadną.",
   "Ich möchte Neuigkeiten und Angebote von DisQuiz per E-Mail bekommen. Das ist freiwillig und lässt sich jederzeit abbestellen.":"Chcę otrzymywać e-mailem nowości i oferty DisQuiz. To dobrowolne i mogę w każdej chwili zrezygnować.",
@@ -2189,7 +2195,6 @@ const LANG={
   "Sprache der Fragen":"Język pytań",
   "50:50-Joker noch verfügbar":"Koło 50:50 jeszcze dostępne",
   "Tausch-Joker noch verfügbar":"Koło wymiany jeszcze dostępne",
-  "antippen zum Wechseln":"dotknij, aby zmienić",
   "Land von":"Kraj:",
   "Sprache von":"Język:",
   "Name von Spieler oder Team":"Nazwa gracza lub drużyny",
@@ -2204,14 +2209,12 @@ const LANG={
   "Wie gut kennst du die Eigenmarken?":"Jak dobrze znasz marki własne?",
   "{n} Spieler oder Teams am Start":"{n} graczy lub drużyn w grze",
   "<div class=\"reveal\"><b>Du bist abgemeldet.</b> Dein Konto bleibt bestehen. Allein und zu zweit spielst du ohne Anmeldung weiter. Für drei oder mehr Spieler oder Teams schickst du dir einfach wieder einen Link, ein Passwort brauchst du nicht.</div>":"<div class=\"reveal\"><b>Wylogowano.</b> Konto pozostaje. W pojedynkę lub we dwoje grasz dalej bez logowania. Dla trzech lub więcej graczy lub drużyn po prostu wyślij sobie nowy link; hasło nie jest potrzebne.</div>",
-  "Spieler oder Teams fügst du oben im gelben Band hinzu, umbenennen geht per Klick auf den Namen.":"Graczy lub drużyny dodajesz na żółtym pasku u góry; dotknij nazwy, aby ją zmienić.",
   "Allein und zu zweit ohne Anmeldung, ab drei mit kostenlosem Konto.":"W pojedynkę lub we dwoje bez logowania, od trzech z darmowym kontem.",
   "Statt „Nenne 3“ gibt es die Lückensilbe.":"Zamiast ‘Wymień 3’ gra się w brakującą sylabę.",
-  "Die Flagge zeigt, wo jemand einkauft, antippen wechselt ({flags}). Die Ketten wählst du unten je Land. Daneben stellst du die Sprache der Fragen ein, für gemischte Teams auch zwei.":"Flaga pokazuje, gdzie ktoś robi zakupy; dotknij, aby zmienić ({flags}). Sieci wybierasz poniżej dla każdego kraju. Obok ustawiasz język pytań, dla mieszanych drużyn także dwa.",
   "Optionen":"Opcje",
   "<b>K.-o.-Modus</b>: Nach jeder Etappe fliegt das letzte Team raus, bei Gleichstand hinten entscheidet ein Stechen. Die letzten zwei spielen das Finale, am Ende mit je einer Master-Frage.":"<b>Tryb pucharowy</b>: po każdym etapie odpada ostatnia drużyna; przy remisie na końcu decyduje dogrywka. Ostatnie dwie grają finał, zakończony pytaniem mistrzowskim dla każdej.",
-  "<b>K.-o.-Turnier</b> ab 5 Spielern oder Teams mit kostenlosem Konto: Nach jeder Etappe fliegt das letzte Team raus, bis zwei im Finale stehen. Noch {more} oben im gelben Band hinzufügen.":"<b>Turniej pucharowy</b> od 5 graczy lub drużyn z darmowym kontem: po każdym etapie odpada ostatnia drużyna, aż dwie zostaną w finale. Dodaj jeszcze {more} na żółtym pasku.",
-  "<b>K.-o.-Turnier</b> ab 5 Spielern oder Teams: Nach jeder Etappe fliegt das letzte Team raus, bis zwei im Finale stehen. Noch {more} oben im gelben Band hinzufügen.":"<b>Turniej pucharowy</b> od 5 graczy lub drużyn: po każdym etapie odpada ostatnia drużyna, aż dwie zostaną w finale. Dodaj jeszcze {more} na żółtym pasku.",
+  "<b>K.-o.-Turnier</b> ab 5 Spielern oder Teams mit kostenlosem Konto: Nach jeder Etappe fliegt das letzte Team raus, bis zwei im Finale stehen. Noch {more} hinzufügen.":"<b>Turniej pucharowy</b> od 5 graczy lub drużyn z darmowym kontem: po każdym etapie odpada ostatnia drużyna, aż dwie zostaną w finale. Dodaj jeszcze {more}.",
+  "<b>K.-o.-Turnier</b> ab 5 Spielern oder Teams: Nach jeder Etappe fliegt das letzte Team raus, bis zwei im Finale stehen. Noch {more} hinzufügen.":"<b>Turniej pucharowy</b> od 5 graczy lub drużyn: po każdym etapie odpada ostatnia drużyna, aż dwie zostaną w finale. Dodaj jeszcze {more}.",
   "Master-Frage":"Pytanie mistrzowskie",
   "Master-Runde":"Runda mistrzowska",
   "Zum Schluss ordnest du mehrere Marken ihren Ketten zu.":"Na koniec przypisujesz kilka marek do ich sieci.",
@@ -2283,7 +2286,7 @@ const LANG={
   "Nochmal":"Jeszcze raz",
   "Ergebnis teilen":"Udostępnij wynik",
   "Zu zweit wird es erst richtig gut":"We dwoje jest dużo lepiej",
-  "Einen zweiten Spieler legst du oben im gelben Band an, ohne Anmeldung. Ab drei Spielern kommt „Nenne 3“ dazu.":"Drugiego gracza dodajesz na żółtym pasku u góry, bez logowania. Od trzech graczy dochodzi ‘Wymień 3’.",
+  "Mit „Zu zweit spielen“ kommt ein zweiter Spieler dazu, ohne Anmeldung. Ab drei Spielern kommt „Nenne 3“ dazu.":"Przyciskiem ‘Graj we dwoje’ dodasz drugiego gracza, bez logowania. Od trzech graczy dochodzi ‘Wymień 3’.",
   "Zu zweit spielen":"Graj we dwoje",
   "Spieler 2":"Gracz 2",
   "Kopiert":"Skopiowano",
@@ -2318,6 +2321,9 @@ const LANG={
  },
  cs:{name:"Čeština",code:"CS",
   ui:{
+  "Spieler oder Teams":"Hráči nebo týmy",
+  "2. Sprache":"2. jazyk",
+  "Je Spieler oder Team: Name, Land, in dem eingekauft wird, und Sprache der Fragen, für gemischte Teams auch eine zweite. Die Ketten wählst du unten je Land.":"Pro každého hráče nebo tým: jméno, země nákupů a jazyk otázek, pro smíšené týmy i druhý. Řetězce vybereš níže pro každou zemi.",
   "Spiel abbrechen":"Ukončit hru",
   "Spiel wirklich abbrechen? Der Punktestand geht verloren.":"Opravdu ukončit hru? Body se ztratí.",
   "Ich möchte Neuigkeiten und Angebote von DisQuiz per E-Mail bekommen. Das ist freiwillig und lässt sich jederzeit abbestellen.":"Chci dostávat novinky a nabídky DisQuiz e-mailem. Je to dobrovolné a můžu se kdykoli odhlásit.",
@@ -2375,7 +2381,6 @@ const LANG={
   "Sprache der Fragen":"Jazyk otázek",
   "50:50-Joker noch verfügbar":"Žolík 50:50 ještě k dispozici",
   "Tausch-Joker noch verfügbar":"Výměnný žolík ještě k dispozici",
-  "antippen zum Wechseln":"klepnutím změníš",
   "Land von":"Země:",
   "Sprache von":"Jazyk:",
   "Name von Spieler oder Team":"Jméno hráče nebo týmu",
@@ -2390,14 +2395,12 @@ const LANG={
   "Wie gut kennst du die Eigenmarken?":"Jak dobře znáš privátní značky?",
   "{n} Spieler oder Teams am Start":"Hraje {n} hráčů nebo týmů",
   "<div class=\"reveal\"><b>Du bist abgemeldet.</b> Dein Konto bleibt bestehen. Allein und zu zweit spielst du ohne Anmeldung weiter. Für drei oder mehr Spieler oder Teams schickst du dir einfach wieder einen Link, ein Passwort brauchst du nicht.</div>":"<div class=\"reveal\"><b>Jsi odhlášen.</b> Účet zůstává. Sám nebo ve dvou hraješ dál bez přihlášení. Pro tři a více hráčů nebo týmů si prostě pošli nový odkaz; heslo nepotřebuješ.</div>",
-  "Spieler oder Teams fügst du oben im gelben Band hinzu, umbenennen geht per Klick auf den Namen.":"Hráče nebo týmy přidáš nahoře ve žlutém pruhu; jméno změníš klepnutím.",
   "Allein und zu zweit ohne Anmeldung, ab drei mit kostenlosem Konto.":"Sám nebo ve dvou bez přihlášení, od tří s bezplatným účtem.",
   "Statt „Nenne 3“ gibt es die Lückensilbe.":"Místo ‘Jmenuj 3’ se hraje chybějící slabika.",
-  "Die Flagge zeigt, wo jemand einkauft, antippen wechselt ({flags}). Die Ketten wählst du unten je Land. Daneben stellst du die Sprache der Fragen ein, für gemischte Teams auch zwei.":"Vlajka ukazuje, kde kdo nakupuje; klepnutím změníš ({flags}). Řetězce vybereš níže pro každou zemi. Vedle nastavíš jazyk otázek, pro smíšené týmy i dva.",
   "Optionen":"Možnosti",
   "<b>K.-o.-Modus</b>: Nach jeder Etappe fliegt das letzte Team raus, bei Gleichstand hinten entscheidet ein Stechen. Die letzten zwei spielen das Finale, am Ende mit je einer Master-Frage.":"<b>Vyřazovací režim</b>: po každé etapě vypadne poslední tým; při shodě na konci rozhodne rozstřel. Poslední dva hrají finále zakončené mistrovskou otázkou pro každý tým.",
-  "<b>K.-o.-Turnier</b> ab 5 Spielern oder Teams mit kostenlosem Konto: Nach jeder Etappe fliegt das letzte Team raus, bis zwei im Finale stehen. Noch {more} oben im gelben Band hinzufügen.":"<b>Vyřazovací turnaj</b> od 5 hráčů nebo týmů s bezplatným účtem: po každé etapě vypadne poslední tým, až zbudou dva ve finále. Přidej ještě {more} ve žlutém pruhu.",
-  "<b>K.-o.-Turnier</b> ab 5 Spielern oder Teams: Nach jeder Etappe fliegt das letzte Team raus, bis zwei im Finale stehen. Noch {more} oben im gelben Band hinzufügen.":"<b>Vyřazovací turnaj</b> od 5 hráčů nebo týmů: po každé etapě vypadne poslední tým, až zbudou dva ve finále. Přidej ještě {more} ve žlutém pruhu.",
+  "<b>K.-o.-Turnier</b> ab 5 Spielern oder Teams mit kostenlosem Konto: Nach jeder Etappe fliegt das letzte Team raus, bis zwei im Finale stehen. Noch {more} hinzufügen.":"<b>Vyřazovací turnaj</b> od 5 hráčů nebo týmů s bezplatným účtem: po každé etapě vypadne poslední tým, až zbudou dva ve finále. Přidej ještě {more}.",
+  "<b>K.-o.-Turnier</b> ab 5 Spielern oder Teams: Nach jeder Etappe fliegt das letzte Team raus, bis zwei im Finale stehen. Noch {more} hinzufügen.":"<b>Vyřazovací turnaj</b> od 5 hráčů nebo týmů: po každé etapě vypadne poslední tým, až zbudou dva ve finále. Přidej ještě {more}.",
   "Master-Frage":"Mistrovská otázka",
   "Master-Runde":"Mistrovské kolo",
   "Zum Schluss ordnest du mehrere Marken ihren Ketten zu.":"Na závěr přiřadíš několik značek k jejich řetězcům.",
@@ -2469,7 +2472,7 @@ const LANG={
   "Nochmal":"Znovu",
   "Ergebnis teilen":"Sdílet výsledek",
   "Zu zweit wird es erst richtig gut":"Ve dvou je to mnohem lepší",
-  "Einen zweiten Spieler legst du oben im gelben Band an, ohne Anmeldung. Ab drei Spielern kommt „Nenne 3“ dazu.":"Druhého hráče přidáš nahoře ve žlutém pruhu, bez přihlášení. Od tří hráčů přibude ‘Jmenuj 3’.",
+  "Mit „Zu zweit spielen“ kommt ein zweiter Spieler dazu, ohne Anmeldung. Ab drei Spielern kommt „Nenne 3“ dazu.":"Tlačítkem ‘Hrát ve dvou’ přidáš druhého hráče, bez přihlášení. Od tří hráčů přibude ‘Jmenuj 3’.",
   "Zu zweit spielen":"Hrát ve dvou",
   "Spieler 2":"Hráč 2",
   "Kopiert":"Zkopírováno",
@@ -2504,6 +2507,9 @@ const LANG={
  },
  en:{name:"English",code:"EN",
   ui:{
+  "Spieler oder Teams":"Players or teams",
+  "2. Sprache":"2nd language",
+  "Je Spieler oder Team: Name, Land, in dem eingekauft wird, und Sprache der Fragen, für gemischte Teams auch eine zweite. Die Ketten wählst du unten je Land.":"For each player or team: name, country where they shop and question language, plus a second one for mixed teams. Pick the chains for each country below.",
   "Spiel abbrechen":"End game",
   "Spiel wirklich abbrechen? Der Punktestand geht verloren.":"Really end the game? The scores will be lost.",
   "Ich möchte Neuigkeiten und Angebote von DisQuiz per E-Mail bekommen. Das ist freiwillig und lässt sich jederzeit abbestellen.":"I’d like to get news and offers from DisQuiz by email. This is optional and I can unsubscribe at any time.",
@@ -2561,7 +2567,6 @@ const LANG={
   "Sprache der Fragen":"Question language",
   "50:50-Joker noch verfügbar":"50:50 lifeline still available",
   "Tausch-Joker noch verfügbar":"Swap lifeline still available",
-  "antippen zum Wechseln":"tap to change",
   "Land von":"Country of",
   "Sprache von":"Language of",
   "Name von Spieler oder Team":"Name of player or team",
@@ -2576,14 +2581,12 @@ const LANG={
   "Wie gut kennst du die Eigenmarken?":"How well do you know own brands?",
   "{n} Spieler oder Teams am Start":"{n} players or teams ready",
   "<div class=\"reveal\"><b>Du bist abgemeldet.</b> Dein Konto bleibt bestehen. Allein und zu zweit spielst du ohne Anmeldung weiter. Für drei oder mehr Spieler oder Teams schickst du dir einfach wieder einen Link, ein Passwort brauchst du nicht.</div>":"<div class=\"reveal\"><b>You’re signed out.</b> Your account stays. Solo and two-player games carry on without signing in. For three or more players or teams, just send yourself a new link; no password needed.</div>",
-  "Spieler oder Teams fügst du oben im gelben Band hinzu, umbenennen geht per Klick auf den Namen.":"Add players or teams in the yellow bar at the top; tap a name to rename it.",
   "Allein und zu zweit ohne Anmeldung, ab drei mit kostenlosem Konto.":"Solo and two players without signing in, three or more with a free account.",
   "Statt „Nenne 3“ gibt es die Lückensilbe.":"Instead of ‘Name 3’ you get the missing syllable.",
-  "Die Flagge zeigt, wo jemand einkauft, antippen wechselt ({flags}). Die Ketten wählst du unten je Land. Daneben stellst du die Sprache der Fragen ein, für gemischte Teams auch zwei.":"The flag shows where someone shops; tap to change ({flags}). Pick the chains for each country below. Next to it you set the question language, or two for mixed teams.",
   "Optionen":"Options",
   "<b>K.-o.-Modus</b>: Nach jeder Etappe fliegt das letzte Team raus, bei Gleichstand hinten entscheidet ein Stechen. Die letzten zwei spielen das Finale, am Ende mit je einer Master-Frage.":"<b>Knockout mode</b>: after each stage the last team is out; a tie at the bottom goes to a play-off. The final two play the final, ending with a master question each.",
-  "<b>K.-o.-Turnier</b> ab 5 Spielern oder Teams mit kostenlosem Konto: Nach jeder Etappe fliegt das letzte Team raus, bis zwei im Finale stehen. Noch {more} oben im gelben Band hinzufügen.":"<b>Knockout tournament</b> from 5 players or teams with a free account: after each stage the last team is out until two reach the final. Add {more} more in the yellow bar.",
-  "<b>K.-o.-Turnier</b> ab 5 Spielern oder Teams: Nach jeder Etappe fliegt das letzte Team raus, bis zwei im Finale stehen. Noch {more} oben im gelben Band hinzufügen.":"<b>Knockout tournament</b> from 5 players or teams: after each stage the last team is out until two reach the final. Add {more} more in the yellow bar.",
+  "<b>K.-o.-Turnier</b> ab 5 Spielern oder Teams mit kostenlosem Konto: Nach jeder Etappe fliegt das letzte Team raus, bis zwei im Finale stehen. Noch {more} hinzufügen.":"<b>Knockout tournament</b> from 5 players or teams with a free account: after each stage the last team is out until two reach the final. Add {more} more.",
+  "<b>K.-o.-Turnier</b> ab 5 Spielern oder Teams: Nach jeder Etappe fliegt das letzte Team raus, bis zwei im Finale stehen. Noch {more} hinzufügen.":"<b>Knockout tournament</b> from 5 players or teams: after each stage the last team is out until two reach the final. Add {more} more.",
   "Master-Frage":"Master question",
   "Master-Runde":"Master round",
   "Zum Schluss ordnest du mehrere Marken ihren Ketten zu.":"At the end you match several brands to their chains.",
@@ -2655,7 +2658,7 @@ const LANG={
   "Nochmal":"Play again",
   "Ergebnis teilen":"Share result",
   "Zu zweit wird es erst richtig gut":"It’s better with two",
-  "Einen zweiten Spieler legst du oben im gelben Band an, ohne Anmeldung. Ab drei Spielern kommt „Nenne 3“ dazu.":"Add a second player in the yellow bar at the top, no sign-in needed. From three players ‘Name 3’ joins in.",
+  "Mit „Zu zweit spielen“ kommt ein zweiter Spieler dazu, ohne Anmeldung. Ab drei Spielern kommt „Nenne 3“ dazu.":"‘Play with two’ adds a second player, no sign-in needed. From three players ‘Name 3’ joins in.",
   "Zu zweit spielen":"Play with two",
   "Spieler 2":"Player 2",
   "Kopiert":"Copied",
@@ -2886,29 +2889,32 @@ function renderScore(){quitBtn(!S.done&&!!(S.players&&S.players.length));
 function saveNames(){try{localStorage.setItem('rs-names',JSON.stringify(S.names));if(LAENDER){localStorage.setItem('dq-lands',JSON.stringify(S.lands||[]));localStorage.setItem('dq-lgs',JSON.stringify(S.lgs||[]))}}catch(e){}}
 const landOf=i=>LAENDER&&S.lands&&LANDS.includes(S.lands[i])?S.lands[i]:'DE';
 const needLogin=n=>AUTH_ON&&!A.s&&n>FREE;
-/* Fragensprache eines Spielers oder Teams: erste Sprache, optional eine zweite für gemischte Teams */
-function lgDialog(i){
- let d=$('mkdlg');if(!d){d=document.createElement('dialog');d.id='mkdlg';document.body.appendChild(d)}
- const [a,b]=lgAt(i).split('+'),opt=(sel,none)=>(none?`<option value="">– ${esc(t('keine'))} –</option>`:'')+LANGS.map(l=>`<option value="${l}" lang="${l}"${l===sel?' selected':''}>${esc(LANG[l].name)}</option>`).join('');
- d.innerHTML=`<form method="dialog" id="lgf"><h2>${esc(S.names[i]||'')}</h2>
- <label>${t('Sprache der Fragen')}<select name="a">${opt(a)}</select></label>
- <label>${t('Zweite Sprache für gemischte Teams')}<select name="b">${opt(b||'',true)}</select></label>
- <div class="row" style="margin-top:12px"><button class="btn">${t('Übernehmen')}</button><button class="btn alt" type="button" id="mkx">${t('Abbrechen')}</button></div></form>`;
- $('mkx').onclick=()=>d.close();
- $('lgf').onsubmit=()=>{const f=$('lgf'),x=f.a.value,y=f.b.value;S.lgs=S.names.map((_,j)=>lgAt(j));S.lgs[i]=x+(y&&y!==x?'+'+y:'');saveNames();editChips()};
- d.showModal()}
 function editChips(){
+ /* Im gelben Band beim Einrichten nur eine Vorschau; Name, Land und Sprache stellt man in der Karte „Neues Spiel“ ein */
+ $('score').innerHTML=S.names.map((n,i)=>`<span class="pl">${LAENDER?`<span class="fl" title="${landName(landOf(i))}">${FLAG[landOf(i)]}</span>`:''}${esc(n)}</span>`).join('');
+}
+const lgOpts=(sel,first)=>(first?`<option value="">${esc(first)}</option>`:'')+LANGS.map(l=>`<option value="${l}" lang="${l}"${l===sel?' selected':''}>${esc(LANG[l].name)}</option>`).join('');
+function playerRows(){
  const N=S.names;
- $('score').innerHTML=N.map((n,i)=>`<span class="pl ed">${LAENDER?`<button class="fl" data-i="${i}" title="${landName(landOf(i))}: ${t("antippen zum Wechseln")}" aria-label="${t("Land von")} ${esc(n)}: ${landName(landOf(i))}">${FLAG[landOf(i)]}</button><button class="lgb" data-i="${i}" title="${t("Sprache der Fragen")}: ${lgName(lgAt(i))}" aria-label="${t("Sprache von")} ${esc(n)}: ${lgName(lgAt(i))}">💬 ${lgLab(lgAt(i))}</button>`:''}<input value="${esc(n)}" data-i="${i}" maxlength="20" size="${Math.max(3,n.length)}" autocomplete="off" aria-label="${t("Name von Spieler oder Team")} ${i+1}">${N.length>1?`<button class="x" data-i="${i}" aria-label="${esc(n)} ${t("entfernen")}">×</button>`:''}</span>`).join('')+
-  (N.length<8?`<button class="pl add" id="padd">${t("+ Spieler/Team")}${needLogin(N.length+1)?` <i class="jk">${t("mit Konto")}</i>`:''}</button>`:'');
- $('score').querySelectorAll('input').forEach(x=>{x.oninput=()=>{S.names[+x.dataset.i]=x.value;x.size=Math.max(3,x.value.length);saveNames()};
-  x.onblur=()=>{const i=+x.dataset.i;if(!x.value.trim()){x.value=S.names[i]=i?t("Spieler {x}",{x:i+1}):t("Du");saveNames()}}});
- $('score').querySelectorAll('.x').forEach(b=>b.onclick=()=>{S.names.splice(+b.dataset.i,1);if(S.lands)S.lands.splice(+b.dataset.i,1);if(S.lgs)S.lgs.splice(+b.dataset.i,1);saveNames();setup()});
- $('score').querySelectorAll('.lgb').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;S.lgs=S.names.map((_,j)=>lgAt(j));lgDialog(i)});
- $('score').querySelectorAll('.fl').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;S.lands=S.names.map((_,j)=>landOf(j));S.lands[i]=LORD[(LORD.indexOf(S.lands[i])+1)%LORD.length];S.lgs=S.names.map((_,j)=>lgAt(j));if(LANG[LLG[S.lands[i]]])S.lgs[i]=LLG[S.lands[i]];saveNames();setup()});
+ return `<div class="plist" id="plist">${N.map((n,i)=>{const [a,b]=lgAt(i).split('+');return `<div class="prow" data-i="${i}">
+  <input class="pn" value="${esc(n)}" maxlength="20" autocomplete="off" aria-label="${t("Name von Spieler oder Team")} ${i+1}">
+  ${LAENDER?`<select class="pland" aria-label="${t("Land von")} ${esc(n)}">${[...LORD].sort((x,y)=>landName(x).localeCompare(landName(y),UL)).map(L=>`<option value="${L}"${L===landOf(i)?' selected':''}>${FLAG[L]} ${esc(landName(L))}</option>`).join('')}</select>
+  <select class="plg" aria-label="${t("Sprache von")} ${esc(n)}">${lgOpts(a)}</select>
+  <select class="plg2" aria-label="${t("Zweite Sprache für gemischte Teams")}">${lgOpts(b||'',t("2. Sprache"))}</select>`:''}
+  ${N.length>1?`<button type="button" class="px" aria-label="${esc(n)} ${t("entfernen")}">×</button>`:''}</div>`}).join('')}
+  ${N.length<8?`<button type="button" class="btn alt padd" id="padd">${t("+ Spieler/Team")}${needLogin(N.length+1)?` <i class="jk">${t("mit Konto")}</i>`:''}</button>`:''}</div>`;
+}
+function bindRows(){
+ const box=$('plist');if(!box)return;
+ const row=e=>+e.target.closest('.prow').dataset.i,fix=()=>{S.lands=S.names.map((_,j)=>landOf(j));S.lgs=S.names.map((_,j)=>lgAt(j))};
+ box.querySelectorAll('.pn').forEach(x=>{x.oninput=e=>{S.names[row(e)]=x.value;saveNames();editChips()};
+  x.onblur=e=>{const i=row(e);if(!x.value.trim()){x.value=S.names[i]=i?t("Spieler {x}",{x:i+1}):t("Du");saveNames();editChips()}}});
+ box.querySelectorAll('.pland').forEach(x=>x.onchange=e=>{const i=row(e);fix();S.lands[i]=x.value;if(LANG[LLG[x.value]])S.lgs[i]=LLG[x.value];saveNames();setup()});
+ box.querySelectorAll('.plg,.plg2').forEach(x=>x.onchange=e=>{const i=row(e),r=x.closest('.prow'),a=r.querySelector('.plg').value,b=r.querySelector('.plg2').value;fix();S.lgs[i]=a+(b&&b!==a?'+'+b:'');saveNames();editChips()});
+ box.querySelectorAll('.px').forEach(x=>x.onclick=e=>{const i=row(e);fix();S.names.splice(i,1);S.lands.splice(i,1);S.lgs.splice(i,1);saveNames();setup()});
  $('padd')&&($('padd').onclick=()=>{
-  if(needLogin(N.length+1)){try{localStorage.setItem('dq-want','1')}catch(e){}return loginCard()}
-  S.names.push(t("Spieler {x}",{x:N.length+1}));saveNames();setup();const ins=$('score').querySelectorAll('input');ins[ins.length-1].select()});
+  if(needLogin(S.names.length+1)){try{localStorage.setItem('dq-want','1')}catch(e){}return loginCard()}
+  S.names.push(t("Spieler {x}",{x:S.names.length+1}));saveNames();setup();const ins=document.querySelectorAll('#plist .pn');ins[ins.length-1].select()});
 }
 function setupUni(){
  let N=S.names&&S.names.length?S.names:[t("Du")];
@@ -2925,24 +2931,28 @@ function setupUni(){
  const chips=LAENDER?here.map(L=>`<p class="lhead">${FLAG[L]} ${landName(L)}</p>${L==='DE'?deChips:lChips(L)}`).join(''):deChips;
  const pick=L=>[...document.querySelectorAll(`.chips[data-l="${L}"] input:checked`)].map(i=>i.value);
  const rd=P.rounds||(solo?8:5),note=A.note;A.note='';
- const flags=LORD.map(L=>FLAG[L]).join(' '),more=5-n;
+ const more=5-n;
  $('stage').innerHTML=`<div class="tag new"><span class="kind">${solo?t("Solo-Runde"):t("Neues Spiel")}</span>
- <div class="q">${solo?t("Wie gut kennst du die Eigenmarken?"):t("{n} Spieler oder Teams am Start",{n:n})+(LAENDER?` <span class="flags">${S.names.map((_,i)=>FLAG[landOf(i)]).join(' ')}</span>`:'')}</div>
+ <div class="q">${solo?t("Wie gut kennst du die Eigenmarken?"):t("{n} Spieler oder Teams am Start",{n:n})}</div>
  ${note==='out'?t("<div class=\"reveal\"><b>Du bist abgemeldet.</b> Dein Konto bleibt bestehen. Allein und zu zweit spielst du ohne Anmeldung weiter. Für drei oder mehr Spieler oder Teams schickst du dir einfach wieder einen Link, ein Passwort brauchst du nicht.</div>"):''}
- <p class="muted" style="margin-top:-8px">${t("Spieler oder Teams fügst du oben im gelben Band hinzu, umbenennen geht per Klick auf den Namen.")}${AUTH_ON&&!A.s?' '+t("Allein und zu zweit ohne Anmeldung, ab drei mit kostenlosem Konto."):''}${n<3?' '+t("Statt „Nenne 3“ gibt es die Lückensilbe."):''}${LAENDER?' '+t("Die Flagge zeigt, wo jemand einkauft, antippen wechselt ({flags}). Die Ketten wählst du unten je Land. Daneben stellst du die Sprache der Fragen ein, für gemischte Teams auch zwei.",{flags:flags}):''}</p>
+ ${AUTH_ON&&!A.s||n<3?`<p class="muted" style="margin-top:-8px">${[AUTH_ON&&!A.s?t("Allein und zu zweit ohne Anmeldung, ab drei mit kostenlosem Konto."):'',n<3?t("Statt „Nenne 3“ gibt es die Lückensilbe."):''].filter(Boolean).join(' ')}</p>`:''}
  <div class="setup" id="su">
+  <b class="opthead">${t("Spieler oder Teams")}</b>
+  ${LAENDER?`<p class="muted phint">${t("Je Spieler oder Team: Name, Land, in dem eingekauft wird, und Sprache der Fragen, für gemischte Teams auch eine zweite. Die Ketten wählst du unten je Land.")}</p>`:''}
+  ${playerRows()}
   <b class="opthead">${t("Optionen")}</b>
   <label><span id="rlab"></span><select id="rounds">${[3,5,8,10].map(x=>`<option value="${x}"${x===rd?' selected':''}>${x}</option>`).join('')}</select></label>
-  ${n>=5?`<label class="chip opt-x"><input type="checkbox" id="ko"${P.ko?' checked':''}> <span>${t("<b>K.-o.-Modus</b>: Nach jeder Etappe fliegt das letzte Team raus, bei Gleichstand hinten entscheidet ein Stechen. Die letzten zwei spielen das Finale, am Ende mit je einer Master-Frage.")}</span></label>`:`<p class="kohint">${AUTH_ON&&!A.s?t("<b>K.-o.-Turnier</b> ab 5 Spielern oder Teams mit kostenlosem Konto: Nach jeder Etappe fliegt das letzte Team raus, bis zwei im Finale stehen. Noch {more} oben im gelben Band hinzufügen.",{more:more}):t("<b>K.-o.-Turnier</b> ab 5 Spielern oder Teams: Nach jeder Etappe fliegt das letzte Team raus, bis zwei im Finale stehen. Noch {more} oben im gelben Band hinzufügen.",{more:more})}</p>`}
+  ${n>=5?`<label class="chip opt-x"><input type="checkbox" id="ko"${P.ko?' checked':''}> <span>${t("<b>K.-o.-Modus</b>: Nach jeder Etappe fliegt das letzte Team raus, bei Gleichstand hinten entscheidet ein Stechen. Die letzten zwei spielen das Finale, am Ende mit je einer Master-Frage.")}</span></label>`:`<p class="kohint">${AUTH_ON&&!A.s?t("<b>K.-o.-Turnier</b> ab 5 Spielern oder Teams mit kostenlosem Konto: Nach jeder Etappe fliegt das letzte Team raus, bis zwei im Finale stehen. Noch {more} hinzufügen.",{more:more}):t("<b>K.-o.-Turnier</b> ab 5 Spielern oder Teams: Nach jeder Etappe fliegt das letzte Team raus, bis zwei im Finale stehen. Noch {more} hinzufügen.",{more:more})}</p>`}
   <label class="chip opt-x"><input type="checkbox" id="master"${P.master===false?'':' checked'}> <span><b>${solo?t("Master-Frage"):t("Master-Runde")}</b>: ${solo?t("Zum Schluss ordnest du mehrere Marken ihren Ketten zu."):t("Zum Schluss ordnet jeder Spieler oder jedes Team mehrere Marken ihren Ketten zu.")} ${t("Alles richtig bringt 2 Bonuspunkte.")}<span id="mko" class="muted" hidden> ${t("Im K.-o.-Modus immer dabei: Das Finale endet mit Master-Fragen.")}</span></span></label>
   <div class="chainbox"><b>${solo?t("Bei diesen Ketten kaufst du ein"):t("Diese Ketten sind im Spiel")}</b>${chips}</div>
   <div class="row"><button class="btn red" id="go">${t("Los geht’s")}</button></div>
  </div></div>`;
 
+ bindRows();
  const ko=()=>!!($('ko')&&$('ko').checked);
  /* Im K.-o.-Modus gehört die Master-Frage zum Finale: angehakt und nicht abwählbar, danach gilt wieder die eigene Wahl */
  const sync=()=>{const m=$('master');m.checked=ko()||P.master!==false;$('mko').hidden=!ko();$('rlab').textContent=ko()?t("Runden pro Spieler in Etappe 1"):solo?t("Fragen"):t("Runden pro Spieler")};sync();
- $('su').onchange=e=>{if(e.target.id==='rounds')P.rounds=+e.target.value;else if(e.target.id==='ko'){P.ko=ko();if(P.ko&&+$('rounds').value>5){$('rounds').value=3;P.rounds=3}}else if(e.target.id==='master'){if(ko())e.target.checked=true;else P.master=e.target.checked}
+ $('su').onchange=e=>{if(e.target.closest('#plist'))return;if(e.target.id==='rounds')P.rounds=+e.target.value;else if(e.target.id==='ko'){P.ko=ko();if(P.ko&&+$('rounds').value>5){$('rounds').value=3;P.rounds=3}}else if(e.target.id==='master'){if(ko())e.target.checked=true;else P.master=e.target.checked}
   else{const L=e.target.closest('.chips')?.dataset.l;if(L==='DE')P.ch=pick('DE');else if(L)(P.lk||(P.lk={}))[L]=pick(L)}sync()};
  $('go').onclick=()=>{
   const ch=here.includes('DE')?pick('DE'):P.ch||KET.filter(k=>!OPTIONAL.includes(k)),lk={};
@@ -3193,10 +3203,10 @@ function finishSolo(first=true){
  ${p.b?`<p class="muted">${t("Davon {b} Joker-Bonus.",{b:p.b})}</p>`:''}
  <div class="row"><button class="btn red" id="again">${t("Nochmal")}</button><button class="btn" id="share">${t("Ergebnis teilen")}</button></div>
  <div class="reveal"><b>${t("Zu zweit wird es erst richtig gut")}</b>
- <div class="fact">${t("Einen zweiten Spieler legst du oben im gelben Band an, ohne Anmeldung. Ab drei Spielern kommt „Nenne 3“ dazu.")}</div></div>
+ <div class="fact">${t("Mit „Zu zweit spielen“ kommt ein zweiter Spieler dazu, ohne Anmeldung. Ab drei Spielern kommt „Nenne 3“ dazu.")}</div></div>
  <div class="row"><button class="btn" id="duo">${t("Zu zweit spielen")}</button></div></div>`;
  $('again').onclick=setup;
- $('duo').onclick=()=>{S.names=[S.names[0]||t("Du"),t("Spieler 2")];saveNames();setup();$('score').querySelectorAll('input')[1].select()};
+ $('duo').onclick=()=>{S.names=[S.names[0]||t("Du"),t("Spieler 2")];saveNames();setup();document.querySelectorAll('#plist .pn')[1].select()};
  $('share').onclick=async()=>{
   try{if(navigator.share){await navigator.share({text:txt,url:SHARE_URL});return}
    await navigator.clipboard.writeText(txt+' '+SHARE_URL);$('share').textContent=t("Kopiert")}
