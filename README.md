@@ -122,7 +122,7 @@ Mit `const LAENDER=true;` (Hauptseite und /beta) trägt jeder Spieler und jedes 
 - 🇸🇰 Kaufland, Tesco, Billa, Coop Jednota, dm sowie Lidl
 - 🇸🇮 Mercator, Hofer, Spar, Konzum (K Plus), dm, Müller sowie Lidl
 - 🇭🇷 Konzum, Kaufland, Spar, dm, Müller sowie Lidl
-- 🇬🇷 AB Vassilopoulos, My Market sowie Lidl
+- 🇬🇷 AB Vassilopoulos, Sklavenitis, Masoutis, My Market sowie Lidl
 - 🇧🇬 Kaufland, Billa, dm sowie Lidl
 - 🇷🇴 Mega Image, Profi, Kaufland, Carrefour, Auchan, dm sowie Lidl
 - 🇷🇸 Idea (K Plus), dm sowie Lidl (nur 3 Ketten)
