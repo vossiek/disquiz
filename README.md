@@ -29,7 +29,7 @@ Keine Frage kommt in einem Spiel doppelt vor. Nenne 3 gibt es nur für Kategorie
 
 ## Datenbank
 
-`marken.json` enthält 691 Marken: 344 von 14 deutschen Ketten, dazu Länderdaten für Österreich, die Schweiz, Spanien, Benelux, Frankreich, Dänemark, Norwegen, Schweden, Finnland, Portugal, Polen, Tschechien, Italien, Großbritannien und Irland (Felder `at`, `ch`, `es`, `nl`, `be`, `lu`, `fr`, `dk`, `no`, `se`, `fi`, `pt`, `pl`, `cz`, `it`, `uk`, `ie` = dort erhältlich, `w` = noch prüfen; `nur` = gibt es nur in diesem Land; Ketten, die es nur dort gibt, in `laender.<land>.ketten`). Die deutschen Marken stammen von 14 Ketten (Aldi, Lidl, Netto, Penny, Rewe, Edeka, Kaufland, dm, Rossmann, Müller, Norma, Netto Scottie, famila Nordost, Combi / famila Nordwest), Stand Dezember 2026. „Netto“ ist Netto Marken-Discount (Edeka), „Netto Scottie“ der Netto mit dem Hund (Salling Group). famila Nordost gehört zu Bartels-Langness, famila Nordwest und Combi zu Bünting und teilen sich deren Marken. Norma, Netto Scottie, famila Nordost und Combi / famila Nordwest sind nur regional verbreitet und deshalb beim Spielstart nicht vorausgewählt.
+`marken.json` enthält 691 Marken: 344 von 14 deutschen Ketten, dazu Länderdaten für Österreich, die Schweiz, Spanien, Benelux, Frankreich, Dänemark, Norwegen, Schweden, Finnland, Portugal, Polen, Tschechien, Italien, Großbritannien, Irland, das Baltikum, Ungarn, die Slowakei, Slowenien, Kroatien, Griechenland, Bulgarien, Rumänien, Serbien und die Türkei (Felder `at`, `ch`, `es`, `nl`, `be`, `lu`, `fr`, `dk`, `no`, `se`, `fi`, `pt`, `pl`, `cz`, `it`, `uk`, `ie`, `balt`, `hu`, `sk`, `si`, `hr`, `gr`, `bg`, `ro`, `rs`, `tr` = dort erhältlich, `w` = noch prüfen; `nur` = gibt es nur in diesem Land; Ketten, die es nur dort gibt, in `laender.<land>.ketten`). Die deutschen Marken stammen von 14 Ketten (Aldi, Lidl, Netto, Penny, Rewe, Edeka, Kaufland, dm, Rossmann, Müller, Norma, Netto Scottie, famila Nordost, Combi / famila Nordwest), Stand Dezember 2026. „Netto“ ist Netto Marken-Discount (Edeka), „Netto Scottie“ der Netto mit dem Hund (Salling Group). famila Nordost gehört zu Bartels-Langness, famila Nordwest und Combi zu Bünting und teilen sich deren Marken. Norma, Netto Scottie, famila Nordost und Combi / famila Nordwest sind nur regional verbreitet und deshalb beim Spielstart nicht vorausgewählt.
 
 | Feld | Bedeutung |
 |---|---|
@@ -99,7 +99,7 @@ Ein eigener Fragetyp zeigt drei Eigenmarken und eine Herstellermarke, die man im
 
 ## Länder
 
-Mit `const LAENDER=true;` (Hauptseite und /beta) trägt jeder Spieler und jedes Team im Kopf eine Flagge: 🇩🇪, 🇦🇹, 🇨🇭, 🇪🇸, 🇳🇱, 🇧🇪, 🇱🇺, 🇫🇷, 🇩🇰, 🇳🇴, 🇸🇪, 🇫🇮, 🇵🇹, 🇵🇱, 🇨🇿, 🇮🇹, 🏴󠁧󠁢󠁥󠁮󠁧󠁿, 🏴󠁧󠁢󠁳󠁣󠁴󠁿, 🏴󠁧󠁢󠁷󠁬󠁳󠁿 oder 🇮🇪; Antippen wechselt der Reihe nach. Wer eine ausländische Flagge trägt, bekommt Fragen zu Marken, die es dort gibt:
+Mit `const LAENDER=true;` (Hauptseite und /beta) trägt jeder Spieler und jedes Team im Kopf eine Flagge: 🇩🇪, 🇦🇹, 🇨🇭, 🇪🇸, 🇳🇱, 🇧🇪, 🇱🇺, 🇫🇷, 🇩🇰, 🇳🇴, 🇸🇪, 🇫🇮, 🇵🇹, 🇵🇱, 🇨🇿, 🇮🇹, 🏴󠁧󠁢󠁥󠁮󠁧󠁿, 🏴󠁧󠁢󠁳󠁣󠁴󠁿, 🏴󠁧󠁢󠁷󠁬󠁳󠁿, 🇮🇪, 🇪🇪, 🇱🇻, 🇱🇹, 🇭🇺, 🇸🇰, 🇸🇮, 🇭🇷, 🇬🇷, 🇧🇬, 🇷🇴, 🇷🇸 oder 🇹🇷. Land und Fragensprache stellt man je Spieler in der Karte „Neues Spiel“ ein. Wer eine ausländische Flagge trägt, bekommt Fragen zu Marken, die es dort gibt:
 
 - 🇦🇹 Hofer, Billa, Spar, Penny, BIPA, MPreis sowie Lidl und dm Österreich
 - 🇨🇭 Migros, Coop, Denner, Spar, Volg sowie Lidl und Aldi Suisse
@@ -117,6 +117,17 @@ Mit `const LAENDER=true;` (Hauptseite und /beta) trägt jeder Spieler und jedes 
 - 🇮🇹 Conad, Coop, Esselunga, Carrefour sowie Lidl
 - 🏴󠁧󠁢󠁥󠁮󠁧󠁿 🏴󠁧󠁢󠁳󠁣󠁴󠁿 🏴󠁧󠁢󠁷󠁬󠁳󠁿 England, Schottland und Wales teilen sich das Feld `uk` (Zuordnung in `FELD`): Tesco, Sainsbury's, Asda, Morrisons, Co-op, Waitrose, M&S, Aldi und Lidl
 - 🇮🇪 Dunnes Stores, SuperValu, Tesco, Aldi und Lidl
+- 🇪🇪 🇱🇻 🇱🇹 Estland, Lettland und Litauen teilen sich das Feld `balt`: Rimi, Maxima, Prisma sowie Lidl
+- 🇭🇺 Spar, Tesco, Auchan, Aldi, dm, Rossmann, Müller sowie Lidl
+- 🇸🇰 Kaufland, Tesco, Billa, Coop Jednota, dm sowie Lidl
+- 🇸🇮 Mercator, Hofer, Spar, Konzum (K Plus), dm, Müller sowie Lidl
+- 🇭🇷 Konzum, Kaufland, Spar, dm, Müller sowie Lidl
+- 🇬🇷 AB Vassilopoulos, My Market sowie Lidl
+- 🇧🇬 Kaufland, Billa, dm sowie Lidl
+- 🇷🇴 Mega Image, Profi, Kaufland, Carrefour, Auchan, dm sowie Lidl
+- 🇷🇸 Idea (K Plus), dm sowie Lidl (nur 3 Ketten)
+- 🇹🇷 BİM, ŞOK, Migros (Migros Türkei, nicht die Schweizer Migros), Rossmann; Lidl gibt es in der Türkei nicht
+- Für die neuen Länder gibt es noch keine Fragen in Landessprache; als Fragensprache ist Englisch voreingestellt.
 - 🇱🇺 Cactus, Delhaize sowie Lidl (nur 3 Ketten, deshalb gilt dort „alle vorhandenen“ statt mindestens 4)
 
 Unter „Bei diesen Ketten kaufst du ein“ gibt es eine Auswahl je Land, das jemand am Tisch trägt, mindestens 4 Ketten pro Land. MPreis ist als regionale Kette vorab nicht angehakt. 🇩🇪 spielt wie bisher mit den gewählten deutschen Ketten. Das ersetzt mittelfristig die Spanien-Ausgabe /sanse mit dem Namens-Tag #sanse. Ohne den Schalter filtert die Seite ausländische Ketten und `nur`-Marken heraus und verhält sich wie vorher.
