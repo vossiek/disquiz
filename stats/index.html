@@ -60,7 +60,7 @@ const DEMO=new URLSearchParams(location.search).has('demo');
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const nf=new Intl.NumberFormat('de-DE');
-const PAGES=[['party','Party','--s1'],['solo','Solo','--s2'],['sanse','Spanien','--s3'],['beta','Beta','--s4']];
+const PAGES=[['party','Party','--s1'],['solo','Solo-Seite (bis 14.12.2026)','--s2'],['sanse','Spanien','--s3'],['beta','Beta','--s4']];
 const MODES={solo:'Solo',party:'Party',ko:'K.-o.-Modus'};
 const RANKS=['Markenkäufer','Stammkundschaft','Filialleitung','Handelsmarken-Master'];
 const FLAG={DE:'🇩🇪',AT:'🇦🇹',CH:'🇨🇭',ES:'🇪🇸',NL:'🇳🇱',BE:'🇧🇪',LU:'🇱🇺',FR:'🇫🇷',DK:'🇩🇰',NO:'🇳🇴',SE:'🇸🇪',FI:'🇫🇮',PT:'🇵🇹',PL:'🇵🇱',CZ:'🇨🇿',IT:'🇮🇹',EN:'🏴󠁧󠁢󠁥󠁮󠁧󠁿',SC:'🏴󠁧󠁢󠁳󠁣󠁴󠁿',WA:'🏴󠁧󠁢󠁷󠁬󠁳󠁿',IE:'🇮🇪'};
@@ -145,8 +145,8 @@ function render(D){
  <div class="card"><h2>Spielstarts pro Tag</h2><p class="muted">Gestartete Spiele je Ausgabe.</p>${pages.length>1?`<div class="legend">${pages.map(p=>`<span><i style="background:var(${p[2]})"></i>${p[1]}</span>`).join('')}</div>`:''}<div class="chart" id="c2"></div></div>
  <div class="grid">
   <div class="card"><h2>Art des Spiels</h2><p class="muted">Spielstarts nach Modus</p>${rows(group('mode').sort((a,b)=>b[1]-a[1]).map(([k,n])=>[MODES[k]||k,n]))}</div>
-  <div class="card"><h2>Spieler oder Teams pro Spiel</h2><p class="muted">Alle Spielstarts. Allein und zu zweit ohne Konto, ab drei mit Konto (außer Solo-Seite und Spanien-Ausgabe)</p>${rows(group('teams').sort((a,b)=>a[0]-b[0]).map(([k,n])=>[k===1?'1 (allein)':String(k),n]))}${starts?`<p class="muted" style="margin:10px 0 0">Ohne Konto (1–2): ${pct(sum(D.starts,x=>x.teams<=2),starts)} · mit Konto (ab 3): ${pct(sum(D.starts,x=>x.teams>=3),starts)}</p>`:''}</div>
-  <div class="card"><h2>Runden pro Spiel</h2><p class="muted">Ohne die Solo-Seite, die hat immer 8 Fragen</p>${rows(group('rounds',x=>x.page!=='solo').sort((a,b)=>a[0]-b[0]).map(([k,n])=>[k+' Runden',n]))}</div>
+  <div class="card"><h2>Spieler oder Teams pro Spiel</h2><p class="muted">Alle Spielstarts. Allein und zu zweit ohne Konto, ab drei mit Konto (außer Spanien-Ausgabe)</p>${rows(group('teams').sort((a,b)=>a[0]-b[0]).map(([k,n])=>[k===1?'1 (allein)':String(k),n]))}${starts?`<p class="muted" style="margin:10px 0 0">Ohne Konto (1–2): ${pct(sum(D.starts,x=>x.teams<=2),starts)} · mit Konto (ab 3): ${pct(sum(D.starts,x=>x.teams>=3),starts)}</p>`:''}</div>
+  <div class="card"><h2>Runden pro Spiel</h2><p class="muted">Ohne die frühere Solo-Seite, die hatte immer 8 Fragen</p>${rows(group('rounds',x=>x.page!=='solo').sort((a,b)=>a[0]-b[0]).map(([k,n])=>[k+' Runden',n]))}</div>
   <div class="card"><h2>Länder</h2><p class="muted">Spieler oder Teams je Land, in dem sie einkaufen</p>${rows(byN(D.lands||[]).map(x=>[landLab(x.k),x.n]))}</div>
   <div class="card"><h2>Fragesprachen</h2><p class="muted">Spieler oder Teams je Sprache der Fragen. Zweisprachig zählt für beide. Erfasst seit 14.12.2026${lgStarts?'':', noch keine Spiele seitdem'}</p>${rows(byN(D.lgs||[]).map(x=>[lgName(x.k),x.n]))}</div>
   <div class="card"><h2>Sprache der Seite</h2><p class="muted">Besuche je eingestellter Sprache (Browser oder Umschalter). Erfasst seit 14.12.2026</p>${rows(uiVisits.map(x=>[lgName(x.k),x.n]))}</div>

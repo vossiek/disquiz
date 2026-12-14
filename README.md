@@ -49,13 +49,13 @@ Markennamen sind Eigentum der jeweiligen Handelsunternehmen.
 
 Unter `/sanse` (Ordner `sanse/`) liegt die Ausgabe für gemischte Runden mit Mitspielern aus Spanien. Sie ist eine Kopie von `index.html` aus dem Branch `spanien` und wird dort gepflegt; nach Änderungen im Branch muss die Kopie hier erneuert werden.
 
-## Solo-Ausgabe
+## Allein spielen
 
-Unter `/solo` (Ordner `solo/`) liegt die Ausgabe für eine Person: 8 Fragen und zum Schluss eine Master-Frage, ohne Nenne 3 und ohne Datenbank zum Nachschlagen. Am Ende gibt es einen Rang, einen Knopf zum Teilen und den Verweis auf die Party-Version. Die Datei wird aus `index.html` erzeugt (Schalter `SOLO`): nach jeder Änderung `python3 build.py` aufrufen.
+Eine eigene Solo-Ausgabe gibt es nicht mehr. Wer allein spielt, nutzt die Hauptseite ohne Anmeldung und bekommt am Ende einen Rang und einen Knopf zum Teilen. `solo/index.html` leitet nur noch alte und geteilte Links auf die Hauptseite weiter.
 
 ## Login für die Party-Version
 
-Die Party-Version kann hinter eine Anmeldung per E-Mail-Link gelegt werden (Supabase Auth, kein Passwort). Die Solo-Ausgabe bleibt immer frei. Solange `AUTH.url` und `AUTH.key` in `index.html` leer sind, ist der Login aus.
+Die Party-Version kann hinter eine Anmeldung per E-Mail-Link gelegt werden (Supabase Auth, kein Passwort). Allein und zu zweit spielt man immer ohne Konto. Solange `AUTH.url` und `AUTH.key` in `index.html` leer sind, ist der Login aus.
 
 Einrichten:
 
@@ -103,7 +103,7 @@ Ein eigener Fragetyp zeigt drei Eigenmarken und eine Herstellermarke, die man im
 
 ## Länder
 
-Mit `const LAENDER=true;` (Hauptseite und /beta; /solo bleibt ohne Länder) trägt jeder Spieler und jedes Team im Kopf eine Flagge: 🇩🇪, 🇦🇹, 🇨🇭, 🇪🇸, 🇳🇱, 🇧🇪, 🇱🇺, 🇫🇷, 🇩🇰, 🇳🇴, 🇸🇪, 🇫🇮, 🇵🇹, 🇵🇱, 🇨🇿, 🇮🇹, 🏴󠁧󠁢󠁥󠁮󠁧󠁿, 🏴󠁧󠁢󠁳󠁣󠁴󠁿, 🏴󠁧󠁢󠁷󠁬󠁳󠁿 oder 🇮🇪; Antippen wechselt der Reihe nach. Wer eine ausländische Flagge trägt, bekommt Fragen zu Marken, die es dort gibt:
+Mit `const LAENDER=true;` (Hauptseite und /beta) trägt jeder Spieler und jedes Team im Kopf eine Flagge: 🇩🇪, 🇦🇹, 🇨🇭, 🇪🇸, 🇳🇱, 🇧🇪, 🇱🇺, 🇫🇷, 🇩🇰, 🇳🇴, 🇸🇪, 🇫🇮, 🇵🇹, 🇵🇱, 🇨🇿, 🇮🇹, 🏴󠁧󠁢󠁥󠁮󠁧󠁿, 🏴󠁧󠁢󠁳󠁣󠁴󠁿, 🏴󠁧󠁢󠁷󠁬󠁳󠁿 oder 🇮🇪; Antippen wechselt der Reihe nach. Wer eine ausländische Flagge trägt, bekommt Fragen zu Marken, die es dort gibt:
 
 - 🇦🇹 Hofer, Billa, Spar, Penny, BIPA, MPreis sowie Lidl und dm Österreich
 - 🇨🇭 Migros, Coop, Denner, Spar, Volg sowie Lidl und Aldi Suisse
