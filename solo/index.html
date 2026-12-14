@@ -307,7 +307,9 @@ function markeForm(){
    .then(()=>{d.innerHTML=t("<h2>Danke!</h2><p>Dein Hinweis ist angekommen. Wenn sich die Marke bestätigt, kommt sie in die Datenbank.</p>")+`<div class="row"><button class="btn" type="button" id="mkx">${t("Schließen")}</button></div>`;$('mkx').onclick=()=>d.close()})
    .catch(()=>{btn.disabled=false;d.querySelector('.fbmsg').innerHTML=fbFail()})};
 }
-const gameInfo=()=>({...(LAENDER?Object.fromEntries(LANDS.slice(1).map(L=>[L.toLowerCase(),(S.ko?S.ko.all:S.players).filter(p=>p.land===L).length])):{}),mode:alone()?'solo':S.ko?'ko':'party',rounds:S.rounds,teams:S.ko?S.ko.all.length:S.players.length,chains:S.chains.length,regional:S.chains.some(k=>OPTIONAL.includes(k)),master:!!S.master});
+/* Für die Statistik: Spieler je Land (l) und je Fragesprache (lg, zweisprachig zählt für beide) sowie die Seitensprache (ui), nur Zahlen */
+const tally=a=>a.reduce((o,k)=>(o[k]=(o[k]||0)+1,o),{});
+const gameInfo=()=>({l:tally((S.ko?S.ko.all:S.players).map(p=>LAENDER&&p.land||'DE')),lg:tally((S.ko?S.ko.all:S.players).flatMap(p=>LAENDER&&p.lg||['de'])),ui:UL,mode:alone()?'solo':S.ko?'ko':'party',rounds:S.rounds,teams:S.ko?S.ko.all.length:S.players.length,chains:S.chains.length,regional:S.chains.some(k=>OPTIONAL.includes(k)),master:!!S.master});
 const OPTIONAL=['Norma','Netto Scottie','famila Nordost','Combi / famila Nordwest'];
 let S={force:null,players:[],turn:0,round:1,rounds:5,chains:KET.filter(k=>!OPTIONAL.includes(k)),card:null,done:false};
 try{const p=JSON.parse(localStorage.getItem('rs-names')||'null');if(p)S.names=p}catch(e){}
@@ -3283,7 +3285,7 @@ function applyUL(){if(!LAENDER)return;document.documentElement.lang=UL;
 /* Die Markendatenbank ist eine eigene Ansicht derselben Seite: Aufruf mit ?marken, verlinkt im Fuß */
 if(new URLSearchParams(location.search).has('marken')){$('stage').style.display='none';$('score').style.display='none';document.title='DisQuiz – Markendatenbank';
  document.querySelector('header p').innerHTML='<a href="'+location.pathname+'" style="color:inherit;font-weight:600">Zurück zum Spiel</a>';bars();table()}
-else{$('db').style.display='none';bars();table();renderScore();applyUL();A.init().finally(setup);track('visit')}
+else{$('db').style.display='none';bars();table();renderScore();applyUL();A.init().finally(setup);track('visit',{ui:UL})}
 }
 </script>
 </body></html>

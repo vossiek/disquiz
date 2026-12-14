@@ -1,5 +1,5 @@
 -- DisQuiz: anonyme Nutzungszahlen
--- Einmal im SQL-Editor von Supabase ausführen. Danach in der letzten Zeile die eigene E-Mail-Adresse eintragen
+-- Einmal im SQL-Editor von Supabase ausführen. Nach Änderungen an dieser Datei einfach komplett erneut ausführen, alles ist wiederholbar. Danach in der letzten Zeile die eigene E-Mail-Adresse eintragen
 -- (die Adresse, mit der man sich bei DisQuiz anmeldet) und diese Zeile ebenfalls ausführen.
 
 -- 1. Tabelle für die Zähler. Sie enthält keine personenbezogenen Daten: keine Adresse, keine Kennung, keine Namen.
@@ -23,6 +23,20 @@ create policy "dq_events insert" on public.dq_events for insert to anon, authent
 create table if not exists public.dq_admins (email text primary key);
 alter table public.dq_admins enable row level security;
 revoke all on public.dq_admins from anon, authenticated;
+
+-- 4a. Spieler je Land aus einem Spielstart. Neue Zähler haben {"l":{"DE":2,"EN":1}}; ältere nur Zahlen je Auslandskürzel
+--     ("at":1, …), dann ist der Rest der Teams Deutschland.
+create or replace function public.dq_lands(d jsonb)
+returns jsonb language sql immutable set search_path = public as $$
+  select case when d ? 'l' then d -> 'l' else (
+    with x as (select upper(key) k, (value #>> '{}')::int n from jsonb_each(d)
+               where key in ('es','at','ch','nl','be','lu','fr','dk','no','se','fi','pt','pl','cz','it','en','sc','wa','ie')
+                 and jsonb_typeof(value) = 'number')
+    select coalesce((select jsonb_object_agg(k, n) from x where n > 0), '{}'::jsonb)
+        || jsonb_build_object('DE', greatest(coalesce((d ->> 'teams')::int, 1) - coalesce((select sum(n) from x), 0), 0))
+  ) end
+$$;
+revoke all on function public.dq_lands(jsonb) from public, anon, authenticated;
 
 -- 4. Auswertung für das Dashboard. Liefert nur Summen und nur an angemeldete Personen aus dq_admins.
 create or replace function public.dq_stats(days int default 30)
@@ -53,12 +67,44 @@ begin
             from dq_events where ts >= since and ev = 'finish' group by 1, 2) t), '[]'::jsonb),
     'solo', coalesce((select jsonb_agg(jsonb_build_object('rank', t.rank, 'n', t.n, 'pts', t.pts))
       from (select (data ->> 'rank')::int rank, count(*) n, round(avg((data ->> 'pts')::numeric), 1) pts
-            from dq_events where ts >= since and ev = 'finish' and data ->> 'mode' = 'solo' and data ? 'rank' group by 1) t), '[]'::jsonb)
+            from dq_events where ts >= since and ev = 'finish' and data ->> 'mode' = 'solo' and data ? 'rank' group by 1) t), '[]'::jsonb),
+    -- Länder: n = Spieler oder Teams aus dem Land, g = Spiele, in denen das Land vorkam
+    'lands', coalesce((select jsonb_agg(jsonb_build_object('k', t.k, 'n', t.n, 'g', t.g))
+      from (select e.key k, sum((e.value #>> '{}')::int) n, count(*) g
+            from dq_events s cross join lateral jsonb_each(dq_lands(s.data)) e
+            where s.ts >= since and s.ev = 'start' and (e.value #>> '{}')::int > 0 group by 1) t), '[]'::jsonb),
+    -- Spiele mit Spielern aus mehr als einem Land
+    'mixed', (select count(*) from dq_events s where s.ts >= since and s.ev = 'start'
+              and (select count(*) from jsonb_each(dq_lands(s.data)) e where (e.value #>> '{}')::int > 0) > 1),
+    -- Fragesprachen (erst seit der Erfassung im Dezember 2026): n = Spieler oder Teams, g = Spiele
+    'lgs', coalesce((select jsonb_agg(jsonb_build_object('k', t.k, 'n', t.n, 'g', t.g))
+      from (select e.key k, sum((e.value #>> '{}')::int) n, count(*) g
+            from dq_events s cross join lateral jsonb_each(s.data -> 'lg') e
+            where s.ts >= since and s.ev = 'start' and s.data ? 'lg' group by 1) t), '[]'::jsonb),
+    -- Sprache der Seite bei Besuch und Spielstart (leer bei älteren Zählern)
+    'ui', coalesce((select jsonb_agg(jsonb_build_object('k', t.k, 'ev', t.ev, 'n', t.n))
+      from (select data ->> 'ui' k, ev, count(*) n from dq_events
+            where ts >= since and ev in ('visit', 'start') and data ? 'ui' group by 1, 2) t), '[]'::jsonb)
   ) into r;
   return r;
 end $$;
 revoke all on function public.dq_stats(int) from public, anon;
 grant execute on function public.dq_stats(int) to authenticated;
+
+-- 4b. Registrierungen: alle Konten mit Adresse, Zeitpunkten und Newsletter-Einwilligung, nur für dq_admins.
+create or replace function public.dq_users()
+returns jsonb language plpgsql security definer set search_path = public, auth as $$
+begin
+  if not exists (select 1 from dq_admins a where lower(a.email) = lower(auth.jwt() ->> 'email')) then
+    raise exception 'Kein Zugriff' using errcode = '42501';
+  end if;
+  return coalesce((select jsonb_agg(jsonb_build_object('email', u.email, 'created', u.created_at, 'confirmed', u.email_confirmed_at,
+      'last', u.last_sign_in_at, 'marketing', coalesce((u.raw_user_meta_data ->> 'marketing')::boolean, false),
+      'marketing_at', u.raw_user_meta_data ->> 'marketing_at', 'consent', u.raw_user_meta_data ->> 'marketing_text') order by u.created_at desc)
+    from (select * from auth.users order by created_at desc limit 5000) u), '[]'::jsonb);
+end $$;
+revoke all on function public.dq_users() from public, anon;
+grant execute on function public.dq_users() to authenticated;
 
 -- 5. Eigene Adresse eintragen (Platzhalter ersetzen), dann ausführen:
 -- insert into public.dq_admins (email) values ('name@beispiel.de') on conflict do nothing;

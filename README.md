@@ -85,9 +85,10 @@ Nach jeder Antwort steht ein frecher Kommentar (`QUIPS`). Dazu streut das Spiel 
 
 ## Nutzungszahlen, Impressum und Datenschutz
 
-Die Spielseiten zählen anonym Besuche, Spielstarts und beendete Spiele (Funktion `track` in `index.html`). Gespeichert werden nur die Ausgabe und die gewählten Einstellungen, keine Cookies, keine Kennung, keine Namen. Mit „Do Not Track“ im Browser wird nichts gesendet, ebenso außerhalb von disquiz.vossiek.io.
+Die Spielseiten zählen anonym Besuche, Spielstarts und beendete Spiele (Funktion `track` in `index.html`). Gespeichert werden nur die Ausgabe, die gewählten Einstellungen, die Sprache der Seite sowie wie viele Spieler oder Teams aus welchem Land und mit welcher Fragesprache spielen (`gameInfo`: `l`, `lg`, `ui`), keine Cookies, keine Kennung, keine Namen. Mit „Do Not Track“ im Browser wird nichts gesendet, ebenso außerhalb von disquiz.vossiek.io.
 
-- Einrichtung: `supabase/metrics.sql` einmal im SQL-Editor von Supabase ausführen und die eigene Adresse in `dq_admins` eintragen.
+- Einrichtung: `supabase/metrics.sql` im SQL-Editor von Supabase ausführen und die eigene Adresse in `dq_admins` eintragen. Nach Änderungen an der Datei erneut komplett ausführen, alles ist wiederholbar.
+- Das Dashboard zeigt auch die Registrierungen (Funktion `dq_users`, liest `auth.users`, nur für `dq_admins`).
 - Dashboard: `/stats/` (Anmeldung per E-Mail-Link, nur für Adressen aus `dq_admins`). `/stats/?demo` zeigt Beispieldaten.
 - `/impressum/` und `/datenschutz/` sind im Fuß jeder Spielseite verlinkt.
 

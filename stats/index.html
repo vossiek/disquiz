@@ -50,7 +50,7 @@ footer{padding:24px 0 40px;color:var(--ink2);font-size:14px}
 footer a{color:inherit}
 </style></head>
 <body>
-<header><div class="wrap"><h1>DisQuiz – Nutzungszahlen</h1><p>Anonyme Zähler: Besuche, Spielstarts und beendete Spiele. <a href="/">Zum Spiel</a></p></div></header>
+<header><div class="wrap"><h1>DisQuiz – Nutzungszahlen</h1><p>Anonyme Zähler: Besuche, Spielstarts und beendete Spiele, dazu die Registrierungen. <a href="/">Zum Spiel</a></p></div></header>
 <main class="wrap" id="app"></main>
 <footer class="wrap"><a href="/quellen/">Quellen</a> · <a href="/impressum/">Impressum</a> · <a href="/datenschutz/">Datenschutz</a></footer>
 <script>
@@ -63,6 +63,10 @@ const nf=new Intl.NumberFormat('de-DE');
 const PAGES=[['party','Party','--s1'],['solo','Solo','--s2'],['sanse','Spanien','--s3'],['beta','Beta','--s4']];
 const MODES={solo:'Solo',party:'Party',ko:'K.-o.-Modus'};
 const RANKS=['Markenkäufer','Stammkundschaft','Filialleitung','Handelsmarken-Master'];
+const FLAG={DE:'🇩🇪',AT:'🇦🇹',CH:'🇨🇭',ES:'🇪🇸',NL:'🇳🇱',BE:'🇧🇪',LU:'🇱🇺',FR:'🇫🇷',DK:'🇩🇰',NO:'🇳🇴',SE:'🇸🇪',FI:'🇫🇮',PT:'🇵🇹',PL:'🇵🇱',CZ:'🇨🇿',IT:'🇮🇹',EN:'🏴󠁧󠁢󠁥󠁮󠁧󠁿',SC:'🏴󠁧󠁢󠁳󠁣󠁴󠁿',WA:'🏴󠁧󠁢󠁷󠁬󠁳󠁿',IE:'🇮🇪'};
+const LANDNAME={DE:'Deutschland',AT:'Österreich',CH:'Schweiz',ES:'Spanien',NL:'Niederlande',BE:'Belgien',LU:'Luxemburg',FR:'Frankreich',DK:'Dänemark',NO:'Norwegen',SE:'Schweden',FI:'Finnland',PT:'Portugal',PL:'Polen',CZ:'Tschechien',IT:'Italien',EN:'England',SC:'Schottland',WA:'Wales',IE:'Irland'};
+const LGN={de:'Deutsch',en:'Englisch',es:'Spanisch',fr:'Französisch',it:'Italienisch',nl:'Niederländisch',da:'Dänisch',nb:'Norwegisch',sv:'Schwedisch',fi:'Finnisch',pt:'Portugiesisch',pl:'Polnisch',cs:'Tschechisch'};
+const lgName=k=>LGN[k]||k,landLab=k=>`${FLAG[k]||''} ${LANDNAME[k]||k}`.trim();
 let days=30,sess=null;
 
 /* Anmeldung: dieselbe Sitzung wie auf der Spielseite (Link per E-Mail, kein Passwort) */
@@ -116,6 +120,9 @@ function render(D){
  const group=(key,filter=()=>true)=>{const m=new Map();D.starts.filter(filter).forEach(x=>m.set(x[key],(m.get(x[key])||0)+x.n));return [...m]};
  const multi=D.starts.filter(x=>x.mode!=='solo'),nMulti=sum(multi,()=>true);
  const pct=(a,b)=>b?Math.round(a/b*100)+' %':'–';
+ const players=D.starts.reduce((s,x)=>s+x.teams*x.n,0),avg=starts?(players/starts).toFixed(1).replace('.',','):'–';
+ const byN=a=>[...a].sort((x,y)=>y.n-x.n),lgStarts=D.lgs.length?Math.max(...D.lgs.map(x=>x.g)):0;
+ const uiVisits=byN((D.ui||[]).filter(x=>x.ev==='visit'));
  const rows=(items,empty='Noch keine Daten')=>{const mx=Math.max(1,...items.map(i=>i[1]));return items.length?`<div class="rows">${items.map(([l,n])=>`<div class="row"><span>${esc(l)}</span><span class="track"><i style="width:${n/mx*100}%"></i></span><b>${nf.format(n)}</b></div>`).join('')}</div>`:`<p class="muted">${empty}</p>`};
  const fmt=d=>d.slice(8)+'.'+d.slice(5,7)+'.';
  $('app').innerHTML=`
@@ -128,6 +135,8 @@ function render(D){
   <div class="tile"><b>${nf.format(fins)}</b><span>Beendete Spiele</span></div>
   <div class="tile"><b>${pct(fins,starts)}</b><span>Spiele zu Ende gespielt</span></div>
   <div class="tile"><b>${pct(starts,visits)}</b><span>Besuche mit Spielstart</span></div>
+  <div class="tile"><b>${avg}</b><span>Spieler oder Teams je Spiel</span></div>
+  <div class="tile"><b>${nf.format(D.mixed||0)}</b><span>Spiele mit mehreren Ländern</span></div>
  </div>
  <div class="card"><h2>Besuche pro Tag</h2><p class="muted">Seitenaufrufe je Ausgabe. Ohne Cookies gezählt, deshalb sind es Aufrufe, keine einzelnen Personen.</p>
   ${pages.length>1?`<div class="legend">${pages.map(p=>`<span><i style="background:var(${p[2]})"></i>${p[1]}</span>`).join('')}</div>`:''}
@@ -135,8 +144,11 @@ function render(D){
  <div class="card"><h2>Spielstarts pro Tag</h2><p class="muted">Gestartete Spiele je Ausgabe.</p>${pages.length>1?`<div class="legend">${pages.map(p=>`<span><i style="background:var(${p[2]})"></i>${p[1]}</span>`).join('')}</div>`:''}<div class="chart" id="c2"></div></div>
  <div class="grid">
   <div class="card"><h2>Art des Spiels</h2><p class="muted">Spielstarts nach Modus</p>${rows(group('mode').sort((a,b)=>b[1]-a[1]).map(([k,n])=>[MODES[k]||k,n]))}</div>
-  <div class="card"><h2>Runden pro Spiel</h2><p class="muted">Party und K.-o.-Modus (Solo hat immer 8)</p>${rows(group('rounds',x=>x.mode!=='solo').sort((a,b)=>a[0]-b[0]).map(([k,n])=>[k+' Runden',n]))}</div>
-  <div class="card"><h2>Teams pro Spiel</h2><p class="muted">Party und K.-o.-Modus</p>${rows(group('teams',x=>x.mode!=='solo').sort((a,b)=>a[0]-b[0]).map(([k,n])=>[k+(k===1?' Team':' Teams'),n]))}</div>
+  <div class="card"><h2>Spieler oder Teams pro Spiel</h2><p class="muted">Alle Spielstarts. Allein und zu zweit ohne Konto, ab drei mit Konto (außer Solo-Seite und Spanien-Ausgabe)</p>${rows(group('teams').sort((a,b)=>a[0]-b[0]).map(([k,n])=>[k===1?'1 (allein)':String(k),n]))}${starts?`<p class="muted" style="margin:10px 0 0">Ohne Konto (1–2): ${pct(sum(D.starts,x=>x.teams<=2),starts)} · mit Konto (ab 3): ${pct(sum(D.starts,x=>x.teams>=3),starts)}</p>`:''}</div>
+  <div class="card"><h2>Runden pro Spiel</h2><p class="muted">Ohne die Solo-Seite, die hat immer 8 Fragen</p>${rows(group('rounds',x=>x.page!=='solo').sort((a,b)=>a[0]-b[0]).map(([k,n])=>[k+' Runden',n]))}</div>
+  <div class="card"><h2>Länder</h2><p class="muted">Spieler oder Teams je Land, in dem sie einkaufen</p>${rows(byN(D.lands||[]).map(x=>[landLab(x.k),x.n]))}</div>
+  <div class="card"><h2>Fragesprachen</h2><p class="muted">Spieler oder Teams je Sprache der Fragen. Zweisprachig zählt für beide. Erfasst seit 14.12.2026${lgStarts?'':', noch keine Spiele seitdem'}</p>${rows(byN(D.lgs||[]).map(x=>[lgName(x.k),x.n]))}</div>
+  <div class="card"><h2>Sprache der Seite</h2><p class="muted">Besuche je eingestellter Sprache (Browser oder Umschalter). Erfasst seit 14.12.2026</p>${rows(uiVisits.map(x=>[lgName(x.k),x.n]))}</div>
   <div class="card"><h2>Gewählte Optionen</h2><p class="muted">Anteil an den Party-Spielen</p>${nMulti?rows([['Master-Runde am Ende',sum(multi,x=>x.master)],['K.-o.-Modus',sum(multi,x=>x.mode==='ko')],['Regionale Ketten dabei',sum(multi,x=>x.regional)],['Alle Party-Spiele',nMulti]]):'<p class="muted">Noch keine Daten</p>'}</div>
   <div class="card"><h2>Solo-Ergebnisse</h2><p class="muted">Erreichter Rang, dahinter die mittlere Punktzahl</p>${rows([...D.solo].sort((a,b)=>b.rank-a.rank).map(x=>[`${RANKS[x.rank]||x.rank} (Ø ${String(x.pts).replace('.',',')})`,x.n]))}</div>
   <div class="card"><h2>Zu Ende gespielt</h2><p class="muted">Beendete Spiele je Modus</p>${rows(Object.entries(MODES).map(([k,l])=>[l,D.finishes.filter(x=>x.mode===k).reduce((s,x)=>s+x.n,0)]).filter(x=>x[1]))}</div>
@@ -147,7 +159,25 @@ function render(D){
  $('out')&&($('out').onclick=()=>{save(null);login()});
  stacked($('c1'),dates,pages,D.daily.filter(x=>x.ev==='visit'),'Besuche');
  stacked($('c2'),dates,pages,D.daily.filter(x=>x.ev==='start'),'Spielstarts');
+ users();
  feedback();
+}
+/* Registrierungen: alle Konten aus Supabase (Funktion dq_users in supabase/metrics.sql, nur für dq_admins) */
+let usAll=false;
+async function users(){
+ const el=document.createElement('div');el.className='card';el.id='us';$('app').appendChild(el);
+ let U;
+ if(DEMO){const d=n=>new Date(Date.now()-n*864e5).toISOString();U=[{email:'mia@example.com',created:d(1),confirmed:d(1),last:d(0),marketing:true,consent:'2026-12-v1'},{email:'tom@example.org',created:d(3),confirmed:d(3),last:d(3),marketing:false,consent:'2026-12-v1-en'},{email:'ola@example.net',created:d(9),confirmed:null,last:null,marketing:false,consent:'2026-12-v1-pl'}]}
+ else try{U=await api('/rest/v1/rpc/dq_users',{method:'POST',token:await token(),body:{}})}
+ catch(e){el.innerHTML=`<h2>Registrierungen</h2><p class="muted">${e.code==='PGRST202'||e.status===404?'Noch nicht eingerichtet: supabase/metrics.sql im SQL-Editor von Supabase erneut ausführen.':'Konnten nicht geladen werden.'}</p>`;return}
+ const since=Date.now()-days*864e5,neu=U.filter(u=>new Date(u.created)>=since).length,nl=U.filter(u=>u.marketing).length,open=U.filter(u=>!u.confirmed).length;
+ const day=t=>t?new Date(t).toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit',year:'numeric'}):'–';
+ const lang=c=>{if(!c)return '–';const m=/-v\d+-([a-z]{2})$/.exec(c);return lgName(m?m[1]:'de')};
+ const show=usAll?U:U.slice(0,25);
+ el.innerHTML=`<h2>Registrierungen (${nf.format(U.length)})</h2><p class="muted">${nf.format(neu)} neu in den letzten ${days} Tagen · ${nf.format(nl)} mit Newsletter · ${nf.format(open)} Anmeldelink noch nicht bestätigt. Neueste zuerst.</p>
+ ${U.length?`<div style="overflow-x:auto"><table><thead><tr><th>E-Mail</th><th>Registriert</th><th>Bestätigt</th><th>Zuletzt angemeldet</th><th>Sprache</th><th>Newsletter</th></tr></thead><tbody>${show.map(u=>`<tr><td>${esc(u.email)}</td><td>${day(u.created)}</td><td>${day(u.confirmed)}</td><td>${day(u.last)}</td><td>${esc(lang(u.consent))}</td><td>${u.marketing?'ja':'nein'}</td></tr>`).join('')}</tbody></table></div>
+ ${U.length>25?`<p style="margin:10px 0 0"><button class="link" id="usall">${usAll?'Nur die neuesten 25 zeigen':`Alle ${nf.format(U.length)} zeigen`}</button></p>`:''}`:'<p class="muted">Noch keine Registrierungen.</p>'}`;
+ $('usall')&&($('usall').onclick=()=>{usAll=!usAll;el.remove();users()});
 }
 /* Hinweise der Spieler: Fehler in Fragen und gemeldete Eigenmarken. Liegen in dq_feedback (supabase/feedback.sql). */
 const GRUND={antwort:'Antwort stimmt nicht',frage:'Frage irreführend',keine:'Keine Eigenmarke',alt:'Gibt es dort nicht (mehr)',sonst:'Etwas anderes'};
@@ -214,6 +244,9 @@ function demo(){
    {page:'party',mode:'party',rounds:3,teams:2,master:true,regional:false,n:r3},{page:'party',mode:'party',rounds:5,teams:3,master:true,regional:true,n:Math.round(r5*.6)},{page:'party',mode:'party',rounds:5,teams:4,master:false,regional:false,n:Math.round(r5*.4)},
    {page:'party',mode:'ko',rounds:3,teams:6,master:false,regional:false,n:r8},{page:'sanse',mode:'party',rounds:10,teams:5,master:true,regional:false,n:r10}],
   finishes:[{page:'solo',mode:'solo',n:sf},{page:'party',mode:'party',n:Math.round(fi('party')*.8)},{page:'party',mode:'ko',n:Math.round(fi('party')*.2)},{page:'sanse',mode:'party',n:fi('sanse')}],
+  lands:[{k:'DE',n:Math.round(pa*2.4+st('solo')*.8),g:Math.round(pa*.9+st('solo')*.8)},{k:'AT',n:Math.round(pa*.3),g:Math.round(pa*.2)},{k:'EN',n:Math.round(pa*.2+st('solo')*.1),g:Math.round(pa*.12+st('solo')*.1)},{k:'PL',n:Math.round(st('solo')*.1),g:Math.round(st('solo')*.1)},{k:'ES',n:Math.round(pa*.15),g:Math.round(pa*.1)}],mixed:Math.round(pa*.25),
+  lgs:[{k:'de',n:Math.round(pa*2.5),g:pa},{k:'en',n:Math.round(pa*.3),g:Math.round(pa*.2)},{k:'pl',n:Math.round(pa*.1),g:Math.round(pa*.1)},{k:'es',n:Math.round(pa*.15),g:Math.round(pa*.1)}],
+  ui:[{k:'de',ev:'visit',n:Math.round(pa*2)},{k:'en',ev:'visit',n:Math.round(pa*.4)},{k:'pl',ev:'visit',n:Math.round(pa*.1)},{k:'es',ev:'visit',n:Math.round(pa*.15)}],
   solo:[{rank:0,n:Math.round(sf*.3),pts:4.6},{rank:1,n:Math.round(sf*.4),pts:8.1},{rank:2,n:Math.round(sf*.22),pts:11.9},{rank:3,n:Math.round(sf*.08),pts:14.6}]};
 }
 init();
