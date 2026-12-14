@@ -34,8 +34,10 @@ h1,h2,.cond{font-family:"Barlow Condensed",Barlow,sans-serif}
 .pl.ed .lgb{background:none;border:1px solid rgba(255,255,255,.5);border-radius:4px;color:#fff;font:700 11px/1 Barlow;padding:3px 4px;margin-right:4px;cursor:pointer}
 .tr2{display:block;margin-top:4px;font-size:.85em;font-weight:500;font-style:italic;opacity:.85}.muted .tr2{font-size:1em}
 .pl.ed .fl{background:none;border:0;padding:0 2px 0 0;cursor:pointer;font:inherit;font-size:1.2em}
-.plist{display:grid;gap:8px}.prow{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr) 44px;grid-template-areas:"n l x" "a b .";gap:6px;align-items:center;padding:8px;border-radius:8px;background:rgba(0,0,0,.07)}.prow .pn{grid-area:n;min-width:0}.prow .pland{grid-area:l}.prow .plg{grid-area:a}.prow .plg2{grid-area:b}.prow .px{grid-area:x}.prow select{min-width:0;width:100%;padding:8px 4px 8px 6px}.prow .plg2 option[value=""]{color:#77756b}
-@media(min-width:700px){.prow{grid-template-columns:minmax(0,1.3fr) minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr) 44px;grid-template-areas:"n l a b x"}}
+.plist{display:grid;gap:8px}.prow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) 40px;grid-template-areas:"n n n x" "l l a a" "b b b b";gap:6px;align-items:center;padding:8px;border-radius:8px;background:rgba(0,0,0,.07)}.prow .pn{grid-area:n;min-width:0}.prow .pland{grid-area:l}.prow .plg{grid-area:a}.prow .plg2{grid-area:b}.prow .plg2[hidden]{display:none}.prow .px{grid-area:x;width:40px;height:40px}.prow input,.prow select{min-width:0;width:100%;min-height:40px;font-size:15px;padding:6px 4px 6px 8px}
+@media(min-width:700px){.prow{grid-template-columns:minmax(0,1.3fr) minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr) 40px;grid-template-areas:"n l a b x"}}
+.prow.hl{animation:hl 1.6s ease-out}@keyframes hl{0%,30%{box-shadow:0 0 0 3px var(--r)}100%{box-shadow:0 0 0 3px transparent}}
+.pl.pick{border:0;font:inherit;font-weight:600;cursor:pointer;align-items:center;gap:8px}.pl.pick .pen{opacity:.7;font-size:.9em}.pl.pick:hover .pen,.pl.pick:focus-visible .pen{opacity:1}
 .px{width:44px;height:44px;border:2px solid currentColor;border-radius:4px;background:none;color:inherit;font:600 22px/1 Barlow;cursor:pointer}.padd{justify-self:start}.phint{margin:0}
 .kohint{margin:0;padding:8px 12px;border:1px dashed currentColor;border-radius:8px;opacity:.75;font-size:.92em}
 .pl.add{background:transparent;color:#17171a;border:2px dashed #17171a;font:600 16px Barlow;cursor:pointer;min-height:40px;align-items:center}.pl.add .jk{color:#17171a;border-color:#17171a}
@@ -426,6 +428,7 @@ const LANG={
  de:{name:'Deutsch',code:'DE'},
  es:{name:'Español',code:'ES',
   ui:{
+  "bearbeiten":"editar",
   "Spieler oder Teams":"Jugadores o equipos",
   "2. Sprache":"2.º idioma",
   "Je Spieler oder Team: Name, Land, in dem eingekauft wird, und Sprache der Fragen, für gemischte Teams auch eine zweite. Die Ketten wählst du unten je Land.":"Para cada jugador o equipo: nombre, país donde compra e idioma de las preguntas; para equipos mixtos, también un segundo. Las cadenas se eligen abajo, por país.",
@@ -647,6 +650,7 @@ const LANG={
  },
  fr:{name:"Français",code:"FR",
   ui:{
+  "bearbeiten":"modifier",
   "Spieler oder Teams":"Joueurs ou équipes",
   "2. Sprache":"2e langue",
   "Je Spieler oder Team: Name, Land, in dem eingekauft wird, und Sprache der Fragen, für gemischte Teams auch eine zweite. Die Ketten wählst du unten je Land.":"Pour chaque joueur ou équipe : nom, pays où il fait ses courses et langue des questions, et pour les équipes mixtes une deuxième. Les chaînes se choisissent plus bas, par pays.",
@@ -833,6 +837,7 @@ const LANG={
  },
  it:{name:"Italiano",code:"IT",
   ui:{
+  "bearbeiten":"modifica",
   "Spieler oder Teams":"Giocatori o squadre",
   "2. Sprache":"2ª lingua",
   "Je Spieler oder Team: Name, Land, in dem eingekauft wird, und Sprache der Fragen, für gemischte Teams auch eine zweite. Die Ketten wählst du unten je Land.":"Per ogni giocatore o squadra: nome, paese in cui fa la spesa e lingua delle domande; per squadre miste anche una seconda. Le catene si scelgono più sotto, per paese.",
@@ -1019,6 +1024,7 @@ const LANG={
  },
  nl:{name:"Nederlands",code:"NL",
   ui:{
+  "bearbeiten":"bewerken",
   "Spieler oder Teams":"Spelers of teams",
   "2. Sprache":"2e taal",
   "Je Spieler oder Team: Name, Land, in dem eingekauft wird, und Sprache der Fragen, für gemischte Teams auch eine zweite. Die Ketten wählst du unten je Land.":"Per speler of team: naam, land waar boodschappen worden gedaan en taal van de vragen, voor gemengde teams ook een tweede. De ketens kies je hieronder per land.",
@@ -1205,6 +1211,7 @@ const LANG={
  },
  da:{name:"Dansk",code:"DA",
   ui:{
+  "bearbeiten":"rediger",
   "Spieler oder Teams":"Spillere eller hold",
   "2. Sprache":"2. sprog",
   "Je Spieler oder Team: Name, Land, in dem eingekauft wird, und Sprache der Fragen, für gemischte Teams auch eine zweite. Die Ketten wählst du unten je Land.":"For hver spiller eller hvert hold: navn, land der handles i, og spørgsmålenes sprog, for blandede hold også et andet. Kæderne vælger du nedenfor for hvert land.",
@@ -1391,6 +1398,7 @@ const LANG={
  },
  nb:{name:"Norsk",code:"NO",
   ui:{
+  "bearbeiten":"rediger",
   "Spieler oder Teams":"Spillere eller lag",
   "2. Sprache":"2. språk",
   "Je Spieler oder Team: Name, Land, in dem eingekauft wird, und Sprache der Fragen, für gemischte Teams auch eine zweite. Die Ketten wählst du unten je Land.":"For hver spiller eller hvert lag: navn, land det handles i, og språk for spørsmålene, for blandede lag også et andre. Kjedene velger du nedenfor for hvert land.",
@@ -1577,6 +1585,7 @@ const LANG={
  },
  sv:{name:"Svenska",code:"SV",
   ui:{
+  "bearbeiten":"redigera",
   "Spieler oder Teams":"Spelare eller lag",
   "2. Sprache":"2:a språk",
   "Je Spieler oder Team: Name, Land, in dem eingekauft wird, und Sprache der Fragen, für gemischte Teams auch eine zweite. Die Ketten wählst du unten je Land.":"För varje spelare eller lag: namn, land där man handlar och frågornas språk, för blandade lag även ett andra. Kedjorna väljer du nedan för varje land.",
@@ -1763,6 +1772,7 @@ const LANG={
  },
  fi:{name:"Suomi",code:"FI",
   ui:{
+  "bearbeiten":"muokkaa",
   "Spieler oder Teams":"Pelaajat tai joukkueet",
   "2. Sprache":"2. kieli",
   "Je Spieler oder Team: Name, Land, in dem eingekauft wird, und Sprache der Fragen, für gemischte Teams auch eine zweite. Die Ketten wählst du unten je Land.":"Jokaiselle pelaajalle tai joukkueelle: nimi, maa, jossa käydään kaupassa, ja kysymysten kieli, sekajoukkueille myös toinen. Ketjut valitaan alla maittain.",
@@ -1949,6 +1959,7 @@ const LANG={
  },
  pt:{name:"Português",code:"PT",
   ui:{
+  "bearbeiten":"editar",
   "Spieler oder Teams":"Jogadores ou equipas",
   "2. Sprache":"2.ª língua",
   "Je Spieler oder Team: Name, Land, in dem eingekauft wird, und Sprache der Fragen, für gemischte Teams auch eine zweite. Die Ketten wählst du unten je Land.":"Para cada jogador ou equipa: nome, país onde faz compras e língua das perguntas, para equipas mistas também uma segunda. As cadeias escolhes em baixo, por país.",
@@ -2135,6 +2146,7 @@ const LANG={
  },
  pl:{name:"Polski",code:"PL",
   ui:{
+  "bearbeiten":"edytuj",
   "Spieler oder Teams":"Gracze lub drużyny",
   "2. Sprache":"2. język",
   "Je Spieler oder Team: Name, Land, in dem eingekauft wird, und Sprache der Fragen, für gemischte Teams auch eine zweite. Die Ketten wählst du unten je Land.":"Dla każdego gracza lub drużyny: nazwa, kraj zakupów i język pytań, dla mieszanych drużyn także drugi. Sieci wybierasz poniżej dla każdego kraju.",
@@ -2321,6 +2333,7 @@ const LANG={
  },
  cs:{name:"Čeština",code:"CS",
   ui:{
+  "bearbeiten":"upravit",
   "Spieler oder Teams":"Hráči nebo týmy",
   "2. Sprache":"2. jazyk",
   "Je Spieler oder Team: Name, Land, in dem eingekauft wird, und Sprache der Fragen, für gemischte Teams auch eine zweite. Die Ketten wählst du unten je Land.":"Pro každého hráče nebo tým: jméno, země nákupů a jazyk otázek, pro smíšené týmy i druhý. Řetězce vybereš níže pro každou zemi.",
@@ -2507,6 +2520,7 @@ const LANG={
  },
  en:{name:"English",code:"EN",
   ui:{
+  "bearbeiten":"edit",
   "Spieler oder Teams":"Players or teams",
   "2. Sprache":"2nd language",
   "Je Spieler oder Team: Name, Land, in dem eingekauft wird, und Sprache der Fragen, für gemischte Teams auch eine zweite. Die Ketten wählst du unten je Land.":"For each player or team: name, country where they shop and question language, plus a second one for mixed teams. Pick the chains for each country below.",
@@ -2890,8 +2904,10 @@ function saveNames(){try{localStorage.setItem('rs-names',JSON.stringify(S.names)
 const landOf=i=>LAENDER&&S.lands&&LANDS.includes(S.lands[i])?S.lands[i]:'DE';
 const needLogin=n=>AUTH_ON&&!A.s&&n>FREE;
 function editChips(){
- /* Im gelben Band beim Einrichten nur eine Vorschau; Name, Land und Sprache stellt man in der Karte „Neues Spiel“ ein */
- $('score').innerHTML=S.names.map((n,i)=>`<span class="pl">${LAENDER?`<span class="fl" title="${landName(landOf(i))}">${FLAG[landOf(i)]}</span>`:''}${esc(n)}</span>`).join('');
+ /* Im gelben Band beim Einrichten: Antippen springt zur Zeile des Spielers in der Karte „Neues Spiel“ */
+ $('score').innerHTML=S.names.map((n,i)=>`<button type="button" class="pl pick" data-i="${i}" aria-label="${esc(n)}: ${t("bearbeiten")}">${LAENDER?`<span class="fl" title="${landName(landOf(i))}">${FLAG[landOf(i)]}</span>`:''}${esc(n)}<span class="pen" aria-hidden="true">✎</span></button>`).join('');
+ $('score').querySelectorAll('.pick').forEach(b=>b.onclick=()=>{const r=document.querySelector(`.prow[data-i="${b.dataset.i}"]`);if(!r)return;
+  r.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});r.classList.remove('hl');void r.offsetWidth;r.classList.add('hl')});
 }
 const lgOpts=(sel,first)=>(first?`<option value="">${esc(first)}</option>`:'')+LANGS.map(l=>`<option value="${l}" lang="${l}"${l===sel?' selected':''}>${esc(LANG[l].name)}</option>`).join('');
 function playerRows(){
@@ -2899,8 +2915,8 @@ function playerRows(){
  return `<div class="plist" id="plist">${N.map((n,i)=>{const [a,b]=lgAt(i).split('+');return `<div class="prow" data-i="${i}">
   <input class="pn" value="${esc(n)}" maxlength="20" autocomplete="off" aria-label="${t("Name von Spieler oder Team")} ${i+1}">
   ${LAENDER?`<select class="pland" aria-label="${t("Land von")} ${esc(n)}">${[...LORD].sort((x,y)=>landName(x).localeCompare(landName(y),UL)).map(L=>`<option value="${L}"${L===landOf(i)?' selected':''}>${FLAG[L]} ${esc(landName(L))}</option>`).join('')}</select>
-  <select class="plg" aria-label="${t("Sprache von")} ${esc(n)}">${lgOpts(a)}</select>
-  <select class="plg2" aria-label="${t("Zweite Sprache für gemischte Teams")}">${lgOpts(b||'',t("2. Sprache"))}</select>`:''}
+  <select class="plg" aria-label="${t("Sprache von")} ${esc(n)}">${lgOpts(a)}${b?'':`<option value="+2">+ ${esc(t("2. Sprache"))}</option>`}</select>
+  <select class="plg2"${b?'':' hidden'} aria-label="${t("Zweite Sprache für gemischte Teams")}">${lgOpts(b||'',`– ${t("2. Sprache")}: ${t("keine")} –`)}</select>`:''}
   ${N.length>1?`<button type="button" class="px" aria-label="${esc(n)} ${t("entfernen")}">×</button>`:''}</div>`}).join('')}
   ${N.length<8?`<button type="button" class="btn alt padd" id="padd">${t("+ Spieler/Team")}${needLogin(N.length+1)?` <i class="jk">${t("mit Konto")}</i>`:''}</button>`:''}</div>`;
 }
@@ -2910,7 +2926,7 @@ function bindRows(){
  box.querySelectorAll('.pn').forEach(x=>{x.oninput=e=>{S.names[row(e)]=x.value;saveNames();editChips()};
   x.onblur=e=>{const i=row(e);if(!x.value.trim()){x.value=S.names[i]=i?t("Spieler {x}",{x:i+1}):t("Du");saveNames();editChips()}}});
  box.querySelectorAll('.pland').forEach(x=>x.onchange=e=>{const i=row(e);fix();S.lands[i]=x.value;if(LANG[LLG[x.value]])S.lgs[i]=LLG[x.value];saveNames();setup()});
- box.querySelectorAll('.plg,.plg2').forEach(x=>x.onchange=e=>{const i=row(e),r=x.closest('.prow'),a=r.querySelector('.plg').value,b=r.querySelector('.plg2').value;fix();S.lgs[i]=a+(b&&b!==a?'+'+b:'');saveNames();editChips()});
+ box.querySelectorAll('.plg,.plg2').forEach(x=>x.onchange=e=>{const i=row(e),r=x.closest('.prow');if(x.value==='+2'){x.value=lgAt(i).split('+')[0];const y=r.querySelector('.plg2');y.hidden=false;x.querySelector('option[value="+2"]').remove();y.focus();return}const a=r.querySelector('.plg').value,b=r.querySelector('.plg2').value;fix();S.lgs[i]=a+(b&&b!==a?'+'+b:'');saveNames();editChips()});
  box.querySelectorAll('.px').forEach(x=>x.onclick=e=>{const i=row(e);fix();S.names.splice(i,1);S.lands.splice(i,1);S.lgs.splice(i,1);saveNames();setup()});
  $('padd')&&($('padd').onclick=()=>{
   if(needLogin(S.names.length+1)){try{localStorage.setItem('dq-want','1')}catch(e){}return loginCard()}
