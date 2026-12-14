@@ -3046,13 +3046,17 @@ function koStageEnd(){
 }
 /* Stechen: Die punktgleichen Letzten bekommen reihum je eine Frage, bis einer allein hinten liegt */
 function koStech(lows){
- const K=S.ko,fin=koRest().length===2;K.phase='stech';S.players=lows;S.turn=0;S.round=1;S.card=null;renderScore();
+ const K=S.ko;K.phase='stech';S.players=lows;S.turn=0;S.round=1;S.card=null;renderScore();
+ koView(koStechView);
+}
+function koStechView(){
+ const lows=S.players,fin=koRest().length===2;
  const list=a=>a.length<2?a[0]:a.slice(0,-1).join(', ')+t(" und ")+a.at(-1),pp=lows[0].s,names=list(lows.map(p=>esc(p.n))),pts=pp+' '+(pp===1?t("Punkt"):t("Punkten"));
  $('stage').innerHTML=`<div class="tag new"><span class="kind">${t("Stechen")}</span>
  <div class="q">${fin?t("{names} liegen mit {pts} gleichauf.",{names:names,pts:pts}):t("{names} liegen mit {pts} gleichauf hinten.",{names:names,pts:pts})}</div>
  <p class="muted" style="margin-top:-8px">${fin?t("Jeder bekommt reihum eine Frage. Wer danach allein hinten liegt, verliert das Finale. Joker gibt es keine."):t("Jeder bekommt reihum eine Frage. Wer danach allein hinten liegt, fliegt raus. Joker gibt es keine.")}</p>
  <div class="row"><button class="btn red" id="nx">${t("Stechen starten")}</button></div></div>`;
- $('nx').onclick=()=>koShow(draw(false));showTag();
+ $('nx').onclick=()=>koShow(draw(false));
 }
 function koStechCheck(){
  const lows=koLows();
@@ -3069,6 +3073,10 @@ function koOut(p,los){
  const K=S.ko;p.out=K.stage;p.j=p.t=false;
  const rest=koRest();S.players=rest;S.card=null;S.turn=0;renderScore();
  if(rest.length===1)return koFinish();
+ koView(()=>koOutView(p,los));
+}
+function koOutView(p,los){
+ const K=S.ko,rest=koRest();
  const r=[...rest].sort((a,b)=>b.s-a.s),fin=rest.length===2;
  const pk=n=>n+' '+(n===1?t("Punkt"):t("Punkte"));
  $('stage').innerHTML=`<div class="tag new"><span class="kind">${t("Etappe {stage} beendet",{stage:K.stage})}</span>
@@ -3078,8 +3086,12 @@ function koOut(p,los){
  <div class="fact">${fin?t("Im Finale fangen beide bei null an, mit frischen Jokern. Nach den Runden bekommt jedes Team noch eine Master-Frage."):t("In der nächsten Etappe fangen alle wieder bei null an, mit frischen Jokern.")}</div></div>
  <div class="setup"><label>${fin?t("Wie viele Runden pro Team im Finale?"):t("Wie viele Runden pro Team in Etappe {stage}?",{stage:K.stage+1})}<select id="krounds">${[1,2,3,5,8,10].map(n=>`<option value="${n}"${n===S.rounds?' selected':''}>${n}</option>`).join('')}</select></label>
  <div class="row"><button class="btn red" id="nx">${fin?t("Finale starten"):t("Etappe {stage} starten",{stage:K.stage+1})}</button></div></div></div>`;
- $('nx').onclick=()=>{S.rounds=+$('krounds').value;koStart()};showTag();
+ $('nx').onclick=()=>{S.rounds=+$('krounds').value;koStart()};
 }
+/* Zwischenbildschirme im K.-o.: nur Anzeige, ohne Spielzustand zu ändern, damit sie beim Sprachwechsel neu gezeichnet werden können */
+function koView(fn){fn();S.view={fn,el:$('stage').firstElementChild};showTag()}
+function koRedraw(){const v=S.view;if(!v||v.el!==$('stage').firstElementChild)return false;
+ const k=$('krounds');if(k)S.rounds=+k.value;v.fn();v.el=$('stage').firstElementChild;return true}
 /* Kassensturz kann erneut gezeichnet werden (z. B. nach Sprachwechsel); Bonus und Zählung nur beim ersten Mal */
 const firstEnd=()=>{const k=S.ko?S.ko.all:S.players,f=S.endFor!==k;S.endFor=k;return f};
 function koFinish(){
@@ -3261,7 +3273,7 @@ function applyUL(){if(!LAENDER)return;document.documentElement.lang=UL;
  const u=$('uil');u.hidden=false;
  u.innerHTML=`<span class="globe" aria-hidden="true">🌐</span><select aria-label="Language">${LANGS.map(l=>`<option value="${l}" lang="${l}"${l===UL?' selected':''}>${esc(LANG[l].name)}</option>`).join('')}</select>`;
  u.querySelector('select').onchange=e=>{UL=e.target.value;try{localStorage.setItem('dq-ui',UL)}catch(x){}applyUL();
-  if(S.card)renderScore();else if(S.done){if(S.endFn)S.endFn();return}else if($('su'))setup();else if($('lf'))loginCard()};for(const [id,v] of Object.entries(STATIC())){const e=$(id);if(e)e.textContent=v}account()}
+  if(S.card)renderScore();else if(S.done){if(S.endFn)S.endFn();return}else if(koRedraw());else if($('su'))setup();else if($('lf'))loginCard()};for(const [id,v] of Object.entries(STATIC())){const e=$(id);if(e)e.textContent=v}account()}
 /* Die Markendatenbank ist eine eigene Ansicht derselben Seite: Aufruf mit ?marken, verlinkt im Fuß */
 if(new URLSearchParams(location.search).has('marken')){$('stage').style.display='none';$('score').style.display='none';document.title='DisQuiz – Markendatenbank';
  document.querySelector('header p').innerHTML='<a href="'+location.pathname+'" style="color:inherit;font-weight:600">Zurück zum Spiel</a>';bars();table()}
