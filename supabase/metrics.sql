@@ -112,6 +112,11 @@ begin
     'ui', coalesce((select jsonb_agg(jsonb_build_object('k', t.k, 'ev', t.ev, 'n', t.n))
       from (select data ->> 'ui' k, ev, count(*) n from dq_events
             where ts >= since and ev in ('visit', 'start') and data ? 'ui' group by 1, 2) t), '[]'::jsonb),
+    -- Herkunft bei Besuch und Spielstart (erst seit der Erfassung im Dezember 2026): Kürzel aus dem Link (?ref=) oder Hostname
+    -- der verweisenden Seite, '' = direkt oder unbekannt
+    'refs', coalesce((select jsonb_agg(jsonb_build_object('k', t.k, 'ev', t.ev, 'n', t.n))
+      from (select data ->> 'ref' k, ev, count(*) n from dq_events
+            where ts >= since and ev in ('visit', 'start') and data ? 'ref' group by 1, 2) t), '[]'::jsonb),
     -- Land der IP-Adresse bei Besuch und Spielstart (erst seit der Erfassung im Dezember 2026)
     'cc', coalesce((select jsonb_agg(jsonb_build_object('k', t.cc, 'ev', t.ev, 'n', t.n))
       from (select cc, ev, count(*) n from dq_events
@@ -121,7 +126,7 @@ begin
                                'finish', (select max(ts) from dq_events where ev = 'finish'),
                                'visit', (select max(ts) from dq_events where ev = 'visit')),
     'recent', coalesce((select jsonb_agg(jsonb_build_object('ts', t.ts, 'page', t.page, 'mode', t.data ->> 'mode',
-        'teams', (t.data ->> 'teams')::int, 'rounds', (t.data ->> 'rounds')::int, 'l', dq_lands(t.data), 'cc', t.cc) order by t.ts desc)
+        'teams', (t.data ->> 'teams')::int, 'rounds', (t.data ->> 'rounds')::int, 'l', dq_lands(t.data), 'cc', t.cc, 'ref', t.data ->> 'ref') order by t.ts desc)
       from (select ts, page, data, cc from dq_events where ev = 'start' order by ts desc limit 20) t), '[]'::jsonb)
   ) into r;
   return r;

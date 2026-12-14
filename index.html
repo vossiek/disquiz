@@ -252,6 +252,15 @@ function account(){
    Keine Cookies, keine Kennung, keine Namen. Wer im Browser „Do Not Track“ eingeschaltet hat, wird nicht gezählt. */
 const METRICS={url:'https://sdyojumdrtjrfljfxqpe.supabase.co',key:'sb_publishable_E0Qjvu7braUzNvZI1Sa8rg_j_Jg2XWp'};
 const PAGE=BETA?'beta':'party';
+/* Herkunft eines Besuchs: das Kürzel aus ?ref= (oder ?utm_source=) im Link, sonst nur der Hostname der Seite, von der man kam,
+   nie die ganze Adresse. Leer heißt direkt oder unbekannt (viele Apps senden keine Herkunft). Das Kürzel wird danach aus der Adresszeile entfernt. */
+const REF=(()=>{try{
+ if(/access_token=/.test(location.hash))return 'anmeldelink';
+ const u=new URL(location.href),q=(u.searchParams.get('ref')||u.searchParams.get('utm_source')||'').toLowerCase().replace(/[^a-z0-9._-]/g,'').slice(0,30);
+ if(q){['ref','utm_source','utm_medium','utm_campaign','utm_content'].forEach(k=>u.searchParams.delete(k));history.replaceState(history.state,'',u.pathname+u.search+u.hash);return q}
+ const h=document.referrer?new URL(document.referrer).hostname.toLowerCase():'';
+ if(!h||/(^|\.)disquiz\.(com|de|eu)$/.test(h))return '';
+ return h.replace(/^(www|m|l|lm|mobile)\./,'').slice(0,60)}catch(e){return ''}})();
 const FREE=2; /* so viele Spieler gehen in /beta ohne Konto */
 function track(ev,data){
  try{if(!METRICS.url||location.hostname!=='disquiz.com'||navigator.doNotTrack==='1')return;
@@ -309,7 +318,7 @@ function markeForm(){
 }
 /* Für die Statistik: Spieler je Land (l) und je Fragesprache (lg, zweisprachig zählt für beide) sowie die Seitensprache (ui), nur Zahlen */
 const tally=a=>a.reduce((o,k)=>(o[k]=(o[k]||0)+1,o),{});
-const gameInfo=()=>({l:tally((S.ko?S.ko.all:S.players).map(p=>LAENDER&&p.land||'DE')),lg:tally((S.ko?S.ko.all:S.players).flatMap(p=>LAENDER&&p.lg||['de'])),ui:UL,mode:alone()?'solo':S.ko?'ko':'party',rounds:S.rounds,teams:S.ko?S.ko.all.length:S.players.length,chains:S.chains.length,regional:S.chains.some(k=>OPTIONAL.includes(k)),master:!!S.master});
+const gameInfo=()=>({l:tally((S.ko?S.ko.all:S.players).map(p=>LAENDER&&p.land||'DE')),lg:tally((S.ko?S.ko.all:S.players).flatMap(p=>LAENDER&&p.lg||['de'])),ui:UL,mode:alone()?'solo':S.ko?'ko':'party',rounds:S.rounds,teams:S.ko?S.ko.all.length:S.players.length,chains:S.chains.length,regional:S.chains.some(k=>OPTIONAL.includes(k)),master:!!S.master,ref:REF});
 const OPTIONAL=['Norma','Netto Scottie','famila Nordost','Combi / famila Nordwest'];
 let S={force:null,players:[],turn:0,round:1,rounds:5,chains:KET.filter(k=>!OPTIONAL.includes(k)),card:null,done:false};
 try{const p=JSON.parse(localStorage.getItem('rs-names')||'null');if(p)S.names=p}catch(e){}
@@ -5501,7 +5510,7 @@ function applyUL(){if(!LAENDER)return;document.documentElement.lang=UL;
 /* Die Markendatenbank ist eine eigene Ansicht derselben Seite: Aufruf mit ?marken, verlinkt im Fuß */
 if(new URLSearchParams(location.search).has('marken')){$('stage').style.display='none';$('score').style.display='none';document.title='DisQuiz – Markendatenbank';
  document.querySelector('header p').innerHTML='<a href="'+location.pathname+'" style="color:inherit;font-weight:600">Zurück zum Spiel</a>';bars();table()}
-else{$('db').style.display='none';bars();table();renderScore();applyUL();A.init().finally(setup);track('visit',{ui:UL})}
+else{$('db').style.display='none';bars();table();renderScore();applyUL();A.init().finally(setup);track('visit',{ui:UL,ref:REF})}
 }
 </script>
 </body></html>
