@@ -45,13 +45,9 @@ Die Daten sind in `index.html` eingebettet. Nach einer Änderung an `marken.json
 
 Markennamen sind Eigentum der jeweiligen Handelsunternehmen.
 
-## Spanien-Ausgabe
+## Frühere Ausgaben /solo und /sanse
 
-Unter `/sanse` (Ordner `sanse/`) liegt die Ausgabe für gemischte Runden mit Mitspielern aus Spanien. Sie ist eine Kopie von `index.html` aus dem Branch `spanien` und wird dort gepflegt; nach Änderungen im Branch muss die Kopie hier erneuert werden.
-
-## Allein spielen
-
-Eine eigene Solo-Ausgabe gibt es nicht mehr. Wer allein spielt, nutzt die Hauptseite ohne Anmeldung und bekommt am Ende einen Rang und einen Knopf zum Teilen. `solo/index.html` leitet nur noch alte und geteilte Links auf die Hauptseite weiter.
+Die Solo-Ausgabe und die Spanien-Ausgabe gibt es nicht mehr. Allein spielt man auf der Hauptseite ohne Konto, Mitspieler aus Spanien wählen dort die 🇪🇸-Flagge. `solo/index.html` und `sanse/index.html` leiten nur noch alte und geteilte Links auf die Hauptseite weiter. Der Branch `spanien` bleibt als Archiv stehen.
 
 ## Login für die Party-Version
 
@@ -81,7 +77,7 @@ Die Sperre läuft im Browser und hält niemanden auf, der den Quelltext liest. S
 
 ## Kommentare und erfundene Marken
 
-Nach jeder Antwort steht ein frecher Kommentar (`QUIPS`). Dazu streut das Spiel ausgedachte Markennamen ein (`FAKES`, Schalter `SHOCK`): im Fragetyp „Echt oder erfunden?“ (drei echte Marken, eine ausgedachte), als passende falsche Antwort bei „Eigenmarke gesucht“, als Kuckucksei und bei „Wo gibt’s das?“, wo die vierte Antwort immer „Gibt es gar nicht“ lautet. In der Spanien-Ausgabe bekommen Teams mit `#sanse` eigene, spanisch klingende Erfundene (`FAKES_ES`).
+Nach jeder Antwort steht ein frecher Kommentar (`QUIPS`). Dazu streut das Spiel ausgedachte Markennamen ein (`FAKES`, Schalter `SHOCK`): im Fragetyp „Echt oder erfunden?“ (drei echte Marken, eine ausgedachte), als passende falsche Antwort bei „Eigenmarke gesucht“, als Kuckucksei und bei „Wo gibt’s das?“, wo die vierte Antwort immer „Gibt es gar nicht“ lautet. Spieler mit einer Auslandsflagge bekommen eigene, landestypisch klingende Erfundene (`FAKES_ES` usw.).
 
 ## Nutzungszahlen, Impressum und Datenschutz
 
