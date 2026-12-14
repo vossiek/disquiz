@@ -81,7 +81,7 @@ Nach jeder Antwort steht ein frecher Kommentar (`QUIPS`). Dazu streut das Spiel 
 
 ## Nutzungszahlen, Impressum und Datenschutz
 
-Die Spielseiten zählen anonym Besuche, Spielstarts und beendete Spiele (Funktion `track` in `index.html`). Gespeichert werden nur die Ausgabe, die gewählten Einstellungen, die Sprache der Seite sowie wie viele Spieler oder Teams aus welchem Land und mit welcher Fragesprache spielen (`gameInfo`: `l`, `lg`, `ui`), keine Cookies, keine Kennung, keine Namen. Mit „Do Not Track“ im Browser wird nichts gesendet, ebenso außerhalb von disquiz.com.
+Die Spielseiten zählen anonym Besuche, Spielstarts und beendete Spiele (Funktion `track` in `index.html`). Gespeichert werden nur die Ausgabe, die gewählten Einstellungen, die Sprache der Seite sowie wie viele Spieler oder Teams aus welchem Land und mit welcher Fragesprache spielen (`gameInfo`: `l`, `lg`, `ui`), keine Cookies, keine Kennung, keine Namen. Dazu setzt ein Trigger in der Datenbank das Land der IP-Adresse (`cc`, aus der Cloudflare-Kopfzeile `cf-ipcountry`), die IP selbst wird nicht gespeichert. Ob Supabase das Land durchreicht, zeigt `rpc/dq_ipcountry` (liefert das Land der eigenen Anfrage). /stats zeigt daraus die Herkunft der Spielstarts und die letzten 20 Spiele. Mit „Do Not Track“ im Browser wird nichts gesendet, ebenso außerhalb von disquiz.com.
 
 - Einrichtung: `supabase/metrics.sql` im SQL-Editor von Supabase ausführen und die eigene Adresse in `dq_admins` eintragen. Nach Änderungen an der Datei erneut komplett ausführen, alles ist wiederholbar.
 - Das Dashboard zeigt auch die Registrierungen (Funktion `dq_users`, liest `auth.users`, nur für `dq_admins`).

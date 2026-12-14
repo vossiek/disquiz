@@ -36,6 +36,7 @@ svg text{fill:var(--ink2);font-size:12px}
 .row .track{height:12px}
 .row .track i{display:block;height:100%;min-width:2px;background:var(--s1);border-radius:0 4px 4px 0}
 .row b{font-variant-numeric:tabular-nums;font-weight:600}
+.scroll{overflow-x:auto}.scroll td{white-space:nowrap}
 table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
 th,td{text-align:right;padding:6px 8px;border-bottom:1px solid var(--grid)}
 th:first-child,td:first-child{text-align:left}
@@ -67,6 +68,12 @@ const FLAG={DE:'🇩🇪',AT:'🇦🇹',CH:'🇨🇭',ES:'🇪🇸',NL:'🇳🇱
 const LANDNAME={DE:'Deutschland',AT:'Österreich',CH:'Schweiz',ES:'Spanien',NL:'Niederlande',BE:'Belgien',LU:'Luxemburg',FR:'Frankreich',DK:'Dänemark',NO:'Norwegen',SE:'Schweden',FI:'Finnland',PT:'Portugal',PL:'Polen',CZ:'Tschechien',IT:'Italien',EN:'England',SC:'Schottland',WA:'Wales',IE:'Irland'};
 const LGN={de:'Deutsch',en:'Englisch',es:'Spanisch',fr:'Französisch',it:'Italienisch',nl:'Niederländisch',da:'Dänisch',nb:'Norwegisch',sv:'Schwedisch',fi:'Finnisch',pt:'Portugiesisch',pl:'Polnisch',cs:'Tschechisch'};
 const lgName=k=>LGN[k]||k,landLab=k=>`${FLAG[k]||''} ${LANDNAME[k]||k}`.trim();
+/* Land aus der IP-Adresse (ISO-Kürzel wie GB, DE): Flagge und deutscher Name */
+const RN=(()=>{try{return new Intl.DisplayNames(['de'],{type:'region'})}catch(e){return null}})();
+const ipFlag=c=>/^[A-Z]{2}$/.test(c||'')?String.fromCodePoint(...[...c].map(x=>0x1F1E6+x.charCodeAt(0)-65)):'';
+const ipLab=c=>c?`${ipFlag(c)} ${RN&&RN.of(c)||c}`:'unbekannt';
+const ago=t=>{if(!t)return '–';const m=Math.round((Date.now()-new Date(t))/6e4);return m<1?'gerade eben':m<60?`vor ${m} Min.`:m<1440?`vor ${Math.round(m/60)} Std.`:`vor ${Math.round(m/1440)} Tagen`};
+const when=t=>t?new Date(t).toLocaleString('de-DE',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}):'–';
 let days=30,sess=null;
 
 /* Anmeldung: dieselbe Sitzung wie auf der Spielseite (Link per E-Mail, kein Passwort) */
@@ -121,7 +128,7 @@ function render(D){
  const multi=D.starts.filter(x=>x.mode!=='solo'),nMulti=sum(multi,()=>true);
  const pct=(a,b)=>b?Math.round(a/b*100)+' %':'–';
  const players=D.starts.reduce((s,x)=>s+x.teams*x.n,0),avg=starts?(players/starts).toFixed(1).replace('.',','):'–';
- const byN=a=>[...a].sort((x,y)=>y.n-x.n),lgStarts=(D.lgs||[]).length?Math.max(...D.lgs.map(x=>x.g)):0,v2='lands' in D;
+ const byN=a=>[...a].sort((x,y)=>y.n-x.n),lgStarts=(D.lgs||[]).length?Math.max(...D.lgs.map(x=>x.g)):0,v2='lands' in D,v3='recent' in D;
  const uiVisits=byN((D.ui||[]).filter(x=>x.ev==='visit'));
  const rows=(items,empty='Noch keine Daten')=>{const mx=Math.max(1,...items.map(i=>i[1]));return items.length?`<div class="rows">${items.map(([l,n])=>`<div class="row"><span>${esc(l)}</span><span class="track"><i style="width:${n/mx*100}%"></i></span><b>${nf.format(n)}</b></div>`).join('')}</div>`:`<p class="muted">${empty}</p>`};
  const fmt=d=>d.slice(8)+'.'+d.slice(5,7)+'.';
@@ -137,8 +144,10 @@ function render(D){
   <div class="tile"><b>${pct(starts,visits)}</b><span>Besuche mit Spielstart</span></div>
   <div class="tile"><b>${avg}</b><span>Spieler oder Teams je Spiel</span></div>
   <div class="tile"><b>${nf.format(D.mixed||0)}</b><span>Spiele mit mehreren Ländern</span></div>
+  ${v3?`<div class="tile"><b>${ago(D.last.start)}</b><span>Letzter Spielstart${D.last.start?` (${when(D.last.start)})`:''}</span></div>`:''}
  </div>
  ${v2||DEMO?'':'<div class="note"><b>Länder, Sprachen und Registrierungen fehlen noch:</b> supabase/metrics.sql im SQL-Editor von Supabase erneut ausführen.</div>'}
+ ${!v2||v3||DEMO?'':'<div class="note"><b>Letzte Spiele und Herkunft fehlen noch:</b> supabase/metrics.sql im SQL-Editor von Supabase erneut ausführen.</div>'}
  <div class="card"><h2>Besuche pro Tag</h2><p class="muted">Seitenaufrufe je Ausgabe. Ohne Cookies gezählt, deshalb sind es Aufrufe, keine einzelnen Personen.</p>
   ${pages.length>1?`<div class="legend">${pages.map(p=>`<span><i style="background:var(${p[2]})"></i>${p[1]}</span>`).join('')}</div>`:''}
   <div class="chart" id="c1"></div></div>
@@ -148,12 +157,14 @@ function render(D){
   <div class="card"><h2>Spieler oder Teams pro Spiel</h2><p class="muted">Alle Spielstarts. Allein und zu zweit ohne Konto, ab drei mit Konto (die frühere Spanien-Seite ohne Konto)</p>${rows(group('teams').sort((a,b)=>a[0]-b[0]).map(([k,n])=>[k===1?'1 (allein)':String(k),n]))}${starts?`<p class="muted" style="margin:10px 0 0">Ohne Konto (1–2): ${pct(sum(D.starts,x=>x.teams<=2),starts)} · mit Konto (ab 3): ${pct(sum(D.starts,x=>x.teams>=3),starts)}</p>`:''}</div>
   <div class="card"><h2>Runden pro Spiel</h2><p class="muted">Ohne die frühere Solo-Seite, die hatte immer 8 Fragen</p>${rows(group('rounds',x=>x.page!=='solo').sort((a,b)=>a[0]-b[0]).map(([k,n])=>[k+' Runden',n]))}</div>
   <div class="card"><h2>Länder</h2><p class="muted">Spieler oder Teams je Land, in dem sie einkaufen</p>${rows(byN(D.lands||[]).map(x=>[landLab(x.k),x.n]))}</div>
+  ${v3?`<div class="card"><h2>Herkunft der Aufrufe</h2><p class="muted">Spielstarts je Land der IP-Adresse (laut Cloudflare). Gespeichert wird nur das Land. Erfasst seit 14.12.2026</p>${rows(byN((D.cc||[]).filter(x=>x.ev==='start')).map(x=>[ipLab(x.k),x.n]))}${(D.cc||[]).some(x=>x.ev==='visit')?`<details><summary>Besuche je Land</summary>${rows(byN(D.cc.filter(x=>x.ev==='visit')).map(x=>[ipLab(x.k),x.n]))}</details>`:''}</div>`:''}
   <div class="card"><h2>Fragesprachen</h2><p class="muted">Spieler oder Teams je Sprache der Fragen. Zweisprachig zählt für beide. Erfasst seit 14.12.2026${lgStarts?'':', noch keine Spiele seitdem'}</p>${rows(byN(D.lgs||[]).map(x=>[lgName(x.k),x.n]))}</div>
   <div class="card"><h2>Sprache der Seite</h2><p class="muted">Besuche je eingestellter Sprache (Browser oder Umschalter). Erfasst seit 14.12.2026</p>${rows(uiVisits.map(x=>[lgName(x.k),x.n]))}</div>
   <div class="card"><h2>Gewählte Optionen</h2><p class="muted">Anteil an den Party-Spielen</p>${nMulti?rows([['Master-Runde am Ende',sum(multi,x=>x.master)],['K.-o.-Modus',sum(multi,x=>x.mode==='ko')],['Regionale Ketten dabei',sum(multi,x=>x.regional)],['Alle Party-Spiele',nMulti]]):'<p class="muted">Noch keine Daten</p>'}</div>
   <div class="card"><h2>Solo-Ergebnisse</h2><p class="muted">Erreichter Rang, dahinter die mittlere Punktzahl</p>${rows([...D.solo].sort((a,b)=>b.rank-a.rank).map(x=>[`${RANKS[x.rank]||x.rank} (Ø ${String(x.pts).replace('.',',')})`,x.n]))}</div>
   <div class="card"><h2>Zu Ende gespielt</h2><p class="muted">Beendete Spiele je Modus</p>${rows(Object.entries(MODES).map(([k,l])=>[l,D.finishes.filter(x=>x.mode===k).reduce((s,x)=>s+x.n,0)]).filter(x=>x[1]))}</div>
  </div>
+ ${v3?`<div class="card"><h2>Letzte Spiele</h2><p class="muted">Die letzten 20 Spielstarts, unabhängig vom Zeitraum. „Länder im Spiel“ sind die gewählten Länder der Spieler oder Teams, „Von wo“ das Land der IP-Adresse.${D.last.finish?` Letztes beendetes Spiel: ${when(D.last.finish)}.`:''}</p>${D.recent.length?`<div class="scroll"><table><thead><tr><th>Zeit</th><th>Ausgabe</th><th>Modus</th><th>Spieler</th><th>Runden</th><th>Länder im Spiel</th><th>Von wo</th></tr></thead><tbody>${D.recent.map(g=>`<tr><td>${when(g.ts)}</td><td>${esc((PAGES.find(p=>p[0]===g.page)||[0,g.page])[1])}</td><td>${esc(MODES[g.mode]||g.mode||'–')}</td><td>${g.teams??'–'}</td><td>${g.rounds??'–'}</td><td title="${esc(Object.entries(g.l||{}).map(([k,n])=>`${LANDNAME[k]||k}: ${n}`).join(', '))}">${Object.entries(g.l||{}).filter(([,n])=>n>0).map(([k,n])=>(FLAG[k]||k)+(n>1?'×'+n:'')).join(' ')}</td><td>${esc(g.cc?ipLab(g.cc):'–')}</td></tr>`).join('')}</tbody></table></div>`:'<p class="muted">Noch keine Spiele</p>'}</div>`:''}
  <div class="card"><details><summary>Tabelle: Zahlen pro Tag</summary>
   <table><thead><tr><th>Tag</th><th>Besuche</th><th>Spielstarts</th><th>Beendet</th></tr></thead><tbody>${[...dates].reverse().map(d=>{const f=ev=>sum(D.daily,x=>x.d===d&&x.ev===ev);return `<tr><td>${fmt(d)}${d.slice(0,4)}</td><td>${nf.format(f('visit'))}</td><td>${nf.format(f('start'))}</td><td>${nf.format(f('finish'))}</td></tr>`}).join('')}</tbody></table></details></div>`;
  document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{days=+b.dataset.d;DEMO?render(demo()):show()});
@@ -247,6 +258,9 @@ function demo(){
   finishes:[{page:'solo',mode:'solo',n:sf},{page:'party',mode:'party',n:Math.round(fi('party')*.8)},{page:'party',mode:'ko',n:Math.round(fi('party')*.2)},{page:'sanse',mode:'party',n:fi('sanse')}],
   lands:[{k:'DE',n:Math.round(pa*2.4+st('solo')*.8),g:Math.round(pa*.9+st('solo')*.8)},{k:'AT',n:Math.round(pa*.3),g:Math.round(pa*.2)},{k:'EN',n:Math.round(pa*.2+st('solo')*.1),g:Math.round(pa*.12+st('solo')*.1)},{k:'PL',n:Math.round(st('solo')*.1),g:Math.round(st('solo')*.1)},{k:'ES',n:Math.round(pa*.15),g:Math.round(pa*.1)}],mixed:Math.round(pa*.25),
   lgs:[{k:'de',n:Math.round(pa*2.5),g:pa},{k:'en',n:Math.round(pa*.3),g:Math.round(pa*.2)},{k:'pl',n:Math.round(pa*.1),g:Math.round(pa*.1)},{k:'es',n:Math.round(pa*.15),g:Math.round(pa*.1)}],
+  cc:[{k:'DE',ev:'start',n:Math.round(pa*.8+st('solo')*.8)},{k:'AT',ev:'start',n:Math.round(pa*.12)},{k:'GB',ev:'start',n:Math.round(pa*.08+st('solo')*.1)},{k:'ES',ev:'start',n:Math.round(pa*.06)},{k:'DE',ev:'visit',n:Math.round(pa*3)},{k:'GB',ev:'visit',n:Math.round(pa*.4)}],
+  last:{start:new Date(Date.now()-17*6e4).toISOString(),finish:new Date(Date.now()-3*6e4).toISOString(),visit:new Date(Date.now()-6e4).toISOString()},
+  recent:[[17,'party','party',3,5,{DE:2,AT:1},'DE'],[95,'party','solo',1,8,{EN:1},'GB'],[180,'beta','party',2,5,{DE:1,PL:1},'DE'],[60*26,'party','ko',6,3,{DE:6},'DE'],[60*30,'party','party',4,10,{ES:2,DE:2},'ES'],[60*52,'party','solo',1,8,{DE:1},null]].map(([m,page,mode,teams,rounds,l,cc])=>({ts:new Date(Date.now()-m*6e4).toISOString(),page,mode,teams,rounds,l,cc})),
   ui:[{k:'de',ev:'visit',n:Math.round(pa*2)},{k:'en',ev:'visit',n:Math.round(pa*.4)},{k:'pl',ev:'visit',n:Math.round(pa*.1)},{k:'es',ev:'visit',n:Math.round(pa*.15)}],
   solo:[{rank:0,n:Math.round(sf*.3),pts:4.6},{rank:1,n:Math.round(sf*.4),pts:8.1},{rank:2,n:Math.round(sf*.22),pts:11.9},{rank:3,n:Math.round(sf*.08),pts:14.6}]};
 }

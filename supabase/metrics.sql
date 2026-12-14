@@ -12,6 +12,33 @@ create table if not exists public.dq_events (
 );
 create index if not exists dq_events_ts on public.dq_events (ts);
 
+-- 1b. Land, aus dem ein Zähler kommt (cc, z. B. DE). Supabase läuft hinter Cloudflare, das zu jeder Anfrage das Land der
+--     IP-Adresse als Kopfzeile cf-ipcountry mitschickt. Gespeichert wird nur dieses Kürzel, nie die IP-Adresse. Die Spalte setzt
+--     allein der Trigger, von außen kann man sie nicht befüllen (siehe Rechte unter 2.).
+alter table public.dq_events add column if not exists cc text check (cc ~ '^[A-Z]{2}$');
+create or replace function public.dq_ipcountry()
+returns text language plpgsql stable set search_path = public as $$
+declare c text;
+begin
+  begin
+    c := upper(current_setting('request.headers', true)::json ->> 'cf-ipcountry');
+  exception when others then c := null;
+  end;
+  return case when c ~ '^[A-Z]{2}$' and c <> 'XX' then c end;
+end $$;
+create or replace function public.dq_events_cc()
+returns trigger language plpgsql set search_path = public as $$
+begin
+  new.cc := dq_ipcountry();
+  return new;
+end $$;
+drop trigger if exists dq_events_cc on public.dq_events;
+create trigger dq_events_cc before insert on public.dq_events for each row execute function public.dq_events_cc();
+-- Zum Prüfen, ob Supabase das Land durchreicht: liefert nur das Land der eigenen Anfrage (oder null).
+revoke all on function public.dq_ipcountry() from public;
+grant execute on function public.dq_ipcountry() to anon, authenticated;
+revoke all on function public.dq_events_cc() from public, anon, authenticated;
+
 -- 2. Von außen darf man nur neue Zeilen anlegen, nichts lesen, ändern oder löschen.
 alter table public.dq_events enable row level security;
 revoke all on public.dq_events from anon, authenticated;
@@ -84,7 +111,18 @@ begin
     -- Sprache der Seite bei Besuch und Spielstart (leer bei älteren Zählern)
     'ui', coalesce((select jsonb_agg(jsonb_build_object('k', t.k, 'ev', t.ev, 'n', t.n))
       from (select data ->> 'ui' k, ev, count(*) n from dq_events
-            where ts >= since and ev in ('visit', 'start') and data ? 'ui' group by 1, 2) t), '[]'::jsonb)
+            where ts >= since and ev in ('visit', 'start') and data ? 'ui' group by 1, 2) t), '[]'::jsonb),
+    -- Land der IP-Adresse bei Besuch und Spielstart (erst seit der Erfassung im Dezember 2026)
+    'cc', coalesce((select jsonb_agg(jsonb_build_object('k', t.cc, 'ev', t.ev, 'n', t.n))
+      from (select cc, ev, count(*) n from dq_events
+            where ts >= since and ev in ('visit', 'start') and cc is not null group by 1, 2) t), '[]'::jsonb),
+    -- Letztes Spiel und die letzten Spielstarts, unabhängig vom gewählten Zeitraum
+    'last', jsonb_build_object('start', (select max(ts) from dq_events where ev = 'start'),
+                               'finish', (select max(ts) from dq_events where ev = 'finish'),
+                               'visit', (select max(ts) from dq_events where ev = 'visit')),
+    'recent', coalesce((select jsonb_agg(jsonb_build_object('ts', t.ts, 'page', t.page, 'mode', t.data ->> 'mode',
+        'teams', (t.data ->> 'teams')::int, 'rounds', (t.data ->> 'rounds')::int, 'l', dq_lands(t.data), 'cc', t.cc) order by t.ts desc)
+      from (select ts, page, data, cc from dq_events where ev = 'start' order by ts desc limit 20) t), '[]'::jsonb)
   ) into r;
   return r;
 end $$;
