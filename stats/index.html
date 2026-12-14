@@ -121,7 +121,7 @@ function render(D){
  const multi=D.starts.filter(x=>x.mode!=='solo'),nMulti=sum(multi,()=>true);
  const pct=(a,b)=>b?Math.round(a/b*100)+' %':'–';
  const players=D.starts.reduce((s,x)=>s+x.teams*x.n,0),avg=starts?(players/starts).toFixed(1).replace('.',','):'–';
- const byN=a=>[...a].sort((x,y)=>y.n-x.n),lgStarts=D.lgs.length?Math.max(...D.lgs.map(x=>x.g)):0;
+ const byN=a=>[...a].sort((x,y)=>y.n-x.n),lgStarts=(D.lgs||[]).length?Math.max(...D.lgs.map(x=>x.g)):0,v2='lands' in D;
  const uiVisits=byN((D.ui||[]).filter(x=>x.ev==='visit'));
  const rows=(items,empty='Noch keine Daten')=>{const mx=Math.max(1,...items.map(i=>i[1]));return items.length?`<div class="rows">${items.map(([l,n])=>`<div class="row"><span>${esc(l)}</span><span class="track"><i style="width:${n/mx*100}%"></i></span><b>${nf.format(n)}</b></div>`).join('')}</div>`:`<p class="muted">${empty}</p>`};
  const fmt=d=>d.slice(8)+'.'+d.slice(5,7)+'.';
@@ -138,6 +138,7 @@ function render(D){
   <div class="tile"><b>${avg}</b><span>Spieler oder Teams je Spiel</span></div>
   <div class="tile"><b>${nf.format(D.mixed||0)}</b><span>Spiele mit mehreren Ländern</span></div>
  </div>
+ ${v2||DEMO?'':'<div class="note"><b>Länder, Sprachen und Registrierungen fehlen noch:</b> supabase/metrics.sql im SQL-Editor von Supabase erneut ausführen.</div>'}
  <div class="card"><h2>Besuche pro Tag</h2><p class="muted">Seitenaufrufe je Ausgabe. Ohne Cookies gezählt, deshalb sind es Aufrufe, keine einzelnen Personen.</p>
   ${pages.length>1?`<div class="legend">${pages.map(p=>`<span><i style="background:var(${p[2]})"></i>${p[1]}</span>`).join('')}</div>`:''}
   <div class="chart" id="c1"></div></div>
