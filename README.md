@@ -56,7 +56,7 @@ Die Party-Version kann hinter eine Anmeldung per E-Mail-Link gelegt werden (Supa
 Einrichten:
 
 1. Supabase-Projekt in einer EU-Region anlegen (z. B. Frankfurt).
-2. Authentication → URL Configuration: Site URL `https://disquiz.vossiek.io`, dieselbe Adresse unter Redirect URLs eintragen.
+2. Authentication → URL Configuration: Site URL `https://disquiz.com`, unter Redirect URLs `https://disquiz.com/**` eintragen (deckt auch /beta und /stats ab).
 3. Authentication → Emails → SMTP Settings: eigenen Mailversand hinterlegen (z. B. Resend oder Brevo). Der eingebaute Versand von Supabase ist nur zum Testen gedacht und stark begrenzt.
 4. Die Vorlage „Magic Link“ auf Deutsch anpassen.
 5. Project URL und den öffentlichen Schlüssel (anon bzw. publishable, **nie** `service_role`) sowie die Adresse der Datenschutzerklärung in `AUTH` eintragen, danach `python3 build.py`.
@@ -81,7 +81,7 @@ Nach jeder Antwort steht ein frecher Kommentar (`QUIPS`). Dazu streut das Spiel 
 
 ## Nutzungszahlen, Impressum und Datenschutz
 
-Die Spielseiten zählen anonym Besuche, Spielstarts und beendete Spiele (Funktion `track` in `index.html`). Gespeichert werden nur die Ausgabe, die gewählten Einstellungen, die Sprache der Seite sowie wie viele Spieler oder Teams aus welchem Land und mit welcher Fragesprache spielen (`gameInfo`: `l`, `lg`, `ui`), keine Cookies, keine Kennung, keine Namen. Mit „Do Not Track“ im Browser wird nichts gesendet, ebenso außerhalb von disquiz.vossiek.io.
+Die Spielseiten zählen anonym Besuche, Spielstarts und beendete Spiele (Funktion `track` in `index.html`). Gespeichert werden nur die Ausgabe, die gewählten Einstellungen, die Sprache der Seite sowie wie viele Spieler oder Teams aus welchem Land und mit welcher Fragesprache spielen (`gameInfo`: `l`, `lg`, `ui`), keine Cookies, keine Kennung, keine Namen. Mit „Do Not Track“ im Browser wird nichts gesendet, ebenso außerhalb von disquiz.com.
 
 - Einrichtung: `supabase/metrics.sql` im SQL-Editor von Supabase ausführen und die eigene Adresse in `dq_admins` eintragen. Nach Änderungen an der Datei erneut komplett ausführen, alles ist wiederholbar.
 - Das Dashboard zeigt auch die Registrierungen (Funktion `dq_users`, liest `auth.users`, nur für `dq_admins`).

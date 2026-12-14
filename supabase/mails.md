@@ -47,7 +47,7 @@ Dein Link für DisQuiz
     <p style="font-size:13px;color:#5d5d63;margin:0 0 6px">Öffne den Link am besten auf dem Gerät, auf dem du spielen willst. Er gilt nur einmal und läuft nach einer Stunde ab.</p>
     <p style="font-size:13px;color:#5d5d63;margin:0">Du hast dich nicht bei DisQuiz angemeldet? Dann ignoriere diese Mail einfach, es passiert nichts.</p>
   </div>
-  <p style="font-size:12px;color:#5d5d63;text-align:center;margin:14px 0 0">DisQuiz · <a href="https://disquiz.vossiek.io/impressum/" style="color:#5d5d63">Impressum</a> · <a href="https://disquiz.vossiek.io/datenschutz/" style="color:#5d5d63">Datenschutz</a></p>
+  <p style="font-size:12px;color:#5d5d63;text-align:center;margin:14px 0 0">DisQuiz · <a href="https://disquiz.com/impressum/" style="color:#5d5d63">Impressum</a> · <a href="https://disquiz.com/datenschutz/" style="color:#5d5d63">Datenschutz</a></p>
 </div>
 ```
 
@@ -76,6 +76,6 @@ Dein Anmeldelink für DisQuiz
     <p style="font-size:13px;color:#5d5d63;margin:0 0 6px">Öffne den Link am besten auf dem Gerät, auf dem du spielen willst. Er gilt nur einmal und läuft nach einer Stunde ab.</p>
     <p style="font-size:13px;color:#5d5d63;margin:0">Du wolltest dich gar nicht anmelden? Dann ignoriere diese Mail einfach, es passiert nichts.</p>
   </div>
-  <p style="font-size:12px;color:#5d5d63;text-align:center;margin:14px 0 0">DisQuiz · <a href="https://disquiz.vossiek.io/impressum/" style="color:#5d5d63">Impressum</a> · <a href="https://disquiz.vossiek.io/datenschutz/" style="color:#5d5d63">Datenschutz</a></p>
+  <p style="font-size:12px;color:#5d5d63;text-align:center;margin:14px 0 0">DisQuiz · <a href="https://disquiz.com/impressum/" style="color:#5d5d63">Impressum</a> · <a href="https://disquiz.com/datenschutz/" style="color:#5d5d63">Datenschutz</a></p>
 </div>
 ```

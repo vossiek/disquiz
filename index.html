@@ -161,7 +161,7 @@ const $=id=>document.getElementById(id);
 /* Testseite /beta (gesetzt von build.py), nur für die Zähler */
 const BETA=false;
 const alone=()=>!S.ko&&S.players.length===1;
-const SHARE_URL='https://disquiz.vossiek.io/';
+const SHARE_URL='https://disquiz.com/';
 /* Login für die Party-Version (Supabase, Anmeldung per Link in der E-Mail). Solange url und key leer sind, ist der Login aus.
    key ist der öffentliche Schlüssel (anon/publishable), niemals der service_role-Schlüssel. privacy = Adresse der Datenschutzerklärung. */
 const AUTH={url:'https://sdyojumdrtjrfljfxqpe.supabase.co',key:'sb_publishable_E0Qjvu7braUzNvZI1Sa8rg_j_Jg2XWp',privacy:'/datenschutz/'};
@@ -249,7 +249,7 @@ const METRICS={url:'https://sdyojumdrtjrfljfxqpe.supabase.co',key:'sb_publishabl
 const PAGE=BETA?'beta':'party';
 const FREE=2; /* so viele Spieler gehen in /beta ohne Konto */
 function track(ev,data){
- try{if(!METRICS.url||location.hostname!=='disquiz.vossiek.io'||navigator.doNotTrack==='1')return;
+ try{if(!METRICS.url||location.hostname!=='disquiz.com'||navigator.doNotTrack==='1')return;
   fetch(METRICS.url+'/rest/v1/dq_events',{method:'POST',keepalive:true,headers:{apikey:METRICS.key,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({ev,page:PAGE,data:data||{}})}).catch(()=>{})}catch(e){}
 }
 /* Hinweise: Fehler in einer Frage oder eine fehlende Eigenmarke. Gehen anonym an Supabase (Tabelle dq_feedback),
