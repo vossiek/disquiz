@@ -39,7 +39,8 @@ e = html.escape
 
 
 def slug(t):
-    t = t.lower().translate(str.maketrans({"ä": "ae", "ö": "oe", "ü": "ue", "ß": "ss", "&": "und", "'": ""}))
+    t = t.replace("İ", "I").lower().translate(str.maketrans({"ä": "ae", "ö": "oe", "ü": "ue", "ß": "ss", "&": "und", "'": "",
+                                                         "ı": "i", "ş": "s", "ğ": "g", "ç": "c"}))
     return re.sub(r"[^a-z0-9]+", "-", t).strip("-")
 
 
