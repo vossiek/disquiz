@@ -5132,9 +5132,9 @@ function salatMake(m){const ch=[...m.name],ls=ch.filter(isL).map(upC);let mix=ls
  /* Ab und zu zwei Buchstaben, die nicht dazugehören */
  const x=SHOCK&&Math.random()<.35?[0,1].map(()=>rnd([...'AEINRSTLOU'])):[];
  return {pat:ch.map(c=>isL(c)?null:c),word:ls.join(''),extra:x.length,tiles:shuf([...mix.map(c=>({c})),...x.map(c=>({c,x:true}))])}}
-const WEIGHT=['kette','kette','kat','suche','suche','kuckuck','herst',...(SHOCK?['fake','fake']:[]),...(BETA?['salat']:[])];
+const WEIGHT=['kette','kette','kat','suche','suche','kuckuck','herst',...(SHOCK?['fake','fake']:[])];
 /* Spieler im Ausland: weniger „Wo gibt’s das?“ (wenige Ketten), keine Herstellermarken (die sind deutsch) */
-const WEIGHT_ES=['kette','kat','kat','suche','suche','kuckuck',...(SHOCK?['fake','fake']:[]),...(BETA?['salat']:[])];
+const WEIGHT_ES=['kette','kat','kat','suche','suche','kuckuck',...(SHOCK?['fake','fake']:[])];
 
 /* Nenne 3 nur für Kategorien mit mind. 8 Marken (inkl. Marken mit Kettennamen) von mind. 3 Ketten, damit keine Frage viel schwerer ist als die anderen */
 const NENNE_MIN=8;
@@ -5164,12 +5164,18 @@ function plan(rounds,players){
  if(nD>0)n=Math.min(n,Math.floor(withType('DE',free)/nD));
  LANDS.slice(1).forEach(L=>{if(nF(L))n=Math.min(n,Math.floor(withType(L,free)/nF(L)))});
  const idx=shuf([...Array(rounds).keys()]).slice(0,n);
+ /* Buchstabensalat (Beta): bringt bis zu 5 Punkte, deshalb nicht ausgelost, sondern fest eingeplant. Alle bekommen ihn in derselben Runde:
+    ab 5 Runden einmal, ab 10 Runden zweimal, nie in einer Nenne-3-/Lückensilbe-Runde */
+ const ns=!BETA||rounds<5?0:rounds>=10?2:1,sx=shuf([...Array(rounds).keys()].filter(i=>!idx.includes(i))).slice(0,ns);
+ S.splan=[...Array(rounds)].map((_,i)=>sx.includes(i));
  return [...Array(rounds)].map((_,i)=>idx.includes(i));
 }
 function draw(nenne=S.plan[S.round-1]){
  let c=null;
  if(nenne)c=lueckeMode()?TYPES.luecke():TYPES.nenne();
  if(c&&c.luecke)c.ty='luecke';
+ /* Geplante Salat-Runde, nicht beim Tauschen oder im Stechen (dort wird draw(false) gerufen) */
+ if(!c&&!arguments.length&&S.splan&&S.splan[S.round-1]){c=TYPES.salat();if(c)c.ty='salat'}
  const P=S.players[S.turn]||{};
  /* „Echt oder erfunden?“ höchstens einmal je sechs Fragen pro Team, und möglichst nicht zweimal derselbe Fragetyp hintereinander */
  const typeOk=ty=>!(ty==='fake'&&(P.fq||0)>=Math.ceil(((P.q||0)+1)/6))&&!(ty==='herst'&&(P.hq||0)>=Math.ceil(((P.q||0)+1)/6))&&!(ty===P.lt&&Math.random()<.8);
