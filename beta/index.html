@@ -5,7 +5,7 @@
 <meta name="description" content="Das Party-Quiz über Handelsmarken: Wem gehört die Marke? Über 700 Eigenmarken aus 32 Ländern, allein oder mit bis zu 8 Teams.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="DisQuiz">
-<meta property="og:title" content="DisQuiz – Wem gehört die Marke?">
+<meta property="og:title" content="DisQuiz – das Eigenmarken-Quiz: Wem gehört die Marke?">
 <meta property="og:description" content="Das Party-Quiz über Handelsmarken: Wem gehört die Marke? Über 700 Eigenmarken aus 32 Ländern, allein oder mit bis zu 8 Teams.">
 <meta property="og:url" content="https://disquiz.com/">
 <meta property="og:image" content="https://disquiz.com/og.jpg">
@@ -15,7 +15,7 @@
 <meta property="og:locale" content="de_DE">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://disquiz.com/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"DisQuiz","alternateName":"DisQuiz – das Handelsmarken-Quiz","url":"https://disquiz.com/","applicationCategory":"GameApplication","operatingSystem":"Browser","inLanguage":"de","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"image":"https://disquiz.com/og.jpg","description":"Das Party-Quiz über Handelsmarken: Wem gehört die Marke? Über 700 Eigenmarken aus 32 Ländern, allein oder mit bis zu 8 Teams.","author":{"@type":"Person","name":"Henry Voßiek"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"DisQuiz","alternateName":"DisQuiz – das Eigenmarken-Quiz","url":"https://disquiz.com/","applicationCategory":"GameApplication","operatingSystem":"Browser","inLanguage":"de","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"image":"https://disquiz.com/og.jpg","description":"Das Party-Quiz über Handelsmarken: Wem gehört die Marke? Über 700 Eigenmarken aus 32 Ländern, allein oder mit bis zu 8 Teams.","author":{"@type":"Person","name":"Henry Voßiek"}}</script>
 <style>
 @font-face{font-family:"Barlow";font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/barlow-400.woff2) format("woff2")}
 @font-face{font-family:"Barlow";font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/barlow-600.woff2) format("woff2")}
@@ -118,6 +118,7 @@ input,select{font:16px Barlow;min-height:44px;padding:8px 10px;border:2px solid 
 .muted{color:var(--mut);font-size:14px}
 .tag .muted{color:#4a4a44}
 .band{padding:clamp(28px,4vw,56px) 0}
+.about{max-width:680px;color:var(--mut);font-size:16px}.about h2{color:var(--ink)}.about a{color:inherit}
 h2{font-size:clamp(28px,4vw,38px);line-height:1.05;margin:0 0 6px}
 .filters{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px;margin:14px 0}
 .filters input,.filters select{border-color:var(--line);background:var(--card);color:var(--ink)}
@@ -137,7 +138,7 @@ footer a{color:inherit}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
 <header class="top"><div class="wrap">
 <div class="hrow"><div class="uil" id="uil" hidden></div><button class="link quit" id="quit" type="button" hidden></button><div class="acct" id="acct"></div></div>
-<h1 id="h1">DisQuiz – das Handelsmarken-Quiz</h1>
+<h1 id="h1">DisQuiz – das Eigenmarken-Quiz</h1>
 <p id="lead">Parkside, Milsani, BioBio: Welche Eigenmarke gehört zu welcher Kette? Reihum ziehen, raten, punkten.</p>
 <div class="score" id="score"></div>
 </div></header>
@@ -145,6 +146,12 @@ footer a{color:inherit}
 <main class="wrap">
 <section class="stage" id="stage"></section>
 
+<section class="band about" id="about">
+<h2>Über das Spiel</h2>
+<p>DisQuiz ist ein kostenloses Partyspiel im Browser rund um Eigenmarken, auch Handelsmarken genannt. Über 700 Marken von Aldi, Lidl, Rewe, Edeka, Kaufland, dm, Rossmann und anderen Ketten warten darauf, richtig zugeordnet zu werden: Gehört Milsani zu Aldi oder zu Lidl? Und wo gibt es Balea?</p>
+<p>Spielt allein oder mit bis zu 8 Teams an einem Gerät, im K.-o.-Modus oder gemeinsam mit Freunden aus 32 europäischen Ländern, jeweils mit den Marken aus ihrem Land. Ohne App, allein und zu zweit auch ohne Anmeldung.</p>
+<p>Alle Marken nach Kette sortiert stehen in der <a href="/marken/">Eigenmarken-Liste</a>.</p>
+</section>
 <section class="band" id="db">
 <h2>Die Markendatenbank</h2>
 <p class="muted" id="dbinfo"></p>
@@ -609,7 +616,7 @@ const LANG={
   "Spieler 2":"Jugador 2",
   "Kopiert":"Copiado",
   "Teilen nicht möglich":"No se puede compartir",
-  "DisQuiz – das Handelsmarken-Quiz":"DisQuiz – el quiz de marcas blancas",
+  "DisQuiz – das Eigenmarken-Quiz":"DisQuiz – el quiz de marcas blancas",
   "Parkside, Milsani, BioBio: Welche Eigenmarke gehört zu welcher Kette? Reihum ziehen, raten, punkten.":"Hacendado, Milbona, Parkside: ¿qué marca blanca es de qué cadena? Por turnos: sacar, adivinar, puntuar.",
   "Markennamen gehören den jeweiligen Handelsunternehmen.":"Las marcas pertenecen a sus respectivas cadenas.",
   "Markendatenbank":"Base de datos (en alemán)",
@@ -831,7 +838,7 @@ const LANG={
   "Spieler 2":"Joueur 2",
   "Kopiert":"Copié",
   "Teilen nicht möglich":"Partage impossible",
-  "DisQuiz – das Handelsmarken-Quiz":"DisQuiz – le quiz des marques propres",
+  "DisQuiz – das Eigenmarken-Quiz":"DisQuiz – le quiz des marques propres",
   "Parkside, Milsani, BioBio: Welche Eigenmarke gehört zu welcher Kette? Reihum ziehen, raten, punkten.":"M-Budget, Prix Garantie, Parkside : quelle marque propre appartient à quelle chaîne ? Tirer à tour de rôle, deviner, marquer.",
   "Markennamen gehören den jeweiligen Handelsunternehmen.":"Les marques appartiennent à leurs enseignes respectives.",
   "Markendatenbank":"Base de données (en allemand)",
@@ -1018,7 +1025,7 @@ const LANG={
   "Spieler 2":"Giocatore 2",
   "Kopiert":"Copiato",
   "Teilen nicht möglich":"Impossibile condividere",
-  "DisQuiz – das Handelsmarken-Quiz":"DisQuiz – il quiz dei marchi propri",
+  "DisQuiz – das Eigenmarken-Quiz":"DisQuiz – il quiz dei marchi propri",
   "Parkside, Milsani, BioBio: Welche Eigenmarke gehört zu welcher Kette? Reihum ziehen, raten, punkten.":"M-Budget, Prix Garantie, Parkside: quale marchio proprio appartiene a quale catena? A turno: pescare, indovinare, fare punti.",
   "Markennamen gehören den jeweiligen Handelsunternehmen.":"I marchi appartengono alle rispettive catene.",
   "Markendatenbank":"Banca dati (in tedesco)",
@@ -1205,7 +1212,7 @@ const LANG={
   "Spieler 2":"Speler 2",
   "Kopiert":"Gekopieerd",
   "Teilen nicht möglich":"Delen niet mogelijk",
-  "DisQuiz – das Handelsmarken-Quiz":"DisQuiz – de huismerkenquiz",
+  "DisQuiz – das Eigenmarken-Quiz":"DisQuiz – de huismerkenquiz",
   "Parkside, Milsani, BioBio: Welche Eigenmarke gehört zu welcher Kette? Reihum ziehen, raten, punkten.":"AH Excellent, Boni, Parkside: welk huismerk hoort bij welke keten? Om de beurt trekken, raden, scoren.",
   "Markennamen gehören den jeweiligen Handelsunternehmen.":"Merknamen zijn van de betreffende ketens.",
   "Markendatenbank":"Merkendatabase (in het Duits)",
@@ -1392,7 +1399,7 @@ const LANG={
   "Spieler 2":"Spiller 2",
   "Kopiert":"Kopieret",
   "Teilen nicht möglich":"Deling ikke mulig",
-  "DisQuiz – das Handelsmarken-Quiz":"DisQuiz – quizzen om kædernes egne mærker",
+  "DisQuiz – das Eigenmarken-Quiz":"DisQuiz – quizzen om kædernes egne mærker",
   "Parkside, Milsani, BioBio: Welche Eigenmarke gehört zu welcher Kette? Reihum ziehen, raten, punkten.":"Salling, Änglamark, Parkside: hvilket eget mærke hører til hvilken kæde? Træk på skift, gæt, scor point.",
   "Markennamen gehören den jeweiligen Handelsunternehmen.":"Mærkenavnene tilhører de respektive kæder.",
   "Markendatenbank":"Mærkedatabase (på tysk)",
@@ -1579,7 +1586,7 @@ const LANG={
   "Spieler 2":"Spiller 2",
   "Kopiert":"Kopiert",
   "Teilen nicht möglich":"Deling ikke mulig",
-  "DisQuiz – das Handelsmarken-Quiz":"DisQuiz – quizen om kjedenes egne merker",
+  "DisQuiz – das Eigenmarken-Quiz":"DisQuiz – quizen om kjedenes egne merker",
   "Parkside, Milsani, BioBio: Welche Eigenmarke gehört zu welcher Kette? Reihum ziehen, raten, punkten.":"First Price, Godehav, X-tra: hvilket eget merke hører til hvilken kjede? Trekk etter tur, gjett, sank poeng.",
   "Markennamen gehören den jeweiligen Handelsunternehmen.":"Merkenavnene tilhører de respektive kjedene.",
   "Markendatenbank":"Merkedatabase (på tysk)",
@@ -1766,7 +1773,7 @@ const LANG={
   "Spieler 2":"Spelare 2",
   "Kopiert":"Kopierat",
   "Teilen nicht möglich":"Delning inte möjlig",
-  "DisQuiz – das Handelsmarken-Quiz":"DisQuiz – frågesporten om kedjornas egna märken",
+  "DisQuiz – das Eigenmarken-Quiz":"DisQuiz – frågesporten om kedjornas egna märken",
   "Parkside, Milsani, BioBio: Welche Eigenmarke gehört zu welcher Kette? Reihum ziehen, raten, punkten.":"ICA Basic, Garant, Parkside: vilket eget märke hör till vilken kedja? Dra i tur och ordning, gissa, samla poäng.",
   "Markennamen gehören den jeweiligen Handelsunternehmen.":"Märkesnamnen tillhör respektive kedja.",
   "Markendatenbank":"Märkesdatabas (på tyska)",
@@ -1953,7 +1960,7 @@ const LANG={
   "Spieler 2":"Pelaaja 2",
   "Kopiert":"Kopioitu",
   "Teilen nicht möglich":"Jakaminen ei onnistu",
-  "DisQuiz – das Handelsmarken-Quiz":"DisQuiz – kauppojen omien merkkien tietovisa",
+  "DisQuiz – das Eigenmarken-Quiz":"DisQuiz – kauppojen omien merkkien tietovisa",
   "Parkside, Milsani, BioBio: Welche Eigenmarke gehört zu welcher Kette? Reihum ziehen, raten, punkten.":"Pirkka, Kotimaista, Parkside: mikä oma merkki kuuluu mihinkin ketjuun? Vuorotellen arvotaan, arvataan ja kerätään pisteitä.",
   "Markennamen gehören den jeweiligen Handelsunternehmen.":"Merkkien nimet kuuluvat kyseisille kauppaketjuille.",
   "Markendatenbank":"Merkkitietokanta (saksaksi)",
@@ -2140,7 +2147,7 @@ const LANG={
   "Spieler 2":"Jogador 2",
   "Kopiert":"Copiado",
   "Teilen nicht möglich":"Não é possível partilhar",
-  "DisQuiz – das Handelsmarken-Quiz":"DisQuiz – o quiz das marcas próprias",
+  "DisQuiz – das Eigenmarken-Quiz":"DisQuiz – o quiz das marcas próprias",
   "Parkside, Milsani, BioBio: Welche Eigenmarke gehört zu welcher Kette? Reihum ziehen, raten, punkten.":"Go Bio, Polegar, Parkside: que marca própria é de que cadeia? À vez: tirar, adivinhar, pontuar.",
   "Markennamen gehören den jeweiligen Handelsunternehmen.":"Os nomes das marcas pertencem às respetivas cadeias.",
   "Markendatenbank":"Base de dados de marcas (em alemão)",
@@ -2327,7 +2334,7 @@ const LANG={
   "Spieler 2":"Gracz 2",
   "Kopiert":"Skopiowano",
   "Teilen nicht möglich":"Nie można udostępnić",
-  "DisQuiz – das Handelsmarken-Quiz":"DisQuiz – quiz marek własnych",
+  "DisQuiz – das Eigenmarken-Quiz":"DisQuiz – quiz marek własnych",
   "Parkside, Milsani, BioBio: Welche Eigenmarke gehört zu welcher Kette? Reihum ziehen, raten, punkten.":"Dada, Pilos, Parkside: która marka własna należy do której sieci? Po kolei: losuj, zgaduj, zbieraj punkty.",
   "Markennamen gehören den jeweiligen Handelsunternehmen.":"Nazwy marek należą do odpowiednich sieci.",
   "Markendatenbank":"Baza marek (po niemiecku)",
@@ -2514,7 +2521,7 @@ const LANG={
   "Spieler 2":"Hráč 2",
   "Kopiert":"Zkopírováno",
   "Teilen nicht möglich":"Sdílení není možné",
-  "DisQuiz – das Handelsmarken-Quiz":"DisQuiz – kvíz o privátních značkách",
+  "DisQuiz – das Eigenmarken-Quiz":"DisQuiz – kvíz o privátních značkách",
   "Parkside, Milsani, BioBio: Welche Eigenmarke gehört zu welcher Kette? Reihum ziehen, raten, punkten.":"Clever, Boni, Parkside: která privátní značka patří ke kterému řetězci? Postupně táhnout, hádat, sbírat body.",
   "Markennamen gehören den jeweiligen Handelsunternehmen.":"Názvy značek patří příslušným řetězcům.",
   "Markendatenbank":"Databáze značek (německy)",
@@ -2701,7 +2708,7 @@ const LANG={
   "Spieler 2":"Mängija 2",
   "Kopiert":"Kopeeritud",
   "Teilen nicht möglich":"Jagamine ei õnnestu",
-  "DisQuiz – das Handelsmarken-Quiz":"DisQuiz – poe kaubamärkide viktoriin",
+  "DisQuiz – das Eigenmarken-Quiz":"DisQuiz – poe kaubamärkide viktoriin",
   "Parkside, Milsani, BioBio: Welche Eigenmarke gehört zu welcher Kette? Reihum ziehen, raten, punkten.":"Rimi Smart, Well Done, Selection by Rimi: milline poe oma kaubamärk kuulub millisele ketile? Kordamööda: tõmba, arva, kogu punkte.",
   "Markennamen gehören den jeweiligen Handelsunternehmen.":"Kaubamärgid kuuluvad vastavatele kaubandusettevõtetele.",
   "Markendatenbank":"Kaubamärkide andmebaas (saksa keeles)",
@@ -2888,7 +2895,7 @@ const LANG={
   "Spieler 2":"Spēlētājs 2",
   "Kopiert":"Nokopēts",
   "Teilen nicht möglich":"Dalīties nav iespējams",
-  "DisQuiz – das Handelsmarken-Quiz":"DisQuiz – veikalu zīmolu viktorīna",
+  "DisQuiz – das Eigenmarken-Quiz":"DisQuiz – veikalu zīmolu viktorīna",
   "Parkside, Milsani, BioBio: Welche Eigenmarke gehört zu welcher Kette? Reihum ziehen, raten, punkten.":"Rimi Smart, Well Done, Selection by Rimi: kurš veikala zīmols pieder kurai ķēdei? Pēc kārtas: velc, min, krāj punktus.",
   "Markennamen gehören den jeweiligen Handelsunternehmen.":"Zīmolu nosaukumi pieder attiecīgajiem tirgotājiem.",
   "Markendatenbank":"Zīmolu datubāze (vāciski)",
@@ -3075,7 +3082,7 @@ const LANG={
   "Spieler 2":"Žaidėjas 2",
   "Kopiert":"Nukopijuota",
   "Teilen nicht möglich":"Dalintis nepavyksta",
-  "DisQuiz – das Handelsmarken-Quiz":"DisQuiz – prekybos tinklų ženklų viktorina",
+  "DisQuiz – das Eigenmarken-Quiz":"DisQuiz – prekybos tinklų ženklų viktorina",
   "Parkside, Milsani, BioBio: Welche Eigenmarke gehört zu welcher Kette? Reihum ziehen, raten, punkten.":"Rimi Smart, Well Done, Meistro kokybė: kuris prekės ženklas priklauso kuriam tinklui? Paeiliui: trauk, spėk, rink taškus.",
   "Markennamen gehören den jeweiligen Handelsunternehmen.":"Prekių ženklų pavadinimai priklauso atitinkamiems prekybininkams.",
   "Markendatenbank":"Prekės ženklų duomenų bazė (vokiečių kalba)",
@@ -3262,7 +3269,7 @@ const LANG={
   "Spieler 2":"2. játékos",
   "Kopiert":"Másolva",
   "Teilen nicht möglich":"A megosztás nem lehetséges",
-  "DisQuiz – das Handelsmarken-Quiz":"DisQuiz – a saját márkás kvíz",
+  "DisQuiz – das Eigenmarken-Quiz":"DisQuiz – a saját márkás kvíz",
   "Parkside, Milsani, BioBio: Welche Eigenmarke gehört zu welcher Kette? Reihum ziehen, raten, punkten.":"S-Budget, Tesco Value, Milbona: melyik saját márka melyik lánché? Sorban: húzz, tippelj, gyűjts pontot.",
   "Markennamen gehören den jeweiligen Handelsunternehmen.":"A márkanevek a megfelelő kereskedők tulajdonában vannak.",
   "Markendatenbank":"Márka-adatbázis (németül)",
@@ -3449,7 +3456,7 @@ const LANG={
   "Spieler 2":"Hráč 2",
   "Kopiert":"Skopírované",
   "Teilen nicht möglich":"Zdieľanie nie je možné",
-  "DisQuiz – das Handelsmarken-Quiz":"DisQuiz – kvíz o vlastných značkách",
+  "DisQuiz – das Eigenmarken-Quiz":"DisQuiz – kvíz o vlastných značkách",
   "Parkside, Milsani, BioBio: Welche Eigenmarke gehört zu welcher Kette? Reihum ziehen, raten, punkten.":"K-Classic, Tesco Finest, Milbona: ktorá vlastná značka patrí ktorému reťazcu? Postupne: ťahaj, hádaj, zbieraj body.",
   "Markennamen gehören den jeweiligen Handelsunternehmen.":"Názvy značiek patria príslušným obchodníkom.",
   "Markendatenbank":"Databáza značiek (po nemecky)",
@@ -3636,7 +3643,7 @@ const LANG={
   "Spieler 2":"Igralec 2",
   "Kopiert":"Kopirano",
   "Teilen nicht möglich":"Deljenje ni mogoče",
-  "DisQuiz – das Handelsmarken-Quiz":"DisQuiz – kviz o lastnih blagovnih znamkah",
+  "DisQuiz – das Eigenmarken-Quiz":"DisQuiz – kviz o lastnih blagovnih znamkah",
   "Parkside, Milsani, BioBio: Welche Eigenmarke gehört zu welcher Kette? Reihum ziehen, raten, punkten.":"Milsani, S-Budget, K Plus: katera lastna znamka spada h kateri verigi? Po vrsti: vleci, ugibaj, zbiraj točke.",
   "Markennamen gehören den jeweiligen Handelsunternehmen.":"Imena znamk pripadajo posameznim trgovcem.",
   "Markendatenbank":"Zbirka znamk (v nemščini)",
@@ -3823,7 +3830,7 @@ const LANG={
   "Spieler 2":"Igrač 2",
   "Kopiert":"Kopirano",
   "Teilen nicht möglich":"Dijeljenje nije moguće",
-  "DisQuiz – das Handelsmarken-Quiz":"DisQuiz – kviz o vlastitim robnim markama",
+  "DisQuiz – das Eigenmarken-Quiz":"DisQuiz – kviz o vlastitim robnim markama",
   "Parkside, Milsani, BioBio: Welche Eigenmarke gehört zu welcher Kette? Reihum ziehen, raten, punkten.":"K Plus, K-Classic, S-Budget: koja vlastita marka pripada kojem lancu? Redom: izvuci, pogodi, skupljaj bodove.",
   "Markennamen gehören den jeweiligen Handelsunternehmen.":"Nazivi marki pripadaju pojedinim trgovcima.",
   "Markendatenbank":"Baza marki (na njemačkom)",
@@ -4010,7 +4017,7 @@ const LANG={
   "Spieler 2":"Παίκτης 2",
   "Kopiert":"Αντιγράφηκε",
   "Teilen nicht möglich":"Η κοινοποίηση δεν είναι δυνατή",
-  "DisQuiz – das Handelsmarken-Quiz":"DisQuiz – το κουίζ των ιδιωτικών ετικετών",
+  "DisQuiz – das Eigenmarken-Quiz":"DisQuiz – το κουίζ των ιδιωτικών ετικετών",
   "Parkside, Milsani, BioBio: Welche Eigenmarke gehört zu welcher Kette? Reihum ziehen, raten, punkten.":"ΑΒ Επιλογή, Milbona, Carrefour Bio: ποια ιδιωτική ετικέτα ανήκει σε ποια αλυσίδα; Με τη σειρά: τράβα, μάντεψε, μάζεψε πόντους.",
   "Markennamen gehören den jeweiligen Handelsunternehmen.":"Τα ονόματα των μαρκών ανήκουν στους αντίστοιχους εμπόρους.",
   "Markendatenbank":"Βάση μαρκών (στα γερμανικά)",
@@ -4197,7 +4204,7 @@ const LANG={
   "Spieler 2":"Играч 2",
   "Kopiert":"Копирано",
   "Teilen nicht möglich":"Споделянето не е възможно",
-  "DisQuiz – das Handelsmarken-Quiz":"DisQuiz – куизът за собствени марки",
+  "DisQuiz – das Eigenmarken-Quiz":"DisQuiz – куизът за собствени марки",
   "Parkside, Milsani, BioBio: Welche Eigenmarke gehört zu welcher Kette? Reihum ziehen, raten, punkten.":"K-Classic, Clever, Milbona: коя собствена марка на коя верига е? Поред: теглиш, познаваш, събираш точки.",
   "Markennamen gehören den jeweiligen Handelsunternehmen.":"Имената на марките принадлежат на съответните търговци.",
   "Markendatenbank":"База с марки (на немски)",
@@ -4384,7 +4391,7 @@ const LANG={
   "Spieler 2":"Jucătorul 2",
   "Kopiert":"Copiat",
   "Teilen nicht möglich":"Distribuirea nu e posibilă",
-  "DisQuiz – das Handelsmarken-Quiz":"DisQuiz – quizul mărcilor proprii",
+  "DisQuiz – das Eigenmarken-Quiz":"DisQuiz – quizul mărcilor proprii",
   "Parkside, Milsani, BioBio: Welche Eigenmarke gehört zu welcher Kette? Reihum ziehen, raten, punkten.":"Gusturi Românești, K-Classic, Carrefour Bio: ce marcă proprie aparține cărui lanț? Pe rând: trage, ghicește, adună puncte.",
   "Markennamen gehören den jeweiligen Handelsunternehmen.":"Numele mărcilor aparțin comercianților respectivi.",
   "Markendatenbank":"Baza de mărci (în germană)",
@@ -4571,7 +4578,7 @@ const LANG={
   "Spieler 2":"Igrač 2",
   "Kopiert":"Kopirano",
   "Teilen nicht möglich":"Deljenje nije moguće",
-  "DisQuiz – das Handelsmarken-Quiz":"DisQuiz – kviz o privatnim robnim markama",
+  "DisQuiz – das Eigenmarken-Quiz":"DisQuiz – kviz o privatnim robnim markama",
   "Parkside, Milsani, BioBio: Welche Eigenmarke gehört zu welcher Kette? Reihum ziehen, raten, punkten.":"K Plus, Milbona, dmBio: koja privatna marka pripada kom lancu? Redom: izvuci, pogodi, skupljaj poene.",
   "Markennamen gehören den jeweiligen Handelsunternehmen.":"Nazivi marki pripadaju odgovarajućim trgovcima.",
   "Markendatenbank":"Baza marki (na nemačkom)",
@@ -4758,7 +4765,7 @@ const LANG={
   "Spieler 2":"Oyuncu 2",
   "Kopiert":"Kopyalandı",
   "Teilen nicht möglich":"Paylaşım mümkün değil",
-  "DisQuiz – das Handelsmarken-Quiz":"DisQuiz – market markası bilgi yarışması",
+  "DisQuiz – das Eigenmarken-Quiz":"DisQuiz – market markası bilgi yarışması",
   "Parkside, Milsani, BioBio: Welche Eigenmarke gehört zu welcher Kette? Reihum ziehen, raten, punkten.":"Dost, Mis, M Life: hangi market markası hangi zincire ait? Sırayla: çek, tahmin et, puan topla.",
   "Markennamen gehören den jeweiligen Handelsunternehmen.":"Marka adları ilgili perakendecilere aittir.",
   "Markendatenbank":"Marka veritabanı (Almanca)",
@@ -4945,7 +4952,7 @@ const LANG={
   "Spieler 2":"Player 2",
   "Kopiert":"Copied",
   "Teilen nicht möglich":"Can’t share",
-  "DisQuiz – das Handelsmarken-Quiz":"DisQuiz – the own-brand quiz",
+  "DisQuiz – das Eigenmarken-Quiz":"DisQuiz – the own-brand quiz",
   "Parkside, Milsani, BioBio: Welche Eigenmarke gehört zu welcher Kette? Reihum ziehen, raten, punkten.":"Percy Pig, Taste the Difference, Specially Selected: which own brand belongs to which chain? Take turns, guess, score.",
   "Markennamen gehören den jeweiligen Handelsunternehmen.":"Brand names belong to their retailers.",
   "Markendatenbank":"Brand database (in German)",
@@ -5515,15 +5522,15 @@ function table(){
 }
 ['fq','fk','fc'].forEach(id=>$(id).addEventListener('input',table));
 /* Kopf, Fuß und Seitensprache in der Spielsprache. Markendatenbank, Quellen und Rechtliches bleiben deutsch */
-const STATIC=()=>({h1:t("DisQuiz – das Handelsmarken-Quiz"),lead:t("Parkside, Milsani, BioBio: Welche Eigenmarke gehört zu welcher Kette? Reihum ziehen, raten, punkten."),fnote:t("Markennamen gehören den jeweiligen Handelsunternehmen."),fdb:t("Markendatenbank"),fmk:t("Eigenmarke melden"),fqu:t("Quellen"),fds:t("Datenschutz")});
-function applyUL(){if(!LAENDER)return;document.documentElement.lang=UL;
+const STATIC=()=>({h1:t("DisQuiz – das Eigenmarken-Quiz"),lead:t("Parkside, Milsani, BioBio: Welche Eigenmarke gehört zu welcher Kette? Reihum ziehen, raten, punkten."),fnote:t("Markennamen gehören den jeweiligen Handelsunternehmen."),fdb:t("Markendatenbank"),fmk:t("Eigenmarke melden"),fqu:t("Quellen"),fds:t("Datenschutz")});
+function applyUL(){$('about').hidden=UL!=='de';if(!LAENDER)return;document.documentElement.lang=UL;
  /* Umschalter im Kopf. Im Spielstart wird sofort neu aufgebaut; mitten im Spiel gilt die neue Sprache ab der nächsten Karte, die aktuelle bleibt stehen */
  const u=$('uil');u.hidden=false;
  u.innerHTML=`<span class="globe" aria-hidden="true">🌐</span><select aria-label="Language">${LANGS.map(l=>`<option value="${l}" lang="${l}"${l===UL?' selected':''}>${esc(LANG[l].name)}</option>`).join('')}</select>`;
  u.querySelector('select').onchange=e=>{UL=e.target.value;try{localStorage.setItem('dq-ui',UL)}catch(x){}applyUL();
   if(S.card)renderScore();else if(S.done){if(S.endFn)S.endFn();return}else if(koRedraw());else if($('su'))setup();else if($('lf'))loginCard()};for(const [id,v] of Object.entries(STATIC())){const e=$(id);if(e)e.textContent=v}account()}
 /* Die Markendatenbank ist eine eigene Ansicht derselben Seite: Aufruf mit ?marken, verlinkt im Fuß */
-if(new URLSearchParams(location.search).has('marken')){$('stage').style.display='none';$('score').style.display='none';document.title='DisQuiz – Markendatenbank';
+if(new URLSearchParams(location.search).has('marken')){$('stage').style.display='none';$('score').style.display='none';$('about').hidden=true;document.title='DisQuiz – Markendatenbank';
  document.querySelector('header p').innerHTML='<a href="'+location.pathname+'" style="color:inherit;font-weight:600">Zurück zum Spiel</a>';bars();table()}
 else{$('db').style.display='none';bars();table();renderScore();applyUL();A.init().finally(setup);track('visit',{ui:UL,ref:REF})}
 }

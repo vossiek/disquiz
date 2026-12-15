@@ -20,7 +20,7 @@ def write(folder, text):
 
 # Testseite /beta: gleiche Ausgabe wie die Hauptseite, nicht in Suchmaschinen, eigene Zählung
 beta = swap(src, "const BETA=false;", "const BETA=true;")
-beta = swap(beta, "<title>DisQuiz – Wem gehört die Marke? Das Handelsmarken-Quiz</title>", '<title>DisQuiz Beta</title><meta name="robots" content="noindex">')
+beta = swap(beta, "<title>DisQuiz – das Eigenmarken-Quiz: Wem gehört die Marke?</title>", '<title>DisQuiz Beta</title><meta name="robots" content="noindex">')
 write("beta", beta)
 
 
@@ -117,7 +117,7 @@ marken_html = f'''<!doctype html>
 <meta name="twitter:card" content="summary_large_image">
 <style>{style}</style></head>
 <body>
-<header><div class="wrap"><h1>Eigenmarken-Liste</h1><p><a href="/">Zurück zu DisQuiz</a></p></div></header>
+<header><div class="wrap"><h1>Eigenmarken von Aldi, Lidl, Rewe &amp; Co.</h1><p><a href="/">Zurück zu DisQuiz</a></p></div></header>
 <main class="wrap">
 <p>Parkside gehört zu Lidl, Milsani zu Aldi, Balea zu dm: Supermärkte, Discounter und Drogerien verkaufen viele Produkte unter eigenen Namen. Diese Handelsmarken (auch Eigenmarken genannt) stehen hier nach Kette sortiert, {n_de} aus Deutschland und {n_all - n_de} aus anderen europäischen Ländern.</p>
 <p>Wer weiß sie auswendig? Im Quiz ziehen alle reihum eine Marke und raten die Kette.</p>
