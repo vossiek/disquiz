@@ -1,0 +1,69 @@
+# IndexNow: Meldet neue, geänderte und gelöschte Seiten an Bing (und Yandex, Seznam, Naver), sobald GitHub Pages sie veröffentlicht hat.
+# Der Schlüssel steht öffentlich in /<KEY>.txt, so prüft IndexNow, dass die Meldung von dieser Seite kommt.
+# Von Hand starten (Actions → IndexNow → Run workflow) meldet alle öffentlichen Seiten.
+name: IndexNow
+
+on:
+  page_build:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: read
+
+env:
+  HOST: disquiz.com
+  KEY: 9bd07e2098d7a5d895bc751c0cf07fb0
+
+jobs:
+  indexnow:
+    runs-on: ubuntu-latest
+    if: github.event_name == 'workflow_dispatch' || github.event.build.status == 'built'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Geänderte Seiten ermitteln
+        id: urls
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+          COMMIT: ${{ github.event.build.commit }}
+        run: |
+          set -euo pipefail
+          # Datei im Repo -> öffentliche Adresse. Nicht gemeldet: beta/, stats/, 404.html, Bilder, Daten.
+          to_url() {
+            case "$1" in
+              index.html) echo "https://$HOST/" ;;
+              beta/*|stats/*|supabase/*|keyvisual/*) ;;
+              */index.html) echo "https://$HOST/${1%index.html}" ;;
+              llms.txt) echo "https://$HOST/llms.txt" ;;
+            esac
+          }
+          if [ "$EVENT" = "workflow_dispatch" ]; then
+            files=$(git ls-files)
+          else
+            # Vergleich mit dem vorigen Pages-Build, damit auch mehrere Commits in einem Push erfasst werden
+            prev=$(gh api "repos/$GITHUB_REPOSITORY/pages/builds" --jq "[.[] | select(.status==\"built\" and .commit!=\"$COMMIT\")][0].commit" || true)
+            if [ -z "$prev" ] || ! git cat-file -e "$prev^{commit}" 2>/dev/null; then prev="$COMMIT~1"; fi
+            files=$(git diff --name-only "$prev" "$COMMIT")
+          fi
+          urls=$(for f in $files; do to_url "$f"; done | sort -u)
+          echo "$urls"
+          echo "list=$(printf '%s\n' $urls | jq -R . | jq -sc 'map(select(length>0))')" >> "$GITHUB_OUTPUT"
+
+      - name: An IndexNow senden
+        if: steps.urls.outputs.list != '[]'
+        env:
+          LIST: ${{ steps.urls.outputs.list }}
+        run: |
+          set -euo pipefail
+          body=$(jq -nc --arg host "$HOST" --arg key "$KEY" --argjson urls "$LIST" \
+            '{host:$host,key:$key,keyLocation:("https://"+$host+"/"+$key+".txt"),urlList:$urls}')
+          echo "$body"
+          code=$(curl -s -o resp.txt -w '%{http_code}' -X POST https://api.indexnow.org/indexnow \
+            -H 'Content-Type: application/json; charset=utf-8' --data "$body")
+          echo "Antwort $code: $(cat resp.txt)"
+          # 200 = angenommen, 202 = angenommen, Schlüssel wird noch geprüft
+          [ "$code" = 200 ] || [ "$code" = 202 ]

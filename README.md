@@ -47,7 +47,7 @@ Markennamen sind Eigentum der jeweiligen Handelsunternehmen.
 
 ## Frühere Ausgaben /solo und /sanse
 
-Die Solo-Ausgabe und die Spanien-Ausgabe gibt es nicht mehr. Allein spielt man auf der Hauptseite ohne Konto, Mitspieler aus Spanien wählen dort die 🇪🇸-Flagge. `solo/index.html` und `sanse/index.html` leiten nur noch alte und geteilte Links auf die Hauptseite weiter. Der Branch `spanien` bleibt als Archiv stehen.
+Die Solo-Ausgabe und die Spanien-Ausgabe gibt es nicht mehr. Allein spielt man auf der Hauptseite ohne Konto, Mitspieler aus Spanien wählen dort die 🇪🇸-Flagge. Die Ordner sind entfernt: Suchmaschinen bekommen unter /solo/ und /sanse/ einen echten 404. Besucher mit alten oder geteilten Links leitet `404.html` per Skript auf die Hauptseite weiter. Der Branch `spanien` bleibt als Archiv stehen.
 
 ## Login für die Party-Version
 
@@ -78,6 +78,16 @@ Die Sperre läuft im Browser und hält niemanden auf, der den Quelltext liest. S
 ## Kommentare und erfundene Marken
 
 Nach jeder Antwort steht ein frecher Kommentar (`QUIPS`). Dazu streut das Spiel ausgedachte Markennamen ein (`FAKES`, Schalter `SHOCK`): im Fragetyp „Echt oder erfunden?“ (drei echte Marken, eine ausgedachte), als passende falsche Antwort bei „Eigenmarke gesucht“, als Kuckucksei und bei „Wo gibt’s das?“, wo die vierte Antwort immer „Gibt es gar nicht“ lautet. Spieler mit einer Auslandsflagge bekommen eigene, landestypisch klingende Erfundene (`FAKES_ES` usw.).
+
+## Suchmaschinen: IndexNow, 404, llms.txt
+
+Nach jedem Pages-Build meldet `.github/workflows/indexnow.yml` neue, geänderte und gelöschte Seiten an IndexNow (Bing, Yandex, Seznam, Naver; Google nimmt nicht teil). Verglichen wird mit dem vorigen Pages-Build. Gemeldet werden die Startseite, `neu/`, `hilfe/`, `marken/`, `quellen/`, `impressum/`, `datenschutz/` und `llms.txt`, nicht `beta/`, `stats/` und `404.html`. Der Schlüssel steht in `9bd07e2098d7a5d895bc751c0cf07fb0.txt` im Hauptordner und im Workflow; die Datei muss bleiben. Von Hand gestartet (Actions → IndexNow → Run workflow) meldet der Workflow alle öffentlichen Seiten. Ob es ankommt, zeigen die Bing Webmaster Tools unter IndexNow.
+
+`404.html` liefert GitHub Pages bei jeder fehlenden Adresse mit Status 404 aus. Sie leitet alte Links auf /solo/ und /sanse/ zur Hauptseite und korrigiert Groß-/Kleinschreibung bei den Unterseiten. `llms.txt` beschreibt das Spiel für KI-Suchdienste; die Zahlen darin setzt `build.py`.
+
+`/hilfe/` erklärt Spielablauf und Regeln. Jede öffentliche Seite hat unten den Block „Hilfe & mehr“ mit passenden Links. Welche Links wo stehen, legt die Tabelle `HILFE` in `build.py` fest; eingesetzt wird zwischen `<!-- hilfe -->` und `<!-- /hilfe -->`. Ändern: Tabelle anpassen, `python3 build.py`.
+
+`/neu/` sammelt Neuigkeiten als kurze Artikel, jeweils mit Links auf Hilfe, Eigenmarken-Liste und Spiel (`?ref=neu`) und auf die Beiträge in den sozialen Netzwerken (nur als Link, nicht eingebettet, damit keine Skripte von Meta oder LinkedIn geladen werden). Neuer Artikel: oben als `<article>` einfügen.
 
 ## Nutzungszahlen, Impressum und Datenschutz
 

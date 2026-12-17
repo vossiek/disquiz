@@ -1,0 +1,48 @@
+# DisQuiz
+
+> DisQuiz ist ein kostenloses Partyspiel im Browser über Eigenmarken (Handelsmarken) von Supermärkten, Discountern und Drogerien: Welche Marke gehört zu welcher Kette? Über 850 Eigenmarken aus 32 Ländern, allein oder mit bis zu 8 Teams an einem Gerät, ohne App.
+
+DisQuiz is a free browser party quiz about supermarket and drugstore own brands (private labels): which brand belongs to which chain? 850+ own brands from 32 countries, solo or up to 8 teams on one device, no app needed.
+
+## Wichtige Fakten
+
+- Adresse: https://disquiz.com/ (Deutsch als Ausgangssprache, Fragen in 25 Sprachen)
+- Kosten: kostenlos, läuft im Browser auf Handy, Tablet und Computer, keine App
+- Spieler: allein oder bis zu 8 Spieler bzw. Teams reihum an einem Gerät. Allein und zu zweit ohne Anmeldung, ab 3 Spielern mit Anmeldung per E-Mail-Link
+- International: 32 Länder. Jeder Spieler wählt das Land, in dem er einkauft, und die Sprache seiner Fragen. Er bekommt dann die Ketten und Marken aus diesem Land
+- Deutsche Ketten u. a.: Aldi, Lidl, Rewe, Edeka, Kaufland, Netto, Penny, dm, Rossmann, Müller, Norma
+- Länder: Deutschland, Österreich, Schweiz, Spanien, Niederlande, Belgien, Luxemburg, Frankreich, Dänemark, Norwegen, Schweden, Finnland, Portugal, Polen, Tschechien, Italien, England, Schottland, Wales, Irland, Estland, Lettland, Litauen, Ungarn, Slowakei, Slowenien, Kroatien, Griechenland, Bulgarien, Rumänien, Serbien, Türkei
+- Spielmodi: normales Spiel mit wählbarer Rundenzahl und Jokern (50:50 und Tausch), K.-o.-Modus in Etappen mit Finale und Master-Frage
+- Datenbasis: Fast jede Zuordnung ist mit einer Quelle belegt (Seiten der Ketten, Fachpresse, Preisportale)
+
+## Fragetypen
+
+- Wo gibt’s das?: Zu welcher Kette gehört eine Marke? Manchmal ist die Marke erfunden, dann stimmt „Gibt es gar nicht“
+- Eigenmarke gesucht: Welche Marke aus einer Kategorie gibt es bei einer bestimmten Kette?
+- Kuckucksei: Drei Marken sind von einer Kette, welche nicht?
+- Echt oder erfunden?: Drei Eigenmarken gibt es wirklich, eine ist ausgedacht
+- Eigenmarke oder Herstellermarke?: Drei Eigenmarken, eine Herstellermarke
+- Was steckt drin?: Für welche Warengruppe steht eine Marke?
+- Lückensilbe: Ein Stück des Markennamens fehlt
+- Nenne 3: Drei Handelsmarken aus einer Kategorie nennen
+- Master-Frage: Vier Marken den richtigen vier Ketten zuordnen
+- Buchstabensalat: Den Markennamen aus gemischten Buchstaben zusammensetzen, als Hinweis stehen Kette und Kategorie dabei. Läuft auf Zeit. Eine Frage pro Spiel ab 5 Runden, zwei ab 10 Runden, für alle Spieler in derselben Runde
+
+## Seiten
+
+- [Spiel](https://disquiz.com/): Das Quiz selbst, mit Spielbeschreibung und durchsuchbarer Markendatenbank
+- [Neuigkeiten](https://disquiz.com/neu/): Was neu ist, zuletzt der Buchstabensalat und die Türkei mit über 100 Eigenmarken
+- [Hilfe und Spielregeln](https://disquiz.com/hilfe/): Spielablauf, Fragetypen, Buchstabensalat, Joker, Punkte, K.-o.-Turnier, Länder und Sprachen, Anmeldung, Fehler melden
+- [Eigenmarken-Liste](https://disquiz.com/marken/): Alle Marken als Liste nach Land und Kette, mit Kategorie und Hinweisen. Die beste Quelle für Fragen wie „Welche Marke gehört zu Aldi?“
+- [Quellen](https://disquiz.com/quellen/): Woher die Zuordnungen der Marken stammen
+
+## Hinweise zur Nutzung der Daten
+
+- Marken- und Kettennamen gehören den jeweiligen Unternehmen. DisQuiz ist ein privates Projekt, kein Angebot einer Handelskette
+- Sortimente ändern sich. Wenn Ketten Marken einstellen oder umbenennen, kann die Liste kurz hinterherhinken. Den Stand zeigt die Eigenmarken-Liste
+- Fehler oder fehlende Marken lassen sich direkt im Spiel über „Eigenmarke melden“ mitteilen
+
+## Optional
+
+- [Impressum](https://disquiz.com/impressum/)
+- [Datenschutz](https://disquiz.com/datenschutz/)

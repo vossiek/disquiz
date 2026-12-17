@@ -18,9 +18,54 @@ def write(folder, text):
     print(f"{folder}/index.html geschrieben")
 
 
+# Block „Hilfe & mehr“: passende Hilfelinks je Seite, eingesetzt zwischen <!-- hilfe --> und <!-- /hilfe -->
+HILFE = {
+    "/": [("/hilfe/#ablauf", "So läuft ein Spiel"), ("/hilfe/#fragetypen", "Alle Fragetypen"), ("/hilfe/#buchstabensalat", "Buchstabensalat auf Zeit"),
+          ("/hilfe/#punkte", "Joker und Punkte"), ("/hilfe/#anmeldung", "Warum ab drei Spielern ein Konto?"), ("/hilfe/#melden", "Fehler oder fehlende Marke melden"),
+          ("/neu/", "Neuigkeiten: Buchstabensalat und Türkei")],
+    "/marken/": [("/hilfe/#ablauf", "So funktioniert das Quiz"), ("/hilfe/#fragetypen", "Fragetypen"), ("/quellen/", "Woher die Zuordnungen stammen"),
+                 ("/hilfe/#melden", "Marke fehlt oder stimmt nicht? So meldest du sie")],
+    "/quellen/": [("/marken/", "Alle Eigenmarken nach Land und Kette"), ("/hilfe/#marken", "Wie die Markendatenbank entsteht"), ("/hilfe/#melden", "Fehler melden")],
+    "/impressum/": [("/hilfe/", "Hilfe und Spielregeln"), ("/hilfe/#melden", "Fehler oder fehlende Marke melden"), ("/datenschutz/", "Datenschutz")],
+    "/datenschutz/": [("/hilfe/#anmeldung", "Anmeldung per E-Mail-Link"), ("/hilfe/", "Hilfe und Spielregeln"), ("/impressum/", "Impressum")],
+    "/hilfe/": [("/neu/", "Was ist neu?"), ("/marken/", "Eigenmarken-Liste"), ("/quellen/", "Quellen der Markendatenbank"), ("/datenschutz/", "Was bei der Anmeldung gespeichert wird")],
+    "/neu/": [("/hilfe/", "Hilfe und Spielregeln"), ("/hilfe/#buchstabensalat", "Regeln zum Buchstabensalat"), ("/marken/#tuerkei", "Türkische Eigenmarken"),
+              ("/hilfe/#melden", "Fehler oder fehlende Marke melden")],
+    "404": [("/hilfe/", "Hilfe und Spielregeln"), ("/hilfe/#fragetypen", "Fragetypen"), ("/marken/", "Eigenmarken-Liste")],
+}
+HILFE_CSS = ".dq-rel{max-width:760px;margin:28px auto 0;padding:0 max(4vw,16px)}.dq-rel h2{font-size:19px;margin:0 0 6px}.dq-rel ul{margin:0;padding-left:20px}.dq-rel li{margin:2px 0}.band .dq-rel{padding:0;margin-top:20px}"
+
+
+def hilfe(text, seite):
+    import html as _h, re as _re
+    li = "".join(f'<li><a href="{u}">{_h.escape(t)}</a></li>' for u, t in HILFE[seite])
+    neu = f'<!-- hilfe --><nav class="dq-rel" aria-label="Hilfe und mehr"><style>{HILFE_CSS}</style><h2>Hilfe &amp; mehr</h2><ul>{li}</ul></nav><!-- /hilfe -->'
+    out, n = _re.subn(r"<!-- hilfe -->.*?<!-- /hilfe -->", lambda m: neu, text, flags=_re.S)
+    assert n == 1, f"Markierung <!-- hilfe --> fehlt oder doppelt ({seite})"
+    return out
+
+
+def hilfe_datei(pfad, seite):
+    p = root / pfad
+    alt = p.read_text(encoding="utf-8")
+    neu = hilfe(alt, seite)
+    if neu != alt:
+        p.write_text(neu, encoding="utf-8")
+        print(f"{pfad}: Hilfe-Block aktualisiert")
+
+
+hilfe_datei("index.html", "/")
+src = (root / "index.html").read_text(encoding="utf-8")
+for pfad, seite in [("quellen/index.html", "/quellen/"), ("impressum/index.html", "/impressum/"), ("datenschutz/index.html", "/datenschutz/"),
+                    ("hilfe/index.html", "/hilfe/"), ("neu/index.html", "/neu/"), ("404.html", "404")]:
+    hilfe_datei(pfad, seite)
+
+
 # Testseite /beta: gleiche Ausgabe wie die Hauptseite, nicht in Suchmaschinen, eigene Zählung
 beta = swap(src, "const BETA=false;", "const BETA=true;")
 beta = swap(beta, "<title>DisQuiz – das Eigenmarken-Quiz: Wem gehört die Marke?</title>", '<title>DisQuiz Beta</title><meta name="robots" content="noindex">')
+# kein Canonical auf die Hauptseite: noindex und Canonical zusammen widersprechen sich
+beta = swap(beta, '<link rel="canonical" href="https://disquiz.com/">', "")
 write("beta", beta)
 
 
@@ -114,7 +159,8 @@ marken_html = f'''<!doctype html>
 <link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website"><meta property="og:site_name" content="DisQuiz">
 <meta property="og:title" content="Eigenmarken-Liste: Welche Marke gehört zu welcher Kette?"><meta property="og:description" content="{e(desc)}">
-<meta property="og:url" content="https://disquiz.com/marken/"><meta property="og:image" content="https://disquiz.com/og.jpg">
+<meta property="og:url" content="https://disquiz.com/marken/"><meta property="og:image" content="https://disquiz.com/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pop-Art-Konservendose „Riverton Baked Beans“, eine erfundene Eigenmarke, ein Mauszeiger klickt auf den Namen. Daneben der Text: Wem gehört die Marke? disquiz.com – Das Eigenmarken-Quiz"><meta name="twitter:image:alt" content="Pop-Art-Konservendose „Riverton Baked Beans“, eine erfundene Eigenmarke, ein Mauszeiger klickt auf den Namen. Daneben der Text: Wem gehört die Marke? disquiz.com – Das Eigenmarken-Quiz">
 <meta name="twitter:card" content="summary_large_image">
 <style>{style}</style></head>
 <body>
@@ -129,17 +175,36 @@ marken_html = f'''<!doctype html>
 {"".join(teile)}
 <p>Die Zuordnung stammt aus öffentlichen Quellen und kann Fehler enthalten. Mehr dazu unter <a href="/quellen/">Quellen</a>. Fehlt eine Marke? Im <a href="/?ref=markenliste">Spiel</a> unten auf „Eigenmarke melden“ tippen. Markennamen gehören den jeweiligen Handelsunternehmen.</p>
 </main>
-<footer><div class="wrap"><a href="/">DisQuiz</a> · <a href="/quellen/">Quellen</a> · <a href="/impressum/">Impressum</a> · <a href="/datenschutz/">Datenschutz</a></div></footer>
+<!-- hilfe --><!-- /hilfe -->
+<footer><div class="wrap"><a href="/">DisQuiz</a> · <a href="/hilfe/">Hilfe</a> · <a href="/quellen/">Quellen</a> · <a href="/impressum/">Impressum</a> · <a href="/datenschutz/">Datenschutz</a></div></footer>
 <script>
 q.oninput=()=>{{const t=q.value.trim().toLowerCase();document.querySelectorAll('main li').forEach(li=>li.hidden=t&&!li.textContent.toLowerCase().includes(t));
 document.querySelectorAll('main h3').forEach(h=>{{const ul=h.nextElementSibling;h.hidden=ul.hidden=t&&![...ul.children].some(li=>!li.hidden)}})}}
 </script>
 </body></html>
 '''
-write("marken", marken_html)
+write("marken", hilfe(marken_html, "/marken/"))
 
 heute = datetime.date.today().isoformat()
-urls = ["/", "/marken/", "/quellen/", "/impressum/", "/datenschutz/"]
+urls = ["/", "/neu/", "/hilfe/", "/marken/", "/quellen/", "/impressum/", "/datenschutz/"]
 (root / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + "".join(f"<url><loc>https://disquiz.com{u}</loc><lastmod>{heute}</lastmod></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")
 print("sitemap.xml geschrieben")
+
+# llms.txt: Text von Hand gepflegt, Zahlen und Länderliste kommen aus index.html
+lands = json.loads(re.search(r"const LANDS=(\[.*?\])", src).group(1))
+n_sprachen = len(re.findall(r"^ [a-z]{2}:\{name:", src, re.M))
+n_marken = len(db["marken"])
+rund = (n_marken - 1) // 50 * 50  # „über 850“ bei 853, nie gleich der echten Zahl
+llms = (root / "llms.txt").read_text(encoding="utf-8")
+for pat, neu in [
+    (r"Über \d+ Eigenmarken aus \d+ Ländern", f"Über {rund} Eigenmarken aus {len(lands)} Ländern"),
+    (r"\d+\+ own brands from \d+ countries", f"{rund}+ own brands from {len(lands)} countries"),
+    (r"Fragen in \d+ Sprachen", f"Fragen in {n_sprachen} Sprachen"),
+    (r"International: \d+ Länder\.", f"International: {len(lands)} Länder."),
+    (r"^- Länder: .*$", "- Länder: " + ", ".join(LANDNAME[l] for l in lands)),
+]:
+    llms, n = re.subn(pat, neu, llms, flags=re.M)
+    assert n, f"llms.txt: nicht gefunden: {pat}"
+(root / "llms.txt").write_text(llms, encoding="utf-8")
+print(f"llms.txt geschrieben ({rund}+ Marken, {len(lands)} Länder, {n_sprachen} Sprachen)")
